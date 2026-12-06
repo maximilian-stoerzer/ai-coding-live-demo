@@ -29,3 +29,17 @@ Block 2: Fragen der KI mit Alternativen und Empfehlung (21:13), Antwort des Auto
 - Verbundkataloge mit SRU-Schnittstelle: K10plus (GBV und SWB), B3Kat (Bayern, Berlin-Brandenburg);
   lobid für den hbz-Verbundkatalog (Nordrhein-Westfalen). Eine einheitliche Schnittstelle der
   Landesbibliotheken selbst hat die Recherche nicht gefunden.
+
+## Entscheidungen zur Vorprüfung (06.12.2026, 21:36)
+
+Antwort des Autors auf die Vorschläge der KI zu den zwölf Befunden: „passt so, ok“. Damit gelten:
+
+| Nr. | Entscheidung |
+|---|---|
+| V1 | Gesamtzuversicht als kleinster der drei Werte statt Produkt; Übereinstimmung daran gemessen, ob die gelesenen Wörter im Katalogtitel vorkommen; Schwelle bleibt 0,90; der Zielkonflikt zwischen 80 % automatisch und 95 % richtiger ISBN wird gemessen und mit beiden Quoten vorgelegt |
+| V2 | Regel in ADR 0006 für Tests eindeutig definieren |
+| V3 | kurzer Vorversuch an den Testfotos vor der Spezifikation; für die Bildauswertung über die API braucht es einen Schlüssel des Autors |
+| V4 | An die Kataloge gehen Titel, Autor und Verlag; eine Kennung der Anwendung mit Kontaktangabe bei den Katalogabfragen ist zulässig, als Konfiguration der Eigentümerin (ändert E9) |
+| V5 | Kosten und Dauer je Buch messen und mit 25.000 Büchern hochrechnen; Google Books nur mit Schlüssel |
+| V6–V8, V10–V12 | wie von der KI vorgeschlagen einarbeiten |
+| V9 | Nur die Streamlit-Seiten aus der Abdeckungsmessung nehmen; Start des Laufs wird getestet; Zweigschwelle 70 % scharf schalten |

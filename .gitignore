@@ -37,3 +37,7 @@ ergebnisse/
 # Demo-Output (aus privaten Daten)
 buecher.csv
 buecher_*.csv
+
+# Abdeckungsdaten
+.coverage
+coverage.xml

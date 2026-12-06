@@ -1,43 +1,71 @@
 # Vorversuch — Bericht
 
-> Phase 05 · Version 0.1 vom 06.12.2026. Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` · **HD** =
-> `00_Auftrag/Hypothesen-Dokument.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **KV** =
-> `02_Projektsetup/Kostenvoranschlag.md` · **TP** = `02_Projektsetup/Terminplan.md` · **GK** = Grobkonzept
-> (`04_Grobkonzept/`: Anforderungen A1–A19, Geschäftsregeln GR1–GR11) · **E1–E10** = `input/antworten.md` ·
-> **ADR** = `entscheidungen/` · **Annahme**. Das Vorhaben ist ein Beispiel; das Antiquariat ist `konstruiert`.
+> Phase 05 · Version 0.2 vom 06.12.2026 (nach Vorprüfung, mit Messung). Herkunft: **PA** =
+> `00_Auftrag/Projektauftrag.md` · **HD** = `00_Auftrag/Hypothesen-Dokument.md` · **GK** = Grobkonzept ·
+> **ADR** = `../entscheidungen/` · **V1–V12** = `../input/antworten.md` · **R** = `ergebnis.txt`, erzeugt von
+> `vorversuch.py` aus `lesung.json`. Wegwerf-Code; er geht nicht nach `src/`.
 
 ## Summary
-Die Auflage aus Phase 00 verlangt, die Erkennung vor der Implementierung an den Testregalen zu prüfen. Ein
-eigener Vorversuch wurde in dieser Phase nicht ausgeführt. Die Auftraggeberin wertet die Auflage als durch
-die Live-Demo erbracht; der Wert von ca. 80 % ist eine Angabe, keine Messung dieses Vorhabens.
+Der Katalogabgleich liefert für 24 von 26 Büchern zweier Testfotos eine ISBN (92 %); zehn davon kommen nur
+aus der Deutschen Nationalbibliothek (R). Als eindeutig verifiziert gelten nach der Regel aus ADR 0006 aber
+nur 5 Bücher (19 %), weil zu fast jedem Titel mehrere Ausgaben mit eigener ISBN im Katalog stehen. Das Ziel
+von 80 % automatisch erfasster Bücher ist mit einer eindeutigen ISBN nicht erreichbar. Das ist eine
+Entscheidung der Auftraggeberin, keine Frage der Kalibrierung.
 
 ## Auflage und Abbruchkriterium
-Vor der Implementierung wird die Erkennung an den fünf Testregalen geprüft; werden weniger als 80 % der
-Bücher erkannt, entscheidet die Eigentümerin über den Abbruch (PA, Auflage). Zu prüfen waren die Hypothesen
-H1, H3, H5 und H9 (HD).
+Vor der Implementierung wird die Erkennung an den Testregalen geprüft; werden weniger als 80 % der Bücher
+erkannt, entscheidet die Eigentümerin über den Abbruch (PA, Auflage). Zu prüfen waren H1, H3, H5 und H9 (HD).
+Die Auftraggeberin hatte die Auflage zunächst als durch die Live-Demo erbracht gewertet (ca. 80 %, Angabe,
+`../input/vorversuch_demo.md`); nach der Vorprüfung wurde ein kurzer Vorversuch beschlossen (V3).
+
+## Aufbau des Vorversuchs
+- **Fotos:** zwei der sieben Messfotos, `PXL_20260408_204322942.jpg` (15 Bücher) und
+  `PXL_20260408_204457874.jpg` (11 Bücher).
+- **Bildauswertung:** in der Sitzung durch Claude, nicht über die API (kein Schlüssel vorhanden). Die
+  Lesesicherheit L ist eine Selbsteinschätzung der lesenden Sitzung. Eine unabhängige Handerfassung als
+  Referenz gibt es nicht; ob gelesene Titel und gewählte ISBN richtig sind, ist deshalb nicht gemessen.
+- **Katalogabgleich:** echte Abfragen an die DNB (SRU) und Open Library am 06.12.2026. Google Books
+  antwortete ohne Schlüssel mit „429 Quota exceeded“.
+- **Regel:** Übereinstimmung U als Anteil der gelesenen Wörter, die im Katalogeintrag vorkommen (Titel 0,7,
+  Autor 0,3); Eindeutigkeit E nach ADR 0006; G als kleinster Wert und zum Vergleich als Produkt (V1).
 
 ## Ergebnis je Hypothese
-| Hypothese | Erwartung | Ergebnis | Güte | Quelle |
-|---|---|---|---|---|
-| H1 Erkennung | ≥ 80 % mit verifiziertem Treffer | ca. 80 %, mit Katalogabfragen | Angabe des Autors aus der Erinnerung; keine Messdaten im Repository | `input/vorversuch_demo.md` |
-| H3 ISBN über Kataloge | ≥ 80 % mit Treffer und ISBN | in der Angabe zu H1 enthalten („mit Katalogabfragen“); nicht getrennt ausgewiesen | Angabe | `input/vorversuch_demo.md` |
-| H5 zwei Fotos je Regal genügen | H1 mit zwei Fotos je Regal | nicht geprüft; die Testfotos zeigen überwiegend einen Regalboden je Foto | – | `08_Test/input/testfotos.md` |
-| H9 Zahl der Buchrücken | Abweichung zur Handzählung | nicht geprüft | – | – |
+| Hypothese | Erwartung | Messwert | Bewertung |
+|---|---|---|---|
+| H3 ISBN über Kataloge | ≥ 80 % mit Treffer und ISBN | 24 von 26 = 92 % (R). ISBN nur aus DNB: 10, nur aus Open Library: 2, aus beiden: 12. Keine Abfragefehler. | erfüllt, für zwei Fotos. Die DNB trägt wesentlich bei. |
+| H1 Erkennung mit verifiziertem Treffer | ≥ 80 % | 5 von 26 = 19 % mit G = min(L, U, E) > 0,90; mit dem Produkt ebenfalls 19 % (R) | verfehlt |
+| – Eindeutigkeit der Ausgabe | – | 7 von 26 = 27 % mit E = 1; je Titel 1 bis 39 Ausgaben mit eigener ISBN (R) | Hauptursache für H1 |
+| – ohne Eindeutigkeit | – | 13 von 26 = 50 % mit min(L, U) > 0,90 (R). Die übrigen scheitern an L = 0,90, das „über 0,90“ nicht erfüllt, an fehlendem Treffer oder an U. | Die Schwelle reagiert empfindlich auf die Selbsteinschätzung L. |
+| H5 zwei Fotos je Regal genügen | H1 mit zwei Fotos je Regal | nicht geprüft; beide Fotos zeigen einen Regalboden | offen |
+| H9 Zahl der Buchrücken | Abweichung zur Handzählung | nicht geprüft; keine Handzählung | offen |
 
-Kosten des Laufs der Demo: nicht bekannt. Zeitansatz laut Autor: 4 Stunden für den Durchstich
-einschließlich erster Implementierung (`input/vorversuch_demo.md`).
+Nicht erprobt bleiben: Lesesicherheit als Zahl aus der API, Lage des Buchrückens im Foto, Kosten und Dauer
+je Buch. Dafür braucht es einen API-Schlüssel.
 
-## Abweichungen des Durchstichs vom jetzigen Entwurf
-Der Durchstich (`live-demo/fallback/`) fragt Open Library und Google Books, meldet die Sicherheit als
-„high / medium / low“ und kennt keine Gesamtzuversicht mit Schwelle. Die 80 % der Demo sind deshalb nicht
-dieselbe Größe wie „verifizierter Treffer mit Gesamtzuversicht über 90 %“ (GK GR2, ADR 0006).
+## Einzelbeobachtungen
+- Zwei Bücher ohne Treffer: eines mit unsicher gelesenem Autor (L 0,6), eines mit langem Untertitel und
+  Sonderzeichen im Titel.
+- „Photographie des 20. Jahrhunderts“: Treffer mit U = 0,30, weil die gelesene Körperschaft („Museum Ludwig
+  Köln“) im Katalog nicht als Autor steht.
+- Kurze Titel aus einem Namen („Robert Doisneau“, „Edward Weston“, „Henri Cartier-Bresson“) liefern über 30
+  Ausgaben; ohne Verlag und Reihe ist die Ausgabe nicht bestimmbar.
+- Die Verlagsregel half selten, weil die DNB den Verlag anders schreibt als der Rücken („DK“ gegen „Dorling
+  Kindersley“, „Galileo Design“ gegen „Galileo Press“).
 
-## Entscheidung
-Die Auftraggeberin hat die Auflage als erbracht gewertet (Aussage vom 06.12.2026, 19:03; BC Auflage G2; TP).
-Die Nachmessung an den sieben Testfotos gegen eine Handzählung folgt zur Abnahme am 15.12.2026. Das
-Abbruchkriterium wurde nicht an Messwerten dieses Vorhabens ausgewertet.
+## Folgerung
+1. Der Weg über Bildauswertung und Katalogabgleich trägt: Zu neun von zehn Büchern findet sich das Werk mit
+   einer ISBN.
+2. Die ISBN einer bestimmten Ausgabe ist vom Buchrücken in der Regel nicht ableitbar. Die Ziele „80 %
+   automatisch“ (PA Z4) und „ISBN korrekt“ (PA Z2, Z3) stehen damit gegeneinander.
+3. Das Abbruchkriterium der Auflage (unter 80 %) ist nach der strengen Regel erreicht. Die Entscheidung
+   liegt bei der Eigentümerin; die Varianten stehen in der Vorlage an die Auftraggeberin vom 06.12.2026.
+
+## Grenzen
+Zwei Fotos, 26 Bücher, eine Lesung ohne Referenz, L selbst eingeschätzt, einfache Wortüberdeckung, ein
+Abfragezeitpunkt. Die Zahlen zeigen die Größenordnung, nicht die Quote des Vorhabens.
 
 ## Fazit
-Der Durchstich spricht für den gewählten Weg, belegt ihn aber nicht für die neue Übernahmeregel. H5 und H9
-sind ungeprüft. Das Risiko trägt bis zur Abnahme das Vorhaben; verantwortlich für die Nachmessung ist der
-Autor, für die Entscheidung über einen Abbruch die Eigentümerin.
+Der Vorversuch bestätigt den Katalogabgleich und widerlegt die Erwartung, die Ausgabe automatisch
+bestimmen zu können. Bevor die Spezifikation beginnt, muss die Eigentümerin entscheiden, was „automatisch
+erfasst“ bei mehreren Ausgaben heißen soll. Verantwortlich für die Nachmessung an allen sieben Fotos mit
+Referenz ist der Autor.

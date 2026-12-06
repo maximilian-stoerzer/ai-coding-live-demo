@@ -72,3 +72,5 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2026-12-06 | 21:14 | M | 05 | Entscheidungen E6–E10 bestätigt; Schritt 2 abgeschlossen |
 | 2026-12-06 | 21:24 | M | 05 | Schritt 3: sieben ADRs, NFR-Spezifikation, Architekturdokument, Threat-Model, Bericht zum Vorversuch (Version 0.1); Recherche zu den Katalogen; Setup nachgezogen (pyproject, Paketgerüst, Actions auf Commit-Hashes); `make all` grün; Übergabe an die zweite Sitzung |
 | 2026-12-06 | 21:32 | M | 05 | Vorprüfung der zweiten Sitzung liegt vor (12 Befunde, Laufzeit 6,8 min; `make all` in einer Kopie nachgefahren, Gates mit absichtlichen Verstößen geprüft, Action-Hashes bestätigt); Befunde mit Entscheidungsvorschlag übergeben |
+| 2026-12-06 | 21:36 | M | 05 | Entscheidung des Autors: Vorschläge zu allen zwölf Befunden angenommen, darunter ein kurzer Vorversuch |
+| 2026-12-06 | 21:39 | M | 05 | Vorversuch ausgeführt: 26 Bücher zweier Testfotos, Bildauswertung in der Sitzung, echte Abfragen an DNB und Open Library. ISBN für 92 %, eindeutig verifiziert 19 %. Zielkonflikt der Auftraggeberin vorgelegt; übrige Befunde noch nicht eingearbeitet |

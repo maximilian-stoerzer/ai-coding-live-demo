@@ -64,3 +64,5 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2026-12-06 | 20:57 | M | 04 | Entscheidungen der Auftraggeberin zu den Befunden 3, 4, 5 und 9 |
 | 2026-12-06 | 21:00 | M | 04 | Befunde eingearbeitet: vier Dokumente Version 0.2 mit neu gefasster Trefferregel; Selbstprüfung per Skript (Rückverfolgung, Schrittzahlen); Diagramme der Version 0.2 nicht gerendert; Übergabe zur Freigabe |
 | 2026-12-06 | 21:01 | M | 04 | Auf Frage des Autors Sammeldatei `Grobkonzept_gesamt.md` per Skript erzeugt (Leseexemplar) |
+| 2026-12-06 | 21:07 | M | 04 | **Freigabe Phase 04**. **Ende gemessener Lauf Phase 04: 20:39–21:07, 28 Minuten** einschließlich Antwortzeiten, 4,1 Minuten zweite Sitzung und Lesezeit des Autors (21:01–21:07) |
+| 2026-12-06 | 21:07 | M | 05 | **Start gemessener Lauf Phase 05**, Schritt 1 Analyse |

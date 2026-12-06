@@ -11,4 +11,4 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2026-12-06 | 16:48 | V | Setup | Projekt-Starter-Kit des Buches gesichtet (69 Dateien, Phasenordner 00–11, AGENTS.md, Skills, CI) |
 | 2026-12-06 | 16:50 | V | Setup | Entscheidungen: Kit im Wurzelverzeichnis, Risikoklasse Standard, Stories als Markdown, Review durch zweite KI-Sitzung |
 | 2026-12-06 | 16:51 | V | Setup | Demo-Paket nach `live-demo/` verschoben, Starter-Kit eingespielt, `03_Einarbeitung` entfernt (Neubau), bestätigte Platzhalter gesetzt |
-| 2026-12-06 | 17:02 | V | Setup | Unterbrechung 16:52–17:01 für einen Auftrag am Buch (Silbentrennung); Setup-Zwischenstand committet, sechs Platzhalter warten auf Bestätigung |
+| 2026-12-06 | 16:57 | V | Setup | Unterbrechung 16:52–16:56 für einen Auftrag am Buch (Silbentrennung); Setup-Zwischenstand committet, sechs Platzhalter warten auf Bestätigung |

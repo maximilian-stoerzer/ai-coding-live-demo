@@ -192,7 +192,7 @@ Siehe `NFR-Spezifikation.md` (NFR-01 bis NFR-11) und Abschnitt 1.
 |---|---|---|---|
 | 1 | Gewichte und Abstände der Übernahmeregel sind gesetzt; Kalibrierung und Abnahme an denselben sieben Fotos (ADR 0006) | Quote von 80 % verfehlt oder falsche Übernahmen | Kalibrierung vor der Abnahme; L, U und Zahl der Ausgaben je Buchrücken gespeichert; weitere Fotos für eine unabhängige Prüfung (`OFFEN:`) |
 | 2 | Auswahl der Ausgabe am Foto ist falsch, weil der Rücken die Ausgabe nicht zeigt | falsche ISBN im Verzeichnis | Mitarbeiter sieht im Zweifel am Buch nach; Messung in Phase 08 |
-| 2a | Ziel von 80 % ohne Texteingabe an den Testfotos nicht erreicht: 55 % mit der entschiedenen Regel (`vorversuch/Bericht.md`) | Abnahmekriterium K1 verfehlt | weitere Kataloge, tolerantere Suche, bessere Fotos; Nachmessung mit Referenz in Phase 08; Entscheidung der Eigentümerin zur Abnahme |
+| 2a | Ziel von 80 % und Abnahmeschwelle von 70 % (K1, T3) an den Testfotos nicht gesichert erreicht: 55 % mit der entschiedenen Regel, mit Übernahme eines Kandidaten in der Nacherfassung (T4) höchstens 81 % (`vorversuch/Bericht.md`, `input/antworten.md`) | Abnahmekriterium K1 verfehlt; Nacherfassung länger als das Zeitfenster des Terminplans | weitere Kataloge, tolerantere Suche, bessere Fotos; Nachmessung mit Referenz in Phase 08; Entscheidung der Eigentümerin zur Abnahme |
 | 2b | Lauf über 25.000 Bücher dauert nacheinander rund 11 Stunden (Probe) | NFR-05 (8 Stunden) verfehlt | Bildauswertung und Katalogabfragen nebeneinander ausführen |
 | 2c | Richtigkeit der Lage im Foto ungeprüft | Bildausschnitt zeigt das falsche Buch | Sichtprüfung in Phase 08 |
 | 3 | bis zu sechs Katalog-Adapter im Budget von 2 bis 3 Tagen (ADR 0003) | Gewerk wird nicht fertig | Rückfall-Kataloge als nachrangige Stories |
@@ -216,7 +216,7 @@ an allen sieben Testfotos mit Referenz. Abnehmen muss der Architekt.
 
 ## Nicht-funktionale Anforderungen (NFR) — Bücherregal-Katalog
 
-> Phase 05 · Version 0.2 vom 06.12.2026 (nach Vorprüfung und Vorversuch; **V**, **C** = Entscheidungen zur Vorprüfung in `input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` · **HD** =
+> Phase 05 · Version 0.3 vom 06.12.2026 (nach Vorprüfung, Vorversuch und den Entscheidungen T3 und T4 von 22:39; **V**, **C** = Entscheidungen zur Vorprüfung in `input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` · **HD** =
 > `00_Auftrag/Hypothesen-Dokument.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **KV** =
 > `02_Projektsetup/Kostenvoranschlag.md` · **TP** = `02_Projektsetup/Terminplan.md` · **GK** = Grobkonzept
 > (`04_Grobkonzept/`: Anforderungen A1–A19, Geschäftsregeln GR1–GR11) · **E1–E10** = `input/antworten.md` ·
@@ -230,7 +230,7 @@ Architekturentscheidungen. Zwei Zielwerte sind Vorschläge der KI und so gekennz
 
 | ID | Qualitätsmerkmal | Szenario (Stimulus → Antwort) | Messgröße / Ziel | Verifikation | Herkunft |
 |---|---|---|---|---|---|
-| NFR-01 | Funktionale Eignung | Die sieben Testfotos werden ausgewertet → Bücher werden ohne Texteingabe erfasst (automatisch übernommen oder Ausgabe bestätigt) | ≥ 80 % der Bücher der Referenz; beide Wege getrennt ausgewiesen | Messbericht Phase 08; Abnahme K1 | PA Z4 (Version 1.1), GK A4, C |
+| NFR-01 | Funktionale Eignung | Die sieben Testfotos werden ausgewertet → Bücher werden ohne Texteingabe erfasst (automatisch übernommen, Ausgabe bestätigt oder in der Nacherfassung ein Kandidat per Auswahl übernommen) | Abnahme ≥ 70 % der Bücher der Referenz (K1, T3); Ziel ≥ 80 % (Z4); die drei Wege getrennt ausgewiesen | Messbericht Phase 08; Abnahme K1 | PA Z4 (Version 1.2), GK A4, C, T3, T4 |
 | NFR-02 | Funktionale Eignung | Stichprobe aus dem Verzeichnis wird gegen die Bücher geprüft → Einträge stimmen | ≥ 95 % der Einträge in Autor, Titel, ISBN korrekt | Messbericht Phase 08 | PA Z3, GK A5 |
 | NFR-03 | Zuverlässigkeit | Der Lauf bricht nach n von m Fotos ab (Rechner aus, Dienst nicht erreichbar) → Neustart setzt fort | 0 erneut ausgewertete fertige Fotos; 0 verlorene Erfassungen | automatisierter Test mit simuliertem Abbruch | E10, ADR 0007 |
 | NFR-04 | Wirtschaftlichkeit | Erster Lauf über alle Fotos → Tokenkosten bleiben im Rahmen | ≤ 500 EUR; Hochrechnung in zwei Teilen: Eingabe je Foto × Zahl der Fotos, Ausgabe je Buch × 25.000 Bücher; Kosten je Lauf werden angezeigt | Messbericht Phase 08; Beleg des Anbieters | KV, E8, V5 |
@@ -586,6 +586,9 @@ tolerantere Suche, bessere Fotos (34 Buchrücken ohne lesbaren Titel).
 #### Option 4
 - Gut: einfachste Regel · Schlecht: ignoriert Lesefehler
 
+### Zählweise für Z4 und K1 (T4, 06.12.2026, 22:39)
+Als ohne Texteingabe erfasst zählt jedes Buch, dessen Erfassung keine manuelle Eingabe erfordert: automatisch übernommen, Ausgabe bestätigt oder in der Nacherfassung ein Kandidat per Auswahl übernommen. Die drei Wege dieser ADR bleiben unverändert; die Zählung richtet sich nach der tatsächlichen Erfassung, nicht nach dem Weg. Das Abnahmekriterium K1 liegt bei 70 % (T3). An den Testfotos sind 55 % gesichert, höchstens 81 % erreichbar (`../input/antworten.md`).
+
 ### Weitere Informationen
 Vorversuch: `05_Architektur/vorversuch/Bericht.md`, Daten in `ergebnis.txt`. Die dortige Rechnung nutzte
 für „gleichauf“ einen Abstand von 0,2 und eine stufenlose Eindeutigkeit; diese ADR vereinfacht auf ja oder
@@ -717,7 +720,7 @@ Umsetzung der Maßnahmen ist der Entwickler, für die Abnahme der Architekt.
 
 ## Vorversuch — Bericht
 
-> Phase 05 · Version 0.5 vom 06.12.2026 (nach Vorprüfung; Messung an zwei Fotos, danach Probe über die API an allen Testfotos, Abschnitt „Probe über die API“). Herkunft: **PA** =
+> Phase 05 · Version 0.6 vom 06.12.2026 (Fazit nach den Entscheidungen T2 bis T5 von 22:39; nach Vorprüfung; Messung an zwei Fotos, danach Probe über die API an allen Testfotos, Abschnitt „Probe über die API“). Herkunft: **PA** =
 > `00_Auftrag/Projektauftrag.md` · **HD** = `00_Auftrag/Hypothesen-Dokument.md` · **GK** = Grobkonzept ·
 > **ADR** = `../entscheidungen/` · **V1–V12** = `../input/antworten.md` · **R** = `ergebnis.txt`, erzeugt von
 > `vorversuch.py` aus `lesung.json`. Wegwerf-Code; er geht nicht nach `src/`.
@@ -857,7 +860,8 @@ Referenz), ob die Rahmen der Lage stimmen, Google Books und die Verbundkataloge.
 Der Vorversuch bestätigt den Weg über Bildauswertung und Katalogabgleich und widerlegt zwei Erwartungen:
 dass sich die Ausgabe automatisch bestimmen lässt und dass die Lesesicherheit des Modells als Schwelle
 taugt. Beides hat die Eigentümerin am 06.12.2026 entschieden (C, S1 bis S3); die Übernahmeregel steht in
-ADR 0006. Mit ihr liegt der Messstand bei 55 % ohne Texteingabe, das Ziel bei 80 %. Offen sind die
-Entscheidung über die Fortführung trotz erreichter Abbruchgrenze, die Folge für das Abnahmekriterium K1 und
-für Business Case und Terminplan. Verantwortlich für die Nachmessung mit Referenz ist der Autor, für die
+ADR 0006. Mit ihr liegt der Messstand bei 55 % ohne Texteingabe, das Ziel bei 80 %. Die Eigentümerin führt das
+Vorhaben fort (T2), senkt das Abnahmekriterium K1 auf 70 % (T3) und zählt jede Erfassung ohne manuelle
+Eingabe (T4); damit sind an den Testfotos höchstens 81 % erreichbar. Business Case und Terminplan sind neu
+gerechnet (T5); offen ist der erneute Entscheid über das Go. Verantwortlich für die Nachmessung mit Referenz ist der Autor, für die
 Entscheidungen die Eigentümerin.

@@ -1,28 +1,72 @@
 # Business Case — Bücherregal-Katalog
 
-> Phase 01 · Version 1.0 vom 06.12.2026 (freigegeben; nach Plausibilisierung und Vorprüfung) · Abnahme: Eigentümerin
+> Phase 01 · Version 1.1 vom 06.12.2026 (1.0 freigegeben 19:28; neu gerechnet 22:48 nach Entscheidung T5, Go erneut vorzulegen) · Abnahme: Eigentümerin
 > (Go/No-Go). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` · **HD** = `00_Auftrag/Hypothesen-Dokument.md`
 > · **W1–W7** = `input/antworten.md` · **R** = `rechnung_ausgabe.txt`, erzeugt von `rechnung.py` ·
-> **VP** = Befund in `vorpruefung.md` · **Annahme**. Alle Beträge ohne Mehrwertsteuer (PA). Alle Werte des
+> **VP** = Befund in `vorpruefung.md` · **T2–T5** = `05_Architektur/input/antworten.md` · **Annahme**. Alle Beträge ohne Mehrwertsteuer (PA). Alle Werte des
 > Antiquariats sind `konstruiert`. Methode aller Rechenwerte: Menge × Zeit × Stundensatz, gerechnet im Skript.
 
-## Änderungsvermerk (06.12.2026, 21:46)
-Der Vorversuch und die Entscheidung C der Eigentümerin (`05_Architektur/input/antworten.md`) ändern die
-Annahme der Rechnung: Statt „80 % automatisch, 20 % Nacherfassung zu 1 Minute“ gibt es drei Klassen —
-automatisch übernommen, Ausgabe per Auswahl bestätigt, volle Nacherfassung. Die Zeit für die Auswahl ist
-nicht bekannt (`OFFEN:` Messung in Phase 08, zuständig: Autor). Die Rechnung unten ist **nicht neu
-gerechnet**. Ihr Schwellenwert bleibt als Orientierung gültig: Im realistischen Fall trägt das Vorhaben
-gegen die Neuerfassung von Hand bei jeder Automatisierungsquote, solange ein nicht automatisch
-übernommenes Buch im Mittel unter 1,5 Minuten kostet.
+## Änderungsvermerk
+- **1.1 (06.12.2026, 22:48):** Neu gerechnet auf Entscheidung der Eigentümerin (T5). Der Vorversuch und die
+  Entscheidung C haben die Annahme „80 % automatisch, 20 % Nacherfassung zu 1 Minute“ ersetzt. Gerechnet
+  wird jetzt mit drei Klassen: automatisch übernommen, per Auswahl ohne Texteingabe erfasst, mit Texteingabe
+  erfasst. Maßgeblich sind Summary, der Abschnitt „Neurechnung mit drei Klassen“, die Auflagen und das Fazit.
+  Die Abschnitte „Nutzen“ bis „Alternativen“ zeigen den Stand der Freigabe von 19:28 und sind überholt,
+  soweit sie auf 80 % automatischer Erfassung und 100 Stunden Eigenaufwand beruhen.
+- **Berichtigung:** Der Vermerk von 21:46 nannte als Schwelle, ein nicht automatisch übernommenes Buch dürfe
+  „im Mittel unter 1,5 Minuten“ kosten. Der Wert war falsch. Richtig ist: Die Lösung ist günstiger als die
+  Neuerfassung von Hand, solange Auswahl und Texteingabe im Mittel über alle Bücher unter 1,31 Minuten je
+  Buch bleiben (R; Fund der zweiten Sitzung, `05_Architektur/vorpruefung_2.md`, Befund 1).
 
 ## Summary
 Das Antiquariat will erstmals ein vollständiges Verzeichnis mit Autor, Titel und ISBN (PA). Von Hand
-erfasst kostet dieses Verzeichnis 625 Stunden oder 43.750 EUR; mit der teilautomatisierten Lösung sind es
-im realistischen Fall 100 Stunden und 4.500 EUR Entwicklung, zusammen 11.500 EUR (R). Die Lösung spart
-gegenüber der Neuerfassung von Hand 32.250 EUR. Gegenüber der bisherigen, stark vereinfachten Inventur,
-die kein Verzeichnis liefert, kostet sie im ersten Jahr 3.100 bis 6.460 EUR mehr; das ist der Preis des
-Verzeichnisses (R). In den Folgejahren liegt die Lösung etwa gleichauf mit der bisherigen Inventur.
-Empfohlen wird ein Go mit Auflagen.
+erfasst kostet dieses Verzeichnis 625 Stunden oder 43.750 EUR (R). Die Probe an 249 Buchrücken hat die
+Annahme der Freigabe von 19:28 widerlegt: Automatisch übernommen werden 11 % der Bücher statt 80 %; weitere
+43 bis 69 % lassen sich per Auswahl ohne Texteingabe erfassen. Die Lösung braucht damit 169 bis 386 Stunden
+Eigenaufwand statt 100 und kostet im ersten Jahr 16.355 bis 31.554 EUR statt 11.500 EUR (R). Gegenüber der
+Neuerfassung von Hand bleibt in jedem gerechneten Fall eine Ersparnis von 12.196 bis 27.395 EUR. Gegenüber
+der bisherigen Inventur, die kein Verzeichnis liefert, kostet die Lösung im ersten Jahr 7.955 bis
+26.514 EUR mehr und bleibt auch in den Folgejahren teurer. Der Terminplan trägt in keinem gerechneten Fall:
+Die Nacherfassung braucht zu dritt 6,4 bis 15,4 Arbeitstage, verfügbar sind drei, mit Puffer sechs. Die
+Spanne hängt an der Dauer einer Auswahl, die noch niemand gemessen hat. Das Go mit Auflagen von 19:28 ist
+der Eigentümerin deshalb erneut vorzulegen.
+
+## Neurechnung mit drei Klassen (R, Fassung 3)
+Gerechnet sind drei Verteilungen der Bücher auf die Klassen automatisch / Auswahl / Texteingabe, jeweils mit
+drei Annahmen für die Dauer einer Auswahl. Die Verteilung „Messung, gesichert“ entspricht der Probe mit der
+entschiedenen Regel (28, 108 und 113 von 249 Buchrücken). „Messung, Obergrenze“ unterstellt nach der
+Zählweise T4, dass alle 65 Bücher mit Katalogtreffer in der Nacherfassung per Auswahl übernommen werden; ob
+die richtige Ausgabe unter den Kandidaten ist, ist nicht gemessen. „K1 genau erreicht“ unterstellt 70 % ohne
+Texteingabe (T3). Unverändert bleiben 10 Minuten Fotos je Regal (W4), 1 Minute je Texteingabe (W6), 4.500 EUR
+Entwicklung (PA) und 70 EUR je Stunde (W1). **Annahme:** Die Dauer einer Auswahl von 0,25, 0,5 oder
+1 Minute ist ein Ansatz der zweiten Sitzung ohne Messung (`OFFEN:` Zeitnahme in Phase 08, zuständig: Autor).
+Automatisch übernommene Bücher sind weiter mit 0 Minuten gerechnet.
+
+| Verteilung | automatisch / Auswahl / Texteingabe | Dauer Auswahl | Eigenaufwand | Nacherfassung zu dritt (Arbeitstage) | Kosten Jahr 1 | Ersparnis gegen A | Mehrkosten gegen B |
+|---|---|---|---|---|---|---|---|
+| Messung, gesichert | 11 % / 43 % / 45 % | 0,25 min | 251 h | 9,8 | 22.066 EUR | 21.684 EUR | 13.666 bis 17.026 EUR |
+| Messung, gesichert | 11 % / 43 % / 45 % | 0,5 min | 296 h | 11,6 | 25.228 EUR | 18.522 EUR | 16.828 bis 20.188 EUR |
+| Messung, gesichert | 11 % / 43 % / 45 % | 1 min | 386 h | 15,4 | 31.554 EUR | 12.196 EUR | 23.154 bis 26.514 EUR |
+| Messung, Obergrenze | 11 % / 69 % / 19 % | 0,25 min | 169 h | 6,4 | 16.355 EUR | 27.395 EUR | 7.955 bis 11.315 EUR |
+| Messung, Obergrenze | 11 % / 69 % / 19 % | 0,5 min | 242 h | 9,4 | 21.421 EUR | 22.329 EUR | 13.021 bis 16.381 EUR |
+| Messung, Obergrenze | 11 % / 69 % / 19 % | 1 min | 386 h | 15,4 | 31.554 EUR | 12.196 EUR | 23.154 bis 26.514 EUR |
+| K1 genau erreicht | 11 % / 59 % / 30 % | 0,25 min | 203 h | 7,8 | 18.701 EUR | 25.049 EUR | 10.301 bis 13.661 EUR |
+| K1 genau erreicht | 11 % / 59 % / 30 % | 0,5 min | 264 h | 10,3 | 22.985 EUR | 20.765 EUR | 14.585 bis 17.945 EUR |
+| K1 genau erreicht | 11 % / 59 % / 30 % | 1 min | 386 h | 15,4 | 31.554 EUR | 12.196 EUR | 23.154 bis 26.514 EUR |
+
+Drei Folgerungen ergeben sich aus der Tabelle. Erstens bleibt die Lösung gegenüber der Neuerfassung von
+Hand in jedem Fall günstiger; die Schwelle liegt bei im Mittel 1,31 Minuten je Buch für Auswahl und
+Texteingabe (R). Zweitens kostet das Verzeichnis gegenüber der bisherigen Inventur im ersten Jahr 7.955 bis
+26.514 EUR mehr, in Jahr 2 noch 3.559 bis 22.674 EUR (R; Lohn +3 %, ohne Entwicklung, ohne Tokenkosten). Die
+Aussage der Fassung 1.0, die Lösung sei in den Folgejahren etwa kostengleich, gilt nicht mehr. Drittens
+passt die Nacherfassung nicht in den Terminplan: Verfügbar sind zu dritt 72 Stunden, mit Puffer 144 Stunden;
+das entspricht im Mittel 0,17 bzw. 0,35 Minuten je Buch (R). Für sechs Arbeitstage wären vier bis acht
+Personen nötig (R). Scheitert das Vorhaben, sind Entwicklung und Fotos mit 5.667 EUR verloren, dazu die bis
+zum Abbruch geleistete Nacherfassung (R).
+
+Die Rechenkosten des ersten Laufs sind hochgerechnet rund 32 bis 37 US-Dollar und liegen weit unter der
+Grenze von 500 EUR (`05_Architektur/vorversuch/Bericht.md`; Preis aus einer Sekundärquelle). Sie ändern das
+Bild nicht.
 
 ## Vergleichsfälle
 Die Plausibilisierung der Auftraggeberin hat gezeigt, dass zwei Tätigkeiten zu unterscheiden sind (W6, W7):
@@ -35,7 +79,7 @@ Die Plausibilisierung der Auftraggeberin hat gezeigt, dass zwei Tätigkeiten zu 
 | Zeit je Buch | 1,5 Minuten (W6) | 10 bis 17 Sekunden (R) |
 | Rolle in der Rechnung | Maßstab für Jahr 1 (W7) | Maßstab für die Folgejahre und Rückfall zum 2. Januar (W7, PA) |
 
-## Nutzen (quantifiziert)
+## Nutzen (quantifiziert) — Stand der Freigabe von 19:28, überholt (siehe Änderungsvermerk)
 | Nutzenart | Beschreibung | Wert | Annahme/Quelle · Konfidenz |
 |---|---|---|---|
 | Kostensenkung Jahr 1 gegen A | Verzeichnis günstiger als durch Neuerfassung von Hand | Realistic 32.250 EUR · Best 37.587 EUR · Worst 17.750 EUR | R; W2–W7 · niedrig (Zeiten sind Schätzungen) |
@@ -44,7 +88,7 @@ Die Plausibilisierung der Auftraggeberin hat gezeigt, dass zwei Tätigkeiten zu 
 | Qualität/Risiko | korrektes, vollständiges Verzeichnis statt stark fehlerhafter Listen (Zielwert 95 % korrekte Einträge); jedes Jahr aktuell | nicht in Geld bewertet | PA Z3; kein Geldwert im Input |
 | Durchführbarkeit | A bräuchte zu dritt 26 Arbeitstage und ist zur Inventur nicht leistbar; die Lösung braucht realistisch 100 h | nicht in Geld bewertet | R; drei Personen laut W6 · mittel |
 
-## Kosten
+## Kosten — Stand der Freigabe von 19:28, Personalaufwand überholt
 | Kostenart | Einmalig | Laufend je Inventur | Annahme/Quelle · Konfidenz |
 |---|---|---|---|
 | Entwicklung (Werkzeug, Erkennung, Nacherfassung) | Realistic 4.500 EUR (Gewerk) · Best 2.080 EUR (2 Tage nach Aufwand, reine Arbeitszeit) · Worst 5.000 EUR (Budgetgrenze) | – | PA, W2 · hoch (Angebot und Budget sind fest) |
@@ -59,7 +103,7 @@ Die Plausibilisierung der Auftraggeberin hat gezeigt, dass zwei Tätigkeiten zu 
 Personalaufwand und Rechenkosten sind getrennt geführt. **Annahme der Rechnung:** Automatisch erfasste Bücher
 brauchen keinen Prüf- oder Korrekturaufwand (0 Minuten). Der Schwellenwert dazu steht unten.
 
-## Wirtschaftlichkeit
+## Wirtschaftlichkeit — Stand der Freigabe von 19:28, überholt
 - **Betrachtungszeitraum:** Entscheidungsgrundlage ist Jahr 1; ergänzend drei Folgejahre (W5).
 - **Sensitivität Jahr 1 (R):**
 
@@ -90,7 +134,7 @@ brauchen keinen Prüf- oder Korrekturaufwand (0 Minuten). Der Schwellenwert dazu
 - **Amortisation:** Gegen A im ersten Jahr (Ersparnis je EUR Entwicklung: 7,2 im realistischen Fall, R).
   Gegen B amortisiert sich die Entwicklung nicht über Kosten.
 
-## Risiken & Annahmen
+## Risiken & Annahmen — Stand der Freigabe von 19:28; Erkennungsquote und Termin überholt
 - **Prüfaufwand (mittel × hoch):** siehe Schwellenwert. Maßnahme: Genauigkeit an den Testfotos messen (H2);
   Kriterium der automatischen Übernahme prüfen (H4).
 - **Erkennungsquote (mittel × mittel):** 80 % sind zugleich Zielwert (PA Z4) und Abbruchgrenze der Auflage
@@ -113,31 +157,38 @@ brauchen keinen Prüf- oder Korrekturaufwand (0 Minuten). Der Schwellenwert dazu
 - **B, bisherige Inventur:** 5.040 bis 8.400 EUR je Jahr, erfüllt die gesetzliche Pflicht, liefert aber
   kein Verzeichnis. Entspricht „nichts tun“.
 - **A, Neuerfassung von Hand:** 43.750 EUR, zu dritt 26 Arbeitstage; zur Inventur nicht leistbar.
-- **Teilautomatisierte Lösung (dieses Vorhaben):** 11.500 EUR im realistischen Fall.
+- **Teilautomatisierte Lösung (dieses Vorhaben):** 16.355 bis 31.554 EUR nach der Neurechnung (Fassung 1.0: 11.500 EUR im realistischen Fall).
 - Die Erfassung per Barcode-Scan je Buch ist nicht gerechnet; dafür liegen keine Zeiten vor (PA: optionale
   Anforderung der Nacherfassung).
 
 ## Go-Kriterien & Empfehlung
-**Empfehlung: Go mit Auflagen.** Wer das Verzeichnis will, bekommt es mit der Lösung für rund ein Viertel
-der Kosten einer Neuerfassung von Hand; der mögliche Verlust ist auf 8.500 EUR begrenzt. Wer nur die
-gesetzliche Inventur braucht, hat keinen Kostenvorteil. Die Entscheidung hängt deshalb daran, ob das
-Verzeichnis der Eigentümerin 3.100 bis 6.460 EUR Mehrkosten im ersten Jahr wert ist.
+Die Empfehlung der Fassung 1.0 („Go mit Auflagen“) beruhte auf 11.500 EUR Kosten und 100 Stunden
+Eigenaufwand und ist damit nicht mehr gedeckt. Nach der Neurechnung hängt die Entscheidung an zwei Fragen,
+die nur die Eigentümerin beantworten kann: Ist ihr das Verzeichnis 7.955 bis 26.514 EUR Mehrkosten im ersten
+Jahr wert, und wie wird eine Nacherfassung von 6,4 bis 15,4 Arbeitstagen zu dritt bis zum 30.12. geleistet?
+**Vorschlag der KI:** Die Entscheidung über den Lauf am 15.12. treffen, wenn die Dauer einer Auswahl und der
+Anteil ohne Texteingabe an den Testfotos gemessen sind (Phase 08); bis dahin die Entwicklung fortführen (T2).
+Bis zu diesem Punkt steht höchstens die Entwicklung von 4.500 EUR im Risiko.
 
 | Nr. | Auflage | Messung | Zeitpunkt | Verantwortlich | Folge bei Verfehlen |
 |---|---|---|---|---|---|
-| G1 | Entwicklung einschließlich Tokenkosten des ersten Laufs höchstens 5.000 EUR | Kostenvoranschlag | vor Beauftragung des Entwicklers (Phase 02) | Eigentümerin | keine Beauftragung |
-| G2 | Erkennung mindestens 80 % mit verifiziertem Katalogtreffer | laut Auftraggeberin durch die Demo erbracht (Angabe); Nachmessung an den sieben Testfotos gegen eine Handzählung | Nachmessung in Phase 08 | Autor | Eigentümerin entscheidet über Abbruch (PA, Auflage) |
-| G3 | Terminplan mit Umkehrpunkt | Plan liegt vor | vor Beauftragung (Phase 02); Umkehr am 2. Januar | Autor | Rückfall auf B |
+| G1 | Entwicklung einschließlich Tokenkosten des ersten Laufs höchstens 5.000 EUR | Kostenvoranschlag | erfüllt (Phase 02) | Eigentümerin | keine Beauftragung |
+| G2 | Mindestens 70 % der Bücher der Referenz ohne Texteingabe erfasst (K1; T3, Zählweise T4). Fassung 1.0: „Erkennung mindestens 80 % mit verifiziertem Katalogtreffer“ | Messung an den sieben Testfotos gegen eine von Hand erfasste Referenz; Stand der Probe: 55 % gesichert, höchstens 81 % | Phase 08, Abnahme 15.12. | Autor | Eigentümerin entscheidet über Nachbesserung oder Abbruch |
+| G3 | Terminplan mit Umkehrpunkt | Plan liegt vor (Version 0.3); das Zeitfenster der Nacherfassung reicht nicht | Umkehr am 2. Januar | Autor | Rückfall auf B |
 | G4 | Prüfaufwand je automatisch erfasstem Buch unter 1 Minute | Zeitnahme und Genauigkeit an den Testfotos | Phase 08 | Autor | Eigentümerin entscheidet über Fortführung |
+| G5 | Dauer einer Auswahl gemessen; Nacherfassung mit der geplanten Besetzung bis 30.12. leistbar (Vorschlag der KI, neu) | Zeitnahme an den Testfotos, Hochrechnung auf 25.000 Bücher | Phase 08, vor dem Lauf | Autor, Eigentümerin | Eigentümerin entscheidet über Besetzung, Termin oder Rückfall auf B |
 
-- [x] **Go mit Auflagen: Entscheid durch die Eigentümerin (Autor in der Rolle) am 06.12.2026, 19:28**
+- [x] **Go mit Auflagen: Entscheid durch die Eigentümerin (Autor in der Rolle) am 06.12.2026, 19:28** (Fassung 1.0)
+- [x] **Fortführung trotz erreichter Abbruchgrenze: Entscheid der Eigentümerin am 06.12.2026, 22:39** (T2)
+- [ ] **Go auf Grundlage der Neurechnung (Fassung 1.1): Entscheid der Eigentümerin steht aus**
 
 ## Fazit
-Das Vorhaben rechnet sich als Weg zu einem Verzeichnis, nicht als Ersatz der bisherigen Inventur: 11.500
-statt 43.750 EUR für dasselbe Ergebnis, aber 3.100 bis 6.460 EUR mehr als die vereinfachte Inventur des
-ersten Jahres. In den Folgejahren ist es etwa kostengleich. Die Rechnung kippt, wenn automatisch erfasste
-Einträge länger als rund eine Minute nachgeprüft werden müssen. Offen sind die Tokenkosten und mehrere
-kleine Posten des Betriebs. Über Go oder No-Go entscheidet die Eigentümerin.
+Das Vorhaben rechnet sich weiter als Weg zu einem Verzeichnis: 16.355 bis 31.554 EUR statt 43.750 EUR für
+dasselbe Ergebnis. Gegenüber der bisherigen Inventur ist es nach der Neurechnung deutlich teurer, im ersten
+Jahr um 7.955 bis 26.514 EUR und auch in den Folgejahren. Der kritische Punkt ist die Zeit: Die
+Nacherfassung braucht zu dritt mindestens 6,4 Arbeitstage und passt nicht in das Fenster bis zum 30.12. Die
+Spanne aller Werte hängt an der Dauer einer Auswahl; sie wird in Phase 08 gemessen. Über Go oder No-Go und
+über die Besetzung der Nacherfassung entscheidet die Eigentümerin.
 
 ## Anhang: Größengerüst
 | Größe | Wert | Quelle | Status |
@@ -151,7 +202,10 @@ kleine Posten des Betriebs. Über Go oder No-Go entscheidet die Eigentümerin.
 | Entwicklung | 2.080 / 4.500 / 5.000 EUR | PA, W2 | freigegeben |
 | Bisherige Inventur | 3 Personen, 8 h, 3 bis 5 Tage | W6 | bestätigt |
 | Lohnsteigerung, Folgejahre | 3 %, 3 Jahre | W5 | bestätigt |
-| Tokenkosten, Betriebsposten, Stichprobe, Zeit der Eigentümerin | – | – | `OFFEN:` |
+| Verteilung auf die Klassen | 11 / 43 / 45 % gemessen; 11 / 69 / 19 % Obergrenze; 11 / 59 / 30 % bei K1 | Probe an 249 Buchrücken; T3, T4 | Messung ohne Referenz |
+| Dauer einer Auswahl | 0,25 / 0,5 / 1 min | zweite Sitzung | Annahme, `OFFEN:` |
+| Tokenkosten erster Lauf | rund 32 bis 37 US-Dollar | Bericht zum Vorversuch | Hochrechnung, Preis aus Sekundärquelle |
+| Betriebsposten, Stichprobe, Zeit der Eigentümerin | – | – | `OFFEN:` |
 
 Widersprüche: Die Erfassungszeit von 3 Minuten je Buch (W1) passte nicht zur Dauer der bisherigen Inventur
 (W6); geklärt durch W6 und W7. Die Angabe „Vorversuch durch die Demo erbracht“ steht neben der Auflage aus

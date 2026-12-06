@@ -22,4 +22,4 @@ def arbeitstage(von, bis):
 
 print("Arbeitstage Nacherfassung 19.-23.12. (Mo-Fr):", arbeitstage("2026-12-19", "2026-12-23"))
 print("Arbeitstage Puffer 24.-30.12. (Mo-Fr, ohne 24.-26.12.):", arbeitstage("2026-12-24", "2026-12-30"))
-print("Nacherfassung 83,3 h bei 3 Personen x 8 h:", round(83.3 / 24, 1), "Arbeitstage")
+print("Nacherfassung 153 bis 370 h bei 3 Personen x 8 h (Business Case 1.1):", round(153 / 24, 1), "bis", round(370 / 24, 1), "Arbeitstage")

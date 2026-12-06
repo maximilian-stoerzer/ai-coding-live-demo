@@ -1,6 +1,6 @@
 # Vorversuch — Bericht
 
-> Phase 05 · Version 0.5 vom 06.12.2026 (nach Vorprüfung; Messung an zwei Fotos, danach Probe über die API an allen Testfotos, Abschnitt „Probe über die API“). Herkunft: **PA** =
+> Phase 05 · Version 0.6 vom 06.12.2026 (Fazit nach den Entscheidungen T2 bis T5 von 22:39; nach Vorprüfung; Messung an zwei Fotos, danach Probe über die API an allen Testfotos, Abschnitt „Probe über die API“). Herkunft: **PA** =
 > `00_Auftrag/Projektauftrag.md` · **HD** = `00_Auftrag/Hypothesen-Dokument.md` · **GK** = Grobkonzept ·
 > **ADR** = `../entscheidungen/` · **V1–V12** = `../input/antworten.md` · **R** = `ergebnis.txt`, erzeugt von
 > `vorversuch.py` aus `lesung.json`. Wegwerf-Code; er geht nicht nach `src/`.
@@ -140,8 +140,9 @@ Referenz), ob die Rahmen der Lage stimmen, Google Books und die Verbundkataloge.
 Der Vorversuch bestätigt den Weg über Bildauswertung und Katalogabgleich und widerlegt zwei Erwartungen:
 dass sich die Ausgabe automatisch bestimmen lässt und dass die Lesesicherheit des Modells als Schwelle
 taugt. Beides hat die Eigentümerin am 06.12.2026 entschieden (C, S1 bis S3); die Übernahmeregel steht in
-ADR 0006. Mit ihr liegt der Messstand bei 55 % ohne Texteingabe, das Ziel bei 80 %. Offen sind die
-Entscheidung über die Fortführung trotz erreichter Abbruchgrenze, die Folge für das Abnahmekriterium K1 und
-für Business Case und Terminplan. Verantwortlich für die Nachmessung mit Referenz ist der Autor, für die
+ADR 0006. Mit ihr liegt der Messstand bei 55 % ohne Texteingabe, das Ziel bei 80 %. Die Eigentümerin führt das
+Vorhaben fort (T2), senkt das Abnahmekriterium K1 auf 70 % (T3) und zählt jede Erfassung ohne manuelle
+Eingabe (T4); damit sind an den Testfotos höchstens 81 % erreichbar. Business Case und Terminplan sind neu
+gerechnet (T5); offen ist der erneute Entscheid über das Go. Verantwortlich für die Nachmessung mit Referenz ist der Autor, für die
 Entscheidungen die Eigentümerin.
 

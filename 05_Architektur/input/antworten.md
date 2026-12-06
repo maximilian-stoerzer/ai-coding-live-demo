@@ -77,3 +77,20 @@ Ergebnis in `../vorpruefung_2.md` (zwölf Befunde). Eingearbeitet sind die Befun
 unstrittige Teil von 2. Offen für eine Entscheidung der Eigentümerin bzw. des Autors sind die Befunde 1, 2
 (Ersetzen lokaler Commits), 3 und 9.
 
+## Entscheidungen nach dem zweiten Prüflauf (06.12.2026, 22:39)
+
+Antwort des Autors auf fünf Fragen der KI: „1 ok 2 wir machen weiter 3 wir senken auf 70% 4 alles, was keiune
+manuele eingabe erfordert, ist ein positivfall 5 ok, neu rechnen“.
+
+| Nr. | Entscheidung | Status |
+|---|---|---|
+| T1 | Die lokalen Commits mit den Original-Fotos (GPS-Daten) werden durch bereinigte ersetzt | entschieden; ausgeführt 22:43. Geprüft: Der Dateistand ist unverändert; alle acht Foto-Objekte der lokalen Historie sind ohne Metadaten; nicht mehr erreichbare Objekte sind entfernt, auch in der Arbeitskopie der KI |
+| T2 | Das Vorhaben wird fortgeführt, obwohl die Abbruchgrenze der Auflage aus Phase 00 (unter 80 %) mit 55 % erreicht ist | entschieden (Eigentümerin). Ersetzt die Lesart der KI von 21:46 |
+| T3 | Das Abnahmekriterium K1 sinkt von 80 % auf 70 % | entschieden (Eigentümerin). Lesart der KI: Die Antwort gilt K1, nach dem gefragt war. `OFFEN:` ob auch das Ziel Z4 des Projektauftrags von 80 % auf 70 % sinkt — zuständig: Eigentümerin |
+| T4 | Zählweise: Jede Erfassung, die keine manuelle Eingabe erfordert, ist ein Positivfall. Dazu zählt auch ein Kandidat, der in der Nacherfassung per Auswahl übernommen wird | entschieden (Eigentümerin). `OFFEN:` ob unbeschriftete Rücken im Nenner bleiben (Vorschlag der KI: ja); die Antwort nennt den Nenner nicht — zuständig: Eigentümerin |
+| T5 | Business Case und Terminplan werden neu gerechnet; das Go wird erneut vorgelegt | entschieden; ausgeführt 22:48 (`01_Wirtschaftlichkeit/rechnung.py` Fassung 3, Business Case 1.1, Terminplan 0.3) |
+
+Folge von T4 für den Messstand an 249 Buchrücken: gesichert 136 (55 %: 28 automatisch, 108 Ausgabe
+bestätigt). Bis zu 65 weitere Bücher mit Katalogtreffer liegen in der Nacherfassung und lassen sich dort per
+Auswahl übernehmen, wenn die richtige Ausgabe unter den gezeigten Kandidaten ist; das ist nicht gemessen.
+Obergrenze damit 201 (81 %). Für 70 % sind 175 nötig, also 39 dieser 65.

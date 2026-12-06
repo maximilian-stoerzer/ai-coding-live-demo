@@ -103,6 +103,9 @@ tolerantere Suche, bessere Fotos (34 Buchrücken ohne lesbaren Titel).
 ### Option 4
 - Gut: einfachste Regel · Schlecht: ignoriert Lesefehler
 
+## Zählweise für Z4 und K1 (T4, 06.12.2026, 22:39)
+Als ohne Texteingabe erfasst zählt jedes Buch, dessen Erfassung keine manuelle Eingabe erfordert: automatisch übernommen, Ausgabe bestätigt oder in der Nacherfassung ein Kandidat per Auswahl übernommen. Die drei Wege dieser ADR bleiben unverändert; die Zählung richtet sich nach der tatsächlichen Erfassung, nicht nach dem Weg. Das Abnahmekriterium K1 liegt bei 70 % (T3). An den Testfotos sind 55 % gesichert, höchstens 81 % erreichbar (`../input/antworten.md`).
+
 ## Weitere Informationen
 Vorversuch: `05_Architektur/vorversuch/Bericht.md`, Daten in `ergebnis.txt`. Die dortige Rechnung nutzte
 für „gleichauf“ einen Abstand von 0,2 und eine stufenlose Eindeutigkeit; diese ADR vereinfacht auf ja oder

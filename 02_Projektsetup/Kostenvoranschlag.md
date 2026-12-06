@@ -1,6 +1,6 @@
 # Kostenvoranschlag — Bücherregal-Katalog
 
-> Phase 02 · Version 0.3 vom 06.12.2026 (freigegeben 20:39 als 0.2; K1 und K2 geändert 21:46 nach Entscheidung C der Eigentümerin in `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md`
+> Phase 02 · Version 0.4 vom 06.12.2026 (freigegeben 20:39 als 0.2; K1 und K2 geändert 21:46 nach Entscheidung C, K1 erneut geändert 22:39 nach T3 und T4 der Eigentümerin in `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md`
 > · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **P1–P5**, **V1–V10** = `input/antworten.md` · **N** =
 > `input/vormerkung.md` · **Annahme**. Alle Beträge ohne Mehrwertsteuer (PA). Das Vorhaben ist ein Beispiel;
 > Auftraggeberin und Entwickler sind `konstruiert`. Kein Vertrag; die Einigung treffen die Parteien.
@@ -38,16 +38,16 @@ Abgenommen wird am 15.12.2026 an den sieben Testfotos (P2, P3; Festlegung der Fo
 
 | Nr. | Kriterium | Maß | Bezug |
 |---|---|---|---|
-| K1 | Erkennung | mindestens 80 % der Bücher der Referenz ohne Texteingabe erfasst: automatisch übernommen oder Ausgabe per Auswahl bestätigt (geändert 06.12.2026, 21:46, Entscheidung C in `05_Architektur/input/antworten.md`; bisher: „mit verifiziertem Katalogtreffer erfasst“) | PA Z4 (Version 1.1) |
+| K1 | Erkennung | mindestens 70 % der Bücher der Referenz ohne Texteingabe erfasst: automatisch übernommen, Ausgabe bestätigt oder in der Nacherfassung ein Kandidat per Auswahl übernommen (geändert 06.12.2026, 22:39, Entscheidungen T3 und T4 in `05_Architektur/input/antworten.md`; Fassung von 21:46: „mindestens 80 % der Bücher der Referenz ohne Texteingabe erfasst: automatisch übernommen oder Ausgabe per Auswahl bestätigt“; Fassung der Freigabe: „mit verifiziertem Katalogtreffer erfasst“) | T3, T4; PA Z4 |
 | K2 | Nacherfassung | jedes Buch, das nicht ohne Texteingabe erfasst wurde, lässt sich mit Autor, Titel und ISBN nacherfassen | PA Z5, V3 |
 | K3 | Vollständigkeit | Anzahl der Buchrücken je Foto wird ermittelt; die Abweichung zur Referenz wird ausgewiesen, eine Schwelle ist nicht vereinbart | PA Z6, V3 |
 | K4 | Ausgabe | Excel- oder CSV-Datei mit Autor, Titel, ISBN und Stückzahl | PA Z1, Z2 |
 | K5 | Betrieb | läuft als Container | P2 |
 | K6 | Wiederverwendbarkeit | Lauf mit neuen Fotos ohne Änderung am Code | PA Z7, V3 |
 
-Wann ein Buch ohne Texteingabe erfasst ist, regelt ADR 0006 (`05_Architektur/entscheidungen/`). `OFFEN:` ob K1
-mit 80 % Abnahmebedingung des Gewerks bleibt; der Messstand der Probe an den Testfotos liegt bei 55 % —
-Entscheidung der Eigentümerin steht aus.
+Wann ein Buch ohne Texteingabe erfasst ist, regelt ADR 0006 (`05_Architektur/entscheidungen/`). Der Messstand der
+Probe an den Testfotos liegt gesichert bei 55 %, mit Übernahme eines Kandidaten in der Nacherfassung bei
+höchstens 81 %. `OFFEN:` ob unbeschriftete Rücken im Nenner der Referenz stehen — zuständig: Eigentümerin.
 Der Abgleich der Buchrückenzahl je Regal gegen die erfassten Bücher (PA Z6) gilt für die Inventur selbst;
 an den Testfotos wird er je Foto geprüft.
 Nicht Abnahmekriterium des Gewerks ist die Genauigkeit von 95 % (PA Z3); sie wird in Phase 08 gemessen

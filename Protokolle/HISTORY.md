@@ -33,3 +33,8 @@
 - Ein eigener Vorversuch wurde nicht ausgeführt; die Auftraggeberin wertet die Auflage als durch die
   Live-Demo erbracht (`05_Architektur/vorversuch/Bericht.md`).
 
+- Phase 05, nach dem zweiten Prüflauf (22:39): Die Testfotos trugen GPS-Daten; versionierte Fotos ohne
+  Metadaten, lokale Commits mit den Originalen vor jedem Push ersetzt. Die Eigentümerin führt das Vorhaben
+  trotz erreichter Abbruchgrenze fort, senkt K1 auf 70 % und zählt jede Erfassung ohne manuelle Eingabe.
+  Business Case (1.1) und Terminplan (0.3) neu gerechnet: Die Nacherfassung passt nicht in das Zeitfenster;
+  der erneute Entscheid über das Go steht aus.

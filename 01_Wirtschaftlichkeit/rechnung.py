@@ -1,4 +1,4 @@
-"""Wirtschaftlichkeitsrechnung Bücherregal-Katalog (Phase 01), Fassung 2.
+"""Wirtschaftlichkeitsrechnung Bücherregal-Katalog (Phase 01), Fassung 3.
 
 Aufruf: python3 01_Wirtschaftlichkeit/rechnung.py > 01_Wirtschaftlichkeit/rechnung_ausgabe.txt
 Alle Beträge in EUR ohne Mehrwertsteuer. Quellen: W1-W7 = 01_Wirtschaftlichkeit/input/antworten.md,
@@ -8,6 +8,9 @@ Zwei Vergleichsfälle (W7):
   A  Neuerfassung von Hand: liefert dasselbe Verzeichnis (Autor, Titel, ISBN) wie die Lösung. Maßstab für Jahr 1.
   B  bisherige Inventur: stark vereinfacht auf Basis der Bestandslisten, liefert kein Verzeichnis.
      Rückfall zum 2. Januar und Maßstab für die Folgejahre.
+
+Fassung 3 (06.12.2026, Entscheidung 5 in 05_Architektur/input/antworten.md): Der Teil "DREI KLASSEN" ersetzt
+die Szenarien Best/Realistic/Worst als Entscheidungsgrundlage. Diese bleiben zur Nachvollziehbarkeit stehen.
 """
 
 BUECHER = 25_000            # W1
@@ -103,5 +106,59 @@ def main():
               f"Entwicklung bis {eur(ers + s['entwicklung'])}")
 
 
+# --- Fassung 3: drei Klassen statt "automatisch / Nacherfassung" -------------------------------------------
+# Klassen (Zählweise nach Entscheidung 4): automatisch (0 min, Annahme) | Auswahl per Klick ohne Texteingabe
+# (Ausgabe bestätigen oder Kandidat in der Nacherfassung übernehmen) | Erfassung mit Texteingabe (1 min, W6).
+MESSUNG_N = 249                      # Buchrücken auf den sieben Messfotos (05_Architektur/vorversuch/Bericht.md)
+VERTEILUNGEN = {
+    # Name: (automatisch, Klick, Texteingabe) als Anteile
+    "Messung, gesichert (55 % ohne Texteingabe)": (28 / MESSUNG_N, 108 / MESSUNG_N, 113 / MESSUNG_N),
+    "Messung, Obergrenze (81 % ohne Texteingabe)": (28 / MESSUNG_N, (108 + 65) / MESSUNG_N, 48 / MESSUNG_N),
+    "K1 genau erreicht (70 % ohne Texteingabe)": (28 / MESSUNG_N, 0.70 - 28 / MESSUNG_N, 0.30),
+}
+MIN_KLICK = (0.25, 0.5, 1.0)         # Annahme: Dauer einer Auswahl, nicht gemessen (OFFEN bis Phase 08)
+MIN_TEXT = 1.0                       # W6
+MIN_FOTO = 10                        # W4
+ENTWICKLUNG = 4_500.0                # PA, Gewerk
+FENSTER_AT = 3                       # Arbeitstage 21.-23.12. (Terminplan)
+PUFFER_AT = 3                        # Arbeitstage 28.-30.12. (Terminplan)
+PERSONEN = 3                         # W6
+
+
+def fassung3():
+    h_a = BUECHER * MIN_JE_BUCH_HAND / 60
+    k_a = h_a * STUNDENSATZ
+    b_lo, b_hi = INVENTUR_BISHER_H
+    foto = REGALE * MIN_FOTO / 60
+    tag_h = PERSONEN * STUNDEN_JE_TAG
+    print()
+    print("DREI KLASSEN (Fassung 3; Fotos 10 min je Regal, Entwicklung 4.500 EUR, Texteingabe 1 min je Buch)")
+    print(f"  Verfügbar für die Nacherfassung: {FENSTER_AT} Arbeitstage = {FENSTER_AT * tag_h} h, mit Puffer "
+          f"{FENSTER_AT + PUFFER_AT} Arbeitstage = {(FENSTER_AT + PUFFER_AT) * tag_h} h ({PERSONEN} Personen x {STUNDEN_JE_TAG} h)")
+    for name, (a, k, t) in VERTEILUNGEN.items():
+        print(f"  {name}: automatisch {a:.0%}, Klick {k:.0%}, Texteingabe {t:.0%}")
+        for mk in MIN_KLICK:
+            nach = BUECHER * (k * mk + t * MIN_TEXT) / 60
+            h = foto + nach
+            gesamt = h * STUNDENSATZ + ENTWICKLUNG
+            satz2 = STUNDENSATZ * (1 + LOHNSTEIGERUNG)
+            print(f"    Klick {mk:g} min: Nacherfassung {nach:.0f} h = {nach / tag_h:.1f} Arbeitstage zu dritt | "
+                  f"gesamt {h:.0f} h | Kosten Jahr 1 {eur(gesamt)} | gegen A: Ersparnis {eur(k_a - gesamt)} "
+                  f"({(k_a - gesamt) / k_a:.0%}) | gegen B: Mehrkosten {eur(gesamt - b_hi * STUNDENSATZ)} bis "
+                  f"{eur(gesamt - b_lo * STUNDENSATZ)} | Folgejahr 2 gegen B: Mehrkosten "
+                  f"{eur((h - b_hi) * satz2)} bis {eur((h - b_lo) * satz2)} | Personen für {FENSTER_AT + PUFFER_AT} "
+                  f"Arbeitstage: {-(-nach // ((FENSTER_AT + PUFFER_AT) * STUNDEN_JE_TAG)):.0f}")
+    fix = foto * STUNDENSATZ + ENTWICKLUNG
+    grenze = (k_a - fix) / (BUECHER / 60 * STUNDENSATZ)
+    print(f"  Schwelle gegen A: Die Lösung ist günstiger, solange Auswahl und Texteingabe im Mittel über alle "
+          f"Bücher unter {grenze:.2f} min je Buch bleiben")
+    kap = (FENSTER_AT + PUFFER_AT) * tag_h
+    print(f"  Schwelle Termin: {kap} h Nacherfassung entsprechen im Mittel {kap * 60 / BUECHER:.2f} min je Buch; "
+          f"ohne Puffer {FENSTER_AT * tag_h * 60 / BUECHER:.2f} min")
+    print(f"  Fehlschlag (Rückfall auf B): Verlust Entwicklung plus Fotos = {eur(fix)}, dazu die bis zum Abbruch "
+          f"geleistete Nacherfassung")
+
+
 if __name__ == "__main__":
     main()
+    fassung3()

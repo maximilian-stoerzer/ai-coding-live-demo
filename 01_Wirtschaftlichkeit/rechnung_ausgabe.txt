@@ -30,3 +30,21 @@ FEHLSCHLAG (Lösung steht am 2. Januar nicht; Rückfall auf B)
 SCHWELLENWERTE gegen A in Jahr 1 (je ein Treiber, übrige wie im Szenario)
   Realistic: Automatisierungsquote jede Quote, auch 0 % | Nacherfassung bis 6.5 min je Buch | Prüfaufwand bis 1.38 min je automatisch erfasstem Buch | Stundensatz ab 8.57 EUR | Entwicklung bis 36.750 EUR
   Worst: Automatisierungsquote ab 19.4% | Nacherfassung bis 3.0 min je Buch | Prüfaufwand bis 1.01 min je automatisch erfasstem Buch | Stundensatz ab 15.38 EUR | Entwicklung bis 22.750 EUR
+
+DREI KLASSEN (Fassung 3; Fotos 10 min je Regal, Entwicklung 4.500 EUR, Texteingabe 1 min je Buch)
+  Verfügbar für die Nacherfassung: 3 Arbeitstage = 72 h, mit Puffer 6 Arbeitstage = 144 h (3 Personen x 8 h)
+  Messung, gesichert (55 % ohne Texteingabe): automatisch 11%, Klick 43%, Texteingabe 45%
+    Klick 0.25 min: Nacherfassung 234 h = 9.8 Arbeitstage zu dritt | gesamt 251 h | Kosten Jahr 1 22.066 EUR | gegen A: Ersparnis 21.684 EUR (50%) | gegen B: Mehrkosten 13.666 EUR bis 17.026 EUR | Folgejahr 2 gegen B: Mehrkosten 9.441 EUR bis 12.901 EUR | Personen für 6 Arbeitstage: 5
+    Klick 0.5 min: Nacherfassung 279 h = 11.6 Arbeitstage zu dritt | gesamt 296 h | Kosten Jahr 1 25.228 EUR | gegen A: Ersparnis 18.522 EUR (42%) | gegen B: Mehrkosten 16.828 EUR bis 20.188 EUR | Folgejahr 2 gegen B: Mehrkosten 12.698 EUR bis 16.159 EUR | Personen für 6 Arbeitstage: 6
+    Klick 1 min: Nacherfassung 370 h = 15.4 Arbeitstage zu dritt | gesamt 386 h | Kosten Jahr 1 31.554 EUR | gegen A: Ersparnis 12.196 EUR (28%) | gegen B: Mehrkosten 23.154 EUR bis 26.514 EUR | Folgejahr 2 gegen B: Mehrkosten 19.213 EUR bis 22.674 EUR | Personen für 6 Arbeitstage: 8
+  Messung, Obergrenze (81 % ohne Texteingabe): automatisch 11%, Klick 69%, Texteingabe 19%
+    Klick 0.25 min: Nacherfassung 153 h = 6.4 Arbeitstage zu dritt | gesamt 169 h | Kosten Jahr 1 16.355 EUR | gegen A: Ersparnis 27.395 EUR (63%) | gegen B: Mehrkosten 7.955 EUR bis 11.315 EUR | Folgejahr 2 gegen B: Mehrkosten 3.559 EUR bis 7.020 EUR | Personen für 6 Arbeitstage: 4
+    Klick 0.5 min: Nacherfassung 225 h = 9.4 Arbeitstage zu dritt | gesamt 242 h | Kosten Jahr 1 21.421 EUR | gegen A: Ersparnis 22.329 EUR (51%) | gegen B: Mehrkosten 13.021 EUR bis 16.381 EUR | Folgejahr 2 gegen B: Mehrkosten 8.777 EUR bis 12.238 EUR | Personen für 6 Arbeitstage: 5
+    Klick 1 min: Nacherfassung 370 h = 15.4 Arbeitstage zu dritt | gesamt 386 h | Kosten Jahr 1 31.554 EUR | gegen A: Ersparnis 12.196 EUR (28%) | gegen B: Mehrkosten 23.154 EUR bis 26.514 EUR | Folgejahr 2 gegen B: Mehrkosten 19.213 EUR bis 22.674 EUR | Personen für 6 Arbeitstage: 8
+  K1 genau erreicht (70 % ohne Texteingabe): automatisch 11%, Klick 59%, Texteingabe 30%
+    Klick 0.25 min: Nacherfassung 186 h = 7.8 Arbeitstage zu dritt | gesamt 203 h | Kosten Jahr 1 18.701 EUR | gegen A: Ersparnis 25.049 EUR (57%) | gegen B: Mehrkosten 10.301 EUR bis 13.661 EUR | Folgejahr 2 gegen B: Mehrkosten 5.975 EUR bis 9.436 EUR | Personen für 6 Arbeitstage: 4
+    Klick 0.5 min: Nacherfassung 247 h = 10.3 Arbeitstage zu dritt | gesamt 264 h | Kosten Jahr 1 22.985 EUR | gegen A: Ersparnis 20.765 EUR (47%) | gegen B: Mehrkosten 14.585 EUR bis 17.945 EUR | Folgejahr 2 gegen B: Mehrkosten 10.388 EUR bis 13.848 EUR | Personen für 6 Arbeitstage: 6
+    Klick 1 min: Nacherfassung 370 h = 15.4 Arbeitstage zu dritt | gesamt 386 h | Kosten Jahr 1 31.554 EUR | gegen A: Ersparnis 12.196 EUR (28%) | gegen B: Mehrkosten 23.154 EUR bis 26.514 EUR | Folgejahr 2 gegen B: Mehrkosten 19.213 EUR bis 22.674 EUR | Personen für 6 Arbeitstage: 8
+  Schwelle gegen A: Die Lösung ist günstiger, solange Auswahl und Texteingabe im Mittel über alle Bücher unter 1.31 min je Buch bleiben
+  Schwelle Termin: 144 h Nacherfassung entsprechen im Mittel 0.35 min je Buch; ohne Puffer 0.17 min
+  Fehlschlag (Rückfall auf B): Verlust Entwicklung plus Fotos = 5.667 EUR, dazu die bis zum Abbruch geleistete Nacherfassung

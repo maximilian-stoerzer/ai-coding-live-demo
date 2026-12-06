@@ -1,6 +1,6 @@
 # Terminplan — Bücherregal-Katalog
 
-> Phase 02 · Version 0.2 vom 06.12.2026 (nach Vorprüfung). Herkunft: **P3**, **V1–V10** =
+> Phase 02 · Version 0.3 vom 06.12.2026 (freigegeben 20:39 als 0.2; Aufwand der Nacherfassung neu gerechnet 22:48 nach Entscheidung T5 in `05_Architektur/input/antworten.md`). Herkunft: **P3**, **V1–V10** =
 > `input/antworten.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **PA** =
 > `00_Auftrag/Projektauftrag.md` · **Annahme**. Wochentage und Arbeitstage gerechnet mit
 > `skripte/wochentage.py`. Alle Termine `konstruiert` (Beispielvorhaben).
@@ -8,12 +8,14 @@
 ## Summary
 Das Werkzeug wird am Dienstag, 15.12.2026 an den sieben Testfotos abgenommen. Fotos, Lauf und
 Nacherfassung liegen zwischen dem 16. und 23.12.; danach bleiben drei Arbeitstage Puffer bis zum 30.12.
-Ist das Verzeichnis am 30.12. nicht übergeben, läuft ab dem 2.1.2027 die bisherige Inventur.
+Nach der Neurechnung des Business Case (Version 1.1) reicht dieses Fenster nicht: Die Nacherfassung braucht
+zu dritt 6,4 bis 15,4 Arbeitstage, verfügbar sind drei, mit Puffer sechs. Wie die Lücke geschlossen wird,
+entscheidet die Eigentümerin; die Entscheidung steht aus. Ist das Verzeichnis am 30.12. nicht übergeben, läuft ab dem 2.1.2027 die bisherige Inventur.
 
 ## Meilensteine (bestätigt)
 | Datum | Wochentag | Meilenstein | Quelle |
 |---|---|---|---|
-| vor dem Start | – | Vorversuch: durch die Live-Demo erbracht (Angabe der Auftraggeberin, ca. 80 %) | PA Auflage; V2; `05_Architektur/input/vorversuch_demo.md` |
+| 06.12.2026 | So | Vorversuch und Probe an den Testfotos ausgeführt: 55 % ohne Texteingabe gesichert, höchstens 81 %; Fortführung entschieden (T2). Fassung 0.2: „durch die Live-Demo erbracht (Angabe der Auftraggeberin, ca. 80 %)“ | `05_Architektur/vorversuch/Bericht.md`; T2 |
 | bis 15.12.2026 | Di | Abnahme des Werkzeugs an den sieben Testfotos; zugleich Nachmessung zum Vorversuch | P3, V2 |
 | bis 18.12.2026 | Fr | Nachbesserung, falls die Abnahme verfehlt wurde | V4 |
 | 16.–17.12.2026 | Mi–Do | Fotos aller Regale | P3 |
@@ -23,7 +25,7 @@ Ist das Verzeichnis am 30.12. nicht übergeben, läuft ab dem 2.1.2027 die bishe
 | 2.1.2027 | Sa | Umkehrpunkt: Ist das Verzeichnis am 30.12. nicht übergeben, bisherige Inventur | P3, V6, PA |
 
 ## Abgeleitet (nicht bestätigt, Annahme)
-- **Aufwand:** Fotos 16,7 h, Nacherfassung 83,3 h, bisherige Inventur 72 bis 120 h (BC, Realistic).
+- **Aufwand:** Fotos 16,7 h, Nacherfassung 153 bis 370 h, bisherige Inventur 72 bis 120 h (BC Version 1.1; Fassung 0.2: Nacherfassung 83,3 h).
 - **Besetzung:** drei Personen zu je 8 Stunden, übernommen aus der Angabe zur bisherigen Inventur (BC, W6);
   für Fotos und Nacherfassung ist die Besetzung nicht erfragt.
 - **Verantwortliche:** Abnahme Eigentümerin und Entwickler; Fotos, Lauf und Nacherfassung Antiquariat (P4);
@@ -42,18 +44,23 @@ Ist das Verzeichnis am 30.12. nicht übergeben, läuft ab dem 2.1.2027 die bishe
 - **Kritischer Pfad:** Abnahme (15.12.) → Fotos → Lauf → Nacherfassung → Übergabe. Eine Nachbesserung bis
   18.12. überschneidet sich mit Fotos und Lauf; die Fotos können unabhängig davon beginnen, der Lauf am
   18.12. setzt die Abnahme voraus (Annahme).
-- **Nacherfassung:** 83,3 h sind bei drei Personen 3,5 Arbeitstage. Vom 19. bis 23.12. liegen drei
-  Arbeitstage (Montag bis Mittwoch) und ein Wochenende. `OFFEN:` ob am Samstag, 19.12. gearbeitet wird —
-  zuständig: Eigentümerin. Ohne den Samstag fallen 11,3 h in den Puffer.
+- **Nacherfassung:** 153 bis 370 h sind bei drei Personen 6,4 bis 15,4 Arbeitstage (BC Version 1.1). Vom
+  19. bis 23.12. liegen drei Arbeitstage (Montag bis Mittwoch) und ein Wochenende, zusammen 72 h; mit dem
+  Puffer sind es sechs Arbeitstage und 144 h. Das Fenster reicht in keinem gerechneten Fall. Für sechs
+  Arbeitstage wären vier bis acht Personen nötig (BC). `OFFEN:` wie die Lücke geschlossen wird — zuständig:
+  Eigentümerin. Möglichkeiten (Vorschlag der KI, nicht bewertet): mehr Personen, Arbeit an den Samstagen
+  und am 24.12., oder die Inventur zum Stichtag auf dem bisherigen Weg und das Verzeichnis danach.
 - **Puffer:** drei Arbeitstage (28. bis 30.12.), wenn 24. bis 26.12. arbeitsfrei sind (Annahme; der 24.12.
   ist kein gesetzlicher Feiertag).
 - **Umkehrpunkt:** Der 2.1.2027 ist ein Samstag. Die bisherige Inventur braucht danach 3 bis 5 Tage (BC);
   ob das zur gesetzlichen Frist „erste Januartage“ passt, entscheidet die Eigentümerin.
-- **Worst Case:** Mit 50 h Fotos und 250 h Nacherfassung (BC) reicht der Plan nicht. Der Fall wird am
-  18.12. nach dem Lauf an der Erkennungsquote sichtbar und ist dann der Eigentümerin vorzulegen.
+- **Sichtbar wird der Aufwand zweimal:** an der Zeitnahme in Phase 08 (Dauer einer Auswahl, Auflage G5 des
+  Business Case) und am 18.12. nach dem Lauf an der Verteilung der Bücher auf die drei Wege. Beide Werte
+  sind der Eigentümerin vorzulegen.
 
 ## Fazit
-Der Plan erfüllt die Auflage G3 des Business Case: Er enthält Vorversuch, Abnahme, Nachbesserung und einen
-Umkehrpunkt mit Kriterium. Im realistischen Fall bleiben drei Arbeitstage Puffer; eng wird es, wenn die
-Abnahme rutscht oder die Erkennungsquote deutlich unter 80 % liegt. Über die Umkehr entscheidet die
-Eigentümerin.
+Der Plan enthält Abnahme, Nachbesserung und einen Umkehrpunkt mit Kriterium (Auflage G3). Das Zeitfenster
+der Nacherfassung trägt den neu gerechneten Aufwand nicht: Nötig sind zu dritt 6,4 bis 15,4 Arbeitstage,
+verfügbar sind höchstens sechs. Solange die Eigentümerin nicht über Besetzung oder Termin entschieden hat,
+ist die Übergabe des Verzeichnisses zum 30.12. nicht gesichert; der Rückfall auf die bisherige Inventur ab
+dem 2.1.2027 bleibt bestehen.

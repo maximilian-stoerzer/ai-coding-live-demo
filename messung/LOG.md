@@ -15,3 +15,5 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2026-12-06 | 17:01 | V | Setup | Angaben bestätigt (Name, Zweck, Laufzeit, Kürzel BUCH, Prozessname); Stack erst in Phase 05 |
 | 2026-12-06 | 17:03 | V | Setup | Setup abgeschlossen bis auf die stackabhängigen Schritte (Makefile-Profil, Hooks, CI-Härtung) |
 | 2026-12-06 | 17:03 | V | 00 | Arbeitsanweisung Phase 00: Fassung 1 (Experte), Review (10 Befunde), Fassung 2; Vorbereitung der Phase abgeschlossen |
+| 2026-12-06 | 17:22 | V | 00 | Gesprächsnotiz des Autors abgelegt (ersetzt die erste Notiz); Vormerkungen für die Phasen 01–11 in `input/vormerkung.md`; alte Kostensätze entfernt |
+| 2026-12-06 | 17:24 | M | 00 | **Start gemessener Lauf Phase 00**, Schritt 1 Analyse |

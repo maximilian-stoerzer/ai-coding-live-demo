@@ -12,7 +12,7 @@
 - **Risiko-/Langlebigkeits-Klasse:** Standard → bestimmt das **Gate-Profil** (`09_CICD/Gate-Katalog.md`). *Rigor nach Risiko und Langlebigkeit.*
 - **Detail-Spezifikation:** Epics und Stories liegen als Markdown unter `06_Spezifikation/stories/`, Kürzel **BUCH** (`BUCH-1`, `BUCH-2`, …). Abweichung vom Starter-Kit: Es gibt kein JIRA; wo dieses Dokument oder eine Vorlage JIRA nennt, ist dieser Ordner gemeint.
 - **Fachlicher Rahmen:** konstruierter Auftraggeber, ein Antiquariat. Der Autor handelt in der Rolle der Inhaberin (Sponsor) und gibt frei.
-- **Für jede Phase verbindlich:** `kontext/regeln.md` (Fragen statt raten, Herkunft, Unsicherheit, Zahlen) und `kontext/pruefperspektiven.md`. Jede Phase hat `PROMPT.md` (Arbeitsanweisung), `input/`, `vorpruefung.md` und `gate.md`.
+- **Für jede Phase verbindlich:** `kontext/regeln.md` (Fragen statt raten, Herkunft, Unsicherheit, Zahlen) und `kontext/pruefperspektiven.md`; der Ablauf jeder Phase steht in `kontext/phasenablauf.md`. Jede Phase hat `PROMPT.md` (Arbeitsanweisung), `input/`, `vorpruefung.md` und `gate.md`.
 - **Unabhängige Vorprüfung:** Vor der Freigabe prüft eine zweite KI-Sitzung ohne Kenntnis des Dialogs das Ergebnis nur anhand der Dateien. Freigegeben wird vom Menschen.
 
 ## 2. Methode (verbindlich)

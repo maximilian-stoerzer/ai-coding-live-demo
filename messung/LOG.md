@@ -17,3 +17,6 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2026-12-06 | 17:03 | V | 00 | Arbeitsanweisung Phase 00: Fassung 1 (Experte), Review (10 Befunde), Fassung 2; Vorbereitung der Phase abgeschlossen |
 | 2026-12-06 | 17:22 | V | 00 | Gesprächsnotiz des Autors abgelegt (ersetzt die erste Notiz); Vormerkungen für die Phasen 01–11 in `input/vormerkung.md`; alte Kostensätze entfernt |
 | 2026-12-06 | 17:24 | M | 00 | **Start gemessener Lauf Phase 00**, Schritt 1 Analyse |
+| 2026-12-06 | 17:27 | M | 00 | Schritt 1 Analyse und Fragenblock 1 (F1–F5) übergeben |
+| 2026-12-06 | 17:31 | M | 00 | Antworten des Auftraggebers auf Block 1 eingegangen (F1, F4, F5 beantwortet; F2, F3 teilweise) |
+| 2026-12-06 | 17:33 | M | 00 | Kurzes Brainstorming zum Lösungsweg, Fragenblock 2 (F6–F10) übergeben |

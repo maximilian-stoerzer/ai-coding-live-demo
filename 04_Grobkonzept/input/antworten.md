@@ -20,3 +20,11 @@ Block 2: Fragen der KI (20:44), Antwort des Autors (20:45): „passt so“.
 | D8 | Sonderfälle im Regal | Vor dem Foto stellen die Mitarbeiter alle Bücher aufrecht, einreihig und mit dem Rücken nach vorn. Mehrbändige Werke zählen je Band als ein Buch. Bücher mit unbeschriftetem Rücken gehen in die Nacherfassung. | bestätigt |
 | D9 | Vollständigkeit je Foto | Das Werkzeug weist je Foto die Zahl der Buchrücken und die Zahl der Einträge aus (übernommen, nacherfasst, offen). Jede Abweichung wird angezeigt, der Mitarbeiter klärt sie am Foto; eine Schwelle gibt es nicht. | bestätigt |
 | D10 | Abschluss, Ausgabe | Abgeschlossen, wenn jedes Foto ausgewertet, jedes nicht übernommene Buch nacherfasst und das Verzeichnis von der Eigentümerin freigegeben ist. Jeder Eintrag merkt sich intern sein Foto; die Ausgabedatei enthält keinen Standort. | bestätigt |
+
+Antwort des Autors (20:52) auf die Hinweise der KI zum Entwurf: „ist-prozess brauchen wir nicht, passt so“;
+„mermaid wie beschrieben ist ok“.
+
+| Nr. | Punkt | Bestätigter Inhalt | Status |
+|---|---|---|---|
+| D11 | Ist-Prozess | Der Ist-Prozess wird nicht modelliert. | bestätigt |
+| D12 | Darstellung | Mermaid-Flussdiagramm in BPMN-Lesart ist in Ordnung. | bestätigt |

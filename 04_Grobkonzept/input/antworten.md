@@ -10,3 +10,13 @@
 | D3 | Rolle der Zuversicht | Automatisch übernommen wird nur bei verifiziertem Treffer und gemeldeter Zuversicht über 90 %; alles andere geht in die Nacherfassung. Ob die Zuversicht als Kriterium taugt, misst Phase 08 (H4). | bestätigt |
 | D4 | Verkäufe und Zugänge nach dem Foto | Stand des Verzeichnisses ist der Fototag je Regal. Änderungen danach führt das Antiquariat von Hand nach, außerhalb des Werkzeugs. | bestätigt |
 | D5 | Regeln für Fotos | Ein Foto zeigt Buchrücken von vorn, keine Personen oder Unterlagen. Ein Buch zählt nur, wenn sein Rücken vollständig im Bild ist; angeschnittene Bücher gehören zum Nachbarfoto. Meldet das Werkzeug ein Foto als nicht auswertbar, fotografiert das Antiquariat nach. | bestätigt |
+
+Block 2: Fragen der KI (20:44), Antwort des Autors (20:45): „passt so“.
+
+| Nr. | Frage | Bestätigter Inhalt | Status |
+|---|---|---|---|
+| D6 | Rollen | Mitarbeiter (bereiten Regale vor, fotografieren, starten den Lauf, erfassen nach) und Eigentümerin (entscheidet bei Abweichungen, gibt das Verzeichnis frei). Der Entwickler ist keine Rolle des Prozesses, er unterstützt nur. | bestätigt |
+| D7 | Ablauf der Nacherfassung | Je nicht übernommenem Buch sieht der Mitarbeiter den Buchrücken aus dem Foto und, wo vorhanden, die Kandidaten. Er wählt einen Kandidaten oder gibt Autor, Titel und ISBN ein. Ist der Rücken am Foto nicht lesbar, sieht er am Regal nach. Findet sich das Buch in keinem Katalog, trägt er „ohne ISBN“ ein. | bestätigt |
+| D8 | Sonderfälle im Regal | Vor dem Foto stellen die Mitarbeiter alle Bücher aufrecht, einreihig und mit dem Rücken nach vorn. Mehrbändige Werke zählen je Band als ein Buch. Bücher mit unbeschriftetem Rücken gehen in die Nacherfassung. | bestätigt |
+| D9 | Vollständigkeit je Foto | Das Werkzeug weist je Foto die Zahl der Buchrücken und die Zahl der Einträge aus (übernommen, nacherfasst, offen). Jede Abweichung wird angezeigt, der Mitarbeiter klärt sie am Foto; eine Schwelle gibt es nicht. | bestätigt |
+| D10 | Abschluss, Ausgabe | Abgeschlossen, wenn jedes Foto ausgewertet, jedes nicht übernommene Buch nacherfasst und das Verzeichnis von der Eigentümerin freigegeben ist. Jeder Eintrag merkt sich intern sein Foto; die Ausgabedatei enthält keinen Standort. | bestätigt |

@@ -2,6 +2,10 @@
 # Fast local gates (keep it a few seconds). The full gate set runs in CI.
 # Activate once per clone:  git config core.hooksPath .githooks
 set -eu
+# Only for code-touching commits: documentation phases run before the stack profile exists (Phase 05).
+if ! git diff --cached --name-only | grep -q '^src/'; then
+  exit 0
+fi
 echo "pre-commit: lint + format (fast)…"
 make lint
 make format

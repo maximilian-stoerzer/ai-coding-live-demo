@@ -14,3 +14,14 @@
   - `03_Einarbeitung` entfernt (Neubau).
   - Zusätzlich je Phase `PROMPT.md`, `input/`, `vorpruefung.md`, `gate.md` sowie `kontext/` und `messung/`.
 - Phase 00 vorbereitet: Arbeitsanweisung in zwei Fassungen (Experte, Review), Vorlagen, Gate.
+
+## 2026-12-06 — Phasen 00 bis 02
+- Phase 00 freigegeben (Go mit Auflage), Phase 01 freigegeben (Go mit Auflagen). In Phase 01 kippte der
+  Vergleichsfall nach einer Plausibilisierung der Auftraggeberin: Maßstab ist die Neuerfassung von Hand,
+  nicht die bisherige Inventur.
+- Phase 02: Prüfung der Setup-Checkliste durch Ausführen fand drei Fehler (CRLF in den Hooks, doppeltes @
+  in `CODEOWNERS`, Pre-Commit-Hook blockiert Dokumentations-Commits).
+- **Abweichung vom Kit:** `.githooks/pre-commit` prüft nur Commits, die `src/` berühren. `.gitattributes`
+  erzwingt LF für Hooks, Shell-Skripte und Makefile.
+- Zeitstempel im Messprotokoll wurden in Phase 00 dreimal geschätzt statt abgerufen und berichtigt; seit
+  Phase 01 Regel in `kontext/phasenablauf.md`.

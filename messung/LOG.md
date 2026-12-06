@@ -21,5 +21,7 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2026-12-06 | 17:31 | M | 00 | Antworten des Auftraggebers auf Block 1 eingegangen (F1, F4, F5 beantwortet; F2, F3 teilweise) |
 | 2026-12-06 | 17:33 | M | 00 | Kurzes Brainstorming zum Lösungsweg, Fragenblock 2 (F6–F10) übergeben |
 | 2026-12-06 | 17:36 | M | 00 | Antworten auf Block 2 eingegangen (F3, F6–F10 bestätigt; F2: Vorschlag angefordert); Schritt 2 abgeschlossen |
-| 2026-12-06 | 17:42 | M | 00 | Schritt 3 Entwurf: `Projektauftrag.md`, `Hypothesen-Dokument.md` (Version 0.1) |
-| 2026-12-06 | 17:44 | M | 00 | Schritt 4 Selbstprüfung: Herkunftsangaben korrigiert, Dialogantworten als `input/antworten.md` abgelegt; Schritt 5 Übergabe an die zweite Sitzung |
+| 2026-12-06 | 17:38 | M | 00 | Schritt 3 Entwurf: `Projektauftrag.md`, `Hypothesen-Dokument.md` (Version 0.1) |
+| 2026-12-06 | 17:39 | M | 00 | Schritt 4 Selbstprüfung: Herkunftsangaben korrigiert, Dialogantworten als `input/antworten.md` abgelegt; Schritt 5 Übergabe an die zweite Sitzung |
+| 2026-12-06 | 17:42 | M | 00 | Vorprüfung der zweiten Sitzung liegt vor (20 Befunde, Laufzeit 3,4 min); `vorpruefung.md` abgelegt. Korrektur: die beiden Einträge davor trugen geschätzte, zu späte Uhrzeiten (17:42, 17:44) und sind auf 17:38 und 17:39 berichtigt (abgeleitet aus Eingang 17:36 und Laufzeit der Vorprüfung) |
+| 2026-12-06 | 17:44 | M | 00 | Befunde mit Entscheidungsvorschlag an die Auftraggeberin übergeben |

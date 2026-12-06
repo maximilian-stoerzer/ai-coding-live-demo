@@ -1,12 +1,12 @@
 # Demo-Vorbereitung — Bücherregal zum Katalog
 
-Paket für die Live-Demo im Vorstandsvortrag (TOP 5, Block 2, 20 Minuten).
+Paket für eine Live-Demo im Vortrag (20 Minuten).
 
 **Zielplattform:** Windows mit WSL2 (Ubuntu). Alle Kommandos sind Bash, ausgeführt im WSL-Terminal. Pfade liegen im Linux-Dateisystem (`~/Projekte/...`), nicht unter `/mnt/c/...` — letzteres ist auf I/O-lastigen Schritten (`pip install`, Bild-Resize) deutlich langsamer.
 
 ## Ziel der Demo
 
-Vor laufendem Vorstand eine kleine App bauen, die aus mitgebrachten Fotos der Buchrücken ein strukturiertes Bücherverzeichnis erstellt. Die App soll nach etwa zehn Minuten Generierung lauffähig sein und ein Ergebnis liefern; die restliche Zeit dient der Ausbaustufe (Streamlit-UI) und der Reflexion.
+Vor Publikum eine kleine App bauen, die aus mitgebrachten Fotos der Buchrücken ein strukturiertes Bücherverzeichnis erstellt. Die App soll nach etwa zehn Minuten Generierung lauffähig sein und ein Ergebnis liefern; die restliche Zeit dient der Ausbaustufe (Streamlit-UI) und der Reflexion.
 
 ## Technische Eckdaten
 
@@ -33,7 +33,7 @@ Vor laufendem Vorstand eine kleine App bauen, die aus mitgebrachten Fotos der Bu
 Im WSL-Terminal (Ubuntu), im Projektordner:
 
 ```bash
-cd ~/Projekte/klausur-innovation-demo
+cd ~/Projekte/ai-coding-live-demo
 
 # 1. Python-Toolchain prüfen (Ubuntu 22.04+ bringt Python 3.10+ mit;
 #    für 3.11+ ggf. python3.11 + python3.11-venv via apt nachziehen)
@@ -102,3 +102,17 @@ Details in `rehearsal_checklist.md` und vor allem in `ABLAUF.md`.
 ## Plan B
 
 Wenn API-Key streikt, Internet wackelt oder Claude Code aus irgendeinem Grund nicht durchkommt: siehe `fallback/README.md`. Kurz: `cp fallback/*.py .` und `streamlit run app.py`. Die Demo läuft dann mit vorbereitetem Code — du kommentierst trotzdem live, nur dass du nicht parallel beim Bauen zugucken lässt.
+
+## Durchgehendes Phasenbeispiel
+
+Dasselbe Vorhaben dient als Beispiel für alle Phasen der Softwareentwicklung, von der Idee bis zum Betrieb
+(Begleitmaterial zum Buch *Methodologie der KI-gestützten Softwareentwicklung*). Die 20-Minuten-Demo oben bleibt
+davon unberührt.
+
+- `PLAN_PHASENBEISPIEL.md` — Ziel, Aufbau, Liefergegenstände und Akzeptanzkriterien.
+- `phasen/` — je Phase Prompt, Input, freigegebenes Ergebnis, Vorprüfung und Gate.
+- `kontext/` — Vorlagen, Regeln und Prüfperspektiven, die alle Phasen nutzen.
+- `messung/` — Protokoll und Zeitlog der Messung je Phase.
+
+Der fachliche Rahmen ist konstruiert: ein Antiquariat, das seinen Bestand erfassen will.
+

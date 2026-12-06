@@ -2,7 +2,7 @@
 
 Zweck: mindestens zwei Trockenläufe unter realistischen Bedingungen (Präsentations-Notebook, Beamer-Anschluss, Internet wie im Vortragsraum). Ziel: das erste lauffähige Ergebnis nach zehn Minuten, die Ausbaustufe nach weiteren fünf Minuten, vier bis fünf Minuten Puffer für Kommentar und Reflexion.
 
-**Plattform:** Windows 11 + WSL2 (Ubuntu). Alle Kommandos im WSL-Terminal, Bash. Projekt liegt im Linux-Dateisystem unter `~/Projekte/klausur-innovation-demo/`, der Demo-Ordner unter `~/vorstand_demo/`.
+**Plattform:** Windows 11 + WSL2 (Ubuntu). Alle Kommandos im WSL-Terminal, Bash. Projekt liegt im Linux-Dateisystem unter `~/Projekte/ai-coding-live-demo/`, der Demo-Ordner unter `~/demo_lauf/`.
 
 ## Pre-Flight (vor jedem Trockenlauf und vor dem Live-Termin)
 
@@ -13,12 +13,12 @@ Zweck: mindestens zwei Trockenläufe unter realistischen Bedingungen (Präsentat
 - [ ] Bildschirm-Notifications stumm (Teams, Outlook, Slack, Browser-Benachrichtigungen — alles aus).
 - [ ] Demo-Projektordner frisch angelegt (nicht der Vorbereitungsordner selbst):
   ```bash
-  demo=~/vorstand_demo
+  demo=~/demo_lauf
   rm -rf "$demo" && mkdir -p "$demo"
-  cp ~/Projekte/klausur-innovation-demo/CLAUDE.md "$demo/"
-  cp ~/Projekte/klausur-innovation-demo/.env "$demo/"
-  cp ~/Projekte/klausur-innovation-demo/.env.example "$demo/"
-  cp -r ~/Projekte/klausur-innovation-demo/fotos "$demo/"
+  cp ~/Projekte/ai-coding-live-demo/CLAUDE.md "$demo/"
+  cp ~/Projekte/ai-coding-live-demo/.env "$demo/"
+  cp ~/Projekte/ai-coding-live-demo/.env.example "$demo/"
+  cp -r ~/Projekte/ai-coding-live-demo/fotos "$demo/"
   cd "$demo"
   ```
 - [ ] `.env` mit beiden Keys vorhanden und in die Shell geladen:
@@ -44,7 +44,7 @@ Zweck: mindestens zwei Trockenläufe unter realistischen Bedingungen (Präsentat
 
 ## Demo-Ablauf — Soll-Zeitraster
 
-| Ab Min | Inhalt | Was du tust | Was der Vorstand sieht |
+| Ab Min | Inhalt | Was du tust | Was das Publikum sieht |
 |---|---|---|---|
 | 0:00 | Challenge-Folie zeigen | „Eingabe 20 Fotos, Ziel Bestandsliste, Zeit 10 Minuten" | Folie 5 der PPTX |
 | 0:30 | Terminal-Fenster | Vom Folienmodus auf WSL-Terminal wechseln, `claude` starten | Leerer Claude-Prompt, Ordnerinhalt `fotos/` sichtbar |
@@ -73,9 +73,9 @@ Wenn Claude Code für mehr als 90 Sekunden nichts produziert oder zwei API-Fehle
 
 ```bash
 # Im Demo-Ordner, Claude-Code mit Ctrl+C beenden
-demo=~/vorstand_demo
+demo=~/demo_lauf
 cd "$demo"
-cp -rf ~/Projekte/klausur-innovation-demo/fallback/. .
+cp -rf ~/Projekte/ai-coding-live-demo/fallback/. .
 set -a; source .env; set +a
 python extract.py
 streamlit run app.py
@@ -99,4 +99,4 @@ Jeder kompletter Trockenlauf kostet:
 
 - 15 bis 25 Fotos × Claude Vision Call ≈ 0,02 bis 0,05 USD pro Bild = etwa 0,30 bis 1,25 USD pro Durchlauf.
 - Claude-Code-Orchestrierung: wenige Cent pro Durchlauf.
-- **Gesamt:** unter 2 USD pro kompletten Trockenlauf. Drei bis vier Läufe sind Standard vor einem Vorstandstermin.
+- **Gesamt:** unter 2 USD pro kompletten Trockenlauf. Drei bis vier Läufe sind Standard vor einem Termin.

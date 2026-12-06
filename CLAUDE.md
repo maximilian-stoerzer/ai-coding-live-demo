@@ -1,6 +1,6 @@
 # Projektkontext — Bücherregal-Katalog
 
-Dieses Projekt baut eine kleine App, die aus Fotos von Buchrücken ein strukturiertes Bücherverzeichnis erzeugt. Es ist der Live-Demo-Inhalt des Vorstandsvortrags „KI-Impact auf Digitalisierung" (TOP 5).
+Dieses Projekt baut eine kleine App, die aus Fotos von Buchrücken ein strukturiertes Bücherverzeichnis erzeugt. Es ist der Inhalt einer Live-Demo für Vorträge und zugleich das durchgehende Phasenbeispiel (siehe `phasen/`).
 
 ## Aufgabe
 

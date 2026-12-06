@@ -67,7 +67,7 @@ python extract.py
 streamlit run app.py
 ```
 
-Kommentar Richtung Vorstand: „Für die Vorführung nutzen wir jetzt die vorab gebaute Version — selbe Logik, selber API-Call, nur ohne Live-Build."
+Kommentar Richtung Publikum: „Für die Vorführung nutzen wir jetzt die vorab gebaute Version — selbe Logik, selber API-Call, nur ohne Live-Build."
 
 ## Was das Skript tut (damit du es im Vortrag erklären kannst)
 

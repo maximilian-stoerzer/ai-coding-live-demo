@@ -1,6 +1,6 @@
 # ABLAUF.md — Live-Demo Bücherregal (Einzeldatei für den Termin)
 
-> **Zweck dieser Datei:** Alles, was du im Vorstandstermin brauchst, auf einer Seite. Nicht zwischen Dateien springen. Pre-Flight (zwei Blöcke), Prompt v3, Zeitraster, Kommentare, rote Flaggen, Plan B — in dieser Reihenfolge.
+> **Zweck dieser Datei:** Alles, was du im Termin brauchst, auf einer Seite. Nicht zwischen Dateien springen. Pre-Flight (zwei Blöcke), Prompt v3, Zeitraster, Kommentare, rote Flaggen, Plan B — in dieser Reihenfolge.
 >
 > **Plattform:** Windows 11 + WSL2 (Ubuntu). Alle Kommandos im WSL-Terminal, Bash. Demo-Ordner und Venv liegen im Linux-Dateisystem (`~/...`), nicht unter `/mnt/c/...` (I/O wäre dort spürbar langsamer).
 >
@@ -30,7 +30,7 @@ Installation, Keys setzen, einmal durchtesten. **Diese Punkte dürfen nicht im S
   ```
 - [ ] **`.env` mit beiden Keys ist im Repo vorhanden** (`.env.example` als Vorlage):
   ```bash
-  cd ~/Projekte/klausur-innovation-demo
+  cd ~/Projekte/ai-coding-live-demo
   cp .env.example .env
   nano .env
   # ANTHROPIC_API_KEY=sk-ant-DEIN-KEY
@@ -40,12 +40,12 @@ Installation, Keys setzen, einmal durchtesten. **Diese Punkte dürfen nicht im S
 
 - [ ] Demo-Ordner einmal angelegt und Venv installiert:
   ```bash
-  demo=~/vorstand_demo
+  demo=~/demo_lauf
   rm -rf "$demo" && mkdir -p "$demo"
-  cp ~/Projekte/klausur-innovation-demo/CLAUDE.md "$demo/"
-  cp ~/Projekte/klausur-innovation-demo/.env "$demo/"
-  cp ~/Projekte/klausur-innovation-demo/.env.example "$demo/"
-  cp -r ~/Projekte/klausur-innovation-demo/fotos "$demo/"
+  cp ~/Projekte/ai-coding-live-demo/CLAUDE.md "$demo/"
+  cp ~/Projekte/ai-coding-live-demo/.env "$demo/"
+  cp ~/Projekte/ai-coding-live-demo/.env.example "$demo/"
+  cp -r ~/Projekte/ai-coding-live-demo/fotos "$demo/"
   cd "$demo"
   python3 -m venv .venv
   source .venv/bin/activate
@@ -64,7 +64,7 @@ Installation, Keys setzen, einmal durchtesten. **Diese Punkte dürfen nicht im S
 - [ ] Stoppuhr auf Smartphone griffbereit.
 - [ ] Demo-Ordner frisch, Venv aktiv, beide Keys geladen, `claude` einsatzbereit:
   ```bash
-  demo=~/vorstand_demo
+  demo=~/demo_lauf
   rm -rf "$demo/ergebnisse" "$demo/buecher.csv"
   cd "$demo"
   source .venv/bin/activate
@@ -171,7 +171,7 @@ Zwei Varianten, je nach Pre-Flight-Entscheidung in 1.2:
 
 ### 3A Variante LIVE (Vision-Calls laufen frisch, keine Cache-Nutzung)
 
-| Ab Min | Inhalt | Was du tust | Was der Vorstand sieht |
+| Ab Min | Inhalt | Was du tust | Was das Publikum sieht |
 |---|---|---|---|
 | 0:00 | Challenge-Folie | „Eingabe ~11 Fotos, Ziel verifizierte Bestandsliste, Zeit 10 Minuten." | Folie 5 der PPTX |
 | 0:30 | Terminal-Wechsel | Vom Folienmodus auf WSL-Terminal, `claude` starten | Leerer Claude-Prompt, `fotos/` sichtbar |
@@ -264,14 +264,14 @@ Kommentar-Ansage bei Cache-Variante (Minute 8:00): „Die Vision-Calls sind geca
 Trigger: zweimal in Folge Claude-Code-Fehler, oder Internet weg, oder Minute 8:30 ohne ersten Test-Output.
 
 ```bash
-demo=~/vorstand_demo
+demo=~/demo_lauf
 cd "$demo"
-cp -rf ~/Projekte/klausur-innovation-demo/fallback/. .
+cp -rf ~/Projekte/ai-coding-live-demo/fallback/. .
 set -a; source .env; set +a
 python extract.py && streamlit run app.py
 ```
 
-**Umschalt-Satz für den Vorstand** (sag genau das, kein Stottern):
+**Umschalt-Satz für das Publikum** (sag genau das, kein Stottern):
 
 > „Wir nutzen für die Vorführung jetzt die vorab gebaute Version — dieselbe Logik, dieselbe API, nur ohne Live-Build. Das Ergebnis ist identisch, wir sparen fünf Minuten."
 

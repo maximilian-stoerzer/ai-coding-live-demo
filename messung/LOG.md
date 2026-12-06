@@ -25,3 +25,5 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2026-12-06 | 17:39 | M | 00 | Schritt 4 Selbstprüfung: Herkunftsangaben korrigiert, Dialogantworten als `input/antworten.md` abgelegt; Schritt 5 Übergabe an die zweite Sitzung |
 | 2026-12-06 | 17:42 | M | 00 | Vorprüfung der zweiten Sitzung liegt vor (20 Befunde, Laufzeit 3,4 min); `vorpruefung.md` abgelegt. Korrektur: die beiden Einträge davor trugen geschätzte, zu späte Uhrzeiten (17:42, 17:44) und sind auf 17:38 und 17:39 berichtigt (abgeleitet aus Eingang 17:36 und Laufzeit der Vorprüfung) |
 | 2026-12-06 | 17:44 | M | 00 | Befunde mit Entscheidungsvorschlag an die Auftraggeberin übergeben |
+| 2026-12-06 | 17:49 | M | 00 | Entscheidungen der Auftraggeberin zu zehn Befunden und Nachtrag zu den Nicht-Zielen eingegangen |
+| 2026-12-06 | 17:51 | M | 00 | Befunde eingearbeitet: Projektauftrag und Hypothesen-Dokument Version 0.2; Entscheidungen in `antworten.md` und `vorpruefung.md`; Übergabe zur Freigabe |

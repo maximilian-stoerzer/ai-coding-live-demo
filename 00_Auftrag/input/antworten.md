@@ -26,3 +26,25 @@ Der Lösungsweg der Notiz gilt als plausibel. Drei Punkte der KI und die Antwort
   (Mehraufwand Fotos).
 - Barcode-Scan in der Nacherfassung: als optionale Anforderung aufnehmen; er bedeutet aber „zum Regal
   gehen, Buch finden, Buch herausziehen, Barcode scannen“ statt „am Rechner abarbeiten“.
+
+Status von B: Die drei Antworten sind Aussagen der Auftraggeberin vom 06.12.2026, 17:36.
+
+## Nachtrag und Entscheidungen zur Vorprüfung (06.12.2026, 17:49)
+
+Nachtrag der Auftraggeberin: Online-Verkauf und laufende Bestandsführung sind Nicht-Ziele.
+
+| Nr. | Befund der Vorprüfung (kurz) | Entscheidung der Auftraggeberin |
+|---|---|---|
+| V1 | Auflage greift zu spät | ok: Vorversuch vor der Implementierung an den fünf Testregalen, Abbruchkriterium unter 80 % |
+| V2 | Inventur gegen Nicht-Ziel Preis | Die Bewertung ist eine spätere Ergänzung des Antiquariats anhand der übergebenen Liste; für den Auftrag Nicht-Ziel. |
+| V3 | Zählregel „ohne ISBN“ | Kein verifizierter Treffer ist ein Nicht-Treffer. |
+| V4 | Termin ohne Rückfallweg | Steht die Lösung bis 2.1. nicht, dann bisheriger Erfassungsweg von Hand. |
+| V5 | „automatisch erfasst“, Vollständigkeit | Fehler passieren auch bei manueller Zählung. Auf Basis der Fotos soll auch eine Anzahl an Büchern ermittelt werden („Anzahl Buchrücken“). |
+| V9 | Stückzahl als Pflichtfeld | ok: Stückzahl getrennt führen |
+| V11 | Z5 ohne Zielwert | ok: Z5 auf „jedes nicht erkannte Buch ist nacherfasst“ beschränken, Verkürzung bleibt Hypothese H6 |
+| V12 | Stichtag, Bestandsänderungen | ok: Bestandsänderungen als `OFFEN:` für Phase 04 |
+| V14 | Umfang des Budgets | Fotos werden geliefert. 5.000 EUR decken Entwicklung und Tokenkosten für den ersten Lauf; „Gewerk für Tool + Erkennung + Funktion Nacherfassung“. |
+| V20 | „2-3 Tage“ | Aufwand, also unter 5.000 EUR bei 8 h zu 130 EUR; Angebot nach Aufwand oder Gewerk für 4.500 EUR zzgl. MwSt. |
+
+Zu den Befunden 6, 7, 8, 10, 13, 15, 16, 17, 18, 19 und zum Rest von 20 hat die KI die Einarbeitung
+vorgeschlagen; eine ausdrückliche Entscheidung steht aus. Zu H4 steht die Bestätigung aus.

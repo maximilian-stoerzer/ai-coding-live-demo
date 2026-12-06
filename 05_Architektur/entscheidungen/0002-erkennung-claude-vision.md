@@ -7,7 +7,8 @@
 
 ## Kontext und Problemstellung
 Aus einem Regalfoto sind je Buchrücken Titel, Autor und, wo lesbar, Verlag zu lesen, dazu eine
-Lesesicherheit je Buchrücken und die Zahl der Buchrücken (A1, A11).
+Lesesicherheit als Zahl, die Lage des Buchrückens im Foto (für den Bildausschnitt, A7) und die Zahl der
+Buchrücken (A1, A11). Lesesicherheit als Zahl und Lage im Foto sind an keinem Foto über die API erprobt.
 
 ## Decision Drivers
 - Erkennungsquote: Ziel 80 % mit Katalogabgleich (Z4)

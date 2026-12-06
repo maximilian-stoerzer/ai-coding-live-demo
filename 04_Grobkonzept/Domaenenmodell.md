@@ -1,6 +1,6 @@
 # Domänenmodell — Bücherregal-Katalog
 
-> Phase 04 · Version 0.2 vom 06.12.2026 (nach Vorprüfung). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
+> Phase 04 · Version 0.3 vom 06.12.2026 (abgenommen 21:07 als 0.2; geändert 21:46 nach Entscheidung C der Eigentümerin, **C** = `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
 > **HD** = `00_Auftrag/Hypothesen-Dokument.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **KV** =
 > `02_Projektsetup/Kostenvoranschlag.md` · **D1–D12**, **V1–V10** = `input/antworten.md` · **N** =
 > `input/vormerkung.md` (ungeprüft) · **Annahme**. Das Vorhaben ist ein Beispiel; das Antiquariat ist
@@ -30,7 +30,7 @@ Geschäftsregeln legen fest, wann übernommen, zusammengefasst und abgeschlossen
 | Regalfoto | Bezeichnung, Status (auswertbar, nicht auswertbar), Zahl der Buchrücken | gehört zu einem Regal und einem Lauf; zeigt 0..n Buchrücken | ohne Personen und Unterlagen; ohne Überlappung (GR7, GR8) |
 | Buchrücken | Lage im Foto, gelesener Titel, gelesener Autor, Gesamtzuversicht | gehört zu einem Regalfoto; hat 0..n Kandidaten; führt zu genau einer Erfassung | nur vollständig sichtbare Rücken zählen (GR7) |
 | Kandidat (Katalogtreffer) | Titel, Autor, ISBN; optional Verlag, Jahr, Auflage; Rang | gehört zu einem Buchrücken | gleiche ISBN aus mehreren Katalogen ist ein Kandidat (GR11) |
-| Erfassung | Autor, Titel, ISBN oder „ohne ISBN“; optional Verlag, Jahr, Auflage; Weg (automatisch, nacherfasst, von Hand angelegt); Status (offen, erledigt, gestrichen) | entsteht aus höchstens einem Buchrücken; gehört zu einem Regalfoto; geht erledigt in genau einen Eintrag ein | Pflichtfelder gefüllt, sobald erledigt (GR5) |
+| Erfassung | Autor, Titel, ISBN oder „ohne ISBN“; optional Verlag, Jahr, Auflage; Weg (automatisch, Ausgabe bestätigt, nacherfasst, von Hand angelegt); Status (offen, erledigt, gestrichen) | entsteht aus höchstens einem Buchrücken; gehört zu einem Regalfoto; geht erledigt in genau einen Eintrag ein | Pflichtfelder gefüllt, sobald erledigt (GR5) |
 | Eintrag | Autor, Titel, ISBN, Stückzahl; optional Verlag, Jahr, Auflage | fasst 1..n erledigte Erfassungen zusammen; gehört zum Verzeichnis | Stückzahl = Zahl der erledigten Erfassungen mit dieser ISBN; „ohne ISBN“ immer Stückzahl 1 (GR4) |
 | Verzeichnis (Aggregat) | Status (in Arbeit, freigegeben) | enthält 0..n Einträge | freigegeben nur durch die Eigentümerin (GR10) |
 
@@ -59,8 +59,8 @@ classDiagram
 | Nr. | Regel | Herkunft |
 |---|---|---|
 | GR1 | Das Werkzeug liest je Buchrücken Titel und Autor, sucht in den Katalogen und wählt den wahrscheinlichsten Treffer aus. | V2 |
-| GR2 | Aus Bildauswertung und Katalogabgleich bildet das Werkzeug eine Gesamtzuversicht. Liegt sie über 90 % und hat der Treffer eine ISBN, gilt er als verifiziert und wird automatisch übernommen. | V2, V3 |
-| GR3 | Sonst geht das Buch in die Nacherfassung; die Katalogtreffer werden als Kandidaten in der Reihenfolge ihrer Wahrscheinlichkeit angeboten. | V2, D7 |
+| GR2 | Aus Bildauswertung und Katalogabgleich bildet das Werkzeug eine Zuversicht für das Werk und prüft, ob die Ausgabe eindeutig ist. Ist das Werk mit mindestens 90 % sicher erkannt, die Ausgabe eindeutig und eine ISBN vorhanden, gilt der Treffer als verifiziert und wird automatisch übernommen. | V2, V3, C |
+| GR3 | Ist das Werk sicher erkannt, die Ausgabe aber nicht eindeutig, bestätigt der Mitarbeiter die Ausgabe durch Auswahl aus den Kandidaten, ohne Text einzugeben. In allen übrigen Fällen geht das Buch in die Nacherfassung; die Katalogtreffer werden als Kandidaten in der Reihenfolge ihrer Wahrscheinlichkeit angeboten. | V2, D7, C |
 | GR4 | Bücher mit gleicher ISBN bilden einen Eintrag mit Stückzahl. Bücher „ohne ISBN“ werden nie zusammengefasst. Mehrbändige Werke zählen je Band als ein Buch. | D2, D8 |
 | GR5 | Jede erledigte Erfassung hat Autor, Titel und ISBN; findet sich das Buch in keinem Katalog, lautet die ISBN „ohne ISBN“. | PA Z2, D7 |
 | GR6 | Stand des Verzeichnisses ist der Fototag je Regal. Spätere Verkäufe und Zugänge führt das Antiquariat außerhalb des Werkzeugs nach. | D4 |
@@ -71,17 +71,17 @@ classDiagram
 | GR11 | Katalogeinträge gleicher ISBN aus mehreren Katalogen gelten als ein Treffer. Ein Katalogeintrag ohne ISBN wird nicht automatisch übernommen. | V3 |
 
 ## Offene fachliche Fragen
-- `OFFEN:` Wie die Wahrscheinlichkeit eines Treffers und die Gesamtzuversicht gebildet werden — Phase 05,
-  zuständig: Autor. Folge, wenn ungeeignet: GR2 trennt richtige nicht von falschen Übernahmen (HD H4).
+- Geklärt in Phase 05: Bildung der Zuversicht und der Eindeutigkeit (ADR 0006).
 - `OFFEN:` Welche Kataloge gelten und zu welchen Bedingungen ihre Daten übernommen werden dürfen (HD O3) —
   Phase 05.
 - `OFFEN:` Wie lange Fotos aufbewahrt werden — Phase 05, zuständig: Eigentümerin (V9).
-- **Risiko aus GR1:** Unterscheidet der Rücken mehrere Ausgaben eines Titels nicht, kann das Werkzeug eine
-  falsche Ausgabe mit hoher Gesamtzuversicht übernehmen. Die Folge trägt das Ziel der Genauigkeit (PA Z3);
-  gemessen wird in Phase 08 (HD H2, H4).
+- **Mehrere Ausgaben (geklärt durch C):** Der Vorversuch zeigte, dass der Rücken die Ausgabe in der Regel
+  nicht bestimmt. Die Ausgabe wird deshalb nur bei Eindeutigkeit automatisch übernommen und sonst vom
+  Mitarbeiter bestätigt (GR3). Restrisiko: Der Mitarbeiter wählt am Foto die falsche Ausgabe; gemessen wird
+  in Phase 08 (HD H2).
 
 ## Fazit
-Das Modell kommt mit acht Entitäten und elf Geschäftsregeln aus. Die automatische Übernahme hängt an einer
-einzigen Größe, der Gesamtzuversicht; damit sind „verifiziert“ und „automatisch übernommen“ dasselbe, und
-die Zählbasis des Ziels von 80 % bleibt wie freigegeben. Offen ist, wie die Gesamtzuversicht gebildet wird.
+Das Modell kommt mit acht Entitäten und elf Geschäftsregeln aus. Die Erfassung hat drei Wege: automatische Übernahme bei eindeutiger Ausgabe,
+Bestätigen der Ausgabe ohne Texteingabe und Nacherfassung. Zählgröße des Ziels von 80 % sind die ersten
+beiden Wege zusammen (PA Z4, Version 1.1). Die Rechenregel steht in ADR 0006.
 Fachlich abnehmen muss die Eigentümerin.

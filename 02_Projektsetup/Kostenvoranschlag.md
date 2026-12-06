@@ -38,7 +38,7 @@ Abgenommen wird am 15.12.2026 an den sieben Testfotos (P2, P3; Festlegung der Fo
 
 | Nr. | Kriterium | Maß | Bezug |
 |---|---|---|---|
-| K1 | Erkennung | mindestens 80 % der Bücher der Referenz mit verifiziertem Katalogtreffer erfasst | PA Z4, V3 |
+| K1 | Erkennung | mindestens 80 % der Bücher der Referenz ohne Texteingabe erfasst: automatisch übernommen oder Ausgabe per Auswahl bestätigt (geändert 06.12.2026, 21:46, Entscheidung C in `05_Architektur/input/antworten.md`; bisher: „mit verifiziertem Katalogtreffer erfasst“) | PA Z4 (Version 1.1) |
 | K2 | Nacherfassung | jedes nicht erkannte Buch lässt sich mit Autor, Titel und ISBN nacherfassen | PA Z5, V3 |
 | K3 | Vollständigkeit | Anzahl der Buchrücken je Foto wird ermittelt; die Abweichung zur Referenz wird ausgewiesen, eine Schwelle ist nicht vereinbart | PA Z6, V3 |
 | K4 | Ausgabe | Excel- oder CSV-Datei mit Autor, Titel, ISBN und Stückzahl | PA Z1, Z2 |

@@ -1,6 +1,6 @@
 # Hypothesen-Dokument — Bücherregal-Katalog
 
-> Phase 00 · Version 1.0 vom 06.12.2026 (freigegeben). Herkunft: **N-xx** = `input/gespraechsnotiz.md`,
+> Phase 00 · Version 1.1 vom 06.12.2026 (freigegeben 17:54; H1 und H3 fortgeschrieben 21:46 nach dem Vorversuch). Herkunft: **N-xx** = `input/gespraechsnotiz.md`,
 > Abschnitt xx · **F1–F10** = bestätigte Antwort laut `input/antworten.md` · **B** = Brainstorming ebenda ·
 > **V1–V20** = Entscheidung der Auftraggeberin zum Befund der Vorprüfung, ebenda · **Annahme**. Alle Werte
 > des Antiquariats sind `konstruiert`.
@@ -31,6 +31,11 @@ Bewertung des Bestands ergänzt das Antiquariat später selbst (V2).
 | H7 | Die Automatisierung ist im Budget umsetzbar. | Entwicklung und Tokenkosten des ersten Laufs zusammen höchstens 5.000 EUR ohne Mehrwertsteuer | Phase 01 und 02: Business Case und Angebot | F4, N-02, V14, V20 | niedrig (ungeprüft) |
 | H8 | Die Lösung steht rechtzeitig. | einsatzbereit bis zum 2. Januar; sonst Erfassung von Hand | Phase 02: Terminplan; Vorversuch als früher Abbruchpunkt | F4, V4 | niedrig (ungeprüft) |
 | H9 | Die Zahl der Buchrücken lässt sich aus den Fotos ermitteln und taugt als Vollständigkeitsprüfung. | Abweichung zur Handzählung an den Testregalen wird gemessen; ein Zielwert ist nicht vereinbart | Vorversuch und Phase 08 | V5 | niedrig (ungeprüft) |
+
+**Stand nach dem Vorversuch (06.12.2026, `05_Architektur/vorversuch/Bericht.md`):** H3 an zwei Fotos
+erfüllt (ISBN für 92 %). H1 in der Fassung „verifizierter Katalogtreffer mit eindeutiger Ausgabe“ verfehlt
+(19 %). Die Eigentümerin hat Z4 neu gefasst (Entscheidung C): gemessen wird künftig der Anteil der Bücher
+ohne Texteingabe, getrennt nach „automatisch übernommen“ und „Ausgabe per Auswahl bestätigt“.
 
 ## 3 Annahmen und offene Punkte
 | Nr. | Annahme oder `OFFEN:` | Wer klärt | Folge, wenn falsch |

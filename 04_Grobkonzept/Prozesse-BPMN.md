@@ -1,6 +1,6 @@
 # Prozesse (BPMN 2.0) — Bücherregal-Katalog
 
-> Phase 04 · Version 0.2 vom 06.12.2026 (nach Vorprüfung). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
+> Phase 04 · Version 0.3 vom 06.12.2026 (abgenommen 21:07 als 0.2; geändert 21:46 nach Entscheidung C der Eigentümerin, **C** = `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
 > **HD** = `00_Auftrag/Hypothesen-Dokument.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **KV** =
 > `02_Projektsetup/Kostenvoranschlag.md` · **D1–D12**, **V1–V10** = `input/antworten.md` · **N** =
 > `input/vormerkung.md` (ungeprüft) · **Annahme**. Das Vorhaben ist ein Beispiel; das Antiquariat ist
@@ -12,8 +12,8 @@
 ## Summary
 Der Soll-Prozess „Bestandserfassung“ hat drei Lanes: Mitarbeiter, Werkzeug und Eigentümerin. Die
 Mitarbeiter bereiten die Regale vor, fotografieren und prüfen die Fotos. Das Werkzeug erkennt die Bücher
-mit Katalogabgleich und übernimmt, was eine Gesamtzuversicht über 90 % erreicht; den Rest erfassen die
-Mitarbeiter am Rechner nach. Die Eigentümerin gibt das Verzeichnis frei.
+mit Katalogabgleich und übernimmt, was sicher erkannt und eindeutig ist. Ist nur die Ausgabe offen, wählt der
+Mitarbeiter sie aus; den Rest erfassen die Mitarbeiter am Rechner nach. Die Eigentümerin gibt das Verzeichnis frei.
 
 ## Prozess: Bestandserfassung (Soll)
 - **Trigger (Start-Ereignis):** Inventur steht an; das abgenommene Werkzeug liegt vor.
@@ -33,6 +33,7 @@ flowchart TD
     T3 --> T4[T4 Lauf starten]
     T2b[T2b Foto neu aufnehmen]
     T10[T10 Buch nacherfassen]
+    T10b[T10b Ausgabe aus Kandidaten wählen]
     T11[T11 Foto auf Sicht prüfen: Übersehenes anlegen, Falsches streichen]
     T14[T14 Erfassungen korrigieren]
   end
@@ -41,7 +42,9 @@ flowchart TD
     G1{Foto auswertbar?}
     T6[T6 In Katalogen suchen]
     T7[T7 Wahrscheinlichsten Treffer wählen, Gesamtzuversicht bilden]
-    G2{Gesamtzuversicht über 90 % und ISBN vorhanden?}
+    G2{Werk sicher erkannt, mindestens 90 %?}
+    G2b{Ausgabe eindeutig und ISBN vorhanden?}
+    T9b[T9b Zur Auswahl der Ausgabe stellen]
     T8[T8 Automatisch übernehmen]
     T9[T9 Zur Nacherfassung stellen, Kandidaten nach Rang]
     T12[T12 Einträge bilden, Stückzahl je ISBN]
@@ -55,7 +58,9 @@ flowchart TD
   T4 --> T5 --> G1
   G1 -- nein --> T2b --> T3
   G1 -- ja --> T6 --> T7 --> G2
-  G2 -- ja --> T8 --> T11
+  G2 -- ja --> G2b
+  G2b -- ja --> T8 --> T11
+  G2b -- nein --> T9b --> T10b --> T11
   G2 -- nein --> T9 --> T10 --> T11
   T11 --> T12 --> T13 --> G3
   G3 -- nein, mit benannten Abweichungen --> T14 --> T12
@@ -73,7 +78,9 @@ flowchart TD
 | T5 Foto auswerten | Service | Werkzeug | A3 | Regalfoto → Buchrücken mit gelesenem Titel und Autor; Zahl der Buchrücken; Status auswertbar | V2, D9 |
 | T6 In Katalogen suchen | Service | Werkzeug | A3 | Buchrücken → Katalogtreffer | V2 |
 | T7 Treffer wählen, Gesamtzuversicht bilden | Service | Werkzeug | A3 | Katalogtreffer → wahrscheinlichster Treffer mit Gesamtzuversicht; Kandidaten mit Rang | V2 |
-| T8 Automatisch übernehmen | Service | Werkzeug | A3 | verifizierter Treffer → erledigte Erfassung | V2, V3 |
+| T8 Automatisch übernehmen | Service | Werkzeug | A3 | verifizierter Treffer → erledigte Erfassung | V2, V3, C |
+| T9b Zur Auswahl der Ausgabe stellen | Service | Werkzeug | A3 | Werk sicher, Ausgabe nicht eindeutig → offene Erfassung mit Ausgaben als Kandidaten | C |
+| T10b Ausgabe wählen | User | Mitarbeiter | A2 | Buchrücken aus dem Foto, Ausgaben → erledigte Erfassung ohne Texteingabe | C |
 | T9 Zur Nacherfassung stellen | Service | Werkzeug | A3 | übrige Buchrücken → offene Erfassung mit Kandidaten | V2, D7 |
 | T10 Buch nacherfassen | User | Mitarbeiter | A1 | Buchrücken aus dem Foto, Kandidaten → erledigte Erfassung; Kandidat wählen oder Autor, Titel, ISBN eingeben | D7 |
 | T11 Foto auf Sicht prüfen | User | Mitarbeiter | A1 | Foto, Zahl der Buchrücken, Erfassungen → übersehene Bücher angelegt, falsche und doppelte Erfassungen gestrichen | V1, V5, D9 |
@@ -95,7 +102,7 @@ flowchart TD
 - `OFFEN:` Prüfschritt der Eigentümerin (T13): Stichprobe, Umfang und Verfahren — Phase 08 (HD O1).
 
 ## Fazit
-Der Soll-Prozess ist teilautomatisiert: sieben Aufgaben erledigt das Werkzeug, acht die Mitarbeiter, eine
-die Eigentümerin. Die Entscheidung am Gateway G2 bestimmt, wie viel in die Nacherfassung fällt; sie hängt
-allein an der Gesamtzuversicht. Offen sind der Ausfall eines Dienstes und der Prüfschritt vor der Freigabe.
+Der Soll-Prozess ist teilautomatisiert: acht Aufgaben erledigt das Werkzeug, neun die Mitarbeiter, eine
+die Eigentümerin. Die Gateways G2 und G2b bestimmen den Weg eines Buches: automatische Übernahme, Auswahl
+der Ausgabe oder Nacherfassung. Offen sind der Ausfall eines Dienstes und der Prüfschritt vor der Freigabe.
 Fachlich abnehmen muss die Eigentümerin.

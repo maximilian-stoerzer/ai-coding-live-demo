@@ -43,3 +43,17 @@ Antwort des Autors auf die Vorschläge der KI zu den zwölf Befunden: „passt s
 | V5 | Kosten und Dauer je Buch messen und mit 25.000 Büchern hochrechnen; Google Books nur mit Schlüssel |
 | V6–V8, V10–V12 | wie von der KI vorgeschlagen einarbeiten |
 | V9 | Nur die Streamlit-Seiten aus der Abdeckungsmessung nehmen; Start des Laufs wird getestet; Zweigschwelle 70 % scharf schalten |
+
+## Entscheidung zum Vorversuch (06.12.2026, 21:46)
+
+Antwort des Autors in der Rolle der Eigentümerin und als Architekt: „ok, wir gehen auf C, global anpassen“;
+zur Schwelle „ok“.
+
+| Nr. | Entscheidung | Status |
+|---|---|---|
+| C | Zwei Stufen. Eindeutige Treffer werden automatisch übernommen. Ist das Werk sicher erkannt und nur die Ausgabe offen, wählt der Mitarbeiter die Ausgabe mit einem Klick aus den Kandidaten. Alles andere geht in die volle Nacherfassung. Das Ziel Z4 des Projektauftrags wird neu gefasst als „mindestens 80 % der Bücher ohne Texteingabe“. Die Änderung gilt für alle Dokumente. | entschieden; ändert ein freigegebenes Ziel |
+| Schwelle | „mindestens 90 %“ statt „über 90 %“ | entschieden |
+| Abbruch | Die Auflage aus Phase 00 nannte als Abbruchgrenze 80 % erkannte Bücher. Mit der Entscheidung für C führt die Eigentümerin das Vorhaben fort. | Lesart der KI aus der Entscheidung für C |
+
+Zur Frage nach einem API-Schlüssel hat der Autor einen Schlüssel in den Dialog geschrieben. Er ist hier
+nicht protokolliert und wurde von der KI nicht verwendet.

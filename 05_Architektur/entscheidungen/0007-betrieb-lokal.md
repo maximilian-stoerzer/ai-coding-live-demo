@@ -16,19 +16,19 @@ der Fotos und das Verhalten bei Ausfall eines Dienstes.
 
 ## Betrachtete Optionen
 - Option 1 — lokaler Betrieb auf einem Windows-Rechner mit Docker Desktop; Schlüssel der Eigentümerin als Umgebungsvariable; Fotos und Datenbank bleiben lokal; Lauf je Foto wiederaufnehmbar
-- Option 2 — Betrieb auf einem Server oder in der Cloud; Konto des Entwicklers mit Weiterberechnung; Abbruch des Laufs bei Fehlern
+- Option 2 — Betrieb auf einem Server oder in der Cloud; Konto des Entwicklers mit Weiterberechnung; Löschen der Fotos direkt nach Freigabe des Verzeichnisses; Abbruch des Laufs bei Fehlern
 
 ## Entscheidung
 Gewählt: **Option 1** in allen vier Punkten (E7 bis E10):
 1. **Laufzeit:** ein Windows-Rechner mit Docker Desktop, Start über ein Skript, Bedienung im Browser auf demselben Rechner. Annahme: Das Antiquariat hat einen solchen Rechner (`OFFEN:` bestätigen — Phase 10, zuständig: Eigentümerin).
 2. **Konto:** API-Schlüssel auf einem Konto der Eigentümerin, beim Start als Umgebungsvariable übergeben, nie im Repository, nie im Image, nie im Protokoll. Der Entwickler entwickelt mit eigenem Schlüssel.
-3. **Daten:** Fotos, Rohantworten und Datenbank liegen in einem Verzeichnis auf dem Rechner. An den Erkennungsdienst gehen nur die verkleinerten Fotos, an die Kataloge nur Titel, Autor und gegebenenfalls Verlag. Aufbewahrt wird bis zur nächsten Inventur; gelöscht wird von der Eigentümerin.
+3. **Daten:** Fotos, Rohantworten und Datenbank liegen in einem Verzeichnis auf dem Rechner. An den Erkennungsdienst gehen nur die verkleinerten Fotos, an die Kataloge Titel, Autor und Verlag sowie eine Kennung der Anwendung mit Kontaktangabe (geändert gegenüber E9 durch V4). Aufbewahrt wird bis zur nächsten Inventur; gelöscht wird von der Eigentümerin.
 4. **Ausfall:** Jedes Foto hat einen Status; ein abgebrochener Lauf setzt bei den unfertigen Fotos fort. Gespeicherte Rohantworten werden nicht erneut angefragt. Fällt ein Katalog aus, wird der nächste gefragt; fallen alle aus, bleibt der Buchrücken mit „Abgleich offen“ markiert und lässt sich später erneut abgleichen.
 
 ### Konsequenzen
 - **Gut:** keine laufenden Serverkosten; Kosten und Daten bleiben bei der Eigentümerin; ein Dienstausfall kostet Zeit, aber kein Geld und keine Daten.
 - **Schlecht / Trade-off:** ein Rechner ist ein einzelner Ausfallpunkt; die Sicherung des Datenverzeichnisses liegt beim Antiquariat. Docker Desktop muss installiert werden (`OFFEN:` Lizenzbedingungen von Docker Desktop für den Betrieb — nicht recherchiert, Phase 10).
-- **Folge-Aktionen:** Kostenmessung je Foto an den Testfotos und Hochrechnung auf 200 Fotos (NFR-04); Installationsanleitung und Probe in Phase 10; Sicherung im Betriebshandbuch (Phase 11).
+- **Folge-Aktionen:** Kostenmessung je Buch an den Testfotos und Hochrechnung auf 25.000 Bücher (NFR-04, V5); Installationsanleitung und Probe in Phase 10; Sicherung im Betriebshandbuch (Phase 11).
 
 ## Pro/Contra der Optionen
 ### Option 1

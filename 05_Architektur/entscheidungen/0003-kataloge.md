@@ -33,7 +33,7 @@ nach dem Verlagsort, soweit der Verlag auf dem Rücken lesbar ist; die Zuordnung
 ### Konsequenzen
 - **Gut:** DNB deckt deutsche Verlagsproduktion; Daten unter CC0. Mehrere Quellen fangen den Ausfall einer einzelnen ab (ADR 0007).
 - **Schlecht / Trade-off:** Bis zu sechs Adapter statt zwei. Das belastet das Gewerk; die Rückfall-Kataloge werden eigene Stories mit nachrangiger Priorität (Phase 06).
-- **Folge-Aktionen:** ein Port „Katalog“ im Kern, je Quelle ein Adapter; Anfragegrenzen je Quelle als Konfiguration; Kennung im User-Agent.
+- **Folge-Aktionen:** ein Port „Katalog“ im Kern, je Quelle ein Adapter; Anfragegrenzen je Quelle als Konfiguration. An die Kataloge gehen Titel, Autor und Verlag sowie eine Kennung der Anwendung mit Kontaktangabe, die die Eigentümerin als Konfiguration setzt (V4). Google Books wird nur mit Schlüssel verwendet (V5).
 
 ## Pro/Contra der Optionen
 ### Option 1
@@ -46,12 +46,15 @@ nach dem Verlagsort, soweit der Verlag auf dem Rücken lesbar ist; die Zuordnung
 ## Weitere Informationen (Recherche vom 06.12.2026)
 | Quelle | Zugang | Bedingungen | Beleg |
 |---|---|---|---|
-| DNB, SRU-Schnittstelle | kostenfrei, ohne Registrierung | bibliografische Daten unter CC0 1.0 | https://www.dnb.de/EN/sru · https://www.dnb.de/EN/Ueber-uns/Presse/ArchivPM2015/metadatenCC0.html |
+| DNB, SRU-Schnittstelle | kostenfrei, ohne Registrierung laut aktueller Seite der DNB; eine Pressemitteilung von 2015 und Unterlagen Dritter nennen noch eine Anmeldung bzw. ein Zugangstoken (Widerspruch der Quellen). Im Vorversuch am 06.12.2026 antwortete die Schnittstelle ohne Anmeldung. | bibliografische Daten unter CC0 1.0 | https://www.dnb.de/EN/sru · https://www.dnb.de/EN/Ueber-uns/Presse/ArchivPM2015/metadatenCC0.html |
 | Open Library, `search.json` | ohne Schlüssel | 1 Anfrage je Sekunde, mit Kennung (User-Agent und Kontakt) 3 je Sekunde; nicht als Backend stark frequentierter kommerzieller Dienste | https://openlibrary.org/developers/api |
 | Google Books, `volumes` | Schlüssel optional | laut Unterlage des Durchstichs hebt ein Schlüssel das Tageskontingent von 1.000 auf 100.000 Anfragen (`live-demo/ABLAUF.md`); `OFFEN:` Nutzungsbedingungen zur Übernahme der Daten — nicht recherchiert, zuständig: Autor | `live-demo/ABLAUF.md` |
 | K10plus, SRU | `https://sru.k10plus.de/` | als (Linked) Open Data bereitgestellt; `OFFEN:` genaue Lizenz | https://en.wikipedia.org/wiki/K10plus |
-| B3Kat, SRU | Verbundkatalog Bayern und Berlin-Brandenburg | als Open Data veröffentlicht; `OFFEN:` genaue Lizenz und Erreichbarkeit der Schnittstelle | https://www.bib-bvb.de/en/web/b3kat/open-data |
+| B3Kat, SRU | Verbundkatalog Bayern und Berlin-Brandenburg | als Open Data unter CC0 veröffentlicht (laut der zitierten Seite); `OFFEN:` Erreichbarkeit und Verschlüsselung der Schnittstelle | https://www.bib-bvb.de/en/web/b3kat/open-data |
 | lobid-resources (hbz) | Web-API | Linked-Open-Data-Dienst des hbz; `OFFEN:` genaue Lizenz | https://journals.ub.uni-heidelberg.de/index.php/ip/article/download/52445/49283 |
+
+**Ergebnis des Vorversuchs (06.12.2026):** Von 24 Büchern mit ISBN kam sie bei 10 nur aus der DNB, bei 2 nur
+aus Open Library, bei 12 aus beiden. Google Books antwortete ohne Schlüssel mit „429 Quota exceeded“.
 
 Anfragegrenzen sind für die Laufdauer erheblich: Bei 25.000 Büchern und 3 Anfragen je Sekunde braucht eine
 Quelle allein gut zwei Stunden (NFR-05).

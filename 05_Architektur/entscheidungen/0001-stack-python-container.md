@@ -24,7 +24,7 @@ Gewählt: **Option 1**, weil Durchstich, Makefile-Profil des Kits und die Kenntn
 ### Konsequenzen
 - **Gut:** Gates des Kits (ruff, mypy, pytest, bandit, import-linter) gelten unverändert; Code des Durchstichs ist Vorlage, nicht Bestandteil.
 - **Schlecht / Trade-off:** Docker Desktop muss beim Antiquariat installiert sein (ADR 0007).
-- **Folge-Aktionen:** `pyproject.toml`, Paket `src/buecherkatalog`, `make all` grün (Setup-Checkliste).
+- **Folge-Aktionen:** `pyproject.toml`, Paket `src/buecherkatalog`, `make all` grün (Setup-Checkliste). Die Python-Version 3.12 und die Liste der Werkzeuge sind Festlegung der KI beim Nachzug des Setups.
 
 ## Pro/Contra der Optionen
 ### Option 1

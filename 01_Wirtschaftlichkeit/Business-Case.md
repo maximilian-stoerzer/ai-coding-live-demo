@@ -6,6 +6,15 @@
 > **VP** = Befund in `vorpruefung.md` · **Annahme**. Alle Beträge ohne Mehrwertsteuer (PA). Alle Werte des
 > Antiquariats sind `konstruiert`. Methode aller Rechenwerte: Menge × Zeit × Stundensatz, gerechnet im Skript.
 
+## Änderungsvermerk (06.12.2026, 21:46)
+Der Vorversuch und die Entscheidung C der Eigentümerin (`05_Architektur/input/antworten.md`) ändern die
+Annahme der Rechnung: Statt „80 % automatisch, 20 % Nacherfassung zu 1 Minute“ gibt es drei Klassen —
+automatisch übernommen, Ausgabe per Auswahl bestätigt, volle Nacherfassung. Die Zeit für die Auswahl ist
+nicht bekannt (`OFFEN:` Messung in Phase 08, zuständig: Autor). Die Rechnung unten ist **nicht neu
+gerechnet**. Ihr Schwellenwert bleibt als Orientierung gültig: Im realistischen Fall trägt das Vorhaben
+gegen die Neuerfassung von Hand bei jeder Automatisierungsquote, solange ein nicht automatisch
+übernommenes Buch im Mittel unter 1,5 Minuten kostet.
+
 ## Summary
 Das Antiquariat will erstmals ein vollständiges Verzeichnis mit Autor, Titel und ISBN (PA). Von Hand
 erfasst kostet dieses Verzeichnis 625 Stunden oder 43.750 EUR; mit der teilautomatisierten Lösung sind es

@@ -7,7 +7,7 @@
 
 ## Glossar — Bücherregal-Katalog
 
-> Phase 04 · Version 0.2 vom 06.12.2026 (nach Vorprüfung). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
+> Phase 04 · Version 0.3 vom 06.12.2026 (abgenommen 21:07 als 0.2; geändert 21:46 nach Entscheidung C der Eigentümerin, **C** = `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
 > **HD** = `00_Auftrag/Hypothesen-Dokument.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **KV** =
 > `02_Projektsetup/Kostenvoranschlag.md` · **D1–D12**, **V1–V10** = `input/antworten.md` · **N** =
 > `input/vormerkung.md` (ungeprüft) · **Annahme**. Das Vorhaben ist ein Beispiel; das Antiquariat ist
@@ -34,11 +34,15 @@
 | Katalogeintrag | Datensatz eines Katalogs zu einer Ausgabe; Einträge gleicher ISBN aus mehreren Katalogen gelten als einer | – | V3 |
 | Katalogtreffer | Katalogeintrag, den die Suche zu einem Buchrücken liefert | Treffer | V2 |
 | Gesamtzuversicht | Wert, den das Werkzeug je Buchrücken aus Bildauswertung und Katalogabgleich für den wahrscheinlichsten Treffer bildet | Zuversicht, Konfidenz. Nicht: Genauigkeit | V2, HD H4 |
-| Verifizierter Treffer | wahrscheinlichster Katalogtreffer mit ISBN, dessen Gesamtzuversicht über 90 % liegt | – | V2, V3 |
+| Werk | ein Titel eines Autors, unabhängig von der Ausgabe | Nicht: Ausgabe | C |
+| Werk sicher erkannt | Lesesicherheit und Übereinstimmung mit dem Katalog liegen bei mindestens 90 % | – | C, ADR 0006 |
+| Verifizierter Treffer | Werk sicher erkannt, Ausgabe eindeutig, ISBN vorhanden | – | V2, V3, C |
+| Ausgabe bestätigen | Der Mitarbeiter wählt bei sicher erkanntem Werk die Ausgabe aus den Kandidaten, ohne Text einzugeben | Auswahl der Ausgabe. Nicht: Nacherfassung | C |
+| Ohne Texteingabe erfasst | automatisch übernommen oder Ausgabe bestätigt; Zählgröße des Ziels von 80 % | – | C, PA Z4 |
 | Kandidat | Katalogtreffer, der dem Mitarbeiter in der Nacherfassung zur Auswahl angeboten wird, nach Wahrscheinlichkeit geordnet | – | V2, D7 |
-| Automatische Übernahme | Erfassung ohne menschliche Eingabe; geschieht bei verifiziertem Treffer | automatisch erfasst (PA Z4) | V2 |
-| Nicht-Treffer | Buch ohne verifizierten Treffer; gilt als nicht erkannt | nicht erkanntes Buch | PA Z4 |
-| Nacherfassung | Erfassung eines nicht übernommenen Buches durch einen Mitarbeiter am Rechner anhand des Fotos | Nicht: Neuerfassung von Hand | D7, PA Z5 |
+| Automatische Übernahme | Erfassung ohne menschliche Eingabe; geschieht bei verifiziertem Treffer | – | V2, C |
+| Nicht-Treffer | Buch, dessen Werk nicht sicher erkannt ist; geht in die Nacherfassung | nicht erkanntes Buch | C |
+| Nacherfassung | Erfassung eines Buches mit Texteingabe oder Kandidatenwahl durch einen Mitarbeiter am Rechner anhand des Fotos, wenn das Werk nicht sicher erkannt ist | Nicht: Neuerfassung von Hand | D7, PA Z5 |
 | „ohne ISBN“ | Wert des Feldes ISBN, wenn sich ein Buch in keinem Katalog findet | – | PA, D7 |
 | Erfassung | das Ergebnis zu genau einem Buch: Autor, Titel, ISBN; entsteht durch automatische Übernahme, Nacherfassung oder Anlegen von Hand; offen, erledigt oder gestrichen | Nicht: Eintrag. Die Antworten D9 und D10 sprechen von „Einträgen“ und meinen dies | D7, D9, V1 |
 | Eintrag | eine Zeile des Verzeichnisses: Autor, Titel, ISBN, Stückzahl; optional Verlag, Jahr, Auflage; fasst Erfassungen gleicher ISBN zusammen | Verzeichniseintrag | PA Z2, D2 |
@@ -53,7 +57,7 @@
 
 ## Domänenmodell — Bücherregal-Katalog
 
-> Phase 04 · Version 0.2 vom 06.12.2026 (nach Vorprüfung). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
+> Phase 04 · Version 0.3 vom 06.12.2026 (abgenommen 21:07 als 0.2; geändert 21:46 nach Entscheidung C der Eigentümerin, **C** = `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
 > **HD** = `00_Auftrag/Hypothesen-Dokument.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **KV** =
 > `02_Projektsetup/Kostenvoranschlag.md` · **D1–D12**, **V1–V10** = `input/antworten.md` · **N** =
 > `input/vormerkung.md` (ungeprüft) · **Annahme**. Das Vorhaben ist ein Beispiel; das Antiquariat ist
@@ -83,7 +87,7 @@ Geschäftsregeln legen fest, wann übernommen, zusammengefasst und abgeschlossen
 | Regalfoto | Bezeichnung, Status (auswertbar, nicht auswertbar), Zahl der Buchrücken | gehört zu einem Regal und einem Lauf; zeigt 0..n Buchrücken | ohne Personen und Unterlagen; ohne Überlappung (GR7, GR8) |
 | Buchrücken | Lage im Foto, gelesener Titel, gelesener Autor, Gesamtzuversicht | gehört zu einem Regalfoto; hat 0..n Kandidaten; führt zu genau einer Erfassung | nur vollständig sichtbare Rücken zählen (GR7) |
 | Kandidat (Katalogtreffer) | Titel, Autor, ISBN; optional Verlag, Jahr, Auflage; Rang | gehört zu einem Buchrücken | gleiche ISBN aus mehreren Katalogen ist ein Kandidat (GR11) |
-| Erfassung | Autor, Titel, ISBN oder „ohne ISBN“; optional Verlag, Jahr, Auflage; Weg (automatisch, nacherfasst, von Hand angelegt); Status (offen, erledigt, gestrichen) | entsteht aus höchstens einem Buchrücken; gehört zu einem Regalfoto; geht erledigt in genau einen Eintrag ein | Pflichtfelder gefüllt, sobald erledigt (GR5) |
+| Erfassung | Autor, Titel, ISBN oder „ohne ISBN“; optional Verlag, Jahr, Auflage; Weg (automatisch, Ausgabe bestätigt, nacherfasst, von Hand angelegt); Status (offen, erledigt, gestrichen) | entsteht aus höchstens einem Buchrücken; gehört zu einem Regalfoto; geht erledigt in genau einen Eintrag ein | Pflichtfelder gefüllt, sobald erledigt (GR5) |
 | Eintrag | Autor, Titel, ISBN, Stückzahl; optional Verlag, Jahr, Auflage | fasst 1..n erledigte Erfassungen zusammen; gehört zum Verzeichnis | Stückzahl = Zahl der erledigten Erfassungen mit dieser ISBN; „ohne ISBN“ immer Stückzahl 1 (GR4) |
 | Verzeichnis (Aggregat) | Status (in Arbeit, freigegeben) | enthält 0..n Einträge | freigegeben nur durch die Eigentümerin (GR10) |
 
@@ -112,8 +116,8 @@ classDiagram
 | Nr. | Regel | Herkunft |
 |---|---|---|
 | GR1 | Das Werkzeug liest je Buchrücken Titel und Autor, sucht in den Katalogen und wählt den wahrscheinlichsten Treffer aus. | V2 |
-| GR2 | Aus Bildauswertung und Katalogabgleich bildet das Werkzeug eine Gesamtzuversicht. Liegt sie über 90 % und hat der Treffer eine ISBN, gilt er als verifiziert und wird automatisch übernommen. | V2, V3 |
-| GR3 | Sonst geht das Buch in die Nacherfassung; die Katalogtreffer werden als Kandidaten in der Reihenfolge ihrer Wahrscheinlichkeit angeboten. | V2, D7 |
+| GR2 | Aus Bildauswertung und Katalogabgleich bildet das Werkzeug eine Zuversicht für das Werk und prüft, ob die Ausgabe eindeutig ist. Ist das Werk mit mindestens 90 % sicher erkannt, die Ausgabe eindeutig und eine ISBN vorhanden, gilt der Treffer als verifiziert und wird automatisch übernommen. | V2, V3, C |
+| GR3 | Ist das Werk sicher erkannt, die Ausgabe aber nicht eindeutig, bestätigt der Mitarbeiter die Ausgabe durch Auswahl aus den Kandidaten, ohne Text einzugeben. In allen übrigen Fällen geht das Buch in die Nacherfassung; die Katalogtreffer werden als Kandidaten in der Reihenfolge ihrer Wahrscheinlichkeit angeboten. | V2, D7, C |
 | GR4 | Bücher mit gleicher ISBN bilden einen Eintrag mit Stückzahl. Bücher „ohne ISBN“ werden nie zusammengefasst. Mehrbändige Werke zählen je Band als ein Buch. | D2, D8 |
 | GR5 | Jede erledigte Erfassung hat Autor, Titel und ISBN; findet sich das Buch in keinem Katalog, lautet die ISBN „ohne ISBN“. | PA Z2, D7 |
 | GR6 | Stand des Verzeichnisses ist der Fototag je Regal. Spätere Verkäufe und Zugänge führt das Antiquariat außerhalb des Werkzeugs nach. | D4 |
@@ -124,26 +128,26 @@ classDiagram
 | GR11 | Katalogeinträge gleicher ISBN aus mehreren Katalogen gelten als ein Treffer. Ein Katalogeintrag ohne ISBN wird nicht automatisch übernommen. | V3 |
 
 ### Offene fachliche Fragen
-- `OFFEN:` Wie die Wahrscheinlichkeit eines Treffers und die Gesamtzuversicht gebildet werden — Phase 05,
-  zuständig: Autor. Folge, wenn ungeeignet: GR2 trennt richtige nicht von falschen Übernahmen (HD H4).
+- Geklärt in Phase 05: Bildung der Zuversicht und der Eindeutigkeit (ADR 0006).
 - `OFFEN:` Welche Kataloge gelten und zu welchen Bedingungen ihre Daten übernommen werden dürfen (HD O3) —
   Phase 05.
 - `OFFEN:` Wie lange Fotos aufbewahrt werden — Phase 05, zuständig: Eigentümerin (V9).
-- **Risiko aus GR1:** Unterscheidet der Rücken mehrere Ausgaben eines Titels nicht, kann das Werkzeug eine
-  falsche Ausgabe mit hoher Gesamtzuversicht übernehmen. Die Folge trägt das Ziel der Genauigkeit (PA Z3);
-  gemessen wird in Phase 08 (HD H2, H4).
+- **Mehrere Ausgaben (geklärt durch C):** Der Vorversuch zeigte, dass der Rücken die Ausgabe in der Regel
+  nicht bestimmt. Die Ausgabe wird deshalb nur bei Eindeutigkeit automatisch übernommen und sonst vom
+  Mitarbeiter bestätigt (GR3). Restrisiko: Der Mitarbeiter wählt am Foto die falsche Ausgabe; gemessen wird
+  in Phase 08 (HD H2).
 
 ### Fazit
-Das Modell kommt mit acht Entitäten und elf Geschäftsregeln aus. Die automatische Übernahme hängt an einer
-einzigen Größe, der Gesamtzuversicht; damit sind „verifiziert“ und „automatisch übernommen“ dasselbe, und
-die Zählbasis des Ziels von 80 % bleibt wie freigegeben. Offen ist, wie die Gesamtzuversicht gebildet wird.
+Das Modell kommt mit acht Entitäten und elf Geschäftsregeln aus. Die Erfassung hat drei Wege: automatische Übernahme bei eindeutiger Ausgabe,
+Bestätigen der Ausgabe ohne Texteingabe und Nacherfassung. Zählgröße des Ziels von 80 % sind die ersten
+beiden Wege zusammen (PA Z4, Version 1.1). Die Rechenregel steht in ADR 0006.
 Fachlich abnehmen muss die Eigentümerin.
 
 ---
 
 ## Prozesse (BPMN 2.0) — Bücherregal-Katalog
 
-> Phase 04 · Version 0.2 vom 06.12.2026 (nach Vorprüfung). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
+> Phase 04 · Version 0.3 vom 06.12.2026 (abgenommen 21:07 als 0.2; geändert 21:46 nach Entscheidung C der Eigentümerin, **C** = `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
 > **HD** = `00_Auftrag/Hypothesen-Dokument.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **KV** =
 > `02_Projektsetup/Kostenvoranschlag.md` · **D1–D12**, **V1–V10** = `input/antworten.md` · **N** =
 > `input/vormerkung.md` (ungeprüft) · **Annahme**. Das Vorhaben ist ein Beispiel; das Antiquariat ist
@@ -155,8 +159,8 @@ Fachlich abnehmen muss die Eigentümerin.
 ### Summary
 Der Soll-Prozess „Bestandserfassung“ hat drei Lanes: Mitarbeiter, Werkzeug und Eigentümerin. Die
 Mitarbeiter bereiten die Regale vor, fotografieren und prüfen die Fotos. Das Werkzeug erkennt die Bücher
-mit Katalogabgleich und übernimmt, was eine Gesamtzuversicht über 90 % erreicht; den Rest erfassen die
-Mitarbeiter am Rechner nach. Die Eigentümerin gibt das Verzeichnis frei.
+mit Katalogabgleich und übernimmt, was sicher erkannt und eindeutig ist. Ist nur die Ausgabe offen, wählt der
+Mitarbeiter sie aus; den Rest erfassen die Mitarbeiter am Rechner nach. Die Eigentümerin gibt das Verzeichnis frei.
 
 ### Prozess: Bestandserfassung (Soll)
 - **Trigger (Start-Ereignis):** Inventur steht an; das abgenommene Werkzeug liegt vor.
@@ -176,6 +180,7 @@ flowchart TD
     T3 --> T4[T4 Lauf starten]
     T2b[T2b Foto neu aufnehmen]
     T10[T10 Buch nacherfassen]
+    T10b[T10b Ausgabe aus Kandidaten wählen]
     T11[T11 Foto auf Sicht prüfen: Übersehenes anlegen, Falsches streichen]
     T14[T14 Erfassungen korrigieren]
   end
@@ -184,7 +189,9 @@ flowchart TD
     G1{Foto auswertbar?}
     T6[T6 In Katalogen suchen]
     T7[T7 Wahrscheinlichsten Treffer wählen, Gesamtzuversicht bilden]
-    G2{Gesamtzuversicht über 90 % und ISBN vorhanden?}
+    G2{Werk sicher erkannt, mindestens 90 %?}
+    G2b{Ausgabe eindeutig und ISBN vorhanden?}
+    T9b[T9b Zur Auswahl der Ausgabe stellen]
     T8[T8 Automatisch übernehmen]
     T9[T9 Zur Nacherfassung stellen, Kandidaten nach Rang]
     T12[T12 Einträge bilden, Stückzahl je ISBN]
@@ -198,7 +205,9 @@ flowchart TD
   T4 --> T5 --> G1
   G1 -- nein --> T2b --> T3
   G1 -- ja --> T6 --> T7 --> G2
-  G2 -- ja --> T8 --> T11
+  G2 -- ja --> G2b
+  G2b -- ja --> T8 --> T11
+  G2b -- nein --> T9b --> T10b --> T11
   G2 -- nein --> T9 --> T10 --> T11
   T11 --> T12 --> T13 --> G3
   G3 -- nein, mit benannten Abweichungen --> T14 --> T12
@@ -216,7 +225,9 @@ flowchart TD
 | T5 Foto auswerten | Service | Werkzeug | A3 | Regalfoto → Buchrücken mit gelesenem Titel und Autor; Zahl der Buchrücken; Status auswertbar | V2, D9 |
 | T6 In Katalogen suchen | Service | Werkzeug | A3 | Buchrücken → Katalogtreffer | V2 |
 | T7 Treffer wählen, Gesamtzuversicht bilden | Service | Werkzeug | A3 | Katalogtreffer → wahrscheinlichster Treffer mit Gesamtzuversicht; Kandidaten mit Rang | V2 |
-| T8 Automatisch übernehmen | Service | Werkzeug | A3 | verifizierter Treffer → erledigte Erfassung | V2, V3 |
+| T8 Automatisch übernehmen | Service | Werkzeug | A3 | verifizierter Treffer → erledigte Erfassung | V2, V3, C |
+| T9b Zur Auswahl der Ausgabe stellen | Service | Werkzeug | A3 | Werk sicher, Ausgabe nicht eindeutig → offene Erfassung mit Ausgaben als Kandidaten | C |
+| T10b Ausgabe wählen | User | Mitarbeiter | A2 | Buchrücken aus dem Foto, Ausgaben → erledigte Erfassung ohne Texteingabe | C |
 | T9 Zur Nacherfassung stellen | Service | Werkzeug | A3 | übrige Buchrücken → offene Erfassung mit Kandidaten | V2, D7 |
 | T10 Buch nacherfassen | User | Mitarbeiter | A1 | Buchrücken aus dem Foto, Kandidaten → erledigte Erfassung; Kandidat wählen oder Autor, Titel, ISBN eingeben | D7 |
 | T11 Foto auf Sicht prüfen | User | Mitarbeiter | A1 | Foto, Zahl der Buchrücken, Erfassungen → übersehene Bücher angelegt, falsche und doppelte Erfassungen gestrichen | V1, V5, D9 |
@@ -238,16 +249,16 @@ flowchart TD
 - `OFFEN:` Prüfschritt der Eigentümerin (T13): Stichprobe, Umfang und Verfahren — Phase 08 (HD O1).
 
 ### Fazit
-Der Soll-Prozess ist teilautomatisiert: sieben Aufgaben erledigt das Werkzeug, acht die Mitarbeiter, eine
-die Eigentümerin. Die Entscheidung am Gateway G2 bestimmt, wie viel in die Nacherfassung fällt; sie hängt
-allein an der Gesamtzuversicht. Offen sind der Ausfall eines Dienstes und der Prüfschritt vor der Freigabe.
+Der Soll-Prozess ist teilautomatisiert: acht Aufgaben erledigt das Werkzeug, neun die Mitarbeiter, eine
+die Eigentümerin. Die Gateways G2 und G2b bestimmen den Weg eines Buches: automatische Übernahme, Auswahl
+der Ausgabe oder Nacherfassung. Offen sind der Ausfall eines Dienstes und der Prüfschritt vor der Freigabe.
 Fachlich abnehmen muss die Eigentümerin.
 
 ---
 
 ## Fachliche Anforderungen — Bücherregal-Katalog
 
-> Phase 04 · Version 0.2 vom 06.12.2026 (nach Vorprüfung). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
+> Phase 04 · Version 0.3 vom 06.12.2026 (abgenommen 21:07 als 0.2; geändert 21:46 nach Entscheidung C der Eigentümerin, **C** = `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
 > **HD** = `00_Auftrag/Hypothesen-Dokument.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **KV** =
 > `02_Projektsetup/Kostenvoranschlag.md` · **D1–D12**, **V1–V10** = `input/antworten.md` · **N** =
 > `input/vormerkung.md` (ungeprüft) · **Annahme**. Das Vorhaben ist ein Beispiel; das Antiquariat ist
@@ -257,8 +268,8 @@ Fachlich abnehmen muss die Eigentümerin.
 
 ### Summary
 Neunzehn fachliche Anforderungen decken die sieben Ziele des Projektauftrags. Kern sind die Erkennung aus
-Bildauswertung und Katalogabgleich, die automatische Übernahme ab einer Gesamtzuversicht von 90 % und die
-Nacherfassung am Foto. Die Anforderungen aus der Vormerkung des Autors sind aufgenommen, soweit die
+Bildauswertung und Katalogabgleich, die automatische Übernahme bei sicher erkanntem Werk und eindeutiger Ausgabe,
+die Auswahl der Ausgabe ohne Texteingabe und die Nacherfassung am Foto. Die Anforderungen aus der Vormerkung des Autors sind aufgenommen, soweit die
 Auftraggeberin sie bestätigt hat.
 
 ### Anforderungen
@@ -266,12 +277,12 @@ Auftraggeberin sie bestätigt hat.
 |---|---|---|---|---|
 | A1 | Das Werkzeug erkennt je Regalfoto die Buchrücken und liest Titel und Autor. | je Buchrücken ein Ergebnis oder die Markierung „nicht lesbar“ | Z4 | PA, V2 |
 | A2 | Das Werkzeug sucht jeden Buchrücken in Katalogen, wählt den wahrscheinlichsten Treffer und ermittelt dessen ISBN. | je Buchrücken 0..n Kandidaten mit Rang | Z2, Z4 | N, V2, HD H3 |
-| A3 | Das Werkzeug bildet je Buchrücken eine Gesamtzuversicht aus Bildauswertung und Katalogabgleich. Ein Buch wird automatisch übernommen, wenn sie über 90 % liegt und der Treffer eine ISBN hat. | jede automatische Übernahme hat Gesamtzuversicht > 90 % und eine ISBN | Z4 | V2, V3, N |
-| A4 | Mindestens 80 % der Bücher werden mit verifiziertem Katalogtreffer erfasst. | Anteil der Bücher der Referenz mit verifiziertem Treffer ≥ 80 % | Z4 | PA Z4, KV K1 |
+| A3 | Das Werkzeug bildet je Buchrücken eine Zuversicht für das Werk und prüft die Eindeutigkeit der Ausgabe. Ein Buch wird automatisch übernommen, wenn das Werk mit mindestens 90 % sicher erkannt, die Ausgabe eindeutig und eine ISBN vorhanden ist. | jede automatische Übernahme erfüllt alle drei Bedingungen | Z4 | V2, V3, N, C |
+| A4 | Mindestens 80 % der Bücher werden ohne Texteingabe erfasst: automatisch übernommen oder Ausgabe bestätigt. | Anteil an der Referenz ≥ 80 %; beide Wege getrennt ausgewiesen | Z4 | PA Z4 (Version 1.1), KV K1, C |
 | A5 | Das Verzeichnis ist genau. | ≥ 95 % der Einträge in Autor, Titel und ISBN korrekt, per Stichprobe; `OFFEN:` Verfahren (HD O1, Phase 08) | Z3 | PA Z3 |
 | A6 | Jedes nicht übernommene Buch lässt sich am Rechner anhand des Fotos nacherfassen. | jede offene Erfassung lässt sich mit Autor, Titel, ISBN erledigen | Z5 | N, D7, KV K2 |
-| A7 | Zur Nacherfassung werden der Buchrücken aus dem Foto und die Kandidaten nach Rang gezeigt; ein Kandidat lässt sich übernehmen. | je offene Erfassung Bildausschnitt sichtbar; Kandidaten wählbar | Z5 | D7, V2 |
-| A8 | Die Dauer der Nacherfassung je Buch wird gemessen. | Mittelwert an den Testfotos; kein Zielwert vereinbart. Rechenannahme des Business Case: 1 Minute. Die Vormerkung nennt 3 Minuten (ungeprüft). | Z5 | V4, HD H6, BC |
+| A7 | Zur Auswahl der Ausgabe und zur Nacherfassung werden der Buchrücken aus dem Foto und die Kandidaten nach Rang gezeigt; ein Kandidat lässt sich ohne Texteingabe übernehmen. | je offene Erfassung Bildausschnitt sichtbar; Kandidaten wählbar | Z4, Z5 | D7, V2, C |
+| A8 | Die Dauer je Buch wird für die Auswahl der Ausgabe und für die Nacherfassung getrennt gemessen. | Mittelwerte an den Testfotos; kein Zielwert vereinbart. Rechenannahme des Business Case: 1 Minute. Die Vormerkung nennt 3 Minuten (ungeprüft). | Z5 | V4, HD H6, BC |
 | A9 | Findet sich ein Buch in keinem Katalog, erhält es die ISBN „ohne ISBN“. | Wert im Feld ISBN | Z2 | PA, D7 |
 | A10 | Bücher gleicher ISBN werden zu einem Eintrag mit Stückzahl zusammengefasst; „ohne ISBN“ nie; mehrbändige Werke zählen je Band. | Stückzahl je Eintrag = Zahl der erledigten Erfassungen mit dieser ISBN | Z2 | D2, D8 |
 | A11 | Je Foto werden die Zahl der erkannten Buchrücken und die Zahl der Erfassungen nach Weg und Status ausgewiesen. | Zahlen je Foto sichtbar; in der Abnahme Abweichung zur Handzählung ausgewiesen, keine Schwelle | Z6 | D9, V1, KV K3 |
@@ -295,7 +306,7 @@ vereinbart.
 | Z1 Verzeichnis liegt zur Inventur vor | A13, A15, A16, A17 |
 | Z2 Einträge vollständig | A2, A9, A10, A17 |
 | Z3 Genauigkeit 95 % | A5, A12, A18 |
-| Z4 mindestens 80 % automatisch | A1, A2, A3, A4 |
+| Z4 mindestens 80 % ohne Texteingabe | A1, A2, A3, A4, A7 |
 | Z5 Nacherfassung | A6, A7, A8 |
 | Z6 Vollständigkeit | A11, A12, A13, A14, A18 |
 | Z7 Wiederverwendbar | A19 |
@@ -313,6 +324,6 @@ vereinbart.
 
 ### Fazit
 Jedes Ziel des Projektauftrags ist von mindestens einer Anforderung gedeckt, jede Anforderung hat eine
-Messgröße. Die automatische Übernahme hängt allein an der Gesamtzuversicht; ob sie richtige von falschen
-Treffern trennt und ob damit 80 % erreicht werden, zeigt die Messung an den Testfotos. Fachlich abnehmen
+Messgröße. Nach dem Vorversuch gilt für das Ziel von 80 % die Erfassung ohne Texteingabe; wie sich die
+Bücher auf automatische Übernahme und Auswahl der Ausgabe verteilen, zeigt die Messung an den Testfotos. Fachlich abnehmen
 muss die Eigentümerin.

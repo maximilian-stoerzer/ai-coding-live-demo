@@ -61,3 +61,12 @@ bei GitHub. Zuständig für beide Nachzüge ist der Autor als Tech-Lead.
 dem eingebundenen Windows-Verzeichnis ließ sich keine Umgebung anlegen (`make setup` scheiterte beim
 Installieren); die Umgebung liegt dort außerhalb des Arbeitsverzeichnisses.
 
+**Nach der Vorprüfung der Phase 05 ergänzt:** Zweigabdeckung von 70 % wird von `make test` geprüft
+(`scripts/pruefe_zweigabdeckung.py`); zweite Regel im Conformance-Gate verbietet Fremdbibliotheken für
+Dienste, Datenbank und Oberfläche in `kern` und `anwendung` (mit absichtlichem Verstoß getestet: rot);
+Versionen der Entwicklungswerkzeuge in `requirements-dev.lock`; versehentlich eingecheckte Datei `.coverage`
+entfernt. **Offen bis Phase 07:** Der Nachtlauf (`make property`, `make mutation`) ist rot, solange es keine
+eigenschaftsbasierten Tests und keinen Fachcode gibt; das Gate wird nicht abgeschwächt, die erste Story der
+Übernahmeregel liefert die Tests. `make secrets` läuft lokal nicht (`gitleaks` nicht installiert), in der
+Pipeline ist der Scan vorhanden.
+

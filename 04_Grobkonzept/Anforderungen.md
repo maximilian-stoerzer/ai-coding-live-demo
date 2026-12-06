@@ -1,6 +1,6 @@
 # Fachliche Anforderungen — Bücherregal-Katalog
 
-> Phase 04 · Version 0.2 vom 06.12.2026 (nach Vorprüfung). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
+> Phase 04 · Version 0.3 vom 06.12.2026 (abgenommen 21:07 als 0.2; geändert 21:46 nach Entscheidung C der Eigentümerin, **C** = `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
 > **HD** = `00_Auftrag/Hypothesen-Dokument.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **KV** =
 > `02_Projektsetup/Kostenvoranschlag.md` · **D1–D12**, **V1–V10** = `input/antworten.md` · **N** =
 > `input/vormerkung.md` (ungeprüft) · **Annahme**. Das Vorhaben ist ein Beispiel; das Antiquariat ist
@@ -10,8 +10,8 @@
 
 ## Summary
 Neunzehn fachliche Anforderungen decken die sieben Ziele des Projektauftrags. Kern sind die Erkennung aus
-Bildauswertung und Katalogabgleich, die automatische Übernahme ab einer Gesamtzuversicht von 90 % und die
-Nacherfassung am Foto. Die Anforderungen aus der Vormerkung des Autors sind aufgenommen, soweit die
+Bildauswertung und Katalogabgleich, die automatische Übernahme bei sicher erkanntem Werk und eindeutiger Ausgabe,
+die Auswahl der Ausgabe ohne Texteingabe und die Nacherfassung am Foto. Die Anforderungen aus der Vormerkung des Autors sind aufgenommen, soweit die
 Auftraggeberin sie bestätigt hat.
 
 ## Anforderungen
@@ -19,12 +19,12 @@ Auftraggeberin sie bestätigt hat.
 |---|---|---|---|---|
 | A1 | Das Werkzeug erkennt je Regalfoto die Buchrücken und liest Titel und Autor. | je Buchrücken ein Ergebnis oder die Markierung „nicht lesbar“ | Z4 | PA, V2 |
 | A2 | Das Werkzeug sucht jeden Buchrücken in Katalogen, wählt den wahrscheinlichsten Treffer und ermittelt dessen ISBN. | je Buchrücken 0..n Kandidaten mit Rang | Z2, Z4 | N, V2, HD H3 |
-| A3 | Das Werkzeug bildet je Buchrücken eine Gesamtzuversicht aus Bildauswertung und Katalogabgleich. Ein Buch wird automatisch übernommen, wenn sie über 90 % liegt und der Treffer eine ISBN hat. | jede automatische Übernahme hat Gesamtzuversicht > 90 % und eine ISBN | Z4 | V2, V3, N |
-| A4 | Mindestens 80 % der Bücher werden mit verifiziertem Katalogtreffer erfasst. | Anteil der Bücher der Referenz mit verifiziertem Treffer ≥ 80 % | Z4 | PA Z4, KV K1 |
+| A3 | Das Werkzeug bildet je Buchrücken eine Zuversicht für das Werk und prüft die Eindeutigkeit der Ausgabe. Ein Buch wird automatisch übernommen, wenn das Werk mit mindestens 90 % sicher erkannt, die Ausgabe eindeutig und eine ISBN vorhanden ist. | jede automatische Übernahme erfüllt alle drei Bedingungen | Z4 | V2, V3, N, C |
+| A4 | Mindestens 80 % der Bücher werden ohne Texteingabe erfasst: automatisch übernommen oder Ausgabe bestätigt. | Anteil an der Referenz ≥ 80 %; beide Wege getrennt ausgewiesen | Z4 | PA Z4 (Version 1.1), KV K1, C |
 | A5 | Das Verzeichnis ist genau. | ≥ 95 % der Einträge in Autor, Titel und ISBN korrekt, per Stichprobe; `OFFEN:` Verfahren (HD O1, Phase 08) | Z3 | PA Z3 |
 | A6 | Jedes nicht übernommene Buch lässt sich am Rechner anhand des Fotos nacherfassen. | jede offene Erfassung lässt sich mit Autor, Titel, ISBN erledigen | Z5 | N, D7, KV K2 |
-| A7 | Zur Nacherfassung werden der Buchrücken aus dem Foto und die Kandidaten nach Rang gezeigt; ein Kandidat lässt sich übernehmen. | je offene Erfassung Bildausschnitt sichtbar; Kandidaten wählbar | Z5 | D7, V2 |
-| A8 | Die Dauer der Nacherfassung je Buch wird gemessen. | Mittelwert an den Testfotos; kein Zielwert vereinbart. Rechenannahme des Business Case: 1 Minute. Die Vormerkung nennt 3 Minuten (ungeprüft). | Z5 | V4, HD H6, BC |
+| A7 | Zur Auswahl der Ausgabe und zur Nacherfassung werden der Buchrücken aus dem Foto und die Kandidaten nach Rang gezeigt; ein Kandidat lässt sich ohne Texteingabe übernehmen. | je offene Erfassung Bildausschnitt sichtbar; Kandidaten wählbar | Z4, Z5 | D7, V2, C |
+| A8 | Die Dauer je Buch wird für die Auswahl der Ausgabe und für die Nacherfassung getrennt gemessen. | Mittelwerte an den Testfotos; kein Zielwert vereinbart. Rechenannahme des Business Case: 1 Minute. Die Vormerkung nennt 3 Minuten (ungeprüft). | Z5 | V4, HD H6, BC |
 | A9 | Findet sich ein Buch in keinem Katalog, erhält es die ISBN „ohne ISBN“. | Wert im Feld ISBN | Z2 | PA, D7 |
 | A10 | Bücher gleicher ISBN werden zu einem Eintrag mit Stückzahl zusammengefasst; „ohne ISBN“ nie; mehrbändige Werke zählen je Band. | Stückzahl je Eintrag = Zahl der erledigten Erfassungen mit dieser ISBN | Z2 | D2, D8 |
 | A11 | Je Foto werden die Zahl der erkannten Buchrücken und die Zahl der Erfassungen nach Weg und Status ausgewiesen. | Zahlen je Foto sichtbar; in der Abnahme Abweichung zur Handzählung ausgewiesen, keine Schwelle | Z6 | D9, V1, KV K3 |
@@ -48,7 +48,7 @@ vereinbart.
 | Z1 Verzeichnis liegt zur Inventur vor | A13, A15, A16, A17 |
 | Z2 Einträge vollständig | A2, A9, A10, A17 |
 | Z3 Genauigkeit 95 % | A5, A12, A18 |
-| Z4 mindestens 80 % automatisch | A1, A2, A3, A4 |
+| Z4 mindestens 80 % ohne Texteingabe | A1, A2, A3, A4, A7 |
 | Z5 Nacherfassung | A6, A7, A8 |
 | Z6 Vollständigkeit | A11, A12, A13, A14, A18 |
 | Z7 Wiederverwendbar | A19 |
@@ -66,6 +66,6 @@ vereinbart.
 
 ## Fazit
 Jedes Ziel des Projektauftrags ist von mindestens einer Anforderung gedeckt, jede Anforderung hat eine
-Messgröße. Die automatische Übernahme hängt allein an der Gesamtzuversicht; ob sie richtige von falschen
-Treffern trennt und ob damit 80 % erreicht werden, zeigt die Messung an den Testfotos. Fachlich abnehmen
+Messgröße. Nach dem Vorversuch gilt für das Ziel von 80 % die Erfassung ohne Texteingabe; wie sich die
+Bücher auf automatische Übernahme und Auswahl der Ausgabe verteilen, zeigt die Messung an den Testfotos. Fachlich abnehmen
 muss die Eigentümerin.

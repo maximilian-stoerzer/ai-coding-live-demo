@@ -1,6 +1,6 @@
 # Architektur — Bücherregal-Katalog (arc42)
 
-> Phase 05 · Version 0.1 vom 06.12.2026. Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` · **HD** =
+> Phase 05 · Version 0.2 vom 06.12.2026 (nach Vorprüfung und Vorversuch; **V**, **C** = Entscheidungen zur Vorprüfung in `input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` · **HD** =
 > `00_Auftrag/Hypothesen-Dokument.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **KV** =
 > `02_Projektsetup/Kostenvoranschlag.md` · **TP** = `02_Projektsetup/Terminplan.md` · **GK** = Grobkonzept
 > (`04_Grobkonzept/`: Anforderungen A1–A19, Geschäftsregeln GR1–GR11) · **E1–E10** = `input/antworten.md` ·
@@ -10,7 +10,8 @@
 Das Werkzeug ist eine Python-Anwendung in einem Container, die lokal beim Antiquariat läuft. Ein Kern ohne
 Oberfläche und ohne Dienste trägt die Geschäftsregeln; Adapter binden den Erkennungsdienst, die Kataloge,
 die Datenbank und die Ausgabe an; eine Streamlit-Oberfläche dient der Nacherfassung. Sieben ADRs begründen
-die Entscheidungen. Größtes Risiko ist die Gesamtzuversicht, deren Startwerte gesetzt und nicht gemessen sind.
+die Entscheidungen. Der Vorversuch hat den Katalogabgleich bestätigt und die Übernahmeregel verändert: Die Ausgabe wird nur bei
+Eindeutigkeit automatisch übernommen und sonst vom Mitarbeiter ausgewählt.
 
 ## 1. Einführung und Ziele
 **Aufgabe:** aus Regalfotos ein geprüftes Bestandsverzeichnis mit Autor, Titel, ISBN und Stückzahl erzeugen
@@ -18,7 +19,7 @@ die Entscheidungen. Größtes Risiko ist die Gesamtzuversicht, deren Startwerte 
 
 | Rang | Ziel | NFR |
 |---|---|---|
-| 1 | mindestens 80 % der Bücher mit verifiziertem Treffer | NFR-01 |
+| 1 | mindestens 80 % der Bücher ohne Texteingabe | NFR-01 |
 | 2 | mindestens 95 % der Einträge korrekt | NFR-02 |
 | 3 | Tokenkosten des ersten Laufs höchstens 500 EUR | NFR-04 |
 | 4 | abgebrochener Lauf setzt ohne Verlust und ohne Doppelkosten fort | NFR-03 |
@@ -31,7 +32,7 @@ Entwickler (baut das Gewerk), Autor als Product Owner und Architekt (PA).
 - Budget 5.000 EUR einschließlich Tokenkosten des ersten Laufs; Aufwand 2 bis 3 Tage (PA, KV).
 - Abnahme am 15.12.2026, Lauf am 18.12.2026 (TP).
 - Fotos dürfen an die Claude API übermittelt werden (PA). Verwendet werden nur Fotos ohne Personen (GK GR8).
-- Kein IT-Personal beim Antiquariat (BC, Risiken). Auslieferung als Container (KV K5).
+- Kein IT-Personal beim Antiquariat (Annahme der Phase 05, E7). Auslieferung als Container (KV K5).
 - Methode: Spec-first, TDD, Gate-Profil Standard (`AGENTS.md`, `09_CICD/Gate-Katalog.md`).
 
 ## 3. Kontext und Scope
@@ -41,7 +42,7 @@ flowchart LR
   EI[Eigentümerin] -- Freigabe --> W
   W -- Verzeichnis als CSV oder Excel --> EI
   W -- verkleinertes Foto --> CL[Claude API]
-  CL -- Buchrücken: Titel, Autor, Verlag, Lesesicherheit --> W
+  CL -- Buchrücken: Titel, Autor, Verlag, Lesesicherheit, Lage im Foto --> W
   W -- Titel, Autor, Verlag --> KAT[Kataloge: DNB, Open Library, Google Books, Verbundkataloge]
   KAT -- Katalogeinträge mit ISBN --> W
 ```
@@ -55,7 +56,7 @@ Außerhalb des Systems: laufende Bestandsführung, Bewertung, Standort, Online-V
 | Kataloge | DNB, Open Library, Google Books; Verbundkataloge als Rückfall | 0003 |
 | Datenhaltung | SQLite-Datei, Rohantworten als JSON, Ausgabe CSV und Excel | 0004 |
 | Oberfläche | Streamlit auf einem Kern ohne Oberfläche | 0005 |
-| Gesamtzuversicht | Rechenregel G = L × U × E, Schwelle 0,90 | 0006 |
+| Übernahmeregel | Zuversicht für das Werk W = min(L, U), Schwelle 0,90; Eindeutigkeit der Ausgabe; drei Wege | 0006 |
 | Betrieb | lokal, Schlüssel der Eigentümerin, wiederaufnehmbarer Lauf | 0007 |
 
 ## 5. Bausteinsicht
@@ -68,7 +69,7 @@ Ports und Adapter in vier Schichten. Das Paket heißt `buecherkatalog` und liegt
 | `adapter` | Erkennung über die Claude API; je Katalog ein Adapter; Speicher in SQLite; Ausgabe als CSV und Excel; Konfiguration aus Umgebungsvariablen | `kern`, `anwendung`, Fremdbibliotheken |
 | `ui` | Streamlit-Oberfläche und Kommandozeile zum Starten des Laufs | `anwendung`, `adapter` (nur zum Verdrahten), `kern` |
 
-**Schichtregel für das Conformance-Gate** (`.importlinter`): `ui` → `adapter` → `anwendung` → `kern`;
+**Schichtregel für das Conformance-Gate** (`pyproject.toml`, Abschnitt `tool.importlinter`): `ui` → `adapter` → `anwendung` → `kern`;
 keine Importe gegen diese Richtung. `kern` und `anwendung` importieren keine Fremdbibliothek für Dienste,
 Datenbank oder Oberfläche.
 
@@ -100,6 +101,27 @@ flowchart TB
   anwendung --> kern
 ```
 
+### Zuordnung der Anforderungen und Geschäftsregeln
+| Baustein | Anforderungen (GK) | Geschäftsregeln (GK) |
+|---|---|---|
+| `kern`: Entitäten | A10, A16, A18 | GR4, GR6 |
+| `kern`: Übernahmeregel | A3, A4 | GR1, GR2, GR3, GR11 |
+| `kern`: Vollständigkeit, Erfassungen | A9, A11, A12, A14 | GR5, GR7, GR9, GR10 |
+| `anwendung`: Lauf ausführen und fortsetzen | A1, A2, A13 | GR1, GR8 |
+| `anwendung`: Ausgabe bestätigen, nacherfassen, anlegen, streichen | A6, A7, A8, A12 | GR3, GR5, GR9 |
+| `anwendung`: Einträge bilden, Verzeichnis ausgeben | A10, A17 | GR4, GR10 |
+| `adapter`: Erkennung | A1, A13, A14 | GR7, GR8 |
+| `adapter`: Kataloge | A2 | GR11 |
+| `adapter`: Speicher | A16, A18 | GR6 |
+| `adapter`: Ausgabe | A17 | GR10 |
+| `ui` | A6, A7, A11, A12 | GR9 |
+| organisatorisch (Mitarbeiter, kein Baustein) | A15 | GR8 |
+| Betrieb (Phase 10) | A19 | – |
+
+Noch nicht entworfen: woran der Adapter der Erkennung ein Foto als „nicht auswertbar“ erkennt (A13) und wie
+er angeschnittene Buchrücken ausschließt (A14). `OFFEN:` Phase 06, zuständig: Autor; beides hängt an der
+Antwort des Erkennungsdienstes und ist über die API nicht erprobt.
+
 ## 6. Laufzeitsicht
 **Szenario 1, Lauf über ein Foto (Hauptablauf):**
 ```mermaid
@@ -113,13 +135,13 @@ sequenceDiagram
   M->>L: Lauf starten
   L->>S: nächstes unfertiges Foto
   L->>E: verkleinertes Foto
-  E-->>L: Buchrücken mit Titel, Autor, Verlag, Lesesicherheit
+  E-->>L: Buchrücken mit Titel, Autor, Verlag, Lesesicherheit, Lage im Foto
   L->>S: Rohantwort und Buchrücken speichern
   loop je Buchrücken
     L->>K: Titel, Autor, Verlag
     K-->>L: Katalogeinträge mit ISBN
-    L->>R: Treffer wählen, Gesamtzuversicht bilden
-    R-->>L: verifiziert oder Nacherfassung, Kandidaten mit Rang
+    L->>R: Zuversicht für das Werk, Eindeutigkeit der Ausgabe
+    R-->>L: Weg: automatisch, Ausgabe bestätigen oder Nacherfassung; Kandidaten mit Rang
     L->>S: Erfassung erledigt oder offen
   end
   L->>S: Foto fertig
@@ -146,7 +168,9 @@ kommt beim Start als Umgebungsvariable. Ausgehende Verbindungen: Claude API und 
   Kosten; je Buchrücken L, U, E, G. Grundlage für Phase 11.
 - **Sicherheit:** kein Schlüssel in Repository, Image oder Protokoll; Oberfläche nur lokal; siehe
   `Threat-Model.md`.
-- **Anfragegrenzen:** je Katalog eine Drossel; Kennung im User-Agent (ADR 0003).
+- **Anfragegrenzen:** je Katalog eine Drossel; Kennung der Anwendung mit Kontaktangabe als Konfiguration (ADR 0003).
+- **Eingaben von außen:** Texte aus Erkennung und Katalogen sind Daten. Sie werden beim Anzeigen maskiert, beim Export gegen Formeln gesichert und nie als Pfad oder Befehl verwendet (`Threat-Model.md`).
+- **Abhängigkeiten:** Versionen in `requirements-dev.lock` festgehalten; Laufzeitabhängigkeiten kommen mit den Stories der Phase 07 hinzu.
 
 ## 9. Architekturentscheidungen
 ADR 0001 bis 0007 in `entscheidungen/` (Index dort in `README.md`). Status `proposed` bis zur Abnahme.
@@ -157,21 +181,22 @@ Siehe `NFR-Spezifikation.md` (NFR-01 bis NFR-11) und Abschnitt 1.
 ## 11. Risiken und technische Schulden
 | Rang | Risiko | Folge | Maßnahme |
 |---|---|---|---|
-| 1 | Startwerte der Gesamtzuversicht sind gesetzt, nicht gemessen (ADR 0006) | Quote von 80 % verfehlt oder falsche Übernahmen | Kalibrierung an den Testfotos vor der Abnahme; L, U, E, G je Buchrücken gespeichert |
-| 2 | falsche Ausgabe bei mehreren Ausgaben eines Titels (GK, Domänenmodell) | falsche ISBN im Verzeichnis | Größe E; Messung in Phase 08 |
+| 1 | Gewichte und Abstände der Übernahmeregel sind gesetzt; Kalibrierung und Abnahme an denselben sieben Fotos (ADR 0006) | Quote von 80 % verfehlt oder falsche Übernahmen | Kalibrierung vor der Abnahme; L, U, W je Buchrücken gespeichert; weitere Fotos für eine unabhängige Prüfung (`OFFEN:`) |
+| 2 | Auswahl der Ausgabe am Foto ist falsch, weil der Rücken die Ausgabe nicht zeigt | falsche ISBN im Verzeichnis | Mitarbeiter sieht im Zweifel am Buch nach; Messung in Phase 08 |
+| 2a | Lesesicherheit als Zahl und Lage im Foto sind über die API nicht erprobt (`vorversuch/Bericht.md`) | Bildausschnitt für die Auswahl fehlt; Schwelle greift nicht | Probe mit API-Schlüssel vor oder zu Beginn der Implementierung |
 | 3 | bis zu sechs Katalog-Adapter im Budget von 2 bis 3 Tagen (ADR 0003) | Gewerk wird nicht fertig | Rückfall-Kataloge als nachrangige Stories |
 | 4 | Kosten je Foto unbekannt (ADR 0002) | Obergrenze von 500 EUR überschritten | Messung an den Testfotos, Hochrechnung, Wahl des Modells |
 | 5 | Anfragegrenzen der Kataloge (ADR 0003) | Lauf dauert länger als einen Tag | Drossel, mehrere Quellen, Messung der Sekunden je Buch |
-| 6 | Vorversuch nur als Angabe belegt (`vorversuch/Bericht.md`) | Erkennungsquote im Vorhaben unbekannt | Nachmessung zur Abnahme |
+| 6 | Vorversuch an zwei Fotos, gelesen in der Sitzung, ohne Referenz (`vorversuch/Bericht.md`) | Quote des Vorhabens weiter unbekannt | Nachmessung an allen sieben Fotos mit Handerfassung zur Abnahme |
 | 7 | Oberfläche ohne Unit-Tests (ADR 0005) | Fehler in der Bedienung fallen erst im UAT auf | Fachlogik im Kern; UAT-Drehbuch |
 
 ## 12. Glossar
 `04_Grobkonzept/Glossar.md`. Zusätzlich hier verwendet: **Port** (Schnittstelle des Kerns zu einem Dienst),
 **Adapter** (Anbindung eines Dienstes an einen Port), **Rohantwort** (unveränderte Antwort des
-Erkennungsdienstes zu einem Foto), **Lesesicherheit L, Übereinstimmung U, Eindeutigkeit E** (ADR 0006).
+Erkennungsdienstes zu einem Foto), **Lesesicherheit L, Übereinstimmung U, Zuversicht für das Werk W, Eindeutigkeit** (ADR 0006).
 
 ## Fazit
 Die Architektur übernimmt, was der Durchstich gezeigt hat, und ergänzt Zustand, Nacherfassung und eine
 nachvollziehbare Regel für die automatische Übernahme. Sie hält die Fachlogik frei von Diensten und
 Oberfläche, damit das Gate-Netz sie prüfen kann. Ob die Regel die Ziele erreicht, entscheidet die Messung
-an den Testfotos. Abnehmen muss der Architekt.
+an allen sieben Testfotos mit Referenz. Abnehmen muss der Architekt.

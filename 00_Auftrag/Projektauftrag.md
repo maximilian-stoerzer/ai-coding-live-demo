@@ -8,7 +8,7 @@
 | Feld | Inhalt |
 |---|---|
 | Auftraggeber / Sponsor | Eigentümerin des Antiquariats „Old Books, new Life“ (F1; die Notiz schreibt „eigentümer“, geklärt durch F1; der Autor handelt in dieser Rolle) |
-| Datum / Version | 2026-12-06 / 1.0 (freigegeben) |
+| Datum / Version | 2026-12-06 / 1.1 (freigegeben 17:54; Ziel Z4 geändert 21:46 durch die Eigentümerin, siehe Änderungsvermerk) |
 | Projekt-Kürzel (Vorlage: JIRA-Projekt) | BUCH. Es gibt kein JIRA, siehe `AGENTS.md`, Abschnitt 1 |
 
 ## Ausgangslage / Problem
@@ -23,7 +23,7 @@ Schätzung des Autors, Konfidenz niedrig, in Phase 01 zu bestätigen).
 | Z1 | Ein Verzeichnis aller Bücher liegt zur Inventur vor. | Übergabe als Excel- oder CSV-Datei. Steht die Lösung bis zum 2. Januar nicht, erfasst das Antiquariat auf dem bisherigen Weg von Hand. | F4, F9, V4 |
 | Z2 | Jeder Eintrag ist vollständig. | Pflichtfelder: Autor, Titel, ISBN. Optional: Verlag, Jahr, Auflage (die Notiz führt den Verlag als erfasstes Feld, geklärt durch F3). Je Eintrag eine Stückzahl von 1 oder mehr, getrennt von den Pflichtfeldern geführt. | F3, V9 |
 | Z3 | Das Verzeichnis ist genau. | mindestens 95 % der Einträge in den Pflichtfeldern korrekt, geprüft per Stichprobe | F7 |
-| Z4 | Die Erfassung läuft so weit wie möglich automatisch. | mindestens 80 % der Bücher automatisch erfasst, bezogen auf die Zahl der Bücher. Ein Buch ohne verifizierten Katalogtreffer gilt als nicht erkannt. Vollautomatik wird angestrebt, aber nicht erwartet. | F1, F8, V3 |
+| Z4 | Die Erfassung läuft so weit wie möglich automatisch. | mindestens 80 % der Bücher ohne Texteingabe erfasst, bezogen auf die Zahl der Bücher: automatisch übernommen (Werk sicher erkannt, Ausgabe eindeutig) oder vom Mitarbeiter durch Auswahl der Ausgabe aus den Kandidaten bestätigt. Vollautomatik wird angestrebt, aber nicht erwartet. | F1, F8, V3; geändert durch Entscheidung C in `05_Architektur/input/antworten.md` |
 | Z5 | Was nicht automatisch erfasst wird, erfasst das Antiquariat nach. | jedes nicht erkannte Buch ist nacherfasst | N-00, N-04, V11 |
 | Z6 | Das Verzeichnis ist vollständig. | Aus den Fotos wird je Regal die Anzahl der Buchrücken ermittelt und gegen die Zahl der erfassten Bücher gehalten. Zählfehler kommen auch bei der Handzählung vor. | V5 |
 | Z7 | Die Lösung ist in den Folgejahren wiederverwendbar. | Inventur des Folgejahres ohne Neuentwicklung möglich | F4 |
@@ -74,6 +74,13 @@ Anforderung neben der Genauigkeit; ob die Metrik zielführend ist, wird geprüft
   in Phase 01 als kritisches Szenario mitzudenken (B).
 - **Auflage (V1):** Vor der Implementierung wird die Erkennung an den fünf Testregalen geprüft
   (Vorversuch). Werden dort weniger als 80 % der Bücher erkannt, entscheidet die Eigentümerin über Abbruch.
+
+## Änderungsvermerk
+- **1.1 (06.12.2026, 21:46):** Z4 neu gefasst. Bisher: „mindestens 80 % der Bücher automatisch erfasst … Ein
+  Buch ohne verifizierten Katalogtreffer gilt als nicht erkannt.“ Grund: Der Vorversuch
+  (`05_Architektur/vorversuch/Bericht.md`) zeigte, dass der Buchrücken die Ausgabe in der Regel nicht
+  bestimmt (eindeutig 27 %, ISBN vorhanden 92 %). Entscheidung der Eigentümerin für zwei Stufen (C). Die
+  Auflage zum Vorversuch ist damit ausgewertet; das Vorhaben wird fortgeführt.
 
 ## Freigabe
 - [x] Auftrag vollständig & widerspruchsfrei — **freigegeben durch die Eigentümerin (Autor in der Rolle) am 06.12.2026, 17:54**

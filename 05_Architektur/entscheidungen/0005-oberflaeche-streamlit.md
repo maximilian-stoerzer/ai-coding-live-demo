@@ -24,8 +24,8 @@ Gewählt: **Option 1**, weil der Durchstich Streamlit schon nutzt und der getren
 
 ### Konsequenzen
 - **Gut:** wenig Code für die Oberfläche; Kern und Anwendungsfälle sind ohne Streamlit testbar.
-- **Schlecht / Trade-off:** begrenzte Kontrolle über Bedienabläufe und Tastaturbedienung; die Nacherfassungszeit hängt daran (Hypothese H6). Der Code der Oberfläche wird nicht durch Unit-Tests gedeckt und aus der Abdeckungsmessung ausgenommen (zu begründen im Gate-Nachweis, Phase 09).
-- **Folge-Aktionen:** Schichtregel im Conformance-Gate: `ui` → `anwendung` → `kern`; `kern` importiert weder `adapter` noch `ui`.
+- **Schlecht / Trade-off:** begrenzte Kontrolle über Bedienabläufe und Tastaturbedienung; die Nacherfassungszeit hängt daran (Hypothese H6). Nur die Streamlit-Seiten werden aus der Abdeckungsmessung genommen; der Start des Laufs wird getestet (V9).
+- **Folge-Aktionen:** Schichtregel im Conformance-Gate: `ui` → `adapter` → `anwendung` → `kern`; `kern` und `anwendung` importieren keine Fremdbibliothek für Dienste, Datenbank oder Oberfläche (`pyproject.toml`, Abschnitt `tool.importlinter`).
 
 ## Pro/Contra der Optionen
 ### Option 1

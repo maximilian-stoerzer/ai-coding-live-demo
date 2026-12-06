@@ -1,6 +1,6 @@
 # Glossar — Bücherregal-Katalog
 
-> Phase 04 · Version 0.2 vom 06.12.2026 (nach Vorprüfung). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
+> Phase 04 · Version 0.3 vom 06.12.2026 (abgenommen 21:07 als 0.2; geändert 21:46 nach Entscheidung C der Eigentümerin, **C** = `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
 > **HD** = `00_Auftrag/Hypothesen-Dokument.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **KV** =
 > `02_Projektsetup/Kostenvoranschlag.md` · **D1–D12**, **V1–V10** = `input/antworten.md` · **N** =
 > `input/vormerkung.md` (ungeprüft) · **Annahme**. Das Vorhaben ist ein Beispiel; das Antiquariat ist
@@ -27,11 +27,15 @@
 | Katalogeintrag | Datensatz eines Katalogs zu einer Ausgabe; Einträge gleicher ISBN aus mehreren Katalogen gelten als einer | – | V3 |
 | Katalogtreffer | Katalogeintrag, den die Suche zu einem Buchrücken liefert | Treffer | V2 |
 | Gesamtzuversicht | Wert, den das Werkzeug je Buchrücken aus Bildauswertung und Katalogabgleich für den wahrscheinlichsten Treffer bildet | Zuversicht, Konfidenz. Nicht: Genauigkeit | V2, HD H4 |
-| Verifizierter Treffer | wahrscheinlichster Katalogtreffer mit ISBN, dessen Gesamtzuversicht über 90 % liegt | – | V2, V3 |
+| Werk | ein Titel eines Autors, unabhängig von der Ausgabe | Nicht: Ausgabe | C |
+| Werk sicher erkannt | Lesesicherheit und Übereinstimmung mit dem Katalog liegen bei mindestens 90 % | – | C, ADR 0006 |
+| Verifizierter Treffer | Werk sicher erkannt, Ausgabe eindeutig, ISBN vorhanden | – | V2, V3, C |
+| Ausgabe bestätigen | Der Mitarbeiter wählt bei sicher erkanntem Werk die Ausgabe aus den Kandidaten, ohne Text einzugeben | Auswahl der Ausgabe. Nicht: Nacherfassung | C |
+| Ohne Texteingabe erfasst | automatisch übernommen oder Ausgabe bestätigt; Zählgröße des Ziels von 80 % | – | C, PA Z4 |
 | Kandidat | Katalogtreffer, der dem Mitarbeiter in der Nacherfassung zur Auswahl angeboten wird, nach Wahrscheinlichkeit geordnet | – | V2, D7 |
-| Automatische Übernahme | Erfassung ohne menschliche Eingabe; geschieht bei verifiziertem Treffer | automatisch erfasst (PA Z4) | V2 |
-| Nicht-Treffer | Buch ohne verifizierten Treffer; gilt als nicht erkannt | nicht erkanntes Buch | PA Z4 |
-| Nacherfassung | Erfassung eines nicht übernommenen Buches durch einen Mitarbeiter am Rechner anhand des Fotos | Nicht: Neuerfassung von Hand | D7, PA Z5 |
+| Automatische Übernahme | Erfassung ohne menschliche Eingabe; geschieht bei verifiziertem Treffer | – | V2, C |
+| Nicht-Treffer | Buch, dessen Werk nicht sicher erkannt ist; geht in die Nacherfassung | nicht erkanntes Buch | C |
+| Nacherfassung | Erfassung eines Buches mit Texteingabe oder Kandidatenwahl durch einen Mitarbeiter am Rechner anhand des Fotos, wenn das Werk nicht sicher erkannt ist | Nicht: Neuerfassung von Hand | D7, PA Z5 |
 | „ohne ISBN“ | Wert des Feldes ISBN, wenn sich ein Buch in keinem Katalog findet | – | PA, D7 |
 | Erfassung | das Ergebnis zu genau einem Buch: Autor, Titel, ISBN; entsteht durch automatische Übernahme, Nacherfassung oder Anlegen von Hand; offen, erledigt oder gestrichen | Nicht: Eintrag. Die Antworten D9 und D10 sprechen von „Einträgen“ und meinen dies | D7, D9, V1 |
 | Eintrag | eine Zeile des Verzeichnisses: Autor, Titel, ISBN, Stückzahl; optional Verlag, Jahr, Auflage; fasst Erfassungen gleicher ISBN zusammen | Verzeichniseintrag | PA Z2, D2 |

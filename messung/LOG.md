@@ -47,3 +47,4 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2026-12-06 | 20:19 | M | 02 | **Start gemessener Lauf Phase 02**, Schritt 1 Analyse |
 | 2026-12-06 | 20:22 | M | 02 | Antworten P1–P5 bestätigt; Push des Branches freigegeben; Schritt 2 abgeschlossen |
 | 2026-12-06 | 20:25 | M | 02 | Schritt 3 und 4: `Kostenvoranschlag.md`, `Terminplan.md`, `Setup-Checkliste.md` (Version 0.1); Hooks aktiviert und mit vier Tests geprüft, drei Fehler gefunden und behoben; Commit, Push, Übergabe an die zweite Sitzung |
+| 2026-12-06 | 20:31 | M | 02 | Vorprüfung der zweiten Sitzung liegt vor (10 Befunde, Laufzeit 4,0 min; Checkliste nachgeprüft: neun von zehn Statusangaben stimmen); Befunde mit Entscheidungsvorschlag an die Auftraggeberin übergeben |

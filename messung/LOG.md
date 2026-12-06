@@ -66,3 +66,4 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2026-12-06 | 21:01 | M | 04 | Auf Frage des Autors Sammeldatei `Grobkonzept_gesamt.md` per Skript erzeugt (Leseexemplar) |
 | 2026-12-06 | 21:07 | M | 04 | **Freigabe Phase 04**. **Ende gemessener Lauf Phase 04: 20:39–21:07, 28 Minuten** einschließlich Antwortzeiten, 4,1 Minuten zweite Sitzung und Lesezeit des Autors (21:01–21:07) |
 | 2026-12-06 | 21:07 | M | 05 | **Start gemessener Lauf Phase 05**, Schritt 1 Analyse |
+| 2026-12-06 | 21:08 | M | 05 | Analyse (Vorphasen, Vormerkung, Code des Durchstichs unter `live-demo/fallback/`) und Fragenblock 1 (E1–E5, je mit Alternativen) übergeben |

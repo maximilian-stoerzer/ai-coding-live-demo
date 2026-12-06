@@ -34,3 +34,4 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2026-12-06 | 19:03 | V | 05 | Autor: Vorversuch durch die Live-Demo erbracht (ca. 80 % Erkennung mit Katalogabfragen, Angabe, nicht gemessen); Zeitansatz 4 h für Durchstich einschließlich erster Implementierung. Abgelegt in `05_Architektur/input/vorversuch_demo.md` |
 | 2026-12-06 | 19:04 | M | 01 | **Start gemessener Lauf Phase 01**, Schritt 1 Größengerüst |
 | 2026-12-06 | 19:05 | M | 01 | Größengerüst und Fragenblock 1 (W1–W5) übergeben |
+| 2026-12-06 | 19:07 | M | 01 | Unterbrechung 19:06–19:07 (nicht Phase 01): acht Testfotos in `live-demo/fotos/` auf Überschneidungen geprüft; Fotos nicht committet |

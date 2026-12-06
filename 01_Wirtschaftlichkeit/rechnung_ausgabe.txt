@@ -1,0 +1,30 @@
+VERGLEICHSFALL: Erfassung aller Bücher von Hand (bisheriger Weg, Rückfall)
+  Stunden: 1250 h | Kosten Jahr 1: 87.500 EUR
+
+JAHR 1 (Inventur dieses Jahres)
+  Best: Quote 90%, Nacherfassung 2 min, Fotos 10 min/Regal
+    Fotos 16.7 h + Nacherfassung 83.3 h = 100.0 h | Personal 7.000 EUR
+    Entwicklung einmalig 2.080 EUR | Gesamt 9.080 EUR
+    Ersparnis gegen Handerfassung 78.420 EUR (90%) | Ersparnis je EUR Entwicklung 37.7
+  Realistic: Quote 80%, Nacherfassung 3 min, Fotos 10 min/Regal
+    Fotos 16.7 h + Nacherfassung 250.0 h = 266.7 h | Personal 18.667 EUR
+    Entwicklung einmalig 4.500 EUR | Gesamt 23.167 EUR
+    Ersparnis gegen Handerfassung 64.333 EUR (74%) | Ersparnis je EUR Entwicklung 14.3
+  Worst: Quote 60%, Nacherfassung 3 min, Fotos 30 min/Regal
+    Fotos 50.0 h + Nacherfassung 500.0 h = 550.0 h | Personal 38.500 EUR
+    Entwicklung einmalig 5.000 EUR | Gesamt 43.500 EUR
+    Ersparnis gegen Handerfassung 44.000 EUR (50%) | Ersparnis je EUR Entwicklung 8.8
+
+FOLGEJAHRE (je Jahr gleicher Aufwand, keine Entwicklung, Lohn +3% je Jahr; Tokenkosten OFFEN)
+  Best: Jahr 2: Satz 72.10, Ersparnis 82.915 EUR | Jahr 3: Satz 74.26, Ersparnis 85.402 EUR | Jahr 4: Satz 76.49, Ersparnis 87.965 EUR
+    Ersparnis über 4 Jahre (nominal, nicht abgezinst): 334.702 EUR
+  Realistic: Jahr 2: Satz 72.10, Ersparnis 70.898 EUR | Jahr 3: Satz 74.26, Ersparnis 73.025 EUR | Jahr 4: Satz 76.49, Ersparnis 75.216 EUR
+    Ersparnis über 4 Jahre (nominal, nicht abgezinst): 283.473 EUR
+  Worst: Jahr 2: Satz 72.10, Ersparnis 50.470 EUR | Jahr 3: Satz 74.26, Ersparnis 51.984 EUR | Jahr 4: Satz 76.49, Ersparnis 53.544 EUR
+    Ersparnis über 4 Jahre (nominal, nicht abgezinst): 199.998 EUR
+
+SCHWELLENWERTE (übrige Treiber wie Realistic bzw. Worst)
+  Realistic: Jahr 1 trägt ab einer Automatisierungsquote von 6.5%
+  Worst: Jahr 1 trägt ab einer Automatisierungsquote von 9.7%
+  Realistic: Entwicklung dürfte bis 68.833 EUR kosten
+  Realistic: Amortisation der Entwicklung nach 1286 automatisch erfassten Büchern

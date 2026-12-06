@@ -1,0 +1,13 @@
+# Antworten der Auftraggeberin im Dialog — Phase 01
+
+06.12.2026. Fragen der KI mit Antwortvorschlag (19:05), Antwort des Autors in der Rolle der Auftraggeberin
+(19:08): „W1-W5: ok, damit rechnen; gehe für 3 folgejahre von gleichem manuellem aufwand, aber wegfall der
+kosten und 3% inflation und damit lohnsteigerung aus“.
+
+| Nr. | Frage | Bestätigter Inhalt | Status |
+|---|---|---|---|
+| W1 | Mengengerüst und Stundensatz | 25.000 Bücher, 100 Regale, 3 Minuten je Buch bei Erfassung von Hand, 70 EUR je Stunde einheitlich für Erfassen, Fotografieren und Nacherfassen | bestätigt |
+| W2 | Entwicklungskosten je Szenario | Realistic 4.500 EUR (Gewerk), Best 2 Tage nach Aufwand (8 h je Tag, 130 EUR je Stunde), Worst 5.000 EUR (Budgetgrenze); alle Beträge ohne Mehrwertsteuer | bestätigt |
+| W3 | Automatisierungsquote und Nacherfassungszeit | Realistic 80 % und 3 Minuten; Best 90 % und 2 Minuten; Worst 60 % und 3 Minuten. Die Werte für Best und Worst waren Vorschlag der KI ohne Quelle. | bestätigt |
+| W4 | Fotoaufwand | Realistic 10 Minuten je Regal; Worst 30 Minuten je Regal (ein Foto je Regalboden, sechs Böden angenommen; Vorschlag der KI) | bestätigt |
+| W5 | Zeitraum und Folgejahre | Entscheidungsgrundlage ist die Inventur dieses Jahres. Zusätzlich drei Folgejahre: gleicher manueller Aufwand (Fotos, Nacherfassung), keine Entwicklungskosten, 3 % Inflation und damit Lohnsteigerung je Jahr. Tokenkosten der Folgejahre bleiben `OFFEN:` bis Phase 05. | bestätigt, mit Ergänzung der Auftraggeberin |

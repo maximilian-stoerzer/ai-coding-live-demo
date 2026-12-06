@@ -37,3 +37,4 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2026-12-06 | 19:07 | M | 01 | Unterbrechung 19:06–19:07 (nicht Phase 01): acht Testfotos in `live-demo/fotos/` auf Überschneidungen geprüft; Fotos nicht committet |
 | 2026-12-06 | 19:08 | M | 01 | Antworten W1–W5 bestätigt, Ergänzung zu den Folgejahren (3 Jahre, 3 % Lohnsteigerung); Schritt 2 abgeschlossen. Festlegung zu den Testfotos bestätigt (`08_Test/input/testfotos.md`) |
 | 2026-12-06 | 19:10 | M | 01 | Schritt 3 und 4: `rechnung.py` mit Ausgabe, `Business-Case.md` Version 0.1; Schritt 5 Selbstprüfung; Übergabe an die zweite Sitzung |
+| 2026-12-06 | 19:14 | M | 01 | Vorprüfung der zweiten Sitzung liegt vor (12 Befunde, Skript nachgerechnet: identisch, Laufzeit 3,5 min); Befunde mit Entscheidungsvorschlag an die Auftraggeberin übergeben |

@@ -1,6 +1,6 @@
 # Business Case — Bücherregal-Katalog
 
-> Phase 01 · Version 0.2 vom 06.12.2026 (nach Plausibilisierung und Vorprüfung) · Abnahme: Eigentümerin
+> Phase 01 · Version 1.0 vom 06.12.2026 (freigegeben; nach Plausibilisierung und Vorprüfung) · Abnahme: Eigentümerin
 > (Go/No-Go). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` · **HD** = `00_Auftrag/Hypothesen-Dokument.md`
 > · **W1–W7** = `input/antworten.md` · **R** = `rechnung_ausgabe.txt`, erzeugt von `rechnung.py` ·
 > **VP** = Befund in `vorpruefung.md` · **Annahme**. Alle Beträge ohne Mehrwertsteuer (PA). Alle Werte des
@@ -121,7 +121,7 @@ Verzeichnis der Eigentümerin 3.100 bis 6.460 EUR Mehrkosten im ersten Jahr wert
 | G3 | Terminplan mit Umkehrpunkt | Plan liegt vor | vor Beauftragung (Phase 02); Umkehr am 2. Januar | Autor | Rückfall auf B |
 | G4 | Prüfaufwand je automatisch erfasstem Buch unter 1 Minute | Zeitnahme und Genauigkeit an den Testfotos | Phase 08 | Autor | Eigentümerin entscheidet über Fortführung |
 
-- [ ] **Go-Entscheid durch __________ am ______**
+- [x] **Go mit Auflagen: Entscheid durch die Eigentümerin (Autor in der Rolle) am 06.12.2026, 19:28**
 
 ## Fazit
 Das Vorhaben rechnet sich als Weg zu einem Verzeichnis, nicht als Ersatz der bisherigen Inventur: 11.500

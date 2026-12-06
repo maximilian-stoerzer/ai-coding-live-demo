@@ -29,6 +29,9 @@ Architekturentscheidungen. Zwei Zielwerte sind Vorschläge der KI und so gekennz
 ## Offene Punkte
 - `OFFEN:` Zahl der Fotos je Regal im Betrieb (PA, Annahme A4: 2). Die Testfotos zeigen überwiegend einen
   Regalboden je Foto; ob die Erkennung bei ganzen Regalen gleich gut ist, bleibt zu messen (H5) — Phase 08.
+- Stand der Probe über die API (`vorversuch/Bericht.md`): NFR-01 mit der entschiedenen Regel bei 55 %
+  (Ziel 80 %); NFR-05 nacheinander rund 11 Stunden (Ziel 8); NFR-04 hochgerechnet 3,6 Mio. Eingabe- und
+  3,0 Mio. Ausgabetokens, Betrag in Euro offen bis zur Abrechnung.
 - `OFFEN:` Zielwerte für die Dauer der Auswahl der Ausgabe und der Nacherfassung; vereinbart ist nur die
   Messung (GK A8).
 - Die Aussage „kein IT-Personal“ ist Annahme der Phase 05 (E7), nicht aus dem Business Case belegt.

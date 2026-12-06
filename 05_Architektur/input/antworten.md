@@ -55,5 +55,16 @@ zur Schwelle „ok“.
 | Schwelle | „mindestens 90 %“ statt „über 90 %“ | entschieden |
 | Abbruch | Die Auflage aus Phase 00 nannte als Abbruchgrenze 80 % erkannte Bücher. Mit der Entscheidung für C führt die Eigentümerin das Vorhaben fort. | Lesart der KI aus der Entscheidung für C |
 
+## Entscheidungen nach der Probe über die API (06.12.2026, 22:16)
+
+Antwort des Autors auf vier Fragen der KI: „1 ok 2 stehen lassen 3 ok 4 ja“.
+
+| Nr. | Entscheidung | Status |
+|---|---|---|
+| S1 | „Werk sicher erkannt“ heißt: Übereinstimmung mit dem Katalog mindestens 0,90 und Lesesicherheit mindestens 0,50 (ersetzt „kleinster Wert mindestens 0,90“) | entschieden |
+| S2 | Das Ziel von 80 % ohne Texteingabe bleibt stehen und wird in Phase 08 mit Referenz nachgemessen | entschieden |
+| S3 | Stehen mehr als zehn Ausgaben gleichauf, geht das Buch in die Nacherfassung statt in die Auswahl | entschieden |
+| S4 | Testfotos, Rohantworten und Einzelergebnisse mit Buchtiteln dürfen ins öffentliche Repository | entschieden |
+
 Zur Frage nach einem API-Schlüssel hat der Autor einen Schlüssel in den Dialog geschrieben. Er ist hier
 nicht protokolliert und wurde von der KI nicht verwendet.

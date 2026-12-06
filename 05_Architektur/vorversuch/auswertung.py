@@ -1,4 +1,4 @@
-"""Wegwerf-Skript: wertet die Rohantworten der API-Probe aus (Katalogabgleich, Regel aus ADR 0006 Fassung 2).
+"""Wegwerf-Skript: wertet die Rohantworten der API-Probe aus (Katalogabgleich, Regel aus ADR 0006 Fassung 3).
 
 Aufruf: python3 05_Architektur/vorversuch/auswertung.py > 05_Architektur/vorversuch/ergebnis_api.txt
 Katalogabfragen (DNB, Open Library) werden in katalog_cache.json zwischengespeichert.
@@ -15,11 +15,13 @@ HIER = pathlib.Path(__file__).parent
 CACHE = HIER / "katalog_cache.json"
 NUR_VERGLEICH = "PXL_20260408_204427069"  # Nahaufnahme, nur Auflösungsvergleich (08_Test/input/testfotos.md)
 GLEICHAUF = 0.1
-SCHWELLE = 0.90
+SCHWELLE_U = 0.90   # Übereinstimmung mit dem Katalog (Entscheidung vom 06.12.2026, 22:16)
+SCHWELLE_L = 0.50   # Untergrenze der Lesesicherheit
+MAX_KANDIDATEN = 10  # mehr gleichauf liegende Ausgaben: Nacherfassung
 
 
 def weg(buch, treffer):
-    """ADR 0006 Fassung 2: (Weg, U, W, Zahl gleichauf liegender Ausgaben, gewählte ISBN)."""
+    """ADR 0006 Fassung 3: (Weg, U, W, Zahl gleichauf liegender Ausgaben, gewählte ISBN)."""
     beste = {}
     for t in treffer:
         if t["isbn"]:
@@ -32,7 +34,7 @@ def weg(buch, treffer):
     u1 = rang[0][0]
     w = min(buch["L"], u1)
     gleichauf = [t for u, t in rang if u1 - u <= GLEICHAUF]
-    if w < SCHWELLE:
+    if u1 < SCHWELLE_U or buch["L"] < SCHWELLE_L:
         return "Nacherfassung", u1, w, len(gleichauf), None
     if len(gleichauf) > 1 and buch["verlag"]:
         passend = [t for t in gleichauf if woerter(buch["verlag"]) & woerter(t["verlag"])]
@@ -40,6 +42,8 @@ def weg(buch, treffer):
             gleichauf = passend
     if len(gleichauf) == 1:
         return "automatisch", u1, w, 1, gleichauf[0]["isbn"]
+    if len(gleichauf) > MAX_KANDIDATEN:
+        return "Nacherfassung", u1, w, len(gleichauf), None
     return "Ausgabe bestätigen", u1, w, len(gleichauf), None
 
 

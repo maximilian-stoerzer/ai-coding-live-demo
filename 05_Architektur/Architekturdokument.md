@@ -56,7 +56,7 @@ Außerhalb des Systems: laufende Bestandsführung, Bewertung, Standort, Online-V
 | Kataloge | DNB, Open Library, Google Books; Verbundkataloge als Rückfall | 0003 |
 | Datenhaltung | SQLite-Datei, Rohantworten als JSON, Ausgabe CSV und Excel | 0004 |
 | Oberfläche | Streamlit auf einem Kern ohne Oberfläche | 0005 |
-| Übernahmeregel | Zuversicht für das Werk W = min(L, U), Schwelle 0,90; Eindeutigkeit der Ausgabe; drei Wege | 0006 |
+| Übernahmeregel | Werk sicher erkannt bei U ≥ 0,90 und L ≥ 0,50; Eindeutigkeit der Ausgabe; drei Wege; höchstens zehn Kandidaten in der Auswahl | 0006 |
 | Betrieb | lokal, Schlüssel der Eigentümerin, wiederaufnehmbarer Lauf | 0007 |
 
 ## 5. Bausteinsicht
@@ -140,7 +140,7 @@ sequenceDiagram
   loop je Buchrücken
     L->>K: Titel, Autor, Verlag
     K-->>L: Katalogeinträge mit ISBN
-    L->>R: Zuversicht für das Werk, Eindeutigkeit der Ausgabe
+    L->>R: Werk sicher erkannt? Ausgabe eindeutig?
     R-->>L: Weg: automatisch, Ausgabe bestätigen oder Nacherfassung; Kandidaten mit Rang
     L->>S: Erfassung erledigt oder offen
   end
@@ -183,7 +183,9 @@ Siehe `NFR-Spezifikation.md` (NFR-01 bis NFR-11) und Abschnitt 1.
 |---|---|---|---|
 | 1 | Gewichte und Abstände der Übernahmeregel sind gesetzt; Kalibrierung und Abnahme an denselben sieben Fotos (ADR 0006) | Quote von 80 % verfehlt oder falsche Übernahmen | Kalibrierung vor der Abnahme; L, U, W je Buchrücken gespeichert; weitere Fotos für eine unabhängige Prüfung (`OFFEN:`) |
 | 2 | Auswahl der Ausgabe am Foto ist falsch, weil der Rücken die Ausgabe nicht zeigt | falsche ISBN im Verzeichnis | Mitarbeiter sieht im Zweifel am Buch nach; Messung in Phase 08 |
-| 2a | Lesesicherheit als Zahl und Lage im Foto sind über die API nicht erprobt (`vorversuch/Bericht.md`) | Bildausschnitt für die Auswahl fehlt; Schwelle greift nicht | Probe mit API-Schlüssel vor oder zu Beginn der Implementierung |
+| 2a | Ziel von 80 % ohne Texteingabe an den Testfotos nicht erreicht: 55 % mit der entschiedenen Regel (`vorversuch/Bericht.md`) | Abnahmekriterium K1 verfehlt | weitere Kataloge, tolerantere Suche, bessere Fotos; Nachmessung mit Referenz in Phase 08; Entscheidung der Eigentümerin zur Abnahme |
+| 2b | Lauf über 25.000 Bücher dauert nacheinander rund 11 Stunden (Probe) | NFR-05 (8 Stunden) verfehlt | Bildauswertung und Katalogabfragen nebeneinander ausführen |
+| 2c | Richtigkeit der Lage im Foto ungeprüft | Bildausschnitt zeigt das falsche Buch | Sichtprüfung in Phase 08 |
 | 3 | bis zu sechs Katalog-Adapter im Budget von 2 bis 3 Tagen (ADR 0003) | Gewerk wird nicht fertig | Rückfall-Kataloge als nachrangige Stories |
 | 4 | Kosten je Foto unbekannt (ADR 0002) | Obergrenze von 500 EUR überschritten | Messung an den Testfotos, Hochrechnung, Wahl des Modells |
 | 5 | Anfragegrenzen der Kataloge (ADR 0003) | Lauf dauert länger als einen Tag | Drossel, mehrere Quellen, Messung der Sekunden je Buch |
@@ -193,7 +195,7 @@ Siehe `NFR-Spezifikation.md` (NFR-01 bis NFR-11) und Abschnitt 1.
 ## 12. Glossar
 `04_Grobkonzept/Glossar.md`. Zusätzlich hier verwendet: **Port** (Schnittstelle des Kerns zu einem Dienst),
 **Adapter** (Anbindung eines Dienstes an einen Port), **Rohantwort** (unveränderte Antwort des
-Erkennungsdienstes zu einem Foto), **Lesesicherheit L, Übereinstimmung U, Zuversicht für das Werk W, Eindeutigkeit** (ADR 0006).
+Erkennungsdienstes zu einem Foto), **Lesesicherheit L, Übereinstimmung U, Werk sicher erkannt, Eindeutigkeit** (ADR 0006).
 
 ## Fazit
 Die Architektur übernimmt, was der Durchstich gezeigt hat, und ergänzt Zustand, Nacherfassung und eine

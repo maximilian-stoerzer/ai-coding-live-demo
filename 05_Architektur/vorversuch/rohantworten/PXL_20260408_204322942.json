@@ -1,0 +1,211 @@
+{
+ "modell": "claude-sonnet-5-5",
+ "bild_px": [
+  2048,
+  1542
+ ],
+ "bild_bytes": 518679,
+ "sekunden": 8.2,
+ "usage": {
+  "input_tokens": 5091,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1282,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "stop_reason": "tool_use",
+ "ergebnis": {
+  "auswertbar": true,
+  "buchruecken": [
+   {
+    "titel": "Digitale Fotografie. Die Profitechniken",
+    "autor": "Tom Ang",
+    "verlag": "DK",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.066,
+     0.185,
+     0.145,
+     0.862
+    ]
+   },
+   {
+    "titel": "Digitale Dunkelkammer",
+    "autor": "Steinmüller",
+    "verlag": null,
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.126,
+     0.17,
+     0.19,
+     0.862
+    ]
+   },
+   {
+    "titel": "Kreativer fotografieren",
+    "autor": "Almut Adler",
+    "verlag": "humboldt",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.173,
+     0.23,
+     0.21,
+     0.865
+    ]
+   },
+   {
+    "titel": "Der perfekte Moment",
+    "autor": "Schnalzger",
+    "verlag": "O'Reilly",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.2,
+     0.165,
+     0.28,
+     0.877
+    ]
+   },
+   {
+    "titel": "Digitale Fotopraxis. Rezepte für bessere Fotos",
+    "autor": "Jacqueline Esen",
+    "verlag": "Galileo Design",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.268,
+     0.173,
+     0.328,
+     0.862
+    ]
+   },
+   {
+    "titel": "Digitale Fotografie und Bildbearbeitung",
+    "autor": "Tom Ang",
+    "verlag": "DK",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.326,
+     0.128,
+     0.4,
+     0.862
+    ]
+   },
+   {
+    "titel": "Fotografieren lernen 2",
+    "autor": "Banek, Banek",
+    "verlag": null,
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.4,
+     0.135,
+     0.447,
+     0.853
+    ]
+   },
+   {
+    "titel": "Perfekt fotografieren",
+    "autor": "Kindermann, Wagner",
+    "verlag": "Franzis",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.448,
+     0.165,
+     0.498,
+     0.853
+    ]
+   },
+   {
+    "titel": "Praxiskurs Digitale Fotografie",
+    "autor": "Tom Ang",
+    "verlag": "DK",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.497,
+     0.172,
+     0.568,
+     0.862
+    ]
+   },
+   {
+    "titel": "Photo Finish! Perfekte Bilder mit Photoshop, Elements & Co.",
+    "autor": "Tilo Gockel",
+    "verlag": "Galileo Design",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.57,
+     0.163,
+     0.627,
+     0.868
+    ]
+   },
+   {
+    "titel": "Naturfotografie. Die große Fotoschule",
+    "autor": "Hans-Peter Schaub",
+    "verlag": "Galileo Design",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.611,
+     0.162,
+     0.68,
+     0.865
+    ]
+   },
+   {
+    "titel": "Bildgestaltung. Die Fotoschule in Bildern",
+    "autor": "Harald Franzen",
+    "verlag": "Galileo Design",
+    "lesesicherheit": 0.88,
+    "lage": [
+     0.675,
+     0.178,
+     0.74,
+     0.857
+    ]
+   },
+   {
+    "titel": "Kreative Blitzpraxis. Rezepte für das entfesselte Blitzen",
+    "autor": "Tilo Gockel",
+    "verlag": "Galileo Design",
+    "lesesicherheit": 0.88,
+    "lage": [
+     0.722,
+     0.163,
+     0.79,
+     0.862
+    ]
+   },
+   {
+    "titel": "The Metropolitan Museum of Art Guide",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.772,
+     0.157,
+     0.85,
+     0.85
+    ]
+   },
+   {
+    "titel": "Kreative Fotopraxis",
+    "autor": "Robert Mertens",
+    "verlag": "Galileo Design",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.855,
+     0.15,
+     0.925,
+     0.87
+    ]
+   }
+  ]
+ }
+}

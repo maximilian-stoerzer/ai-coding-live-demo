@@ -1,6 +1,6 @@
 # Vorversuch — Bericht
 
-> Phase 05 · Version 0.3 vom 06.12.2026 (nach Vorprüfung; Messung an zwei Fotos, danach Probe über die API an allen Testfotos, Abschnitt „Probe über die API“). Herkunft: **PA** =
+> Phase 05 · Version 0.4 vom 06.12.2026 (nach Vorprüfung; Messung an zwei Fotos, danach Probe über die API an allen Testfotos, Abschnitt „Probe über die API“). Herkunft: **PA** =
 > `00_Auftrag/Projektauftrag.md` · **HD** = `00_Auftrag/Hypothesen-Dokument.md` · **GK** = Grobkonzept ·
 > **ADR** = `../entscheidungen/` · **V1–V12** = `../input/antworten.md` · **R** = `ergebnis.txt`, erzeugt von
 > `vorversuch.py` aus `lesung.json`. Wegwerf-Code; er geht nicht nach `src/`.
@@ -66,8 +66,8 @@ alle acht Fotos einzeln an die Claude API (Modell `claude-sonnet-5-5`, längste 
 über ein Werkzeug mit festem Schema); `auswertung.py` glich jeden gelesenen Buchrücken gegen DNB und Open
 Library ab und wandte die Regel aus ADR 0006 (Fassung 2) an; `varianten.py` rechnete Varianten der Schwelle
 an denselben Daten. Gezählt sind die sieben Messfotos; die Nahaufnahme dient nur dem Vergleich. Die
-Einzelergebnisse mit Buchtiteln liegen lokal in `ergebnis_api.txt` und `rohantworten/` und sind nicht
-versioniert.
+Einzelergebnisse mit Buchtiteln liegen in `ergebnis_api.txt` und `rohantworten/` (Stand nach der Entscheidung
+vom 22:16; mit Zustimmung des Autors versioniert).
 
 | Größe | Ergebnis (sieben Messfotos, 249 Buchrücken) |
 |---|---|
@@ -110,6 +110,13 @@ Getrennt nach Art des Fotos:
    liefert die Rechnung des Anbieters.
 7. Nacheinander ausgeführt dauerte der Lauf über 25.000 Bücher rund 11 Stunden und läge über den 8 Stunden
    aus NFR-05; Bildauswertung und Katalogabfragen müssen nebeneinander laufen.
+
+**Entscheidung nach der Probe (22:16):** „Werk sicher erkannt“ gilt bei Übereinstimmung mindestens 0,90 und
+Lesesicherheit mindestens 0,50; bei mehr als zehn gleichauf liegenden Ausgaben geht das Buch in die
+Nacherfassung; das Ziel von 80 % bleibt stehen (`../input/antworten.md`, S1 bis S3). Mit dieser Regel
+ergibt die Auswertung an den sieben Messfotos: ohne Texteingabe 136 von 249 (55 %), davon automatisch 28
+(11 %) und Ausgabe bestätigen 108 (43 %); Nacherfassung 113 (45 %), darunter 34 ohne lesbaren Titel. Die
+Tabelle oben zeigt die Regel vor dieser Entscheidung und die Varianten ohne Obergrenze der Kandidaten.
 
 Weiter ungeprüft: ob die gelesenen Titel und die gewählten ISBN richtig sind (keine Handerfassung als
 Referenz), ob die Rahmen der Lage stimmen, Google Books und die Verbundkataloge.

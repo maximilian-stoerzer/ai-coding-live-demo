@@ -42,8 +42,9 @@ flowchart TD
     G1{Foto auswertbar?}
     T6[T6 In Katalogen suchen]
     T7[T7 Wahrscheinlichsten Treffer wählen, Gesamtzuversicht bilden]
-    G2{Werk sicher erkannt, mindestens 90 %?}
-    G2b{Ausgabe eindeutig und ISBN vorhanden?}
+    G2{Werk sicher erkannt?}
+    G2b{Ausgabe eindeutig?}
+    G2c{Höchstens zehn Ausgaben gleichauf?}
     T9b[T9b Zur Auswahl der Ausgabe stellen]
     T8[T8 Automatisch übernehmen]
     T9[T9 Zur Nacherfassung stellen, Kandidaten nach Rang]
@@ -60,7 +61,9 @@ flowchart TD
   G1 -- ja --> T6 --> T7 --> G2
   G2 -- ja --> G2b
   G2b -- ja --> T8 --> T11
-  G2b -- nein --> T9b --> T10b --> T11
+  G2b -- nein --> G2c
+  G2c -- ja --> T9b --> T10b --> T11
+  G2c -- nein --> T9
   G2 -- nein --> T9 --> T10 --> T11
   T11 --> T12 --> T13 --> G3
   G3 -- nein, mit benannten Abweichungen --> T14 --> T12

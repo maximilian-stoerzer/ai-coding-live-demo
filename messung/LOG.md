@@ -38,3 +38,4 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2026-12-06 | 19:08 | M | 01 | Antworten W1–W5 bestätigt, Ergänzung zu den Folgejahren (3 Jahre, 3 % Lohnsteigerung); Schritt 2 abgeschlossen. Festlegung zu den Testfotos bestätigt (`08_Test/input/testfotos.md`) |
 | 2026-12-06 | 19:10 | M | 01 | Schritt 3 und 4: `rechnung.py` mit Ausgabe, `Business-Case.md` Version 0.1; Schritt 5 Selbstprüfung; Übergabe an die zweite Sitzung |
 | 2026-12-06 | 19:14 | M | 01 | Vorprüfung der zweiten Sitzung liegt vor (12 Befunde, Skript nachgerechnet: identisch, Laufzeit 3,5 min); Befunde mit Entscheidungsvorschlag an die Auftraggeberin übergeben |
+| 2026-12-06 | 19:17 | M | 01 | Plausibilisierung auf Frage der Auftraggeberin: bisherige Inventur 72–120 h gegen 1.250 h im Mengengerüst; Widerspruch zurückgegeben |

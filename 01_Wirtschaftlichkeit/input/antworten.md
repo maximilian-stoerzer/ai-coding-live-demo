@@ -11,3 +11,11 @@ kosten und 3% inflation und damit lohnsteigerung aus“.
 | W3 | Automatisierungsquote und Nacherfassungszeit | Realistic 80 % und 3 Minuten; Best 90 % und 2 Minuten; Worst 60 % und 3 Minuten. Die Werte für Best und Worst waren Vorschlag der KI ohne Quelle. | bestätigt |
 | W4 | Fotoaufwand | Realistic 10 Minuten je Regal; Worst 30 Minuten je Regal (ein Foto je Regalboden, sechs Böden angenommen; Vorschlag der KI) | bestätigt |
 | W5 | Zeitraum und Folgejahre | Entscheidungsgrundlage ist die Inventur dieses Jahres. Zusätzlich drei Folgejahre: gleicher manueller Aufwand (Fotos, Nacherfassung), keine Entwicklungskosten, 3 % Inflation und damit Lohnsteigerung je Jahr. Tokenkosten der Folgejahre bleiben `OFFEN:` bis Phase 05. | bestätigt, mit Ergänzung der Auftraggeberin |
+
+## Plausibilisierung der Auftraggeberin (06.12.2026, 19:16)
+
+Angabe: Die Inventur dauert sonst mit 3 Personen und je 8 Stunden täglich 3 bis 5 Tage. Frage: Wie viele
+Bücher müssten dabei pro Minute erfasst werden? Rechnung der KI: 72 bis 120 Stunden; bei 25.000 Büchern
+3,5 bis 5,8 Bücher je Person und Minute (10 bis 17 Sekunden je Buch); Kosten 5.040 bis 8.400 EUR bei
+70 EUR je Stunde. Mit 3 Minuten je Buch wären in dieser Zeit 1.440 bis 2.400 Bücher erfassbar.
+Status: Widerspruch zum Mengengerüst W1, Entscheidung der Auftraggeberin steht aus.

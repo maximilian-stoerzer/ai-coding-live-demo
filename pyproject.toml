@@ -48,14 +48,15 @@ markers = [
 [tool.coverage.run]
 branch = true
 source = ["src"]
-# Oberfläche ohne Unit-Tests (ADR 0005); im Gate-Nachweis der Phase 09 zu begründen.
-omit = ["src/buecherkatalog/ui/*"]
+# Nur die Streamlit-Seiten ohne Unit-Tests (ADR 0005, Entscheidung V9); der Start des Laufs wird getestet.
+omit = ["src/buecherkatalog/ui/seiten/*"]
 
 [tool.coverage.report]
 fail_under = 80
 
 [tool.importlinter]
 root_package = "buecherkatalog"
+include_external_packages = true
 
 [[tool.importlinter.contracts]]
 name = "Schichten: ui -> adapter -> anwendung -> kern (arc42 Abschnitt 5)"
@@ -66,3 +67,9 @@ layers = [
     "buecherkatalog.anwendung",
     "buecherkatalog.kern",
 ]
+
+[[tool.importlinter.contracts]]
+name = "Kern und Anwendung ohne Fremdbibliotheken für Dienste, Datenbank, Oberfläche (arc42 Abschnitt 5)"
+type = "forbidden"
+source_modules = ["buecherkatalog.kern", "buecherkatalog.anwendung"]
+forbidden_modules = ["anthropic", "streamlit", "openpyxl", "PIL", "sqlite3", "requests", "httpx", "urllib"]

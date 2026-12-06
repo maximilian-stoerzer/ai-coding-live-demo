@@ -41,3 +41,4 @@ buecher_*.csv
 # Abdeckungsdaten
 .coverage
 coverage.xml
+coverage.json

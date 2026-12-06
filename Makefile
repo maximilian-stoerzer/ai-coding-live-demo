@@ -34,7 +34,8 @@ typecheck: ## static type check
 	mypy $(PKG)
 
 test: ## unit tests + coverage gate (PR scope)
-	pytest -m "not nightly" --cov=$(PKG) --cov-branch --cov-fail-under=$(COV_MIN)
+	pytest -m "not nightly" --cov=$(PKG) --cov-branch --cov-fail-under=$(COV_MIN) --cov-report=json:coverage.json --cov-report=term
+	python scripts/pruefe_zweigabdeckung.py coverage.json $(COV_BRANCH_MIN)
 
 coverage: ## full coverage incl. integration (nightly)
 	pytest --cov=$(PKG) --cov-branch --cov-report=xml

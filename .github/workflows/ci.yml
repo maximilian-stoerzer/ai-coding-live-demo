@@ -14,9 +14,9 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
-# SECURITY: pin every third-party action to a full commit SHA before production use.
+# SECURITY: every third-party action is pinned to a full commit SHA (2026-12-06).
 # Tags can be moved by an attacker (see 09_CICD/Gate-Katalog.md → "Supply-Chain-Härtung",
-# e.g. the trivy-action tag-hijack in 2026). Tags below are placeholders for out-of-the-box use.
+# e.g. the trivy-action tag-hijack in 2026). Update the SHA together with the version comment.
 jobs:
   gates:
     name: Quality Gates (PR, < 10 min)

@@ -1,4 +1,4 @@
-# Schutzbedarfsfeststellung — {{PROJEKT_NAME}}
+# Schutzbedarfsfeststellung — Bücherregal-Katalog
 
 > Querschnitt · speist NFR (`05_Architektur/`) und Threat-Model. Skala: normal / hoch / sehr hoch.
 

@@ -7,7 +7,7 @@
 ## Pflichtlektüre vor jeder Code-Änderung
 1. [`AGENTS.md`](./AGENTS.md) — Arbeitsweise & Leitplanken
 2. [`METHODIK.md`](./METHODIK.md) — Phasen → Artefakte → Gates → Autonomie
-3. die betroffene **Story + Akzeptanzkriterien** (JIRA `{{JIRA_PROJECT_KEY}}` / [`06_Spezifikation/`](./06_Spezifikation/))
+3. die betroffene **Story + Akzeptanzkriterien** (JIRA `BUCH` / [`06_Spezifikation/`](./06_Spezifikation/))
 4. relevante **ADRs** ([`05_Architektur/entscheidungen/`](./05_Architektur/entscheidungen/))
 5. [`09_CICD/Gate-Katalog.md`](./09_CICD/Gate-Katalog.md) — was muss grün sein
 

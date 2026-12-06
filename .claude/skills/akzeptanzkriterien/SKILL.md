@@ -10,7 +10,7 @@ description: Formuliert testbare Akzeptanzkriterien (Given/When/Then) und prüft
 **Vorgehen:**
 1. **INVEST** prüfen: Independent · Negotiable · Valuable · Estimable · Small · **Testable**. Nicht erfüllt → schneiden/klären.
 2. Akzeptanzkriterien als **Given/When/Then** schreiben (ein Szenario je Verhalten) — inkl. **Edge Case** und **Fehlerfall**, nicht nur Happy Path.
-3. Detail-Story in **JIRA `{{JIRA_PROJECT_KEY}}`** pflegen; im Repo nur **AC-Summary + JIRA-Key** (`06_Spezifikation/`) ablegen.
+3. Detail-Story in **JIRA `BUCH`** pflegen; im Repo nur **AC-Summary + JIRA-Key** (`06_Spezifikation/`) ablegen.
 4. Jedes AC ist später ein Test (Skill `tdd-zyklus`) und ein UAT-Schritt (Skill `teststrategie`/UAT).
 
 **Output:** `06_Spezifikation/Akzeptanzkriterien.template.md` + `User-Story.template.md` (JIRA-verlinkt).

@@ -1,4 +1,4 @@
-# Teststrategie — {{PROJEKT_NAME}}
+# Teststrategie — Bücherregal-Katalog
 
 > Phase 08 · Skill `teststrategie`. Die Test-Suite ist die Vertrauensschicht — grüne Tests ≠ Korrektheit (UAT bleibt Pflicht).
 

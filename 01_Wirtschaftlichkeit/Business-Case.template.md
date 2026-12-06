@@ -1,4 +1,4 @@
-# Business Case — {{PROJEKT_NAME}}
+# Business Case — Bücherregal-Katalog
 
 > Phase 01 · Abnahme: Sponsor/CFO (Go/No-Go). Jede Zahl mit Quelle/Annahme belegen — nichts erfinden.
 

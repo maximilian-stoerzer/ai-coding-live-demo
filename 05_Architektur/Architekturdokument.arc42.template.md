@@ -1,4 +1,4 @@
-# Architektur — {{PROJEKT_NAME}} (arc42)
+# Architektur — Bücherregal-Katalog (arc42)
 
 > Phase 05 · Skill `arc42-architektur`. Alle Abschnitte optional — nur Relevantes füllen. Abnahme: Architekt:in.
 

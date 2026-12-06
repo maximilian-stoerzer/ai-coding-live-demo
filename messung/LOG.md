@@ -12,3 +12,6 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2026-12-06 | 16:50 | V | Setup | Entscheidungen: Kit im Wurzelverzeichnis, Risikoklasse Standard, Stories als Markdown, Review durch zweite KI-Sitzung |
 | 2026-12-06 | 16:51 | V | Setup | Demo-Paket nach `live-demo/` verschoben, Starter-Kit eingespielt, `03_Einarbeitung` entfernt (Neubau), bestätigte Platzhalter gesetzt |
 | 2026-12-06 | 16:57 | V | Setup | Unterbrechung 16:52–16:56 für einen Auftrag am Buch (Silbentrennung); Setup-Zwischenstand committet, sechs Platzhalter warten auf Bestätigung |
+| 2026-12-06 | 17:01 | V | Setup | Angaben bestätigt (Name, Zweck, Laufzeit, Kürzel BUCH, Prozessname); Stack erst in Phase 05 |
+| 2026-12-06 | 17:03 | V | Setup | Setup abgeschlossen bis auf die stackabhängigen Schritte (Makefile-Profil, Hooks, CI-Härtung) |
+| 2026-12-06 | 17:03 | V | 00 | Arbeitsanweisung Phase 00: Fassung 1 (Experte), Review (10 Befunde), Fassung 2; Vorbereitung der Phase abgeschlossen |

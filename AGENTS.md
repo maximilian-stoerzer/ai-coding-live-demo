@@ -6,11 +6,14 @@
 > AGENTS.md ist ein offener Standard (Agentic AI Foundation / Linux Foundation), den 20+ Agenten automatisch lesen.
 
 ## 1. Projekt
-- **Name:** {{PROJEKT_NAME}}
-- **Zweck (1 Satz):** {{PROJEKT_ZWECK}}
-- **Stack / Runtime:** {{STACK}} · {{RUNTIME}}
-- **Risiko-/Langlebigkeits-Klasse:** {{RISIKOKLASSE: kurzlebig | Standard | geschäftskritisch}} → bestimmt das **Gate-Profil** (`09_CICD/Gate-Katalog.md`). *Rigor nach Risiko und Langlebigkeit.*
-- **Detail-Spezifikation:** JIRA-Projekt **{{JIRA_PROJECT_KEY}}** (Epics/Stories). Das Repo hält die *übergeordnete* Spezifikation + Akzeptanzkriterien-Summary + JIRA-Verweise; die *Detail-Stories* leben in JIRA.
+- **Name:** Bücherregal-Katalog
+- **Zweck (1 Satz):** Aus Regalfotos eines Antiquariats ein geprüftes Bestandsverzeichnis erzeugen
+- **Stack / Runtime:** offen bis Phase 05 (Architekturentscheidung per ADR) · lokal, als Container
+- **Risiko-/Langlebigkeits-Klasse:** Standard → bestimmt das **Gate-Profil** (`09_CICD/Gate-Katalog.md`). *Rigor nach Risiko und Langlebigkeit.*
+- **Detail-Spezifikation:** Epics und Stories liegen als Markdown unter `06_Spezifikation/stories/`, Kürzel **BUCH** (`BUCH-1`, `BUCH-2`, …). Abweichung vom Starter-Kit: Es gibt kein JIRA; wo dieses Dokument oder eine Vorlage JIRA nennt, ist dieser Ordner gemeint.
+- **Fachlicher Rahmen:** konstruierter Auftraggeber, ein Antiquariat. Der Autor handelt in der Rolle der Inhaberin (Sponsor) und gibt frei.
+- **Für jede Phase verbindlich:** `kontext/regeln.md` (Fragen statt raten, Herkunft, Unsicherheit, Zahlen) und `kontext/pruefperspektiven.md`. Jede Phase hat `PROMPT.md` (Arbeitsanweisung), `input/`, `vorpruefung.md` und `gate.md`.
+- **Unabhängige Vorprüfung:** Vor der Freigabe prüft eine zweite KI-Sitzung ohne Kenntnis des Dialogs das Ergebnis nur anhand der Dateien. Freigegeben wird vom Menschen.
 
 ## 2. Methode (verbindlich)
 Spec-Driven, phasenbasiert. Der vollständige **Phasen → Artefakt → Gate → Autonomie**-Plan steht in **`METHODIK.md`**. Kern:
@@ -27,7 +30,7 @@ Spec-Driven, phasenbasiert. Der vollständige **Phasen → Artefakt → Gate →
 | Domänenmodell · Prozesse (BPMN) · Glossar | `04_Grobkonzept/` |
 | Architektur (arc42) · NFR · Threat-Model | `05_Architektur/` |
 | **Architektur-Entscheidungen (ADR / MADR)** | `05_Architektur/entscheidungen/` |
-| Spezifikation-Übersicht + Akzeptanzkriterien | `06_Spezifikation/` (+ JIRA {{JIRA_PROJECT_KEY}}) |
+| Spezifikation-Übersicht + Akzeptanzkriterien | `06_Spezifikation/` (+ JIRA BUCH) |
 | Code | `src/` |
 | Teststrategie · UAT | `08_Test/` |
 | **Quality-Gate-Katalog (Schwellen, blockierend)** | `09_CICD/Gate-Katalog.md` |

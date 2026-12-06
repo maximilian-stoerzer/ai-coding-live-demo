@@ -1,4 +1,4 @@
-# Nicht-funktionale Anforderungen (NFR) — {{PROJEKT_NAME}}
+# Nicht-funktionale Anforderungen (NFR) — Bücherregal-Katalog
 
 > Phase 05 · NFR als **messbare Szenarien** (nicht „schnell/sicher", sondern Zahl + Bedingung). Speisen Gates & Tests.
 

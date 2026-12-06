@@ -6,7 +6,7 @@
 ## Read before changing code
 1. [`AGENTS.md`](../AGENTS.md) — working method & guardrails
 2. [`METHODIK.md`](../METHODIK.md) — phases → artifacts → gates → autonomy
-3. the relevant **story + acceptance criteria** (JIRA `{{JIRA_PROJECT_KEY}}` / `06_Spezifikation/`)
+3. the relevant **story + acceptance criteria** (JIRA `BUCH` / `06_Spezifikation/`)
 4. relevant **ADRs** (`05_Architektur/entscheidungen/`)
 5. [`09_CICD/Gate-Katalog.md`](../09_CICD/Gate-Katalog.md) — what must be green
 

@@ -1,4 +1,4 @@
-# Threat-Model (STRIDE) — {{PROJEKT_NAME}}
+# Threat-Model (STRIDE) — Bücherregal-Katalog
 
 > Phase 05 / Compliance · Skill `threat-model-stride`. Vor Implementierung sicherheitsrelevanter Teile.
 

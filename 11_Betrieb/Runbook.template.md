@@ -1,4 +1,4 @@
-# Runbook — {{PROJEKT_NAME}}
+# Runbook — Bücherregal-Katalog
 
 > Phase 11 · Skill `runbook-erstellen`. Konkret & kopierbar (Befehle, Dashboards, Links).
 
@@ -17,4 +17,4 @@
 1. **Diagnose:** … (Logs/Metriken-Query) 2. **Behebung:** … 3. **Eskalation:** … (wer, ab wann)
 
 ## Incident-RCA (nach Vorfall)
-- **Was/Wann/Impact:** … · **Root Cause:** … · **Fix + Prävention:** … → Ticket {{JIRA_PROJECT_KEY}}-… (→ Phase 10)
+- **Was/Wann/Impact:** … · **Root Cause:** … · **Fix + Prävention:** … → Ticket BUCH-… (→ Phase 10)

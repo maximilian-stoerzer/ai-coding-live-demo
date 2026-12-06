@@ -25,7 +25,7 @@ Langlebigkeit* (siehe Gate-Profil in `09_CICD/Gate-Katalog.md`).
 03 Einarbeitung* ─▶ Bestands-Architekturkarte + Charakterisierungstests        (*nur Brownfield)
 04 Grobkonzept ─▶ Domänenmodell + BPMN-Prozesse + Glossar
 05 Architektur ─▶ Architekturentwurf (arc42) + ADRs + NFR + Threat-Model
-06 Spezifikation ─▶ Spec-Übersicht + Akzeptanzkriterien  (Detail-Stories: JIRA {{JIRA_PROJECT_KEY}})
+06 Spezifikation ─▶ Spec-Übersicht + Akzeptanzkriterien  (Detail-Stories: JIRA BUCH)
 07 Implementierung ─▶ Code + Unit-Tests
 08 Test ─▶ Testsuite + Coverage-/Mutation-Report + UAT-Abnahme
 09 CI/CD ─▶ Pipeline + geprüftes Release-Artefakt + SBOM

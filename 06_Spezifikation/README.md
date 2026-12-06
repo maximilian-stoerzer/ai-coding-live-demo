@@ -1,6 +1,6 @@
 # Phase 06 — Spezifikation / Requirements  ·  Autonomie A2
 
-**Zweck:** Anforderungen testbar machen. **Detail-Stories in JIRA `{{JIRA_PROJECT_KEY}}`**; im Repo die Übersicht + Akzeptanzkriterien-Summary + JIRA-Verweise.
+**Zweck:** Anforderungen testbar machen. **Detail-Stories in JIRA `BUCH`**; im Repo die Übersicht + Akzeptanzkriterien-Summary + JIRA-Verweise.
 
 ## Eingang → Ergebnis
 - **Eingang:** Architektur (`05_Architektur/`)

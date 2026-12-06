@@ -1,4 +1,4 @@
-# SBOM-Strategie — {{PROJEKT_NAME}}
+# SBOM-Strategie — Bücherregal-Katalog
 
 > Querschnitt · Software Bill of Materials für Lieferketten-Transparenz. CI-Gate (`make sbom`).
 

@@ -3,7 +3,7 @@
 - **Status:** proposed | accepted | rejected | deprecated | superseded by ADR-NNNN
 - **Datum:** 2026-12-06
 - **Entscheider:** …
-- **Bezug:** JIRA {{JIRA_PROJECT_KEY}}-… / arc42 §9
+- **Bezug:** JIRA BUCH-… / arc42 §9
 
 ## Kontext und Problemstellung
 <!-- 2–3 Sätze: welches Problem, welche Kräfte wirken? -->

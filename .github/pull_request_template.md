@@ -1,6 +1,6 @@
 ## Was & Warum
 <!-- Welche Story/AC, welcher Effekt? -->
-- **Story / JIRA:** `{{JIRA_PROJECT_KEY}}`-____
+- **Story / JIRA:** `BUCH`-____
 - **Akzeptanzkriterien erfüllt:** ☐
 
 ## Checkliste — Definition of Done

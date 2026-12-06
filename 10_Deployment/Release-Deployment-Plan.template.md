@@ -1,4 +1,4 @@
-# Release- & Deployment-Plan — {{PROJEKT_NAME}}
+# Release- & Deployment-Plan — Bücherregal-Katalog
 
 > Phase 10 · Abnahme: Release-Manager. Progressive Delivery + erprobter Rollback.
 

@@ -1,10 +1,10 @@
-# UAT-Drehbuch — {{PROJEKT_NAME}}
+# UAT-Drehbuch — Bücherregal-Katalog
 
 > Phase 08 · fachliche Abnahme. Je Akzeptanzkriterium ein Schritt. Abnahme: Fachbereich.
 
 | # | Story (JIRA) | Vorbedingung | Schritte | Erwartetes Ergebnis | Ist | OK? |
 |---|---|---|---|---|---|---|
-| 1 | {{JIRA_PROJECT_KEY}}-… | … | 1) … 2) … | … | … | ☐ |
+| 1 | BUCH-… | … | 1) … 2) … | … | … | ☐ |
 
 ## Abnahme
 - **Durchgeführt von:** __________ **am** ______

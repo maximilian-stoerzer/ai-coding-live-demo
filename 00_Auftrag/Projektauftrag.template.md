@@ -1,4 +1,4 @@
-# Projektauftrag — {{PROJEKT_NAME}}
+# Projektauftrag — Bücherregal-Katalog
 
 > Phase 00 · Abnahme: Auftraggeber/Sponsor. Eine Seite genügt. Keine erfundenen Zahlen.
 
@@ -6,7 +6,7 @@
 |---|---|
 | Auftraggeber / Sponsor | … |
 | Datum / Version | 2026-12-06 / 0.1 |
-| JIRA-Projekt | {{JIRA_PROJECT_KEY}} |
+| JIRA-Projekt | BUCH |
 
 ## Ausgangslage / Problem
 <!-- Welches Problem, welcher Bedarf? -->

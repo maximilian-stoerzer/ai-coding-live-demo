@@ -1,4 +1,4 @@
-# Setup-Checkliste — {{PROJEKT_NAME}}
+# Setup-Checkliste — Bücherregal-Katalog
 
 > Phase 02 · Tech-Lead bestätigt. Macht das Repo arbeitsfähig und das Gate-Netz scharf.
 

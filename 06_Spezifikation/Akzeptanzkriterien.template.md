@@ -1,4 +1,4 @@
-# Akzeptanzkriterien — {{JIRA_PROJECT_KEY}}-NNN
+# Akzeptanzkriterien — BUCH-NNN
 
 > Phase 06 · testbar formulieren (Gherkin). Jedes Kriterium wird ein Test (Skill `tdd-zyklus`) **und** ein UAT-Schritt.
 

@@ -1,4 +1,4 @@
-# Domänenmodell — {{PROJEKT_NAME}}
+# Domänenmodell — Bücherregal-Katalog
 
 > Phase 04 · Skill `domaenenmodell`. Gemeinsame Sprache (siehe Glossar). UML-Klassen-Notation.
 

@@ -1,4 +1,4 @@
-# Betriebshandbuch — {{PROJEKT_NAME}}
+# Betriebshandbuch — Bücherregal-Katalog
 
 > Phase 11 · Betriebsübersicht für On-Call/Ops. Abnahme: Ops/SRE.
 

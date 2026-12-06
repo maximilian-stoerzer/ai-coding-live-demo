@@ -50,3 +50,5 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2026-12-06 | 20:31 | M | 02 | Vorprüfung der zweiten Sitzung liegt vor (10 Befunde, Laufzeit 4,0 min; Checkliste nachgeprüft: neun von zehn Statusangaben stimmen); Befunde mit Entscheidungsvorschlag an die Auftraggeberin übergeben |
 | 2026-12-06 | 20:33 | M | 02 | Entscheidung der Auftraggeberin: Vorschläge zu allen zehn Befunden angenommen, Unterstützung höchstens 0,5 Personentage |
 | 2026-12-06 | 20:35 | M | 02 | Befunde eingearbeitet (Version 0.2); Hooks mit Ausführungsrecht, Test im frischen Klon bestanden; Commit und Push; Übergabe zur Freigabe |
+| 2026-12-06 | 20:39 | M | 02 | **Freigabe Phase 02**. **Ende gemessener Lauf Phase 02: 20:19–20:39, 20 Minuten** einschließlich Antwortzeiten und 4,0 Minuten zweite Sitzung |
+| 2026-12-06 | 20:39 | M | 04 | **Start gemessener Lauf Phase 04** (Phase 03 entfällt), Schritt 1 Analyse |

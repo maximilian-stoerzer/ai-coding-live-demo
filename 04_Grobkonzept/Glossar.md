@@ -1,36 +1,43 @@
 # Glossar — Bücherregal-Katalog
 
-> Phase 04 · Version 0.1 vom 06.12.2026. Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` · **HD** =
-> `00_Auftrag/Hypothesen-Dokument.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **KV** =
-> `02_Projektsetup/Kostenvoranschlag.md` · **D1–D10** = `input/antworten.md` · **N** = `input/vormerkung.md`
-> (ungeprüft) · **Annahme**. Das Vorhaben ist ein Beispiel; das Antiquariat ist `konstruiert`.
+> Phase 04 · Version 0.2 vom 06.12.2026 (nach Vorprüfung). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
+> **HD** = `00_Auftrag/Hypothesen-Dokument.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **KV** =
+> `02_Projektsetup/Kostenvoranschlag.md` · **D1–D12**, **V1–V10** = `input/antworten.md` · **N** =
+> `input/vormerkung.md` (ungeprüft) · **Annahme**. Das Vorhaben ist ein Beispiel; das Antiquariat ist
+> `konstruiert`. V2 ersetzt die Antworten D1 und D3.
 > Eine Bedeutung je Begriff; verbindlich für alle Phasen und für KI-Agenten.
 
 | Begriff | Definition | Synonyme / Abgrenzung | Herkunft |
 |---|---|---|---|
 | Buch | ein einzelnes körperliches Exemplar im Regal | Exemplar. Nicht: Titel oder Ausgabe | PA, D2 |
 | Band | Teil eines mehrbändigen Werks; zählt als ein Buch | – | D8 |
-| Ausgabe | eine bestimmte Veröffentlichung eines Titels, bezeichnet durch ihre ISBN | Nicht: Auflage (optionales Feld) | D1, D2 |
+| Ausgabe | eine bestimmte Veröffentlichung eines Titels, bezeichnet durch ihre ISBN | Nicht: Auflage (optionales Feld) | D2 |
 | Buchrücken | die im Regal sichtbare Schmalseite eines Buches; Grundlage der Erkennung | Rücken | PA |
-| Regal | Aufstellort der Bücher; rund 100 im Bestand | Der Standort eines Buches wird nicht geführt | PA |
-| Regalfoto | Foto, das Buchrücken von vorn zeigt, ohne Personen und Unterlagen | Foto | D5 |
+| Regal | Aufstellort der Bücher; rund 100 im Bestand. Jedes Regal hat einen Fototag. | Der Standort eines Buches wird nicht ausgegeben | PA, D4 |
+| Regalfoto | Foto, das Buchrücken von vorn zeigt; verwendet werden nur Fotos ohne Personen und Unterlagen | Foto | D5, V9 |
+| Auswertbar | Eigenschaft eines Regalfotos: Das Werkzeug kann Buchrücken darauf erkennen. Sonst „nicht auswertbar“. | Woran das Werkzeug das erkennt, entscheidet Phase 05 | D5 |
+| Nicht lesbar | Eigenschaft eines Buchrückens: Titel und Autor lassen sich aus dem Foto nicht lesen | – | D7 |
 | Fototag | Tag, an dem ein Regal fotografiert wurde; Stand des Verzeichnisses für dieses Regal | – | D4 |
+| Werkzeug | die zu erstellende Lösung aus Erkennung, Katalogabgleich und Nacherfassung | Gewerk (KV) | PA, KV |
+| Mitarbeiter | Rolle: bereitet Regale vor, fotografiert, startet den Lauf, erfasst nach | – | D6 |
+| Eigentümerin | Rolle: entscheidet bei Abweichungen und gibt das Verzeichnis frei | Auftraggeberin | D6 |
 | Lauf | eine Auswertung von Regalfotos durch das Werkzeug | – | KV |
-| Erkennung | Ermitteln von Titel und Autor je Buchrücken aus einem Regalfoto | – | PA |
-| Zuversicht | vom Werkzeug je Buchrücken gemeldeter Wert dafür, wie sicher die Erkennung ist | Konfidenz. Nicht: Genauigkeit | N, D3, HD H4 |
+| Erkennung | Bildauswertung und Katalogabgleich zusammen: aus einem Regalfoto je Buchrücken den wahrscheinlichsten Katalogtreffer mit Gesamtzuversicht ermitteln | Nicht nur das Lesen des Rückens | V2 |
 | Katalog | externes Verzeichnis veröffentlichter Bücher, gegen das abgeglichen wird | Welche Kataloge gelten, entscheidet Phase 05 | HD O3 |
-| Katalogtreffer | Katalogeintrag, der zu Titel und Autor eines Buchrückens passt | – | D1 |
-| Verifizierter Treffer | Titel und Autor vom Buchrücken stimmen mit genau einem Katalogeintrag überein | Mehrere passende Ausgaben sind kein verifizierter Treffer | D1 |
-| Kandidat | einer von mehreren passenden Katalogeinträgen, der dem Mitarbeiter zur Auswahl angeboten wird | – | D1, D7 |
-| Automatische Übernahme | Eintrag ins Verzeichnis ohne menschliche Eingabe; nur bei verifiziertem Treffer und Zuversicht über 90 % | automatisch erfasst (PA Z4) | D3 |
+| Katalogeintrag | Datensatz eines Katalogs zu einer Ausgabe; Einträge gleicher ISBN aus mehreren Katalogen gelten als einer | – | V3 |
+| Katalogtreffer | Katalogeintrag, den die Suche zu einem Buchrücken liefert | Treffer | V2 |
+| Gesamtzuversicht | Wert, den das Werkzeug je Buchrücken aus Bildauswertung und Katalogabgleich für den wahrscheinlichsten Treffer bildet | Zuversicht, Konfidenz. Nicht: Genauigkeit | V2, HD H4 |
+| Verifizierter Treffer | wahrscheinlichster Katalogtreffer mit ISBN, dessen Gesamtzuversicht über 90 % liegt | – | V2, V3 |
+| Kandidat | Katalogtreffer, der dem Mitarbeiter in der Nacherfassung zur Auswahl angeboten wird, nach Wahrscheinlichkeit geordnet | – | V2, D7 |
+| Automatische Übernahme | Erfassung ohne menschliche Eingabe; geschieht bei verifiziertem Treffer | automatisch erfasst (PA Z4) | V2 |
 | Nicht-Treffer | Buch ohne verifizierten Treffer; gilt als nicht erkannt | nicht erkanntes Buch | PA Z4 |
 | Nacherfassung | Erfassung eines nicht übernommenen Buches durch einen Mitarbeiter am Rechner anhand des Fotos | Nicht: Neuerfassung von Hand | D7, PA Z5 |
 | „ohne ISBN“ | Wert des Feldes ISBN, wenn sich ein Buch in keinem Katalog findet | – | PA, D7 |
-| Erfassung | das Ergebnis zu genau einem Buch: Autor, Titel, ISBN; entsteht durch automatische Übernahme oder Nacherfassung; offen oder erledigt | Nicht: Eintrag (fasst Erfassungen gleicher ISBN zusammen) | D7, D9 |
-| Eintrag | eine Zeile des Verzeichnisses: Autor, Titel, ISBN, Stückzahl; optional Verlag, Jahr, Auflage | Verzeichniseintrag | PA Z2 |
-| Stückzahl | Zahl der Bücher mit derselben ISBN; mindestens 1. Bücher „ohne ISBN“ werden nie zusammengefasst | – | D2, PA |
+| Erfassung | das Ergebnis zu genau einem Buch: Autor, Titel, ISBN; entsteht durch automatische Übernahme, Nacherfassung oder Anlegen von Hand; offen, erledigt oder gestrichen | Nicht: Eintrag. Die Antworten D9 und D10 sprechen von „Einträgen“ und meinen dies | D7, D9, V1 |
+| Eintrag | eine Zeile des Verzeichnisses: Autor, Titel, ISBN, Stückzahl; optional Verlag, Jahr, Auflage; fasst Erfassungen gleicher ISBN zusammen | Verzeichniseintrag | PA Z2, D2 |
+| Stückzahl | Zahl der erledigten Erfassungen mit derselben ISBN; mindestens 1. Bücher „ohne ISBN“ werden nie zusammengefasst | – | D2, PA |
 | Verzeichnis | Liste aller Einträge; wird als Excel- oder CSV-Datei übergeben | Bestandsverzeichnis | PA Z1 |
-| Vollständigkeitsabgleich | Vergleich der Zahl der Buchrücken eines Fotos mit der Zahl der daraus entstandenen Einträge | – | D9, PA Z6 |
+| Vollständigkeitsprüfung | Im Betrieb: Der Mitarbeiter prüft das Foto auf Sicht gegen die vom Werkzeug ausgewiesene Zahl der Buchrücken und legt übersehene Bücher an. In der Abnahme: Handzählung je Foto als Maßstab. | Vollständigkeitsabgleich | V1, D9, PA Z6 |
 | Referenz | Handzählung und Handerfassung der Bücher auf den Testfotos; Maßstab der Abnahme | – | KV |
 | Bisherige Inventur | stark vereinfachte Erfassung auf Basis der Bestandslisten; liefert kein Verzeichnis | Rückfall zum 2. Januar | BC |
 | Neuerfassung von Hand | vollständige Erfassung jedes Buches ohne Werkzeug; Vergleichsfall A | – | BC |

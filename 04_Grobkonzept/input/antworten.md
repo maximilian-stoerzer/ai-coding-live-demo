@@ -39,3 +39,16 @@ Antwort des Autors, Wortlaut:
 
 Status: Befund 1 angenommen (Vorschlag der KI). Befund 2 ändert die Regeln D1 und D3; die Neufassung der KI
 ist zur Bestätigung vorgelegt. Befunde 3 bis 9 noch nicht entschieden.
+
+Antwort des Autors (20:57): „3 ok 4 ok 5 ok 9 nur fotos ohne personen werden verwendeet“.
+
+| Nr. | Entscheidung zur Vorprüfung | Status |
+|---|---|---|
+| V1 | Handzählung je Foto ist Testaufwand des Antiquariats in der Abnahmephase. Der Mitarbeiter kann eine Erfassung von Hand anlegen und eine falsche streichen. Im Betrieb zeigt das Werkzeug je Foto die Zahl der erkannten Buchrücken; der Mitarbeiter prüft auf Sicht. | bestätigt (20:55); die Lesart „nur in der Abnahmephase“ ist von der KI vorgelegt und nicht widersprochen |
+| V2 | Ablauf: (1) Bildauswertung, (2) Suche in Katalogen, (3) Auswahl des wahrscheinlichsten Treffers, (4) Gesamtzuversicht. Bildauswertung und Katalogabgleich zusammen sind die Basis. Ersetzt D1 und D3. Formulierung der Regeln GR1 bis GR3 durch die KI nach diesem Wortlaut (vorgelegt 20:56). | Vorgabe der Auftraggeberin (20:55) |
+| V3 | Gleiche ISBN aus mehreren Katalogen ist ein Treffer; ein Katalogeintrag ohne ISBN wird nicht automatisch übernommen. | bestätigt |
+| V4 | Nacherfassungszeit ist Messgröße ohne Zielwert; 1 Minute bleibt Rechenannahme des Business Case. | bestätigt |
+| V5 | Fotografiert wird ohne Überlappung; zeigt sich eine, streicht der Mitarbeiter die doppelte Erfassung. | bestätigt |
+| V9 | Nur Fotos ohne Personen werden verwendet. Die Aufbewahrung der Fotos ist nicht entschieden. | bestätigt; Aufbewahrung `OFFEN:` |
+| V6–V8 | Prozesslücken, Begriffe, Regal als Entität: von der KI als zutreffend eingearbeitet. | keine Einzelentscheidung |
+| V10 | Ist-Prozess wird nicht modelliert (D11). | bestätigt |

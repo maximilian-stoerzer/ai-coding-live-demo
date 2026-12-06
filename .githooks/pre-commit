@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Fast local gates (keep it a few seconds). The full gate set runs in CI.
+# Activate once per clone:  git config core.hooksPath .githooks
+set -eu
+echo "pre-commit: lint + format (fast)…"
+make lint
+make format
+# Enable if your typecheck is fast enough locally:
+# make typecheck

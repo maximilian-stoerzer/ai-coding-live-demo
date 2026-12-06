@@ -1,118 +1,55 @@
-# Demo-Vorbereitung — Bücherregal zum Katalog
+# Bücherregal zum Katalog — durchgehendes Phasenbeispiel
 
-Paket für eine Live-Demo im Vortrag (20 Minuten).
+Dieses Repository führt ein kleines Vorhaben durch alle Phasen der Softwareentwicklung, von der Idee bis zum
+Betrieb. Es ist Begleitmaterial zum Buch *Methodologie der KI-gestützten Softwareentwicklung* und eine Instanz
+des Projekt-Starter-Kits, dessen Beschreibung unten folgt. Der fachliche Rahmen ist konstruiert: ein
+Antiquariat, das seinen Bestand erfassen will.
 
-**Zielplattform:** Windows mit WSL2 (Ubuntu). Alle Kommandos sind Bash, ausgeführt im WSL-Terminal. Pfade liegen im Linux-Dateisystem (`~/Projekte/...`), nicht unter `/mnt/c/...` — letzteres ist auf I/O-lastigen Schritten (`pip install`, Bild-Resize) deutlich langsamer.
+- `live-demo/` — die 20-Minuten-Live-Demo (Prompt, Ablauf, Fallback), aus der das Beispiel hervorgegangen ist.
+- `PLAN_PHASENBEISPIEL.md` — Ziel, Liefergegenstände und Akzeptanzkriterien des Beispiels.
+- `kontext/` — Regeln, Prüfperspektiven und Vorlagen für Vorprüfung und Gate, die jede Phase nutzt.
+- `messung/` — Zeitprotokoll (`LOG.md`) und Erfassungstabellen der Messung je Phase.
 
-## Ziel der Demo
+---
 
-Vor Publikum eine kleine App bauen, die aus mitgebrachten Fotos der Buchrücken ein strukturiertes Bücherverzeichnis erstellt. Die App soll nach etwa zehn Minuten Generierung lauffähig sein und ein Ergebnis liefern; die restliche Zeit dient der Ausbaustufe (Streamlit-UI) und der Reflexion.
+# Projekt-Starter-Kit — KI-gestützte Softwareentwicklung
 
-## Technische Eckdaten
+Ein **kopierbares Initial-Setup** für KI-basierte Softwareprojekte: Ordnerstruktur entlang der
+Lebenszyklus-Phasen, Artefakt-Templates, Quality Gates und eine gehärtete GitHub-CI/CD — die
+**Quintessenz** aus der Buch-Methode und den Fallstudien (ControlBridge, specify, StockMarketAdvisor).
 
-- **OS:** Windows 11 + WSL2 mit Ubuntu (getestet 22.04 / 24.04).
-- **Programmiersprache:** Python 3.11 oder neuer.
-- **Vision-API:** Anthropic Claude (Modell `claude-sonnet-4-5` oder `claude-opus-4-7`, fähig zu Bildverstehen).
-- **UI-Framework:** Streamlit (Ausbaustufe).
-- **Eingabe:** Fotos von Buchrücken, abgelegt im Unterordner `fotos/` des Demo-Projekts.
-- **Ausgabe:** CSV-Datei `buecher.csv` plus optional Streamlit-UI mit Tabelle.
+Das Kit funktioniert **out-of-the-box für Claude Code und GitHub Copilot** (gemeinsame Quelle: `AGENTS.md`).
 
-## Paketinhalt
+## In 3 Schritten starten
+1. **Kopieren:** Inhalt dieses Ordners in das neue (leere) Projekt-Repo übernehmen.
+2. **Einrichten:** den Prompt in [`PROJEKT_CUSTOMIZING.md`](./PROJEKT_CUSTOMIZING.md) an Claude/Copilot geben —
+   er erfragt Stack, JIRA-Projekt, Risiko-/Gate-Profil und Namen und **ersetzt alle `{{…}}`-Platzhalter**,
+   füllt das `Makefile`-Stack-Profil, aktiviert Hooks und legt die Branch-Protection-Vorgaben vor.
+3. **Loslegen:** entlang [`METHODIK.md`](./METHODIK.md) Phase für Phase arbeiten; Agenten lesen `AGENTS.md`.
 
-- `README.md` — dieses Dokument.
-- `claude_prompt.md` — der Prompt, den du im Demo-Termin in Claude Code pastest.
-- `CLAUDE.md` — Projektkontext für Claude Code. Wird später in den eigentlichen Demo-Projektordner kopiert.
-- `rehearsal_checklist.md` — Minute-für-Minute-Anleitung für Trockenläufe und den Live-Einsatz.
-- `ABLAUF.md` — Single-Page-Cheatsheet für den Termin (Pre-Flight, Prompt, Zeitraster, Plan B).
-- `.env.example` — Vorlage für API-Keys. Wird zu `.env` kopiert und mit echten Keys befüllt.
-- `fotos/` — hier legst du vorab deine Bücherregal-Fotos ab.
-- `fallback/` — eine funktionsfähige, vorab gebaute Version der App als Plan B (falls im Demo-Termin etwas nicht funktioniert).
-
-## Einmal-Setup vor dem ersten Trockenlauf
-
-Im WSL-Terminal (Ubuntu), im Projektordner:
-
-```bash
-cd ~/Projekte/ai-coding-live-demo
-
-# 1. Python-Toolchain prüfen (Ubuntu 22.04+ bringt Python 3.10+ mit;
-#    für 3.11+ ggf. python3.11 + python3.11-venv via apt nachziehen)
-python3 --version
-sudo apt update && sudo apt install -y python3-venv python3-pip
-
-# 2. Virtuelle Umgebung anlegen und Abhängigkeiten installieren
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r fallback/requirements.txt
-
-# 3. API-Keys einrichten
-cp .env.example .env
-# .env in einem Editor öffnen und sk-ant-... eintragen (sowie Google-Books-Key, falls vorhanden)
-nano .env
-
-# 4. Keys in die aktuelle Shell laden (pro neuer Shell wiederholen)
-set -a; source .env; set +a
-
-# 5. Sanity-Check: Keys gesetzt, Imports funktionieren
-echo "Anthropic: ${ANTHROPIC_API_KEY:0:10}..."
-echo "Google Books: ${GOOGLE_BOOKS_API_KEY:0:10}..."
-python -c "import anthropic, PIL, streamlit; print('OK')"
+## Aufbau
+```
+AGENTS.md                Single Source of Truth für alle KI-Agenten
+CLAUDE.md                dünner Verweis → AGENTS.md (Claude Code)
+.github/copilot-instructions.md   dünner Verweis → AGENTS.md (Copilot)
+METHODIK.md              Phasen → Artefakte → Gates → Autonomie
+PROJEKT_CUSTOMIZING.md   Einrichtungs-Prompt für die Zielumgebung
+00_Auftrag/ … 11_Betrieb/  Phasen-Ordner: je README (Zweck/Gate/Abnahme) + Templates
+Compliance/  Protokolle/   Querschnitts-Artefakte
+.github/workflows/       gehärtete CI/CD (ci.yml, nightly.yml)
+.githooks/               commit-msg + pre-commit (Conventional Commits, /simplify, schnelle Gates)
+Makefile                 stack-agnostische Gate-Targets (Profil)
+src/                     Code-Heimat
 ```
 
-**Claude Code in WSL** installieren, falls noch nicht vorhanden — Node.js LTS via `nvm` ist der saubere Weg:
+## Designprinzipien (woher das Kit stammt)
+- **Rückgrat statt Duplikat:** `AGENTS.md` verweist, die Wahrheit liegt in den Phasen-Artefakten.
+- **Spec-Driven + Rigor nach Risiko:** Tiefe der Gates folgt Risiko und Langlebigkeit, nicht „maximal immer".
+- **Gehärtete Lieferkette:** Actions auf Commit-SHA gepinnt, Least-Privilege-Token, SBOM — gelernt u. a. aus
+  realen Supply-Chain-Vorfällen (z. B. die `trivy-action`-Kompromittierung 2026).
+- **Mensch schließt ab:** automatische Gates sichern Form/Regression; die menschliche Abnahme die Korrektheit.
 
-```bash
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
-# Shell neu laden (oder neue WSL-Session öffnen)
-nvm install --lts
-npm install -g @anthropic-ai/claude-code
-claude --version
-```
-
-**Fotos** in `fotos/` ablegen. Empfehlung: 15 bis 25 Fotos, unterschiedliche Buchrücken, Mischung aus guter und durchschnittlicher Qualität, damit die Robustheit zur Sprache kommt. Dateinamen belanglos.
-
-## API-Keys: `.env`-Konvention
-
-- `.env.example` ist die committete Vorlage mit Platzhaltern.
-- `.env` enthält die echten Keys und ist via `.gitignore` aus dem Repo ausgenommen — niemals committen.
-- Die Skripte laden `.env` **nicht** automatisch. In jeder neuen Shell-Session vor dem ersten Aufruf:
-  ```bash
-  set -a; source .env; set +a
-  ```
-  Damit werden alle `KEY=VALUE`-Zeilen aus `.env` in die Umgebung exportiert.
-- Alternative für persistente User-Variablen (Eintrag in `~/.bashrc`):
-  ```bash
-  echo 'export ANTHROPIC_API_KEY="sk-ant-..."' >> ~/.bashrc
-  echo 'export GOOGLE_BOOKS_API_KEY="..."' >> ~/.bashrc
-  source ~/.bashrc
-  ```
-  Nur empfehlenswert auf dem eigenen Rechner, nicht auf geteilten Maschinen.
-
-## Der Demo-Ablauf in Kürze
-
-1. WSL-Terminal voll sichtbar, Claude Code gestartet.
-2. Prompt aus `claude_prompt.md` einfügen.
-3. Claude plant, implementiert, führt aus — Kommentar dazu parallel.
-4. Fotoerfassung läuft, CSV entsteht.
-5. Ausbaustufe: Streamlit-UI.
-6. Reflexion: Was wäre das klassisch gewesen?
-
-Details in `rehearsal_checklist.md` und vor allem in `ABLAUF.md`.
-
-## Plan B
-
-Wenn API-Key streikt, Internet wackelt oder Claude Code aus irgendeinem Grund nicht durchkommt: siehe `fallback/README.md`. Kurz: `cp fallback/*.py .` und `streamlit run app.py`. Die Demo läuft dann mit vorbereitetem Code — du kommentierst trotzdem live, nur dass du nicht parallel beim Bauen zugucken lässt.
-
-## Durchgehendes Phasenbeispiel
-
-Dasselbe Vorhaben dient als Beispiel für alle Phasen der Softwareentwicklung, von der Idee bis zum Betrieb
-(Begleitmaterial zum Buch *Methodologie der KI-gestützten Softwareentwicklung*). Die 20-Minuten-Demo oben bleibt
-davon unberührt.
-
-- `PLAN_PHASENBEISPIEL.md` — Ziel, Aufbau, Liefergegenstände und Akzeptanzkriterien.
-- `phasen/` — je Phase Prompt, Input, freigegebenes Ergebnis, Vorprüfung und Gate.
-- `kontext/` — Vorlagen, Regeln und Prüfperspektiven, die alle Phasen nutzen.
-- `messung/` — Protokoll und Zeitlog der Messung je Phase.
-
-Der fachliche Rahmen ist konstruiert: ein Antiquariat, das seinen Bestand erfassen will.
-
+## Quellen / Standards
+AGENTS.md (Agentic AI Foundation), MADR 4.0 (Architecture Decision Records), arc42 (Architektur-Doku),
+Given/When/Then + INVEST (Akzeptanzkriterien), STRIDE (Threat-Model), CycloneDX/SPDX + NTIA/CISA-Minimalelemente
+(SBOM), Conventional Commits, Keep a Changelog, Google-SRE-Runbooks. Verweise in den jeweiligen Templates.

@@ -1,0 +1,39 @@
+name: Nightly (heavy gates)
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deep-tests:
+    name: Mutation · Property · Full coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4            # → pin to SHA
+      - name: uv (stack profile Python; remove for other stacks)
+        uses: astral-sh/setup-uv@v7          # → pin to SHA
+      - run: make setup
+      - name: Property-based tests (full profile)
+        run: make property
+      - name: Full coverage (incl. integration)
+        run: make coverage
+      - name: Mutation tests
+        run: make mutation
+
+  vuln-scan:
+    name: Vulnerability scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4            # → pin to SHA
+      # NOTE: grype (Anchore), NOT trivy-action — the latter's tags were hijacked in 2026
+      # (see 09_CICD/Gate-Katalog.md). Pin this action to a commit SHA as well.
+      - name: Vulnerability scan (grype)
+        uses: anchore/scan-action@v4         # → pin to SHA
+        with:
+          path: "."
+          fail-build: true
+          severity-cutoff: high

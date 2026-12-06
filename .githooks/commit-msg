@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Enforce Conventional Commits + (for code-touching commits) the Simplified-by trailer.
+# Activate once per clone:  git config core.hooksPath .githooks
+set -eu
+msg_file="$1"
+subject="$(head -1 "$msg_file")"
+
+# 1) Conventional Commits subject
+if ! printf '%s' "$subject" | grep -qE '^(feat|fix|refactor|perf|test|docs|build|ci|chore|style|revert)(\([a-z0-9._-]+\))?!?: .+'; then
+  echo "commit-msg: subject must follow Conventional Commits, e.g. 'feat(orders): add cancel flow'." >&2
+  exit 1
+fi
+
+# 2) /simplify trailer for code-touching commits (staged files under src/)
+if git diff --cached --name-only | grep -q '^src/'; then
+  if ! grep -q '^Simplified-by: /simplify' "$msg_file"; then
+    echo "commit-msg: change under src/ requires trailer 'Simplified-by: /simplify' (run /simplify first)." >&2
+    exit 1
+  fi
+fi

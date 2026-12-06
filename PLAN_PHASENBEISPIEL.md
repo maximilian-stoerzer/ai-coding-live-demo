@@ -2,6 +2,10 @@
 
 Stand 06.12.2026 · abgestimmt · Gerüst und Phasen 01–02 vorbereitet
 
+> **Struktur seit 06.12.2026, 16:50:** Das Projekt-Starter-Kit des Buches liegt im Wurzelverzeichnis
+> (Phasenordner `00_Auftrag` bis `11_Betrieb`, ohne `03_Einarbeitung`); das frühere Demo-Paket liegt unter
+> `live-demo/`. Abschnitt 2 beschreibt noch den ersten Entwurf mit `phasen/` und wird nach dem Setup angepasst.
+
 ## Summary
 
 Das Demo zeigt heute eine Phase: Claude Code baut aus Buchrücken-Fotos ein verifiziertes

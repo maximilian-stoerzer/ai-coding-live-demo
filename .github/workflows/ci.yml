@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Supply-chain hardening: least privilege by default. Elevate per job only where needed.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# SECURITY: pin every third-party action to a full commit SHA before production use.
+# Tags can be moved by an attacker (see 09_CICD/Gate-Katalog.md → "Supply-Chain-Härtung",
+# e.g. the trivy-action tag-hijack in 2026). Tags below are placeholders for out-of-the-box use.
+jobs:
+  gates:
+    name: Quality Gates (PR, < 10 min)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4            # → pin to SHA
+      - name: uv (stack profile Python; remove for other stacks)
+        uses: astral-sh/setup-uv@v7          # → pin to SHA
+      - name: Toolchain (stack profile)
+        run: make setup
+      - name: Lint
+        run: make lint
+      - name: Format check
+        run: make format
+      - name: Types
+        run: make typecheck
+      - name: Tests + Coverage gate
+        run: make test
+      - name: Architecture conformance
+        run: make conformance
+      - name: SAST (static security)
+        run: make sast
+
+  secrets-scan:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4            # → pin to SHA
+        with:
+          fetch-depth: 0
+      - name: gitleaks
+        uses: gitleaks/gitleaks-action@v2    # → pin to SHA
+
+  sbom:
+    name: SBOM (CycloneDX)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4            # → pin to SHA
+      - name: Generate CycloneDX SBOM (syft)
+        uses: anchore/sbom-action@v0         # → pin to SHA  (syft: dedicated SBOM tool)
+        with:
+          format: cyclonedx-json
+          output-file: sbom.cdx.json
+      - name: Upload SBOM
+        uses: actions/upload-artifact@v4     # → pin to SHA
+        with:
+          name: sbom
+          path: sbom.cdx.json
+
+  dependency-review:
+    name: Dependency review (PR)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4            # → pin to SHA
+      - uses: actions/dependency-review-action@v4   # → pin to SHA
+        with:
+          fail-on-severity: high
+
+  simplify-marker:
+    name: /simplify trailer (PR)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4            # → pin to SHA
+        with:
+          fetch-depth: 0
+      - name: Require Simplified-by trailer on code commits
+        run: |
+          base="${{ github.event.pull_request.base.sha }}"
+          head="${{ github.sha }}"
+          fail=0
+          for c in $(git rev-list "$base..$head"); do
+            if git show --name-only --format= "$c" | grep -q '^src/'; then
+              if ! git show -s --format='%b' "$c" | grep -q '^Simplified-by: /simplify'; then
+                echo "::error::commit $c touches src/ but lacks 'Simplified-by: /simplify' trailer"
+                fail=1
+              fi
+            fi
+          done
+          exit $fail

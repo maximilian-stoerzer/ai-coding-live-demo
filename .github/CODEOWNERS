@@ -1,0 +1,10 @@
+# Code owners — required reviewers per area. Adjust handles in PROJEKT_CUSTOMIZING.
+# Format: <path>  <@owner ...>
+
+*                     @@maximilian-stoerzer
+/05_Architektur/      @@maximilian-stoerzer
+/06_Spezifikation/    @@maximilian-stoerzer
+/08_Test/             @@maximilian-stoerzer
+/.github/             @@maximilian-stoerzer
+/Compliance/          @@maximilian-stoerzer
+/src/                 @@maximilian-stoerzer @@maximilian-stoerzer

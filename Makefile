@@ -11,14 +11,17 @@ COV_BRANCH_MIN ?= 70
 
 # Python profile: environment managed with uv (never `python -m venv` / system pip).
 # All tool calls below resolve to the project environment .venv/.
-export VIRTUAL_ENV := $(CURDIR)/.venv
-export PATH        := $(CURDIR)/.venv/bin:$(PATH)
+# VENV is overridable (e.g. `make all VENV=$$HOME/venv-buch`) for checkouts on filesystems
+# that cannot hold a virtual environment (network or Windows mounts).
+VENV ?= $(CURDIR)/.venv
+export VIRTUAL_ENV := $(VENV)
+export PATH        := $(VENV)/bin:$(PATH)
 
 .PHONY: setup lint format typecheck test coverage mutation property sast secrets sbom conformance all help
 
 setup: ## install toolchain + dev dependencies (Python profile: uv)
 	@command -v uv >/dev/null 2>&1 || { echo "uv missing: https://docs.astral.sh/uv/ (macOS: curl -LsSf https://astral.sh/uv/install.sh | sh)"; exit 1; }
-	uv venv --allow-existing .venv
+	uv venv --allow-existing $(VENV)
 	uv pip install -e ".[dev]"
 
 lint: ## linter

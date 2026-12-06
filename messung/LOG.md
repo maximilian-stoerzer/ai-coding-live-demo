@@ -59,3 +59,5 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2026-12-06 | 20:48 | M | 04 | Schritt 3 und 4: `Glossar.md`, `Domaenenmodell.md`, `Prozesse-BPMN.md`, `Anforderungen.md` (Version 0.1); Selbstprüfung (ein fehlender Glossarbegriff ergänzt); Übergabe an die zweite Sitzung |
 | 2026-12-06 | 20:52 | M | 04 | Autor: Ist-Prozess nicht nötig, Mermaid in Ordnung (D11, D12) |
 | 2026-12-06 | 20:53 | M | 04 | Vorprüfung der zweiten Sitzung liegt vor (10 Befunde, Laufzeit 4,1 min, beide Diagramme gerendert); Befunde mit Entscheidungsvorschlag übergeben |
+| 2026-12-06 | 20:55 | M | 04 | Entscheidungen der Auftraggeberin zu Befund 1 und 2; Befund 2 ändert die Trefferregel (Auswahl des wahrscheinlichsten Treffers, Gesamtzuversicht) |
+| 2026-12-06 | 20:56 | M | 04 | Neufassung der Regeln GR1 bis GR3 zur Bestätigung vorgelegt; Befunde 3 bis 9 erneut vorgelegt |

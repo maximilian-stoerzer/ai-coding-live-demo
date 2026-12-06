@@ -28,3 +28,14 @@ Antwort des Autors (20:52) auf die Hinweise der KI zum Entwurf: „ist-prozess b
 |---|---|---|---|
 | D11 | Ist-Prozess | Der Ist-Prozess wird nicht modelliert. | bestätigt |
 | D12 | Darstellung | Mermaid-Flussdiagramm in BPMN-Lesart ist in Ordnung. | bestätigt |
+
+## Entscheidungen zur Vorprüfung (06.12.2026, 20:55)
+
+Antwort des Autors, Wortlaut:
+- zu Befund 1: „"testaufwand" in der initialen abnahme phase beim antiquariat, so übernehmen“
+- zu Befund 2: „setup sollte so sein: (1) bild auswertung (2) lookup in katalogen (3) auswahl
+  wahrscheinlichster treffen (4) konfidenz overall --- das hat im demo sehr gut funktioniert. d.h. nicht nur
+  ocr sondern ocr + katalog lookup sind die basis“
+
+Status: Befund 1 angenommen (Vorschlag der KI). Befund 2 ändert die Regeln D1 und D3; die Neufassung der KI
+ist zur Bestätigung vorgelegt. Befunde 3 bis 9 noch nicht entschieden.

@@ -43,3 +43,5 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2026-12-06 | 19:24 | M | 01 | Entscheidung der Auftraggeberin (W7): zwei Vergleichsfälle, Nacherfassung bestätigt; Auftrag „Dokument erstellen“ |
 | 2026-12-06 | 19:27 | M | 01 | Skript Fassung 2 (zwei Vergleichsfälle, Fehlschlag, Schwellenwerte), `Business-Case.md` Version 0.2, Befunde der Vorprüfung eingearbeitet; Selbstprüfung: jede Zahl in Skriptausgabe oder Input; Übergabe zur Freigabe |
 | 2026-12-06 | 19:28 | M | 01 | **Freigabe Phase 01** durch die Auftraggeberin (Go mit Auflagen). **Ende gemessener Lauf Phase 01: 19:04–19:28, 24 Minuten** einschließlich Antwortzeiten, 3,5 Minuten zweite Sitzung und 1 Minute Unterbrechung (Fotoprüfung). Uhr gestoppt, Pause. Offen: Der Autor schrieb „02 damit abgeschlossen“; ob damit Phase 01 oder auch Phase 02 gemeint ist, wird beim nächsten Start geklärt. |
+| 2026-12-06 | 20:18 | – | – | Wiederaufnahme nach Pause (19:28–20:18). Geklärt: Phase 02 ist nicht abgeschlossen, sie folgt jetzt |
+| 2026-12-06 | 20:19 | M | 02 | **Start gemessener Lauf Phase 02**, Schritt 1 Analyse |

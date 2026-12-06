@@ -8,7 +8,7 @@
 | Feld | Inhalt |
 |---|---|
 | Auftraggeber / Sponsor | Eigentümerin des Antiquariats „Old Books, new Life“ (F1; die Notiz schreibt „eigentümer“, geklärt durch F1; der Autor handelt in dieser Rolle) |
-| Datum / Version | 2026-12-06 / 0.2 (nach Vorprüfung) |
+| Datum / Version | 2026-12-06 / 0.3 (nach Vorprüfung, zur Freigabe) |
 | Projekt-Kürzel (Vorlage: JIRA-Projekt) | BUCH. Es gibt kein JIRA, siehe `AGENTS.md`, Abschnitt 1 |
 
 ## Ausgangslage / Problem
@@ -29,8 +29,7 @@ Schätzung des Autors, Konfidenz niedrig, in Phase 01 zu bestätigen).
 | Z7 | Die Lösung ist in den Folgejahren wiederverwendbar. | Inventur des Folgejahres ohne Neuentwicklung möglich | F4 |
 
 Die Auftraggeberin nennt zusätzlich „> 90 % Zuversicht“ für erkannte Bücher (N-04). Das ist eine eigene
-Anforderung neben der Genauigkeit; ob die Metrik zielführend ist, wird geprüft (F2, Hypothese H4, offener
-Punkt O4 im Hypothesen-Dokument).
+Anforderung neben der Genauigkeit; ob die Metrik zielführend ist, wird geprüft (F2, Hypothese H4).
 
 `OFFEN:` Umfang und Verfahren der Stichprobe zu Z3 — Phase 08, zuständig: Autor.
 `OFFEN:` Umgang mit Verkäufen und Zugängen zwischen Foto und Stichtag — Phase 04, zuständig: Eigentümerin (V12).
@@ -57,10 +56,10 @@ Punkt O4 im Hypothesen-Dokument).
 | Architekt:in | @maximilian-stoerzer | tragfähige, wiederverwendbare Lösung (Z7) |
 
 ## Rahmen
-- **Budget:** höchstens 5.000 EUR; sie decken Entwicklung und Tokenkosten des ersten Laufs (F4, V14). Die
+- **Budget:** höchstens 5.000 EUR ohne Mehrwertsteuer; das Antiquariat ist vorsteuerabzugsberechtigt, maßgeblich sind Nettobeträge (Antwort 17:53). Sie decken Entwicklung und Tokenkosten des ersten Laufs (F4, V14). Die
   Fotos liefert das Antiquariat (V14). Der Entwickler schätzt 2 bis 3 Tage Aufwand zu 8 Stunden und
   130 EUR je Stunde; angeboten wird nach Aufwand oder als Gewerk für 4.500 EUR zuzüglich Mehrwertsteuer
-  (N-02, V20). `OFFEN:` ob die 5.000 EUR netto oder brutto gelten — Phase 01, zuständig: Eigentümerin.
+  (N-02, V20).
 - **Zeit:** Inventur zum Jahreswechsel bzw. in den ersten Januartagen (F4); Umkehrpunkt 2. Januar (V4).
 - **Risiko-/Langlebigkeits-Klasse:** Standard (Festlegung des Projektsetups, `AGENTS.md`, Abschnitt 1).
 - **Wunsch der Auftraggeberin zum Lösungsweg (keine Entscheidung dieser Phase):** Erfassung aus Fotos der

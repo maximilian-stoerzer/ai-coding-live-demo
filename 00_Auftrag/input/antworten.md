@@ -47,4 +47,12 @@ Nachtrag der Auftraggeberin: Online-Verkauf und laufende Bestandsführung sind N
 | V20 | „2-3 Tage“ | Aufwand, also unter 5.000 EUR bei 8 h zu 130 EUR; Angebot nach Aufwand oder Gewerk für 4.500 EUR zzgl. MwSt. |
 
 Zu den Befunden 6, 7, 8, 10, 13, 15, 16, 17, 18, 19 und zum Rest von 20 hat die KI die Einarbeitung
-vorgeschlagen; eine ausdrückliche Entscheidung steht aus. Zu H4 steht die Bestätigung aus.
+vorgeschlagen.
+
+## Antworten vom 06.12.2026, 17:53
+
+- Das Antiquariat ist vorsteuerabzugsberechtigt; relevant sind Beträge ohne Mehrwertsteuer.
+- Die Länge des Projektauftrags ist sekundär.
+- Einarbeitung der genannten Befunde: ok.
+- H4 (Zuversicht über 90 %: Einträge zu mindestens 95 % korrekt, Prüfung an den Testregalen): ok.
+- „Damit geht der Projektauftrag an das Antiquariat.“

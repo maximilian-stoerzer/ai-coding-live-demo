@@ -53,3 +53,5 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2026-12-06 | 20:39 | M | 02 | **Freigabe Phase 02**. **Ende gemessener Lauf Phase 02: 20:19–20:39, 20 Minuten** einschließlich Antwortzeiten und 4,0 Minuten zweite Sitzung |
 | 2026-12-06 | 20:39 | M | 04 | **Start gemessener Lauf Phase 04** (Phase 03 entfällt), Schritt 1 Analyse |
 | 2026-12-06 | 20:40 | M | 04 | Analyse und Fragenblock 1 (D1–D5) übergeben |
+| 2026-12-06 | 20:43 | M | 04 | Antworten D1–D5 bestätigt |
+| 2026-12-06 | 20:44 | M | 04 | Fragenblock 2 (D6–D10) übergeben |

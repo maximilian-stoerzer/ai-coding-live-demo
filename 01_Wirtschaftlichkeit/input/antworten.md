@@ -23,3 +23,10 @@ Status: Widerspruch zum Mengengerüst W1, Entscheidung der Auftraggeberin steht 
 | Nr. | Frage | Bestätigter Inhalt | Status |
 |---|---|---|---|
 | W6 | Widerspruch aus der Plausibilisierung | Nach kritischer Nachfrage bei der Eigentümerin (19:18): Erfassung eines Buches von Hand 1,5 Minuten (statt 3), Nacherfassung am Rechner 1 Minute. Bisherige Inventur: 3 Personen, 8 h täglich, 3 bis 5 Tage. | bestätigt; ersetzt die Zeiten aus W1 und W3 |
+| W7 | Vergleichsfall, Nacherfassung in Best und Worst | 19:24: Die bisherige Inventur ist keine komplette Erfassung, sondern eine stark vereinfachte Version auf Basis der Bestandslisten; die Ansätze sind realistisch. Lesart der KI bestätigt: Maßstab für Jahr 1 ist die erstmalige Neuerfassung von Hand, Maßstab der Folgejahre die bisherige Inventur. Nacherfassung Best 1 Minute, Worst 1,5 Minuten: ok. | bestätigt |
+
+Zum Vorversuch (19:03): „ja, wobei wir das durch die demo schon abhaken können“ — die Auflage aus Phase 00
+gilt nach Aussage der Auftraggeberin durch die Live-Demo als erbracht.
+
+Zu den zwölf Befunden der Vorprüfung liegt keine Einzelentscheidung vor. Die KI hat sie in Version 0.2
+eingearbeitet, soweit das ohne neue Werte möglich war; fehlende Größen stehen als `OFFEN:`.

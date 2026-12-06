@@ -1,32 +1,32 @@
-VERGLEICHSFALL: Erfassung aller Bücher von Hand (bisheriger Weg, Rückfall)
-  Stunden: 625 h | Kosten Jahr 1: 43.750 EUR
-  Zum Vergleich: bisherige Inventur 72-120 h, 5.040 EUR bis 8.400 EUR; das sind 10-17 Sekunden je Buch (keine Neuerfassung)
-  Neuerfassung von Hand zu dritt: 26 Arbeitstage
+VERGLEICHSFÄLLE
+  A Neuerfassung von Hand (gleiches Ergebnis wie die Lösung): 625 h, 43.750 EUR, zu dritt 26 Arbeitstage
+  B bisherige Inventur (vereinfacht, kein Verzeichnis): 72-120 h, 5.040 EUR bis 8.400 EUR, 10-17 Sekunden je Buch
 
-JAHR 1 (Inventur dieses Jahres)
+JAHR 1
   Best: Quote 90%, Nacherfassung 1 min, Fotos 10 min/Regal
-    Fotos 16.7 h + Nacherfassung 41.7 h = 58.3 h | Personal 4.083 EUR
-    Entwicklung einmalig 2.080 EUR | Gesamt 6.163 EUR
-    Ersparnis gegen Handerfassung 37.587 EUR (86%) | Ersparnis je EUR Entwicklung 18.1
+    Fotos 16.7 h + Nacherfassung 41.7 h = 58.3 h | Personal 4.083 EUR | Entwicklung einmalig 2.080 EUR | Gesamt 6.163 EUR
+    gegen A: Ersparnis 37.587 EUR (86%), je EUR Entwicklung 18.1
+    gegen B: Mehrkosten -2.237 EUR bis 1.123 EUR (Preis des Verzeichnisses in Jahr 1)
   Realistic: Quote 80%, Nacherfassung 1 min, Fotos 10 min/Regal
-    Fotos 16.7 h + Nacherfassung 83.3 h = 100.0 h | Personal 7.000 EUR
-    Entwicklung einmalig 4.500 EUR | Gesamt 11.500 EUR
-    Ersparnis gegen Handerfassung 32.250 EUR (74%) | Ersparnis je EUR Entwicklung 7.2
+    Fotos 16.7 h + Nacherfassung 83.3 h = 100.0 h | Personal 7.000 EUR | Entwicklung einmalig 4.500 EUR | Gesamt 11.500 EUR
+    gegen A: Ersparnis 32.250 EUR (74%), je EUR Entwicklung 7.2
+    gegen B: Mehrkosten 3.100 EUR bis 6.460 EUR (Preis des Verzeichnisses in Jahr 1)
   Worst: Quote 60%, Nacherfassung 1.5 min, Fotos 30 min/Regal
-    Fotos 50.0 h + Nacherfassung 250.0 h = 300.0 h | Personal 21.000 EUR
-    Entwicklung einmalig 5.000 EUR | Gesamt 26.000 EUR
-    Ersparnis gegen Handerfassung 17.750 EUR (41%) | Ersparnis je EUR Entwicklung 3.5
+    Fotos 50.0 h + Nacherfassung 250.0 h = 300.0 h | Personal 21.000 EUR | Entwicklung einmalig 5.000 EUR | Gesamt 26.000 EUR
+    gegen A: Ersparnis 17.750 EUR (41%), je EUR Entwicklung 3.5
+    gegen B: Mehrkosten 17.600 EUR bis 20.960 EUR (Preis des Verzeichnisses in Jahr 1)
 
-FOLGEJAHRE (je Jahr gleicher Aufwand, keine Entwicklung, Lohn +3% je Jahr; Tokenkosten OFFEN)
-  Best: Jahr 2: Satz 72.10, Ersparnis 40.857 EUR | Jahr 3: Satz 74.26, Ersparnis 42.082 EUR | Jahr 4: Satz 76.49, Ersparnis 43.345 EUR
-    Ersparnis über 4 Jahre (nominal, nicht abgezinst): 163.871 EUR
-  Realistic: Jahr 2: Satz 72.10, Ersparnis 37.853 EUR | Jahr 3: Satz 74.26, Ersparnis 38.988 EUR | Jahr 4: Satz 76.49, Ersparnis 40.158 EUR
-    Ersparnis über 4 Jahre (nominal, nicht abgezinst): 149.248 EUR
-  Worst: Jahr 2: Satz 72.10, Ersparnis 23.433 EUR | Jahr 3: Satz 74.26, Ersparnis 24.135 EUR | Jahr 4: Satz 76.49, Ersparnis 24.860 EUR
-    Ersparnis über 4 Jahre (nominal, nicht abgezinst): 90.178 EUR
+FOLGEJAHRE gegen B (je Jahr gleicher Aufwand der Lösung, keine Entwicklung, Lohn +3% je Jahr; Tokenkosten OFFEN)
+  Best: Lösung 58.3 h je Jahr; Differenz zu B (plus = Ersparnis): Jahr 2 (Satz 72.10): 985 EUR bis 4.446 EUR | Jahr 3 (Satz 74.26): 1.015 EUR bis 4.580 EUR | Jahr 4 (Satz 76.49): 1.045 EUR bis 4.717 EUR
+    Summe Jahre 2-4: 3.046 EUR bis 13.743 EUR
+  Realistic: Lösung 100.0 h je Jahr; Differenz zu B (plus = Ersparnis): Jahr 2 (Satz 72.10): -2.019 EUR bis 1.442 EUR | Jahr 3 (Satz 74.26): -2.079 EUR bis 1.485 EUR | Jahr 4 (Satz 76.49): -2.142 EUR bis 1.530 EUR
+    Summe Jahre 2-4: -6.240 EUR bis 4.457 EUR
+  Worst: Lösung 300.0 h je Jahr; Differenz zu B (plus = Ersparnis): Jahr 2 (Satz 72.10): -16.439 EUR bis -12.978 EUR | Jahr 3 (Satz 74.26): -16.932 EUR bis -13.367 EUR | Jahr 4 (Satz 76.49): -17.440 EUR bis -13.768 EUR
+    Summe Jahre 2-4: -50.811 EUR bis -40.114 EUR
 
-SCHWELLENWERTE (übrige Treiber wie Realistic bzw. Worst)
-  Realistic: Jahr 1 trägt bei jeder Automatisierungsquote, auch bei 0 % (Nacherfassung 1 min ist kürzer als Erfassung von Hand 1.5 min)
-  Worst: Jahr 1 trägt ab einer Automatisierungsquote von 19.4%
-  Realistic: Entwicklung dürfte bis 36.750 EUR kosten
-  Realistic: Amortisation der Entwicklung nach 2571 automatisch erfassten Büchern
+FEHLSCHLAG (Lösung steht am 2. Januar nicht; Rückfall auf B)
+  Verlust zusätzlich zu B: Entwicklung plus geleisteter Fotoaufwand = 5.667 EUR bis 8.500 EUR; es entsteht kein Verzeichnis
+
+SCHWELLENWERTE gegen A in Jahr 1 (je ein Treiber, übrige wie im Szenario)
+  Realistic: Automatisierungsquote jede Quote, auch 0 % | Nacherfassung bis 6.5 min je Buch | Prüfaufwand bis 1.38 min je automatisch erfasstem Buch | Stundensatz ab 8.57 EUR | Entwicklung bis 36.750 EUR
+  Worst: Automatisierungsquote ab 19.4% | Nacherfassung bis 3.0 min je Buch | Prüfaufwand bis 1.01 min je automatisch erfasstem Buch | Stundensatz ab 15.38 EUR | Entwicklung bis 22.750 EUR

@@ -40,3 +40,5 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2026-12-06 | 19:14 | M | 01 | Vorprüfung der zweiten Sitzung liegt vor (12 Befunde, Skript nachgerechnet: identisch, Laufzeit 3,5 min); Befunde mit Entscheidungsvorschlag an die Auftraggeberin übergeben |
 | 2026-12-06 | 19:17 | M | 01 | Plausibilisierung auf Frage der Auftraggeberin: bisherige Inventur 72–120 h gegen 1.250 h im Mengengerüst; Widerspruch zurückgegeben |
 | 2026-12-06 | 19:19 | M | 01 | Neue Vorgabe der Auftraggeberin (W6): 1,5 min je Buch von Hand, 1 min Nacherfassung; Skript neu gerechnet. Business Case noch Stand 0.1 |
+| 2026-12-06 | 19:24 | M | 01 | Entscheidung der Auftraggeberin (W7): zwei Vergleichsfälle, Nacherfassung bestätigt; Auftrag „Dokument erstellen“ |
+| 2026-12-06 | 19:27 | M | 01 | Skript Fassung 2 (zwei Vergleichsfälle, Fehlschlag, Schwellenwerte), `Business-Case.md` Version 0.2, Befunde der Vorprüfung eingearbeitet; Selbstprüfung: jede Zahl in Skriptausgabe oder Input; Übergabe zur Freigabe |

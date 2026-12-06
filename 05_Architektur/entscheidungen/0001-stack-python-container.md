@@ -1,6 +1,6 @@
 # ADR 0001 — Stack: Python mit uv, Auslieferung als Container
 
-- **Status:** proposed
+- **Status:** accepted (06.12.2026, 22:57, Autor als Architekt)
 - **Datum:** 2026-12-06
 - **Entscheider:** Autor als Architekt (Entscheidung E1 in `05_Architektur/input/antworten.md`)
 - **Bezug:** arc42 §9 · Projektauftrag Z7, Kostenvoranschlag K5

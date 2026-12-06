@@ -19,7 +19,7 @@ Eindeutigkeit automatisch übernommen und sonst vom Mitarbeiter ausgewählt.
 
 | Rang | Ziel | NFR |
 |---|---|---|
-| 1 | mindestens 80 % der Bücher ohne Texteingabe | NFR-01 |
+| 1 | mindestens 70 % der Bücher mit beschriftetem Rücken ohne Texteingabe (U1, U2) | NFR-01 |
 | 2 | mindestens 95 % der Einträge korrekt | NFR-02 |
 | 3 | Tokenkosten des ersten Laufs höchstens 500 EUR | NFR-04 |
 | 4 | abgebrochener Lauf setzt ohne Verlust und ohne Doppelkosten fort | NFR-03 |
@@ -175,7 +175,7 @@ kommt beim Start als Umgebungsvariable. Ausgehende Verbindungen: Claude API und 
 - **Abhängigkeiten:** Versionen in `requirements-dev.lock` festgehalten; Laufzeitabhängigkeiten kommen mit den Stories der Phase 07 hinzu.
 
 ## 9. Architekturentscheidungen
-ADR 0001 bis 0007 in `entscheidungen/` (Index dort in `README.md`). Status `proposed` bis zur Abnahme.
+ADR 0001 bis 0007 in `entscheidungen/` (Index dort in `README.md`). Status `accepted` seit der Abnahme am 06.12.2026, 22:57.
 
 ## 10. Qualitätsanforderungen
 Siehe `NFR-Spezifikation.md` (NFR-01 bis NFR-11) und Abschnitt 1.
@@ -183,9 +183,9 @@ Siehe `NFR-Spezifikation.md` (NFR-01 bis NFR-11) und Abschnitt 1.
 ## 11. Risiken und technische Schulden
 | Rang | Risiko | Folge | Maßnahme |
 |---|---|---|---|
-| 1 | Gewichte und Abstände der Übernahmeregel sind gesetzt; Kalibrierung und Abnahme an denselben sieben Fotos (ADR 0006) | Quote von 80 % verfehlt oder falsche Übernahmen | Kalibrierung vor der Abnahme; L, U und Zahl der Ausgaben je Buchrücken gespeichert; weitere Fotos für eine unabhängige Prüfung (`OFFEN:`) |
+| 1 | Gewichte und Abstände der Übernahmeregel sind gesetzt; Kalibrierung und Abnahme an denselben sieben Fotos (ADR 0006) | Quote von 70 % verfehlt oder falsche Übernahmen | Kalibrierung vor der Abnahme; L, U und Zahl der Ausgaben je Buchrücken gespeichert; weitere Fotos für eine unabhängige Prüfung (`OFFEN:`) |
 | 2 | Auswahl der Ausgabe am Foto ist falsch, weil der Rücken die Ausgabe nicht zeigt | falsche ISBN im Verzeichnis | Mitarbeiter sieht im Zweifel am Buch nach; Messung in Phase 08 |
-| 2a | Ziel von 80 % und Abnahmeschwelle von 70 % (K1, T3) an den Testfotos nicht gesichert erreicht: 55 % mit der entschiedenen Regel, mit Übernahme eines Kandidaten in der Nacherfassung (T4) höchstens 81 % (`vorversuch/Bericht.md`, `input/antworten.md`) | Abnahmekriterium K1 verfehlt; Nacherfassung länger als das Zeitfenster des Terminplans | weitere Kataloge, tolerantere Suche, bessere Fotos; Nachmessung mit Referenz in Phase 08; Entscheidung der Eigentümerin zur Abnahme |
+| 2a | Ziel und Abnahmeschwelle von 70 % (Z4, K1; T3, U1) an den Testfotos nicht gesichert erreicht: 55 % mit der entschiedenen Regel, mit Übernahme eines Kandidaten in der Nacherfassung (T4) höchstens 81 %; ohne unbeschriftete Rücken (U2) 63 % und höchstens 93 % (`vorversuch/Bericht.md`, `input/antworten.md`) | Abnahmekriterium K1 verfehlt; Nacherfassung länger als das Zeitfenster des Terminplans | weitere Kataloge, tolerantere Suche, bessere Fotos; Nachmessung mit Referenz in Phase 08; Entscheidung der Eigentümerin zur Abnahme |
 | 2b | Lauf über 25.000 Bücher dauert nacheinander rund 11 Stunden (Probe) | NFR-05 (8 Stunden) verfehlt | Bildauswertung und Katalogabfragen nebeneinander ausführen |
 | 2c | Richtigkeit der Lage im Foto ungeprüft | Bildausschnitt zeigt das falsche Buch | Sichtprüfung in Phase 08 |
 | 3 | bis zu sechs Katalog-Adapter im Budget von 2 bis 3 Tagen (ADR 0003) | Gewerk wird nicht fertig | Rückfall-Kataloge als nachrangige Stories |

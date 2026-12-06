@@ -1,6 +1,6 @@
 # ADR 0002 — Erkennungsdienst: Claude Vision über die API
 
-- **Status:** proposed
+- **Status:** accepted (06.12.2026, 22:57, Autor als Architekt)
 - **Datum:** 2026-12-06
 - **Entscheider:** Autor als Architekt (Entscheidung E2 in `05_Architektur/input/antworten.md`)
 - **Bezug:** arc42 §9 · Anforderungen A1, GR1; Projektauftrag (Randbedingung Übermittlung)

@@ -94,3 +94,23 @@ Folge von T4 für den Messstand an 249 Buchrücken: gesichert 136 (55 %: 28 auto
 bestätigt). Bis zu 65 weitere Bücher mit Katalogtreffer liegen in der Nacherfassung und lassen sich dort per
 Auswahl übernehmen, wenn die richtige Ausgabe unter den gezeigten Kandidaten ist; das ist nicht gemessen.
 Obergrenze damit 201 (81 %). Für 70 % sind 175 nötig, also 39 dieser 65.
+
+## Entscheidungen zur Neurechnung und Abnahme (06.12.2026, 22:57)
+
+Antwort des Autors auf sechs Fragen der KI: „1 auch im auftrag 2 nein, raus - hier hat keine automatisierung
+einen chance 3 ja 4 mehrarbeit, mehr personen, 5 abgenommen. danach commit & push, wir machen für heute
+schluss“.
+
+| Nr. | Entscheidung | Status |
+|---|---|---|
+| U1 | Auch das Ziel Z4 des Projektauftrags sinkt von 80 % auf 70 % | entschieden (Eigentümerin) |
+| U2 | Unbeschriftete Rücken stehen nicht im Nenner; dort hat keine Automatisierung eine Chance | entschieden (Eigentümerin) |
+| U3 | Das Go gilt auf Grundlage der Neurechnung weiter: Entwicklung fortführen, Entscheidung über den Lauf am 15.12. nach der Messung in Phase 08 (Auflage G5) | entschieden (Eigentümerin) |
+| U4 | Die Lücke im Zeitfenster der Nacherfassung wird durch Mehrarbeit und mehr Personen geschlossen | entschieden (Eigentümerin). `OFFEN:` Zahl der Personen und Umfang der Mehrarbeit — nach der Messung in Phase 08, zuständig: Eigentümerin |
+| U5 | Architektur abgenommen; danach Commit und Push | entschieden (Autor als Architekt) |
+
+Folge von U2 für den Messstand: 34 der 249 Buchrücken sind unbeschriftet oder nicht lesbar; wie viele davon
+unbeschriftet sind, ist nicht gezählt (Stichprobe der zweiten Sitzung: überwiegend). Gelten alle 34 als
+unbeschriftet, ist der Nenner 215: gesichert 136 (63 %), Obergrenze 201 (93 %); für 70 % sind 151 nötig, also
+15 der 65 Bücher mit Katalogtreffer in der Nacherfassung. Die Referenz in Phase 08 legt den Nenner fest. Die
+Rechnung des Business Case ändert sich nicht: Auch ein Buch mit unbeschriftetem Rücken muss erfasst werden.

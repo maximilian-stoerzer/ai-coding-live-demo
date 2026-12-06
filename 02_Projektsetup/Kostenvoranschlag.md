@@ -1,6 +1,6 @@
 # Kostenvoranschlag — Bücherregal-Katalog
 
-> Phase 02 · Version 0.4 vom 06.12.2026 (freigegeben 20:39 als 0.2; K1 und K2 geändert 21:46 nach Entscheidung C, K1 erneut geändert 22:39 nach T3 und T4 der Eigentümerin in `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md`
+> Phase 02 · Version 0.5 vom 06.12.2026 (freigegeben 20:39 als 0.2; K1 und K2 geändert 21:46 nach Entscheidung C, K1 erneut geändert 22:39 nach T3 und T4, Nenner 22:57 nach U2 der Eigentümerin in `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md`
 > · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **P1–P5**, **V1–V10** = `input/antworten.md` · **N** =
 > `input/vormerkung.md` · **Annahme**. Alle Beträge ohne Mehrwertsteuer (PA). Das Vorhaben ist ein Beispiel;
 > Auftraggeberin und Entwickler sind `konstruiert`. Kein Vertrag; die Einigung treffen die Parteien.
@@ -47,7 +47,8 @@ Abgenommen wird am 15.12.2026 an den sieben Testfotos (P2, P3; Festlegung der Fo
 
 Wann ein Buch ohne Texteingabe erfasst ist, regelt ADR 0006 (`05_Architektur/entscheidungen/`). Der Messstand der
 Probe an den Testfotos liegt gesichert bei 55 %, mit Übernahme eines Kandidaten in der Nacherfassung bei
-höchstens 81 %. `OFFEN:` ob unbeschriftete Rücken im Nenner der Referenz stehen — zuständig: Eigentümerin.
+höchstens 81 %. Nenner sind die Bücher mit beschriftetem Rücken; unbeschriftete Rücken zählen nicht mit (U2); ohne die 34 unbeschrifteten oder nicht
+lesbaren Rücken der Probe wären es 63 % und höchstens 93 %. Den Nenner legt die Referenz in Phase 08 fest.
 Der Abgleich der Buchrückenzahl je Regal gegen die erfassten Bücher (PA Z6) gilt für die Inventur selbst;
 an den Testfotos wird er je Foto geprüft.
 Nicht Abnahmekriterium des Gewerks ist die Genauigkeit von 95 % (PA Z3); sie wird in Phase 08 gemessen

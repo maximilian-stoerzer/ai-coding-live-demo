@@ -38,3 +38,5 @@
   trotz erreichter Abbruchgrenze fort, senkt K1 auf 70 % und zählt jede Erfassung ohne manuelle Eingabe.
   Business Case (1.1) und Terminplan (0.3) neu gerechnet: Die Nacherfassung passt nicht in das Zeitfenster;
   der erneute Entscheid über das Go steht aus.
+- Phase 05 abgenommen (22:57), ADRs 0001 bis 0007 `accepted`. Z4 und K1 bei 70 %, Nenner ohne unbeschriftete
+  Rücken; Go auf Grundlage der Neurechnung bestätigt. Nächster Schritt: Phase 06 Spezifikation.

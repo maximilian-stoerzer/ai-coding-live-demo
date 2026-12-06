@@ -1,6 +1,6 @@
 # ADR 0006 — Zuversicht für das Werk, Eindeutigkeit der Ausgabe, drei Wege der Erfassung
 
-- **Status:** proposed
+- **Status:** accepted (06.12.2026, 22:57, Autor als Architekt)
 - **Datum:** 2026-12-06 (Fassung 3 nach Vorprüfung, Vorversuch und Probe über die API)
 - **Entscheider:** Autor als Architekt und in der Rolle der Eigentümerin (Entscheidungen E6, V1, V2, C, „Schwelle“ und S1 bis S3 in `05_Architektur/input/antworten.md`)
 - **Bezug:** arc42 §9 · GR1 bis GR3; Anforderungen A3, A4, A7; Hypothesen H1, H4; `vorversuch/Bericht.md`
@@ -14,7 +14,7 @@ API an 249 Buchrücken zeigte außerdem, dass das Modell seine Lesesicherheit vo
 Lesesicherheit und Übereinstimmung ließ nur 15 % durch.
 
 ## Decision Drivers
-- Ziel Z4 in der Fassung 1.1: mindestens 80 % ohne Texteingabe
+- Ziel Z4: mindestens 70 % ohne Texteingabe (Fassung 1.3; Fassung 1.1: 80 %)
 - ISBN im Verzeichnis soll die der vorhandenen Ausgabe sein (Z2, Z3)
 - testbar mit Normalfall, Grenzfall, Fehlerfall; ohne zweiten Modellaufruf je Buch
 
@@ -83,7 +83,7 @@ Testfotos kalibriert.
 
 **Messung mit dieser Regel an den sieben Messfotos** (`vorversuch/ergebnis_api.txt`, 249 Buchrücken): ohne
 Texteingabe 136 (55 %), davon automatisch 28 (11 %) und Ausgabe bestätigen 108 (43 %). Ohne die Obergrenze von
-zehn Kandidaten wären es 173 (69 %). Das Ziel von 80 % (PA Z4) ist damit an den Testfotos nicht erreicht; es
+zehn Kandidaten wären es 173 (69 %). Das damalige Ziel von 80 % (PA Z4, Fassung 1.1) ist damit an den Testfotos nicht erreicht; es
 bleibt bestehen und wird in Phase 08 mit Referenz nachgemessen (S2). Hebel: Google Books und Verbundkataloge,
 tolerantere Suche, bessere Fotos (34 Buchrücken ohne lesbaren Titel).
 
@@ -104,7 +104,7 @@ tolerantere Suche, bessere Fotos (34 Buchrücken ohne lesbaren Titel).
 - Gut: einfachste Regel · Schlecht: ignoriert Lesefehler
 
 ## Zählweise für Z4 und K1 (T4, 06.12.2026, 22:39)
-Als ohne Texteingabe erfasst zählt jedes Buch, dessen Erfassung keine manuelle Eingabe erfordert: automatisch übernommen, Ausgabe bestätigt oder in der Nacherfassung ein Kandidat per Auswahl übernommen. Die drei Wege dieser ADR bleiben unverändert; die Zählung richtet sich nach der tatsächlichen Erfassung, nicht nach dem Weg. Das Abnahmekriterium K1 liegt bei 70 % (T3). An den Testfotos sind 55 % gesichert, höchstens 81 % erreichbar (`../input/antworten.md`).
+Als ohne Texteingabe erfasst zählt jedes Buch, dessen Erfassung keine manuelle Eingabe erfordert: automatisch übernommen, Ausgabe bestätigt oder in der Nacherfassung ein Kandidat per Auswahl übernommen. Die drei Wege dieser ADR bleiben unverändert; die Zählung richtet sich nach der tatsächlichen Erfassung, nicht nach dem Weg. Das Abnahmekriterium K1 liegt bei 70 % (T3). Ziel Z4 und Abnahmekriterium K1 liegen seit U1 beide bei 70 %. Nenner sind die Bücher mit beschriftetem Rücken; unbeschriftete Rücken zählen nicht mit (U2). An den Testfotos sind bezogen auf alle 249 Buchrücken 55 % gesichert und höchstens 81 % erreichbar; ohne die 34 unbeschrifteten oder nicht lesbaren Rücken wären es 63 % und höchstens 93 % (`../input/antworten.md`). Den Nenner legt die Referenz in Phase 08 fest.
 
 ## Weitere Informationen
 Vorversuch: `05_Architektur/vorversuch/Bericht.md`, Daten in `ergebnis.txt`. Die dortige Rechnung nutzte

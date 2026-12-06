@@ -1,6 +1,6 @@
 # ADR 0003 — Kataloge: Deutsche Nationalbibliothek, Open Library, Google Books; Verbundkataloge als Rückfall
 
-- **Status:** proposed
+- **Status:** accepted (06.12.2026, 22:57, Autor als Architekt)
 - **Datum:** 2026-12-06
 - **Entscheider:** Autor als Architekt (Entscheidung E3 in `05_Architektur/input/antworten.md`)
 - **Bezug:** arc42 §9 · Anforderung A2, GR1, GR11; Hypothesen-Dokument O3

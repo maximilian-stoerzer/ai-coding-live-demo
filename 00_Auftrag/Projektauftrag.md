@@ -8,7 +8,7 @@
 | Feld | Inhalt |
 |---|---|
 | Auftraggeber / Sponsor | Eigentümerin des Antiquariats „Old Books, new Life“ (F1; die Notiz schreibt „eigentümer“, geklärt durch F1; der Autor handelt in dieser Rolle) |
-| Datum / Version | 2026-12-06 / 1.2 (freigegeben 17:54; Ziel Z4 geändert 21:46, Zählweise und Fortführung entschieden 22:39 durch die Eigentümerin, siehe Änderungsvermerk) |
+| Datum / Version | 2026-12-06 / 1.3 (freigegeben 17:54; Ziel Z4 geändert 21:46, Zählweise und Fortführung entschieden 22:39, Zielwert 70 % und Nenner entschieden 22:57 durch die Eigentümerin, siehe Änderungsvermerk) |
 | Projekt-Kürzel (Vorlage: JIRA-Projekt) | BUCH. Es gibt kein JIRA, siehe `AGENTS.md`, Abschnitt 1 |
 
 ## Ausgangslage / Problem
@@ -23,7 +23,7 @@ Schätzung des Autors, Konfidenz niedrig, in Phase 01 zu bestätigen).
 | Z1 | Ein Verzeichnis aller Bücher liegt zur Inventur vor. | Übergabe als Excel- oder CSV-Datei. Steht die Lösung bis zum 2. Januar nicht, erfasst das Antiquariat auf dem bisherigen Weg von Hand. | F4, F9, V4 |
 | Z2 | Jeder Eintrag ist vollständig. | Pflichtfelder: Autor, Titel, ISBN. Optional: Verlag, Jahr, Auflage (die Notiz führt den Verlag als erfasstes Feld, geklärt durch F3). Je Eintrag eine Stückzahl von 1 oder mehr, getrennt von den Pflichtfeldern geführt. | F3, V9 |
 | Z3 | Das Verzeichnis ist genau. | mindestens 95 % der Einträge in den Pflichtfeldern korrekt, geprüft per Stichprobe | F7 |
-| Z4 | Die Erfassung läuft so weit wie möglich automatisch. | mindestens 80 % der Bücher ohne Texteingabe erfasst, bezogen auf die Zahl der Bücher: Als ohne Texteingabe erfasst zählt jedes Buch, dessen Erfassung keine manuelle Eingabe erfordert — automatisch übernommen oder vom Mitarbeiter durch Auswahl aus den Kandidaten bestätigt, auch in der Nacherfassung (T4). Vollautomatik wird angestrebt, aber nicht erwartet. | F1, F8, V3; geändert durch die Entscheidungen C und T4 in `05_Architektur/input/antworten.md` |
+| Z4 | Die Erfassung läuft so weit wie möglich automatisch. | mindestens 70 % der Bücher ohne Texteingabe erfasst, bezogen auf die Zahl der Bücher mit beschriftetem Rücken (U1, U2): Als ohne Texteingabe erfasst zählt jedes Buch, dessen Erfassung keine manuelle Eingabe erfordert — automatisch übernommen oder vom Mitarbeiter durch Auswahl aus den Kandidaten bestätigt, auch in der Nacherfassung (T4). Vollautomatik wird angestrebt, aber nicht erwartet. | F1, F8, V3; geändert durch die Entscheidungen C und T4 in `05_Architektur/input/antworten.md` |
 | Z5 | Was nicht automatisch erfasst wird, erfasst das Antiquariat nach. | jedes Buch, das nicht ohne Texteingabe erfasst wurde, ist nacherfasst | N-00, N-04, V11 |
 | Z6 | Das Verzeichnis ist vollständig. | Aus den Fotos wird je Regal die Anzahl der Buchrücken ermittelt und gegen die Zahl der erfassten Bücher gehalten. Zählfehler kommen auch bei der Handzählung vor. | V5 |
 | Z7 | Die Lösung ist in den Folgejahren wiederverwendbar. | Inventur des Folgejahres ohne Neuentwicklung möglich | F4 |
@@ -88,8 +88,8 @@ Anforderung neben der Genauigkeit; ob die Metrik zielführend ist, wird geprüft
   (unter 80 %) mit 55 % erreicht ist (T2). Die Zählweise von Z4 ist neu gefasst (T4). Bisher, ungekürzt:
   „automatisch übernommen (Werk sicher erkannt, Ausgabe eindeutig) oder vom Mitarbeiter durch Auswahl der
   Ausgabe aus den Kandidaten bestätigt.“ Das Abnahmekriterium K1 des Kostenvoranschlags sinkt auf 70 % (T3).
-  `OFFEN:` ob auch der Zielwert von Z4 auf 70 % sinkt und ob unbeschriftete Rücken im Nenner stehen —
-  zuständig: Eigentümerin.
+- **1.3 (06.12.2026, 22:57):** Der Zielwert von Z4 sinkt von 80 % auf 70 % (U1). Unbeschriftete Rücken
+  zählen im Nenner nicht mit (U2); bisher: „bezogen auf die Zahl der Bücher“.
 
 ## Freigabe
-- [x] Auftrag vollständig & widerspruchsfrei — **freigegeben durch die Eigentümerin (Autor in der Rolle) am 06.12.2026, 17:54; Version 1.1 mit geändertem Z4 durch Entscheidung der Eigentümerin am 06.12.2026, 21:46; Version 1.2 mit Fortführung und Zählweise durch Entscheidung der Eigentümerin am 06.12.2026, 22:39**
+- [x] Auftrag vollständig & widerspruchsfrei — **freigegeben durch die Eigentümerin (Autor in der Rolle) am 06.12.2026, 17:54; Version 1.1 mit geändertem Z4 durch Entscheidung der Eigentümerin am 06.12.2026, 21:46; Version 1.2 mit Fortführung und Zählweise durch Entscheidung der Eigentümerin am 06.12.2026, 22:39; Version 1.3 mit Zielwert 70 % und Nenner durch Entscheidung der Eigentümerin am 06.12.2026, 22:57**

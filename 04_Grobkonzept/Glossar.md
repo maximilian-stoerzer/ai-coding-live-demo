@@ -1,6 +1,6 @@
 # Glossar — Bücherregal-Katalog
 
-> Phase 04 · Version 0.4 vom 06.12.2026 (abgenommen 21:07 als 0.2; geändert 21:46 nach Entscheidung C, 22:16 nach S1 und S3 und 22:39 nach T3 und T4 der Eigentümerin; **C**, **S1–S3**, **T3**, **T4** = `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
+> Phase 04 · Version 0.4 vom 06.12.2026 (abgenommen 21:07 als 0.2; geändert 21:46 nach Entscheidung C, 22:16 nach S1 und S3 und 22:39 nach T3 und T4 und 22:57 nach U1 und U2 der Eigentümerin; **C**, **S1–S3**, **T3**, **T4**, **U1**, **U2** = `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
 > **HD** = `00_Auftrag/Hypothesen-Dokument.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **KV** =
 > `02_Projektsetup/Kostenvoranschlag.md` · **D1–D12**, **V1–V10** = `input/antworten.md` · **N** =
 > `input/vormerkung.md` (ungeprüft) · **Annahme**. Das Vorhaben ist ein Beispiel; das Antiquariat ist
@@ -34,7 +34,7 @@
 | Werk sicher erkannt | Übereinstimmung mit dem Katalog mindestens 90 % und Lesesicherheit mindestens 50 % | – | C, S1 in `05_Architektur/input/antworten.md`, ADR 0006 |
 | Verifizierter Treffer | Werk sicher erkannt, Ausgabe eindeutig, ISBN vorhanden | – | V2, V3, C |
 | Ausgabe bestätigen | Der Mitarbeiter wählt bei sicher erkanntem Werk die Ausgabe aus den Kandidaten, ohne Text einzugeben | Auswahl der Ausgabe. Nicht: Nacherfassung | C |
-| Ohne Texteingabe erfasst | Buch, dessen Erfassung keine manuelle Eingabe erfordert: automatisch übernommen, Ausgabe bestätigt oder in der Nacherfassung ein Kandidat per Auswahl übernommen; Zählgröße von Z4 und K1 | Positivfall | C, T4, PA Z4 |
+| Ohne Texteingabe erfasst | Buch, dessen Erfassung keine manuelle Eingabe erfordert: automatisch übernommen, Ausgabe bestätigt oder in der Nacherfassung ein Kandidat per Auswahl übernommen; Zählgröße von Z4 und K1 (70 %); Nenner sind die Bücher mit beschriftetem Rücken; unbeschriftete Rücken zählen nicht mit (U2) | Positivfall | C, T4, U1, U2, PA Z4 |
 | Kandidat | Katalogtreffer, der dem Mitarbeiter bei der Auswahl der Ausgabe oder in der Nacherfassung angeboten wird, nach Übereinstimmung geordnet | – | V2, D7 |
 | Automatische Übernahme | Erfassung ohne menschliche Eingabe; geschieht bei verifiziertem Treffer | – | V2, C |
 | Nicht-Treffer | Buch, das in die Nacherfassung geht: Werk nicht sicher erkannt, kein Katalogeintrag mit ISBN oder mehr als zehn Ausgaben gleichauf. Wird dort ein Kandidat per Auswahl übernommen, zählt das Buch als ohne Texteingabe erfasst (T4) | nicht erkanntes Buch | C, S3 |

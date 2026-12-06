@@ -1,6 +1,6 @@
 # Terminplan — Bücherregal-Katalog
 
-> Phase 02 · Version 0.3 vom 06.12.2026 (freigegeben 20:39 als 0.2; Aufwand der Nacherfassung neu gerechnet 22:48 nach Entscheidung T5 in `05_Architektur/input/antworten.md`). Herkunft: **P3**, **V1–V10** =
+> Phase 02 · Version 0.4 vom 06.12.2026 (freigegeben 20:39 als 0.2; Aufwand der Nacherfassung neu gerechnet 22:48 nach Entscheidung T5, Besetzung entschieden 22:57 mit U4 in `05_Architektur/input/antworten.md`). Herkunft: **P3**, **V1–V10** =
 > `input/antworten.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **PA** =
 > `00_Auftrag/Projektauftrag.md` · **Annahme**. Wochentage und Arbeitstage gerechnet mit
 > `skripte/wochentage.py`. Alle Termine `konstruiert` (Beispielvorhaben).
@@ -9,8 +9,8 @@
 Das Werkzeug wird am Dienstag, 15.12.2026 an den sieben Testfotos abgenommen. Fotos, Lauf und
 Nacherfassung liegen zwischen dem 16. und 23.12.; danach bleiben drei Arbeitstage Puffer bis zum 30.12.
 Nach der Neurechnung des Business Case (Version 1.1) reicht dieses Fenster nicht: Die Nacherfassung braucht
-zu dritt 6,4 bis 15,4 Arbeitstage, verfügbar sind drei, mit Puffer sechs. Wie die Lücke geschlossen wird,
-entscheidet die Eigentümerin; die Entscheidung steht aus. Ist das Verzeichnis am 30.12. nicht übergeben, läuft ab dem 2.1.2027 die bisherige Inventur.
+zu dritt 6,4 bis 15,4 Arbeitstage, verfügbar sind drei, mit Puffer sechs. Die Eigentümerin schließt die Lücke
+durch Mehrarbeit und mehr Personen (U4); den Umfang legt sie nach der Messung in Phase 08 fest. Ist das Verzeichnis am 30.12. nicht übergeben, läuft ab dem 2.1.2027 die bisherige Inventur.
 
 ## Meilensteine (bestätigt)
 | Datum | Wochentag | Meilenstein | Quelle |
@@ -47,9 +47,9 @@ entscheidet die Eigentümerin; die Entscheidung steht aus. Ist das Verzeichnis a
 - **Nacherfassung:** 153 bis 370 h sind bei drei Personen 6,4 bis 15,4 Arbeitstage (BC Version 1.1). Vom
   19. bis 23.12. liegen drei Arbeitstage (Montag bis Mittwoch) und ein Wochenende, zusammen 72 h; mit dem
   Puffer sind es sechs Arbeitstage und 144 h. Das Fenster reicht in keinem gerechneten Fall. Für sechs
-  Arbeitstage wären vier bis acht Personen nötig (BC). `OFFEN:` wie die Lücke geschlossen wird — zuständig:
-  Eigentümerin. Möglichkeiten (Vorschlag der KI, nicht bewertet): mehr Personen, Arbeit an den Samstagen
-  und am 24.12., oder die Inventur zum Stichtag auf dem bisherigen Weg und das Verzeichnis danach.
+  Arbeitstage wären vier bis acht Personen nötig (BC). Die Eigentümerin schließt die
+  Lücke durch Mehrarbeit und mehr Personen (U4). `OFFEN:` Zahl der Personen und Umfang der Mehrarbeit — nach
+  der Messung in Phase 08, zuständig: Eigentümerin.
 - **Puffer:** drei Arbeitstage (28. bis 30.12.), wenn 24. bis 26.12. arbeitsfrei sind (Annahme; der 24.12.
   ist kein gesetzlicher Feiertag).
 - **Umkehrpunkt:** Der 2.1.2027 ist ein Samstag. Die bisherige Inventur braucht danach 3 bis 5 Tage (BC);
@@ -61,6 +61,6 @@ entscheidet die Eigentümerin; die Entscheidung steht aus. Ist das Verzeichnis a
 ## Fazit
 Der Plan enthält Abnahme, Nachbesserung und einen Umkehrpunkt mit Kriterium (Auflage G3). Das Zeitfenster
 der Nacherfassung trägt den neu gerechneten Aufwand nicht: Nötig sind zu dritt 6,4 bis 15,4 Arbeitstage,
-verfügbar sind höchstens sechs. Solange die Eigentümerin nicht über Besetzung oder Termin entschieden hat,
-ist die Übergabe des Verzeichnisses zum 30.12. nicht gesichert; der Rückfall auf die bisherige Inventur ab
+verfügbar sind höchstens sechs. Die Eigentümerin gleicht das durch Mehrarbeit und mehr Personen aus (U4). Solange deren Umfang nicht
+festgelegt ist, ist die Übergabe des Verzeichnisses zum 30.12. nicht gesichert; der Rückfall auf die bisherige Inventur ab
 dem 2.1.2027 bleibt bestehen.

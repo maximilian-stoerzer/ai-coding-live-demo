@@ -1,6 +1,6 @@
 # ADR 0005 — Oberfläche: Streamlit auf einem Kern ohne Oberfläche
 
-- **Status:** proposed
+- **Status:** accepted (06.12.2026, 22:57, Autor als Architekt)
 - **Datum:** 2026-12-06
 - **Entscheider:** Autor als Architekt (Entscheidung E5 in `05_Architektur/input/antworten.md`)
 - **Bezug:** arc42 §9 · Anforderungen A6, A7, A11, A12

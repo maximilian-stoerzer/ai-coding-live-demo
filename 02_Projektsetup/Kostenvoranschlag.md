@@ -1,14 +1,15 @@
 # Kostenvoranschlag — Bücherregal-Katalog
 
-> Phase 02 · Version 0.1 vom 06.12.2026. Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` · **BC** =
-> `01_Wirtschaftlichkeit/Business-Case.md` · **P1–P5** = `input/antworten.md` · **N** =
+> Phase 02 · Version 0.2 vom 06.12.2026 (nach Vorprüfung). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md`
+> · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **P1–P5**, **V1–V10** = `input/antworten.md` · **N** =
 > `input/vormerkung.md` · **Annahme**. Alle Beträge ohne Mehrwertsteuer (PA). Das Vorhaben ist ein Beispiel;
 > Auftraggeberin und Entwickler sind `konstruiert`. Kein Vertrag; die Einigung treffen die Parteien.
 
 ## Summary
 Der Entwickler liefert Werkzeug, Erkennung und Nacherfassung als Gewerk zum Festpreis von 4.500 EUR.
 Hinzu kommen die Tokenkosten des ersten Laufs nach Beleg, höchstens 500 EUR. Die Obergrenze von 5.000 EUR
-aus dem Projektauftrag ist damit eingehalten. Abgenommen wird an den sieben Testfotos.
+aus dem Projektauftrag ist damit eingehalten. Abgenommen wird am 15.12.2026 an den sieben Testfotos nach
+sechs Kriterien; wird die Abnahme verfehlt, gibt es eine Nachbesserung bis 18.12.
 
 ## Parteien und Form
 Auftraggeberin ist die Eigentümerin des Antiquariats „Old Books, new Life“ (PA). Auftragnehmer ist ein
@@ -20,39 +21,54 @@ Zielen Z1 bis Z7 des Projektauftrags; die Einzelheiten legen die Phasen 04 bis 0
 enthalten ist eine Stunde Einweisung der Mitarbeiter (P4).
 
 ## Vergütung
-| Position | Betrag | Grundlage |
+| Position | Betrag | Grundlage · Konfidenz |
 |---|---|---|
-| Gewerk, Festpreis | 4.500 EUR | P1 |
-| Tokenkosten des ersten Laufs, nach Beleg | höchstens 500 EUR | P1 |
-| **Obergrenze** | **5.000 EUR** | PA (Budget), BC Auflage G1 |
-| Unterstützung während der Inventur, nach Aufwand | 130 EUR je Stunde, außerhalb der Obergrenze | P4 |
+| Gewerk, Festpreis | 4.500 EUR | P1 · hoch (vereinbart) |
+| Tokenkosten des ersten Laufs, nach Beleg | höchstens 500 EUR | P1 · hoch als Obergrenze; tatsächliche Höhe unbekannt bis Phase 05 |
+| **Obergrenze Entwicklung und erster Lauf** | **5.000 EUR** | PA (Budget), BC Auflage G1 |
+| Unterstützung während der Inventur, nach Aufwand zu 130 EUR je Stunde | höchstens 0,5 Personentage, das sind 4 Stunden oder 520 EUR; außerhalb der Obergrenze von 5.000 EUR | P4, V5; Personentag zu 8 Stunden (PA) · hoch |
 
 Bei Abbruch wird nach geleistetem Aufwand zu 130 EUR je Stunde vergütet, höchstens 4.500 EUR (P2).
 `OFFEN:` Zahlungsbedingungen (Fälligkeit, Abschlag) — nicht erfragt; zuständig: Eigentümerin und Entwickler.
-`OFFEN:` Obergrenze für die Unterstützung während der Inventur — nicht vereinbart; zuständig: Eigentümerin.
 
-## Abnahmekriterien
-Abgenommen wird an den sieben Testfotos (P2; Festlegung der Fotos in `08_Test/input/testfotos.md`):
+## Abnahme
+Abgenommen wird am 15.12.2026 an den sieben Testfotos (P2, P3; Festlegung der Fotos in
+`08_Test/input/testfotos.md`). Referenz ist eine Handzählung und Handerfassung der Bücher auf diesen Fotos
+(V3). `OFFEN:` wer die Referenz erstellt — zuständig: Autor, Phase 08.
 
-| Nr. | Kriterium | Bezug |
-|---|---|---|
-| K1 | mindestens 80 % der Bücher mit verifiziertem Katalogtreffer erfasst | PA Z4 |
-| K2 | Nacherfassung der nicht erkannten Bücher ist nutzbar | PA Z5 |
-| K3 | Anzahl der Buchrücken je Foto wird ermittelt | PA Z6 |
-| K4 | Ausgabe als Excel- oder CSV-Datei mit Autor, Titel, ISBN und Stückzahl | PA Z1, Z2 |
-| K5 | läuft als Container | P2 |
+| Nr. | Kriterium | Maß | Bezug |
+|---|---|---|---|
+| K1 | Erkennung | mindestens 80 % der Bücher der Referenz mit verifiziertem Katalogtreffer erfasst | PA Z4, V3 |
+| K2 | Nacherfassung | jedes nicht erkannte Buch lässt sich mit Autor, Titel und ISBN nacherfassen | PA Z5, V3 |
+| K3 | Vollständigkeit | Anzahl der Buchrücken je Foto wird ermittelt; die Abweichung zur Referenz wird ausgewiesen, eine Schwelle ist nicht vereinbart | PA Z6, V3 |
+| K4 | Ausgabe | Excel- oder CSV-Datei mit Autor, Titel, ISBN und Stückzahl | PA Z1, Z2 |
+| K5 | Betrieb | läuft als Container | P2 |
+| K6 | Wiederverwendbarkeit | Lauf mit neuen Fotos ohne Änderung am Code | PA Z7, V3 |
 
+`OFFEN:` wann ein Katalogtreffer als „verifiziert“ gilt — Phase 04 und 05 (Hypothesen-Dokument, O3).
+Der Abgleich der Buchrückenzahl je Regal gegen die erfassten Bücher (PA Z6) gilt für die Inventur selbst;
+an den Testfotos wird er je Foto geprüft.
 Nicht Abnahmekriterium des Gewerks ist die Genauigkeit von 95 % (PA Z3); sie wird in Phase 08 gemessen
 (BC Auflage G4). `OFFEN:` ob Z3 Abnahmekriterium werden soll — zuständig: Eigentümerin.
+
+**Verfehlte Abnahme (V4):** Der Entwickler bessert einmal nach, bis 18.12.2026. Ist die Abnahme danach
+nicht erreicht, entscheidet die Eigentümerin über den Abbruch; es gilt die Abbruchregel der Vergütung.
 
 ## Mitwirkung der Auftraggeberin
 Die Eigentümerin ist Ansprechperson. Das Antiquariat fotografiert die Regale, fotografiert bei Bedarf nach,
 startet den Lauf und erfasst nach (P4, PA).
 
+## Offene Betriebsfragen (V8)
+- `OFFEN:` Laufzeitumgebung beim Antiquariat (Gerät, Betriebssystem) — Phase 05 und 10, zuständig: Autor.
+- `OFFEN:` über wessen Konto der KI-Dienst abgerechnet wird — Phase 05, zuständig: Eigentümerin und Entwickler.
+- `OFFEN:` Behandlung von Mängeln nach der Abnahme — zuständig: Eigentümerin und Entwickler.
+- `OFFEN:` Rechte am Quelltext — zuständig: Eigentümerin und Entwickler.
+
 ## Termine
-Siehe `Terminplan.md`. Abnahme des Werkzeugs bis 15.12.2026, Umkehrpunkt 2.1.2027 (P3).
+Siehe `Terminplan.md`. Abnahme am 15.12.2026, Nachbesserung bis 18.12.2026, Umkehrpunkt 2.1.2027 (P3, V4).
 
 ## Fazit
 Der Kostenvoranschlag erfüllt die Auflage G1 des Business Case: Entwicklung und Tokenkosten des ersten
-Laufs bleiben bei höchstens 5.000 EUR. Offen sind die Zahlungsbedingungen und eine Obergrenze für die
-Unterstützung während der Inventur. Über die Annahme entscheidet die Eigentümerin.
+Laufs bleiben bei höchstens 5.000 EUR; die Unterstützung während der Inventur ist auf 520 EUR begrenzt.
+Offen sind Zahlungsbedingungen, Mängel, Rechte am Quelltext und die Referenz für die Abnahme. Über die
+Annahme entscheidet die Eigentümerin.

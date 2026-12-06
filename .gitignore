@@ -42,3 +42,8 @@ buecher_*.csv
 .coverage
 coverage.xml
 coverage.json
+
+# Vorversuch Phase 05: Daten mit Buchtiteln aus den Testfotos, bis zur Entscheidung des Autors nicht versioniert
+05_Architektur/vorversuch/rohantworten/
+05_Architektur/vorversuch/katalog_cache.json
+05_Architektur/vorversuch/ergebnis_api.txt

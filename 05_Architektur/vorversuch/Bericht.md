@@ -1,6 +1,6 @@
 # Vorversuch — Bericht
 
-> Phase 05 · Version 0.2 vom 06.12.2026 (nach Vorprüfung, mit Messung). Herkunft: **PA** =
+> Phase 05 · Version 0.3 vom 06.12.2026 (nach Vorprüfung; Messung an zwei Fotos, danach Probe über die API an allen Testfotos, Abschnitt „Probe über die API“). Herkunft: **PA** =
 > `00_Auftrag/Projektauftrag.md` · **HD** = `00_Auftrag/Hypothesen-Dokument.md` · **GK** = Grobkonzept ·
 > **ADR** = `../entscheidungen/` · **V1–V12** = `../input/antworten.md` · **R** = `ergebnis.txt`, erzeugt von
 > `vorversuch.py` aus `lesung.json`. Wegwerf-Code; er geht nicht nach `src/`.
@@ -60,11 +60,69 @@ je Buch. Dafür braucht es einen API-Schlüssel.
 3. Das Abbruchkriterium der Auflage (unter 80 %) ist nach der strengen Regel erreicht. Die Entscheidung
    liegt bei der Eigentümerin; die Varianten stehen in der Vorlage an die Auftraggeberin vom 06.12.2026.
 
+## Probe über die API (06.12.2026, 21:57 bis 22:10)
+Nach der Entscheidung C stellte der Autor einen API-Schlüssel in `.env` bereit. `probe_api.py` schickte
+alle acht Fotos einzeln an die Claude API (Modell `claude-sonnet-5-5`, längste Bildseite 2048 Pixel, Antwort
+über ein Werkzeug mit festem Schema); `auswertung.py` glich jeden gelesenen Buchrücken gegen DNB und Open
+Library ab und wandte die Regel aus ADR 0006 (Fassung 2) an; `varianten.py` rechnete Varianten der Schwelle
+an denselben Daten. Gezählt sind die sieben Messfotos; die Nahaufnahme dient nur dem Vergleich. Die
+Einzelergebnisse mit Buchtiteln liegen lokal in `ergebnis_api.txt` und `rohantworten/` und sind nicht
+versioniert.
+
+| Größe | Ergebnis (sieben Messfotos, 249 Buchrücken) |
+|---|---|
+| Buchrücken mit gelesenem Titel | 215 (86 %); 34 ohne lesbaren Titel |
+| Katalogtreffer mit ISBN (DNB, Open Library) | 201 (81 %); keine Abfragefehler bei 216 verschiedenen Abfragen |
+| Lage im Foto als gültiger Rahmen | 249 von 249 geliefert; ob die Rahmen stimmen, ist nicht geprüft |
+| Lesesicherheit L als Zahl | geliefert; im Mittel 0,67; bei klar lesbaren Rücken meist 0,85 bis 0,90 |
+| ohne Texteingabe nach ADR 0006, W = min(L, U) ≥ 0,90 | 38 (15 %): automatisch 7 (3 %), Ausgabe bestätigen 31 (12 %) |
+| Variante: U ≥ 0,90 und L ≥ 0,70 | 145 (58 %) |
+| Variante: U ≥ 0,90 und L ≥ 0,50 | 173 (69 %) |
+| Variante: U ≥ 0,90, L unbeachtet | 184 (74 %) |
+| Tokens | Eingabe 35.637, Ausgabe 30.040; je Buch 143 und 121 |
+| Dauer | Bildauswertung 0,71 s je Buch; Katalogabfragen nacheinander 0,88 s je Buch |
+| Hochrechnung auf 25.000 Bücher | 3,6 Mio. Eingabe- und 3,0 Mio. Ausgabetokens; 4,9 h Bildauswertung und 6,1 h Katalogabfragen, wenn alles nacheinander läuft |
+
+Getrennt nach Art des Fotos:
+
+| | ein Regalboden je Foto (5 Fotos, 88 Buchrücken) | ganzes Regal je Foto (2 Fotos, 161 Buchrücken) |
+|---|---|---|
+| L im Mittel | 0,75 | 0,63 |
+| Katalogtreffer mit ISBN | 70 (80 %) | 131 (81 %) |
+| W = min(L, U) ≥ 0,90 | 25 (28 %) | 13 (8 %) |
+| U ≥ 0,90, L unbeachtet | 59 (67 %) | 125 (78 %) |
+
+**Befunde der Probe**
+1. Das Antwortschema trägt: Titel, Autor, Verlag, Lesesicherheit als Zahl und Lage kommen für jeden
+   Buchrücken. Eine erzwungene Werkzeugwahl lehnt das Modell ab (HTTP 400); mit freier Wahl und Anweisung
+   kam in allen acht Aufrufen die Antwort über das Werkzeug.
+2. Die Lesesicherheit des Modells ist vorsichtig. Rücken, deren Titel und Autor vollständig mit einem
+   Katalogeintrag übereinstimmen, tragen häufig 0,85. Die Schwelle 0,90 auf min(L, U) lässt deshalb nur
+   15 % durch. Das aussagekräftigere Signal ist die Übereinstimmung mit dem Katalog.
+3. Auch ohne Blick auf L bleiben 74 % ohne Texteingabe; die Obergrenze sind die 81 % mit Katalogtreffer.
+   Das Ziel von 80 % (PA Z4, Version 1.1) ist an diesen Fotos in keiner Variante erreicht.
+4. Fotos ganzer Regale werden unsicherer gelesen (L 0,63 gegen 0,75), liefern aber ähnlich viele
+   Katalogtreffer. H5 (zwei Fotos je Regal) ist damit nicht widerlegt, aber nur ohne eine Schwelle auf L.
+5. Bei häufigen Titeln stehen sehr viele Ausgaben gleichauf (bis 54). Eine Auswahl „mit einem Klick“ ist
+   dann keine; es braucht eine Obergrenze für die Zahl der Kandidaten oder einen Blick ins Buch.
+6. Die Kosten lassen sich ohne Preisangabe nicht in Euro nennen. Die Obergrenze von 500 EUR hält, solange
+   3,6 Mio. Eingabe- und 3,0 Mio. Ausgabetokens zusammen darunter bleiben; den Preis je Million Tokens
+   liefert die Rechnung des Anbieters.
+7. Nacheinander ausgeführt dauerte der Lauf über 25.000 Bücher rund 11 Stunden und läge über den 8 Stunden
+   aus NFR-05; Bildauswertung und Katalogabfragen müssen nebeneinander laufen.
+
+Weiter ungeprüft: ob die gelesenen Titel und die gewählten ISBN richtig sind (keine Handerfassung als
+Referenz), ob die Rahmen der Lage stimmen, Google Books und die Verbundkataloge.
+
 ## Grenzen
 Zwei Fotos, 26 Bücher, eine Lesung ohne Referenz, L selbst eingeschätzt, einfache Wortüberdeckung, ein
 Abfragezeitpunkt. Die Zahlen zeigen die Größenordnung, nicht die Quote des Vorhabens.
 
 ## Fazit
+Die Probe über die API zeigt zusätzlich: Die Lesesicherheit des Modells taugt nicht als harte Schwelle bei
+0,90, und das Ziel von 80 % ohne Texteingabe wird an den Testfotos auch in der günstigsten Variante knapp
+verfehlt (74 %). Die Schwellenregel in ADR 0006 braucht eine weitere Entscheidung.
+
 Der Vorversuch bestätigt den Katalogabgleich und widerlegt die Erwartung, die Ausgabe automatisch
 bestimmen zu können. Bevor die Spezifikation beginnt, muss die Eigentümerin entscheiden, was „automatisch
 erfasst“ bei mehreren Ausgaben heißen soll. Verantwortlich für die Nachmessung an allen sieben Fotos mit

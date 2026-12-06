@@ -25,3 +25,11 @@
   erzwingt LF für Hooks, Shell-Skripte und Makefile.
 - Zeitstempel im Messprotokoll wurden in Phase 00 dreimal geschätzt statt abgerufen und berichtigt; seit
   Phase 01 Regel in `kontext/phasenablauf.md`.
+- Phase 04 abgenommen. Die Trefferregel wurde nach der Vorprüfung auf Vorgabe des Autors neu gefasst
+  (wahrscheinlichster Katalogtreffer, Gesamtzuversicht).
+- Phase 05: sieben ADRs, Stack Python. Setup nachgezogen: `pyproject.toml`, Paketgerüst, Actions auf
+  Commit-Hashes, `make all` grün. **Abweichung vom Kit:** `VENV` im Makefile einstellbar (virtuelle Umgebung
+  ließ sich auf dem eingebundenen Windows-Verzeichnis nicht anlegen).
+- Ein eigener Vorversuch wurde nicht ausgeführt; die Auftraggeberin wertet die Auflage als durch die
+  Live-Demo erbracht (`05_Architektur/vorversuch/Bericht.md`).
+

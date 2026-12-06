@@ -1,0 +1,37 @@
+# Nicht-funktionale Anforderungen (NFR) — Bücherregal-Katalog
+
+> Phase 05 · Version 0.1 vom 06.12.2026. Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` · **HD** =
+> `00_Auftrag/Hypothesen-Dokument.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **KV** =
+> `02_Projektsetup/Kostenvoranschlag.md` · **TP** = `02_Projektsetup/Terminplan.md` · **GK** = Grobkonzept
+> (`04_Grobkonzept/`: Anforderungen A1–A19, Geschäftsregeln GR1–GR11) · **E1–E10** = `input/antworten.md` ·
+> **ADR** = `entscheidungen/` · **Annahme**. Das Vorhaben ist ein Beispiel; das Antiquariat ist `konstruiert`.
+> NFR als messbare Szenarien. Raster: ISO/IEC 25010.
+
+## Summary
+Elf Qualitätsanforderungen, jede als Szenario mit Messgröße und Prüfweg. Vier davon stammen unmittelbar aus
+freigegebenen Zielen (Erkennung, Genauigkeit, Kosten, Wiederverwendbarkeit), die übrigen aus den
+Architekturentscheidungen. Zwei Zielwerte sind Vorschläge der KI und so gekennzeichnet.
+
+| ID | Qualitätsmerkmal | Szenario (Stimulus → Antwort) | Messgröße / Ziel | Verifikation | Herkunft |
+|---|---|---|---|---|---|
+| NFR-01 | Funktionale Eignung | Die sieben Testfotos werden ausgewertet → Bücher werden mit verifiziertem Treffer erfasst | ≥ 80 % der Bücher der Referenz | Messbericht Phase 08; Abnahme K1 | PA Z4, GK A4 |
+| NFR-02 | Funktionale Eignung | Stichprobe aus dem Verzeichnis wird gegen die Bücher geprüft → Einträge stimmen | ≥ 95 % der Einträge in Autor, Titel, ISBN korrekt | Messbericht Phase 08 | PA Z3, GK A5 |
+| NFR-03 | Zuverlässigkeit | Der Lauf bricht nach n von m Fotos ab (Rechner aus, Dienst nicht erreichbar) → Neustart setzt fort | 0 erneut ausgewertete fertige Fotos; 0 verlorene Erfassungen | automatisierter Test mit simuliertem Abbruch | E10, ADR 0007 |
+| NFR-04 | Wirtschaftlichkeit | Erster Lauf über alle Fotos → Tokenkosten bleiben im Rahmen | ≤ 500 EUR; Hochrechnung aus gemessenen Kosten je Testfoto × 200 Fotos (100 Regale × 2 Fotos); Kosten je Lauf werden angezeigt | Messbericht Phase 08; Beleg des Anbieters | KV, E8, PA (Annahme 2 Fotos je Regal) |
+| NFR-05 | Zeitverhalten | Lauf über 200 Fotos mit rund 25.000 Büchern → Auswertung und Katalogabgleich sind fertig | innerhalb eines Arbeitstags von 8 Stunden (**Vorschlag der KI**, abgeleitet aus TP: Lauf am 18.12., Nacherfassung ab 19.12.); gemessen in Sekunden je Buch an den Testfotos und hochgerechnet | Messbericht Phase 08 | TP; Anfragegrenzen laut ADR 0003 |
+| NFR-06 | Sicherheit, Vertraulichkeit | Ein Lauf überträgt Daten an Dienste → übertragen werden nur verkleinerte Fotos (Erkennung) und Titel, Autor, Verlag (Kataloge); der API-Schlüssel steht weder im Repository noch im Image noch im Protokoll | 0 Funde im Secret-Scan; Test prüft Protokollausgaben und Anfrageinhalte der Adapter | CI-Gate `secrets`; Unit-Tests der Adapter | E8, E9, PA |
+| NFR-07 | Wartbarkeit | Eine Änderung wird eingecheckt → Gates laufen | Abdeckung ≥ 80 % Zeilen und ≥ 70 % Zweige; Schichtregel eingehalten (`kern` importiert weder `adapter` noch `ui`); 0 Lint- und Typfehler | CI-Gates `test`, `conformance`, `lint`, `typecheck` | `09_CICD/Gate-Katalog.md` (Profil Standard), ADR 0005 |
+| NFR-08 | Benutzbarkeit | Eine Person ohne Entwicklerwissen startet das Werkzeug nach der Installationsanleitung | Start in höchstens 3 Schritten, ohne Hilfe (**Vorschlag der KI**) | UAT Phase 08; Probe Phase 10 | E7, KV (eine Stunde Einweisung) |
+| NFR-09 | Übertragbarkeit | Neue Fotos werden in das Datenverzeichnis gelegt → Lauf verarbeitet sie | ohne Änderung am Code | Abnahme K6 | PA Z7, GK A19 |
+| NFR-10 | Zuverlässigkeit | Ein Katalog antwortet nicht → der nächste wird gefragt; antwortet keiner → Buchrücken „Abgleich offen“ | kein Abbruch des Laufs; späterer Abgleich möglich | automatisierter Test mit simuliertem Ausfall | E10, ADR 0007 |
+| NFR-11 | Sicherheit | Der Code wird statisch geprüft | 0 Befunde der Stufen hoch und kritisch | CI-Gate `sast` | `09_CICD/Gate-Katalog.md` |
+
+## Offene Punkte
+- `OFFEN:` Zahl der Fotos je Regal im Betrieb; die Hochrechnungen in NFR-04 und NFR-05 rechnen mit 2 (PA,
+  Annahme A4). Die Testfotos zeigen überwiegend einen Regalboden je Foto — Phase 08, zuständig: Autor.
+- `OFFEN:` Zielwert für die Dauer der Nacherfassung; vereinbart ist nur die Messung (GK A8).
+
+## Fazit
+Die Qualitätsziele mit dem größten Gewicht sind Erkennungsquote, Genauigkeit und Kosten des ersten Laufs;
+alle drei werden an den Testfotos gemessen und nicht vorab behauptet. Wiederaufnahme und Katalogausfall
+sind durch Tests prüfbar. Abnehmen muss der Architekt.

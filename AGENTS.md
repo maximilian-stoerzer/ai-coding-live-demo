@@ -8,7 +8,7 @@
 ## 1. Projekt
 - **Name:** Bücherregal-Katalog
 - **Zweck (1 Satz):** Aus Regalfotos eines Antiquariats ein geprüftes Bestandsverzeichnis erzeugen
-- **Stack / Runtime:** offen bis Phase 05 (Architekturentscheidung per ADR) · lokal, als Container
+- **Stack / Runtime:** Python 3.12 mit `uv`, Streamlit, SQLite (ADR 0001, 0004, 0005) · lokal, als Container
 - **Risiko-/Langlebigkeits-Klasse:** Standard → bestimmt das **Gate-Profil** (`09_CICD/Gate-Katalog.md`). *Rigor nach Risiko und Langlebigkeit.*
 - **Detail-Spezifikation:** Epics und Stories liegen als Markdown unter `06_Spezifikation/stories/`, Kürzel **BUCH** (`BUCH-1`, `BUCH-2`, …). Abweichung vom Starter-Kit: Es gibt kein JIRA; wo dieses Dokument oder eine Vorlage JIRA nennt, ist dieser Ordner gemeint.
 - **Fachlicher Rahmen:** konstruierter Auftraggeber, ein Antiquariat. Der Autor handelt in der Rolle der Inhaberin (Sponsor) und gibt frei.

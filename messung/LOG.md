@@ -69,3 +69,5 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2026-12-06 | 21:08 | M | 05 | Analyse (Vorphasen, Vormerkung, Code des Durchstichs unter `live-demo/fallback/`) und Fragenblock 1 (E1–E5, je mit Alternativen) übergeben |
 | 2026-12-06 | 21:12 | M | 05 | Entscheidungen E1–E5; E3 erweitert um Deutsche Nationalbibliothek und Landesbibliotheken als Rückfall |
 | 2026-12-06 | 21:13 | M | 05 | Fragenblock 2 (E6–E10) übergeben |
+| 2026-12-06 | 21:14 | M | 05 | Entscheidungen E6–E10 bestätigt; Schritt 2 abgeschlossen |
+| 2026-12-06 | 21:24 | M | 05 | Schritt 3: sieben ADRs, NFR-Spezifikation, Architekturdokument, Threat-Model, Bericht zum Vorversuch (Version 0.1); Recherche zu den Katalogen; Setup nachgezogen (pyproject, Paketgerüst, Actions auf Commit-Hashes); `make all` grün; Übergabe an die zweite Sitzung |

@@ -48,3 +48,16 @@ Ausführen hat drei Fehler gefunden, die unabhängige Vorprüfung einen vierten;
 Das Repository trägt die Methode, soweit sie vom Stack unabhängig ist: Konventionen werden durch den Hook
 erzwungen, die Phasenstruktur steht. Offen sind die stackabhängigen Gates (Phase 05) und die Einstellungen
 bei GitHub. Zuständig für beide Nachzüge ist der Autor als Tech-Lead.
+
+## Nachzug in Phase 05 (06.12.2026, nach der Stack-Entscheidung ADR 0001)
+| Punkt | Status | Nachweis |
+|---|---|---|
+| Stack-Profil im `Makefile`; `make all` lokal grün | erledigt | Python-Profil bestätigt (ADR 0001); `pyproject.toml`, `.python-version` (3.12), Paketgerüst `src/buecherkatalog` mit vier Schichten, Gerüsttest. `make all` ausgeführt: lint, format, typecheck, test (Abdeckung über 80 %), conformance (Schichtregel „kept“), sast ohne Befund; Rückgabewert 0 |
+| Actions auf Commit-SHA gepinnt; `permissions: contents: read` | erledigt | 14 Verweise in `ci.yml` und `nightly.yml` auf Commit-Hashes gesetzt (ermittelt mit `git ls-remote` am 06.12.2026); `dependency-review-action` hat kein bewegliches `v4`-Tag, gesetzt ist der Hash von v4.9.0 |
+| Pre-Commit-Hook mit Stack-Profil | erledigt | Commit mit Änderung unter `src/` läuft durch `make lint` und `make format` |
+| `.github/workflows/ci.yml` läuft; Required Checks; Branch-Protection | offen | braucht einen Push und Einstellungen bei GitHub; zuständig: Inhaber des Repositorys |
+
+**Abweichung vom Kit:** Im `Makefile` ist der Ort der virtuellen Umgebung über `VENV` einstellbar. Grund: Auf
+dem eingebundenen Windows-Verzeichnis ließ sich keine Umgebung anlegen (`make setup` scheiterte beim
+Installieren); die Umgebung liegt dort außerhalb des Arbeitsverzeichnisses.
+

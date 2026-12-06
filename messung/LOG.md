@@ -33,3 +33,4 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2026-12-06 | 19:01 | V | 02–11 | Auf Wunsch des Autors alle Phasen vorbereitet: `PROMPT.md`, `PROMPT_REVIEW.md`, `gate.md` für 02, 04–11; gemeinsamer Ablauf nach `kontext/phasenablauf.md` ausgelagert. Vorbereitung zählt nicht. |
 | 2026-12-06 | 19:03 | V | 05 | Autor: Vorversuch durch die Live-Demo erbracht (ca. 80 % Erkennung mit Katalogabfragen, Angabe, nicht gemessen); Zeitansatz 4 h für Durchstich einschließlich erster Implementierung. Abgelegt in `05_Architektur/input/vorversuch_demo.md` |
 | 2026-12-06 | 19:04 | M | 01 | **Start gemessener Lauf Phase 01**, Schritt 1 Größengerüst |
+| 2026-12-06 | 19:05 | M | 01 | Größengerüst und Fragenblock 1 (W1–W5) übergeben |

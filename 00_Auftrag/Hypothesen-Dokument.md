@@ -1,6 +1,6 @@
 # Hypothesen-Dokument — Bücherregal-Katalog
 
-> Phase 00 · Version 0.3 vom 06.12.2026 (nach Vorprüfung, zur Freigabe). Herkunft: **N-xx** = `input/gespraechsnotiz.md`,
+> Phase 00 · Version 1.0 vom 06.12.2026 (freigegeben). Herkunft: **N-xx** = `input/gespraechsnotiz.md`,
 > Abschnitt xx · **F1–F10** = bestätigte Antwort laut `input/antworten.md` · **B** = Brainstorming ebenda ·
 > **V1–V20** = Entscheidung der Auftraggeberin zum Befund der Vorprüfung, ebenda · **Annahme**. Alle Werte
 > des Antiquariats sind `konstruiert`.

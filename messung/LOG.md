@@ -27,4 +27,5 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2026-12-06 | 17:44 | M | 00 | Befunde mit Entscheidungsvorschlag an die Auftraggeberin übergeben |
 | 2026-12-06 | 17:49 | M | 00 | Entscheidungen der Auftraggeberin zu zehn Befunden und Nachtrag zu den Nicht-Zielen eingegangen |
 | 2026-12-06 | 17:51 | M | 00 | Befunde eingearbeitet: Projektauftrag und Hypothesen-Dokument Version 0.2; Entscheidungen in `antworten.md` und `vorpruefung.md`; Übergabe zur Freigabe |
-| 2026-12-06 | 17:55 | M | 00 | Letzte Antworten eingearbeitet (netto, H4 und Befunde bestätigt), Version 0.3; Projektauftrag geht an die Eigentümerin zur Freigabe |
+| 2026-12-06 | 17:54 | M | 00 | Letzte Antworten eingearbeitet (netto, H4 und Befunde bestätigt), Version 0.3; Projektauftrag geht an die Eigentümerin zur Freigabe |
+| 2026-12-06 | 17:54 | M | 00 | **Freigabe Phase 00** durch die Auftraggeberin (Go mit Auflage). **Ende gemessener Lauf Phase 00: 17:24–17:54, 30 Minuten** einschließlich Antwortzeiten des Autors und 3,4 Minuten zweite Sitzung. Uhr gestoppt, Unterbrechung. Hinweis: Der vorige Eintrag trug zunächst 17:55 (geschätzt) und ist auf 17:54 berichtigt. Klassische Schätzung des Autors für Phase 00 steht noch aus. |

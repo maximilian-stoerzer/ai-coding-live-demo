@@ -8,7 +8,7 @@
 | Feld | Inhalt |
 |---|---|
 | Auftraggeber / Sponsor | Eigentümerin des Antiquariats „Old Books, new Life“ (F1; die Notiz schreibt „eigentümer“, geklärt durch F1; der Autor handelt in dieser Rolle) |
-| Datum / Version | 2026-12-06 / 0.3 (nach Vorprüfung, zur Freigabe) |
+| Datum / Version | 2026-12-06 / 1.0 (freigegeben) |
 | Projekt-Kürzel (Vorlage: JIRA-Projekt) | BUCH. Es gibt kein JIRA, siehe `AGENTS.md`, Abschnitt 1 |
 
 ## Ausgangslage / Problem
@@ -76,4 +76,4 @@ Anforderung neben der Genauigkeit; ob die Metrik zielführend ist, wird geprüft
   (Vorversuch). Werden dort weniger als 80 % der Bücher erkannt, entscheidet die Eigentümerin über Abbruch.
 
 ## Freigabe
-- [ ] Auftrag vollständig & widerspruchsfrei — **freigegeben durch __________ am ______**
+- [x] Auftrag vollständig & widerspruchsfrei — **freigegeben durch die Eigentümerin (Autor in der Rolle) am 06.12.2026, 17:54**

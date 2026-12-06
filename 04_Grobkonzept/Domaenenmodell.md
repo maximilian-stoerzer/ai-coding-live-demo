@@ -1,6 +1,6 @@
 # Domänenmodell — Bücherregal-Katalog
 
-> Phase 04 · Version 0.3 vom 06.12.2026 (abgenommen 21:07 als 0.2; geändert 21:46 nach Entscheidung C der Eigentümerin, **C** = `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
+> Phase 04 · Version 0.3 vom 06.12.2026 (abgenommen 21:07 als 0.2; geändert 21:46 nach Entscheidung C und 22:16 nach S1 und S3 der Eigentümerin; **C**, **S1–S3** = `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
 > **HD** = `00_Auftrag/Hypothesen-Dokument.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **KV** =
 > `02_Projektsetup/Kostenvoranschlag.md` · **D1–D12**, **V1–V10** = `input/antworten.md` · **N** =
 > `input/vormerkung.md` (ungeprüft) · **Annahme**. Das Vorhaben ist ein Beispiel; das Antiquariat ist
@@ -9,9 +9,10 @@
 > Phase 05.
 
 ## Summary
-Die Domäne hat einen Kontext, die Bestandserfassung. Ein Lauf wertet Regalfotos aus. Je Buchrücken wählt
-das Werkzeug den wahrscheinlichsten Katalogtreffer und bildet eine Gesamtzuversicht; liegt sie über 90 %,
-wird das Buch automatisch übernommen, sonst erfasst ein Mitarbeiter nach. Aus den Erfassungen entsteht das
+Die Domäne hat einen Kontext, die Bestandserfassung. Ein Lauf wertet Regalfotos aus. Je Buchrücken sucht
+das Werkzeug den am besten passenden Katalogtreffer. Ist das Werk sicher erkannt und die Ausgabe eindeutig,
+wird das Buch automatisch übernommen; ist nur die Ausgabe offen, wählt ein Mitarbeiter sie aus; sonst
+erfasst ein Mitarbeiter nach. Aus den Erfassungen entsteht das
 Verzeichnis, in dem Bücher gleicher ISBN zu einem Eintrag mit Stückzahl zusammengefasst sind. Elf
 Geschäftsregeln legen fest, wann übernommen, zusammengefasst und abgeschlossen wird.
 
@@ -28,7 +29,7 @@ Geschäftsregeln legen fest, wann übernommen, zusammengefasst und abgeschlossen
 | Lauf | Zeitpunkt, Status | umfasst 1..n Regalfotos | abgeschlossen erst, wenn jedes Foto ausgewertet ist (GR10) |
 | Regal | Bezeichnung, Fototag | hat 1..n Regalfotos | Stand des Verzeichnisses ist der Fototag (GR6) |
 | Regalfoto | Bezeichnung, Status (auswertbar, nicht auswertbar), Zahl der Buchrücken | gehört zu einem Regal und einem Lauf; zeigt 0..n Buchrücken | ohne Personen und Unterlagen; ohne Überlappung (GR7, GR8) |
-| Buchrücken | Lage im Foto, gelesener Titel, gelesener Autor, Gesamtzuversicht | gehört zu einem Regalfoto; hat 0..n Kandidaten; führt zu genau einer Erfassung | nur vollständig sichtbare Rücken zählen (GR7) |
+| Buchrücken | Lage im Foto, gelesener Titel, gelesener Autor, gelesener Verlag, Lesesicherheit, Übereinstimmung, Zahl der gleichauf liegenden Ausgaben | gehört zu einem Regalfoto; hat 0..n Kandidaten; führt zu genau einer Erfassung | nur vollständig sichtbare Rücken zählen (GR7) |
 | Kandidat (Katalogtreffer) | Titel, Autor, ISBN; optional Verlag, Jahr, Auflage; Rang | gehört zu einem Buchrücken | gleiche ISBN aus mehreren Katalogen ist ein Kandidat (GR11) |
 | Erfassung | Autor, Titel, ISBN oder „ohne ISBN“; optional Verlag, Jahr, Auflage; Weg (automatisch, Ausgabe bestätigt, nacherfasst, von Hand angelegt); Status (offen, erledigt, gestrichen) | entsteht aus höchstens einem Buchrücken; gehört zu einem Regalfoto; geht erledigt in genau einen Eintrag ein | Pflichtfelder gefüllt, sobald erledigt (GR5) |
 | Eintrag | Autor, Titel, ISBN, Stückzahl; optional Verlag, Jahr, Auflage | fasst 1..n erledigte Erfassungen zusammen; gehört zum Verzeichnis | Stückzahl = Zahl der erledigten Erfassungen mit dieser ISBN; „ohne ISBN“ immer Stückzahl 1 (GR4) |
@@ -40,7 +41,7 @@ classDiagram
   class Lauf { Zeitpunkt; Status }
   class Regal { Bezeichnung; Fototag }
   class Regalfoto { Bezeichnung; Status; ZahlBuchruecken }
-  class Buchruecken { LageImFoto; GelesenerTitel; GelesenerAutor; Gesamtzuversicht }
+  class Buchruecken { LageImFoto; GelesenerTitel; GelesenerAutor; GelesenerVerlag; Lesesicherheit; Uebereinstimmung; AusgabenGleichauf }
   class Kandidat { Titel; Autor; ISBN; Verlag; Jahr; Auflage; Rang }
   class Erfassung { Autor; Titel; ISBN; Verlag; Jahr; Auflage; Weg; Status }
   class Eintrag { Autor; Titel; ISBN; Stueckzahl; Verlag; Jahr; Auflage }
@@ -58,7 +59,7 @@ classDiagram
 ## Geschäftsregeln
 | Nr. | Regel | Herkunft |
 |---|---|---|
-| GR1 | Das Werkzeug liest je Buchrücken Titel und Autor, sucht in den Katalogen und wählt den wahrscheinlichsten Treffer aus. | V2 |
+| GR1 | Das Werkzeug liest je Buchrücken Titel, Autor und Verlag, sucht in den Katalogen und wählt den am besten passenden Treffer aus. | V2 |
 | GR2 | Aus Bildauswertung und Katalogabgleich bildet das Werkzeug eine Zuversicht für das Werk und prüft, ob die Ausgabe eindeutig ist. Ist das Werk sicher erkannt (Übereinstimmung mit dem Katalog mindestens 90 %, Lesesicherheit mindestens 50 %), die Ausgabe eindeutig und eine ISBN vorhanden, gilt der Treffer als verifiziert und wird automatisch übernommen. | V2, V3, C, S1 |
 | GR3 | Ist das Werk sicher erkannt, die Ausgabe aber nicht eindeutig, bestätigt der Mitarbeiter die Ausgabe durch Auswahl aus höchstens zehn Kandidaten, ohne Text einzugeben. In allen übrigen Fällen, auch bei mehr als zehn gleichauf liegenden Ausgaben, geht das Buch in die Nacherfassung; die Katalogtreffer werden als Kandidaten in der Reihenfolge ihrer Wahrscheinlichkeit angeboten. | V2, D7, C, S3 |
 | GR4 | Bücher mit gleicher ISBN bilden einen Eintrag mit Stückzahl. Bücher „ohne ISBN“ werden nie zusammengefasst. Mehrbändige Werke zählen je Band als ein Buch. | D2, D8 |

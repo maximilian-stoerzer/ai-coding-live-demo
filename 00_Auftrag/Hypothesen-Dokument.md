@@ -9,22 +9,22 @@
 Das Antiquariat „Old Books, new Life“ braucht zur Inventur am Jahreswechsel ein korrektes Verzeichnis
 seines Bestands und hat bisher nur fehlerhafte Listen. Die Eigentümerin will die Bücher aus Fotos der
 Regale erfassen lassen und den Rest von Hand nacherfassen. Die wichtigste Hypothese lautet, dass sich
-mindestens 80 % der Bücher automatisch erfassen lassen. Empfohlen wird ein Go mit der Auflage, diese
+mindestens 80 % der Bücher ohne Texteingabe erfassen lassen (Fassung 1.1; bisher „automatisch“). Empfohlen wird ein Go mit der Auflage, diese
 Hypothese vor der Implementierung an fünf Testregalen zu prüfen.
 
 ## 1 Point of View
 Die Eigentümerin muss zum Jahreswechsel eine gesetzlich vorgeschriebene Inventur vorlegen (F4) und hat
 kein verlässliches Bestandsverzeichnis (N-00). Gelöst ist das Problem, wenn zur Inventur ein Verzeichnis
 mit Autor, Titel, ISBN und Stückzahl vorliegt (F3), das in den Pflichtfeldern zu mindestens 95 % korrekt
-ist (F7), und wenn das Antiquariat höchstens 20 % der Bücher selbst nacherfassen musste (F8, N-04). Die
+ist (F7), und wenn das Antiquariat höchstens 20 % der Bücher mit Texteingabe nacherfassen musste (F8, N-04; Fassung 1.1 nach Z4 neu). Die
 Bewertung des Bestands ergänzt das Antiquariat später selbst (V2).
 
 ## 2 Hypothesen
 | Nr. | Hypothese | Messbare Erwartung | Prüfweg | Quelle im Input | Konfidenz |
 |---|---|---|---|---|---|
-| H1 | Aus Regalfotos lässt sich der größte Teil der Bücher automatisch erfassen. | mindestens 80 % der Bücher der fünf Testregale mit verifiziertem Katalogtreffer erfasst | Vorversuch vor der Implementierung an den fünf Testregalen, Abgleich gegen eine Handzählung; Wiederholung in Phase 08 | N-01, N-04, N-08, F8, V1, V3 | niedrig (ungeprüft) |
+| H1 | Aus Regalfotos lässt sich der größte Teil der Bücher ohne Texteingabe erfassen. | mindestens 80 % der Bücher der Testfotos ohne Texteingabe erfasst: automatisch übernommen oder Ausgabe bestätigt (Fassung 1.1 nach Z4 neu; bisher: „mit verifiziertem Katalogtreffer erfasst“) | Vorversuch vor der Implementierung an den fünf Testregalen, Abgleich gegen eine Handzählung; Wiederholung in Phase 08 | N-01, N-04, N-08, F8, V1, V3 | niedrig (ungeprüft) |
 | H2 | Das fertige Verzeichnis erreicht die geforderte Genauigkeit. | mindestens 95 % der Einträge in den Pflichtfeldern korrekt | Phase 08: Stichprobe aus den Testregalen gegen die Bücher selbst | F7 | niedrig (ungeprüft) |
-| H3 | Die ISBN lässt sich über den Abgleich gegen Kataloge gewinnen; auf dem Buchrücken steht sie nicht. | für mindestens 80 % der Bücher der Testregale liefert der Abgleich einen verifizierten Treffer mit ISBN (Schwelle abgeleitet aus Z4, Vorschlag der KI, bestätigt 17:53) | Vorversuch, zusammen mit H1 | N-04, B, V3 | niedrig (ungeprüft) |
+| H3 | Die ISBN lässt sich über den Abgleich gegen Kataloge gewinnen; auf dem Buchrücken steht sie nicht. | für mindestens 80 % der Bücher der Testregale liefert der Abgleich einen Katalogtreffer mit ISBN (Fassung 1.1; bisher: „einen verifizierten Treffer mit ISBN“; Schwelle abgeleitet aus Z4, Vorschlag der KI, bestätigt 17:53) | Vorversuch, zusammen mit H1 | N-04, B, V3 | niedrig (ungeprüft) |
 | H4 | Die von der Auftraggeberin genannte „Zuversicht > 90 %“ taugt als Kriterium für die automatische Übernahme. | Einträge mit gemeldeter Zuversicht über 90 % sind zu mindestens 95 % korrekt (Vorschlag der KI, bestätigt 17:53) | Phase 08: Zuversicht je Eintrag gegen die geprüfte Korrektheit in den Testregalen | N-04, F2 | niedrig (ungeprüft) |
 | H5 | Zwei Fotos je Regal genügen. | H1 wird an den fünf Testregalen mit zwei Fotos je Regal erreicht | Vorversuch; geprüft wird die Auflösung, wenn es mit den ersten fünf Regalfotos Probleme gibt (B) | N-01, B | niedrig (125 Buchrücken je Foto, rechnerisch aus N-01) |
 | H6 | Unterstützung verkürzt die Nacherfassung. | im Mittel weniger als 3 Minuten je nacherfasstem Buch (Vergleichswert aus N-04; ein Zielwert ist nicht vereinbart, V11) | Phase 08: Zeitnahme bei der Nacherfassung der Testregale | N-04, N-06 | niedrig (ungeprüft) |
@@ -36,6 +36,12 @@ Bewertung des Bestands ergänzt das Antiquariat später selbst (V2).
 erfüllt (ISBN für 92 %). H1 in der Fassung „verifizierter Katalogtreffer mit eindeutiger Ausgabe“ verfehlt
 (19 %). Die Eigentümerin hat Z4 neu gefasst (Entscheidung C): gemessen wird künftig der Anteil der Bücher
 ohne Texteingabe, getrennt nach „automatisch übernommen“ und „Ausgabe per Auswahl bestätigt“.
+
+**Stand nach der Probe über die API (06.12.2026, 22:18):** An den sieben Messfotos (249 Buchrücken) haben
+81 % einen Katalogtreffer mit ISBN (H3 knapp erfüllt). Mit der entschiedenen Regel (S1 bis S3 in
+`05_Architektur/input/antworten.md`) werden 55 % ohne Texteingabe erfasst: 11 % automatisch, 43 % mit Auswahl
+der Ausgabe. H1 ist damit an den Testfotos verfehlt; das Ziel bleibt stehen und wird in Phase 08 mit
+Referenz nachgemessen (S2). H5 und H9 bleiben ungeprüft.
 
 ## 3 Annahmen und offene Punkte
 | Nr. | Annahme oder `OFFEN:` | Wer klärt | Folge, wenn falsch |

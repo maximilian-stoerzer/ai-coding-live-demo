@@ -26,7 +26,9 @@ Thumbs.db
 *:Zone.Identifier
 
 # Projekt-spezifisch
-# Eingangsdaten (private Fotos) — Strukturdatei bleibt erhalten
+# Eingangsdaten im Wurzelordner fotos/ — Strukturdatei bleibt erhalten.
+# Die Testfotos unter live-demo/fotos/ sind bewusst versioniert (ohne Metadaten); Originale nicht:
+live-demo/fotos_original/
 fotos/*
 !fotos/README.md
 

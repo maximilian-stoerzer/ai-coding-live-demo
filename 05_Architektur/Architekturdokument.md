@@ -64,7 +64,7 @@ Ports und Adapter in vier Schichten. Das Paket heißt `buecherkatalog` und liegt
 
 | Schicht (Paket) | Verantwortung | darf importieren |
 |---|---|---|
-| `kern` | Entitäten des Domänenmodells, Geschäftsregeln GR1–GR11 (Gesamtzuversicht, Übernahme, Stückzahl, Vollständigkeit); Ports als Schnittstellen: Erkennung, Katalog, Speicher, Ausgabe | nur Standardbibliothek |
+| `kern` | Entitäten des Domänenmodells, Geschäftsregeln GR1–GR11 (Übernahmeregel, Stückzahl, Vollständigkeit); Ports als Schnittstellen: Erkennung, Katalog, Speicher, Ausgabe | nur Standardbibliothek |
 | `anwendung` | Anwendungsfälle: Lauf ausführen und fortsetzen, Nacherfassen, Anlegen und Streichen, Einträge bilden, Verzeichnis ausgeben | `kern` |
 | `adapter` | Erkennung über die Claude API; je Katalog ein Adapter; Speicher in SQLite; Ausgabe als CSV und Excel; Konfiguration aus Umgebungsvariablen | `kern`, `anwendung`, Fremdbibliotheken |
 | `ui` | Streamlit-Oberfläche und Kommandozeile zum Starten des Laufs | `anwendung`, `adapter` (nur zum Verdrahten), `kern` |
@@ -92,7 +92,7 @@ flowchart TB
   end
   subgraph kern
     DM[Entitäten]
-    GR[Geschäftsregeln, Gesamtzuversicht]
+    GR[Geschäftsregeln, Übernahmeregel]
     PO[Ports]
   end
   ui --> anwendung
@@ -119,8 +119,9 @@ flowchart TB
 | Betrieb (Phase 10) | A19 | – |
 
 Noch nicht entworfen: woran der Adapter der Erkennung ein Foto als „nicht auswertbar“ erkennt (A13) und wie
-er angeschnittene Buchrücken ausschließt (A14). `OFFEN:` Phase 06, zuständig: Autor; beides hängt an der
-Antwort des Erkennungsdienstes und ist über die API nicht erprobt.
+er angeschnittene Buchrücken ausschließt (A14); woher Regal und Fototag kommen (A16). `OFFEN:` Phase 06,
+zuständig: Autor. In der Probe über die API lieferte der Dienst ein Feld „auswertbar“ und ließ angeschnittene
+Bücher nach Anweisung weg; geprüft ist das nur an einer Stichprobe der zweiten Sitzung.
 
 ## 6. Laufzeitsicht
 **Szenario 1, Lauf über ein Foto (Hauptablauf):**
@@ -141,7 +142,7 @@ sequenceDiagram
     L->>K: Titel, Autor, Verlag
     K-->>L: Katalogeinträge mit ISBN
     L->>R: Werk sicher erkannt? Ausgabe eindeutig?
-    R-->>L: Weg: automatisch, Ausgabe bestätigen oder Nacherfassung; Kandidaten mit Rang
+    R-->>L: Weg (automatisch, Ausgabe bestätigen oder Nacherfassung) und Kandidaten mit Rang
     L->>S: Erfassung erledigt oder offen
   end
   L->>S: Foto fertig
@@ -162,10 +163,11 @@ kommt beim Start als Umgebungsvariable. Ausgehende Verbindungen: Claude API und 
 - **Persistenz:** eine SQLite-Datei; Rohantworten unverändert als JSON je Foto (ADR 0004).
 - **Fehlerbehandlung:** Fehler einzelner Fotos oder Buchrücken werden gesammelt und am Ende ausgewiesen;
   kein Abbruch des Laufs (ADR 0007).
-- **Konfiguration:** Modellname, Kataloge und Reihenfolge, Anfragegrenzen, Gewichte der Gesamtzuversicht
-  über Umgebungsvariablen oder eine Konfigurationsdatei; die Schwelle 0,90 ist fest (ADR 0006).
+- **Konfiguration:** Modellname, Kataloge und Reihenfolge, Anfragegrenzen, Gewichte der Übereinstimmung
+  über Umgebungsvariablen oder eine Konfigurationsdatei; die Schwellen 0,90 und 0,50 und die Obergrenze von
+  zehn Kandidaten sind fest (ADR 0006).
 - **Protokollierung und Kennzahlen:** je Lauf Zahl der Fotos, Buchrücken, Übernahmen, offenen Erfassungen,
-  Kosten; je Buchrücken L, U, E, G. Grundlage für Phase 11.
+  Kosten; je Buchrücken Lesesicherheit, Übereinstimmung und Zahl der gleichauf liegenden Ausgaben. Grundlage für Phase 11.
 - **Sicherheit:** kein Schlüssel in Repository, Image oder Protokoll; Oberfläche nur lokal; siehe
   `Threat-Model.md`.
 - **Anfragegrenzen:** je Katalog eine Drossel; Kennung der Anwendung mit Kontaktangabe als Konfiguration (ADR 0003).
@@ -181,15 +183,15 @@ Siehe `NFR-Spezifikation.md` (NFR-01 bis NFR-11) und Abschnitt 1.
 ## 11. Risiken und technische Schulden
 | Rang | Risiko | Folge | Maßnahme |
 |---|---|---|---|
-| 1 | Gewichte und Abstände der Übernahmeregel sind gesetzt; Kalibrierung und Abnahme an denselben sieben Fotos (ADR 0006) | Quote von 80 % verfehlt oder falsche Übernahmen | Kalibrierung vor der Abnahme; L, U, W je Buchrücken gespeichert; weitere Fotos für eine unabhängige Prüfung (`OFFEN:`) |
+| 1 | Gewichte und Abstände der Übernahmeregel sind gesetzt; Kalibrierung und Abnahme an denselben sieben Fotos (ADR 0006) | Quote von 80 % verfehlt oder falsche Übernahmen | Kalibrierung vor der Abnahme; L, U und Zahl der Ausgaben je Buchrücken gespeichert; weitere Fotos für eine unabhängige Prüfung (`OFFEN:`) |
 | 2 | Auswahl der Ausgabe am Foto ist falsch, weil der Rücken die Ausgabe nicht zeigt | falsche ISBN im Verzeichnis | Mitarbeiter sieht im Zweifel am Buch nach; Messung in Phase 08 |
 | 2a | Ziel von 80 % ohne Texteingabe an den Testfotos nicht erreicht: 55 % mit der entschiedenen Regel (`vorversuch/Bericht.md`) | Abnahmekriterium K1 verfehlt | weitere Kataloge, tolerantere Suche, bessere Fotos; Nachmessung mit Referenz in Phase 08; Entscheidung der Eigentümerin zur Abnahme |
 | 2b | Lauf über 25.000 Bücher dauert nacheinander rund 11 Stunden (Probe) | NFR-05 (8 Stunden) verfehlt | Bildauswertung und Katalogabfragen nebeneinander ausführen |
 | 2c | Richtigkeit der Lage im Foto ungeprüft | Bildausschnitt zeigt das falsche Buch | Sichtprüfung in Phase 08 |
 | 3 | bis zu sechs Katalog-Adapter im Budget von 2 bis 3 Tagen (ADR 0003) | Gewerk wird nicht fertig | Rückfall-Kataloge als nachrangige Stories |
-| 4 | Kosten je Foto unbekannt (ADR 0002) | Obergrenze von 500 EUR überschritten | Messung an den Testfotos, Hochrechnung, Wahl des Modells |
+| 4 | Kosten nur hochgerechnet: rund 32 bis 37 US-Dollar für den ersten Lauf (`vorversuch/Bericht.md`); bei 125 Büchern je Foto liegt die Antwort nahe der Obergrenze der Ausgabe | abgeschnittene Antwort ohne Ergebnis | Obergrenze der Bücher je Foto oder Teilung des Fotos (`OFFEN:` Phase 06); Kostenanzeige je Lauf |
 | 5 | Anfragegrenzen der Kataloge (ADR 0003) | Lauf dauert länger als einen Tag | Drossel, mehrere Quellen, Messung der Sekunden je Buch |
-| 6 | Vorversuch an zwei Fotos, gelesen in der Sitzung, ohne Referenz (`vorversuch/Bericht.md`) | Quote des Vorhabens weiter unbekannt | Nachmessung an allen sieben Fotos mit Handerfassung zur Abnahme |
+| 6 | Vorversuch und Probe an Fotos eines privaten Regals, ohne Handerfassung als Referenz (`vorversuch/Bericht.md`) | Richtigkeit der Titel und ISBN und die Quote im Antiquariat unbekannt | Nachmessung mit Handerfassung zur Abnahme; Fotos aus dem Antiquariat |
 | 7 | Oberfläche ohne Unit-Tests (ADR 0005) | Fehler in der Bedienung fallen erst im UAT auf | Fachlogik im Kern; UAT-Drehbuch |
 
 ## 12. Glossar

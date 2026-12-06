@@ -17,7 +17,7 @@ Architekturentscheidungen. Zwei Zielwerte sind Vorschläge der KI und so gekennz
 | NFR-01 | Funktionale Eignung | Die sieben Testfotos werden ausgewertet → Bücher werden ohne Texteingabe erfasst (automatisch übernommen oder Ausgabe bestätigt) | ≥ 80 % der Bücher der Referenz; beide Wege getrennt ausgewiesen | Messbericht Phase 08; Abnahme K1 | PA Z4 (Version 1.1), GK A4, C |
 | NFR-02 | Funktionale Eignung | Stichprobe aus dem Verzeichnis wird gegen die Bücher geprüft → Einträge stimmen | ≥ 95 % der Einträge in Autor, Titel, ISBN korrekt | Messbericht Phase 08 | PA Z3, GK A5 |
 | NFR-03 | Zuverlässigkeit | Der Lauf bricht nach n von m Fotos ab (Rechner aus, Dienst nicht erreichbar) → Neustart setzt fort | 0 erneut ausgewertete fertige Fotos; 0 verlorene Erfassungen | automatisierter Test mit simuliertem Abbruch | E10, ADR 0007 |
-| NFR-04 | Wirtschaftlichkeit | Erster Lauf über alle Fotos → Tokenkosten bleiben im Rahmen | ≤ 500 EUR; Hochrechnung aus gemessenen Kosten je Buch an den Testfotos × 25.000 Bücher; Kosten je Lauf werden angezeigt | Messbericht Phase 08; Beleg des Anbieters | KV, E8, V5 |
+| NFR-04 | Wirtschaftlichkeit | Erster Lauf über alle Fotos → Tokenkosten bleiben im Rahmen | ≤ 500 EUR; Hochrechnung in zwei Teilen: Eingabe je Foto × Zahl der Fotos, Ausgabe je Buch × 25.000 Bücher; Kosten je Lauf werden angezeigt | Messbericht Phase 08; Beleg des Anbieters | KV, E8, V5 |
 | NFR-05 | Zeitverhalten | Lauf über rund 25.000 Bücher → Auswertung und Katalogabgleich sind fertig | innerhalb eines Arbeitstags von 8 Stunden (**Vorschlag der KI**, abgeleitet aus TP: Lauf am 18.12., Nacherfassung ab 19.12.); gemessen in Sekunden je Buch an den Testfotos und hochgerechnet. Rechnerische Grenze: 8 Stunden sind 28.800 Sekunden, also höchstens 1,15 Sekunden je Buch; bei bis zu drei Katalogabfragen je Buch verlangt das mehrere Quellen nebeneinander | Messbericht Phase 08 | TP; Anfragegrenzen laut ADR 0003; V5 |
 | NFR-06 | Sicherheit, Vertraulichkeit | Ein Lauf überträgt Daten an Dienste → übertragen werden nur verkleinerte Fotos (Erkennung) und Titel, Autor, Verlag samt Kennung der Anwendung (Kataloge, V4); der API-Schlüssel steht weder im Repository noch im Image noch im Protokoll | 0 Funde im Secret-Scan; Test prüft Protokollausgaben und Anfrageinhalte der Adapter | CI-Gate `secrets`; Unit-Tests der Adapter | E8, E9, PA |
 | NFR-07 | Wartbarkeit | Eine Änderung wird eingecheckt → Gates laufen | Abdeckung ≥ 80 % Zeilen und ≥ 70 % Zweige, beide von einem Gate geprüft; ausgenommen nur die Streamlit-Seiten (V9); Schichtregel eingehalten; `kern` und `anwendung` ohne Fremdbibliotheken für Dienste, Datenbank, Oberfläche; 0 Lint- und Typfehler | CI-Gates `test`, `conformance`, `lint`, `typecheck` | `09_CICD/Gate-Katalog.md` (Profil Standard), ADR 0005 |
@@ -30,8 +30,8 @@ Architekturentscheidungen. Zwei Zielwerte sind Vorschläge der KI und so gekennz
 - `OFFEN:` Zahl der Fotos je Regal im Betrieb (PA, Annahme A4: 2). Die Testfotos zeigen überwiegend einen
   Regalboden je Foto; ob die Erkennung bei ganzen Regalen gleich gut ist, bleibt zu messen (H5) — Phase 08.
 - Stand der Probe über die API (`vorversuch/Bericht.md`): NFR-01 mit der entschiedenen Regel bei 55 %
-  (Ziel 80 %); NFR-05 nacheinander rund 11 Stunden (Ziel 8); NFR-04 hochgerechnet 3,6 Mio. Eingabe- und
-  3,0 Mio. Ausgabetokens, Betrag in Euro offen bis zur Abrechnung.
+  (Ziel 80 %); NFR-05 nacheinander rund 11 Stunden (Ziel 8); NFR-04 hochgerechnet rund 32 bis 37 US-Dollar
+  für den ersten Lauf (Eingabe je Foto, Ausgabe je Buch; Preis laut Sekundärquelle), also weit unter 500 EUR.
 - `OFFEN:` Zielwerte für die Dauer der Auswahl der Ausgabe und der Nacherfassung; vereinbart ist nur die
   Messung (GK A8).
 - Die Aussage „kein IT-Personal“ ist Annahme der Phase 05 (E7), nicht aus dem Business Case belegt.

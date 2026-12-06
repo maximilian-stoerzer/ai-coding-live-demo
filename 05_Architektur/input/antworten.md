@@ -67,4 +67,13 @@ Antwort des Autors auf vier Fragen der KI: „1 ok 2 stehen lassen 3 ok 4 ja“.
 | S4 | Testfotos, Rohantworten und Einzelergebnisse mit Buchtiteln dürfen ins öffentliche Repository | entschieden |
 
 Zur Frage nach einem API-Schlüssel hat der Autor einen Schlüssel in den Dialog geschrieben. Er ist hier
-nicht protokolliert und wurde von der KI nicht verwendet.
+nicht protokolliert und wurde von der KI nicht verwendet. Der Autor teilte am 06.12.2026 um 21:52 mit: „api key
+gelöscht“. Ein neuer Schlüssel liegt seit 21:56 in der unversionierten Datei `.env`.
+
+## Zweiter Prüflauf (06.12.2026, 22:19 bis 22:31)
+
+Auftrag des Autors (22:19): „prüflauf wiederholen, findings einarbeiten. danach sehe ich mir das dokument an“.
+Ergebnis in `../vorpruefung_2.md` (zwölf Befunde). Eingearbeitet sind die Befunde 4 bis 8, 10, 11, 12b und der
+unstrittige Teil von 2. Offen für eine Entscheidung der Eigentümerin bzw. des Autors sind die Befunde 1, 2
+(Ersetzen lokaler Commits), 3 und 9.
+

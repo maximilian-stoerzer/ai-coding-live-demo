@@ -1,6 +1,6 @@
 # Threat-Model (STRIDE) — Bücherregal-Katalog
 
-> Phase 05 · Version 0.2 vom 06.12.2026 (nach Vorprüfung; **V** = Entscheidungen zur Vorprüfung in `input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` · **HD** =
+> Phase 05 · Version 0.3 vom 06.12.2026 (nach zwei Prüfläufen; **V** = Entscheidungen zur Vorprüfung in `input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` · **HD** =
 > `00_Auftrag/Hypothesen-Dokument.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **KV** =
 > `02_Projektsetup/Kostenvoranschlag.md` · **TP** = `02_Projektsetup/Terminplan.md` · **GK** = Grobkonzept
 > (`04_Grobkonzept/`: Anforderungen A1–A19, Geschäftsregeln GR1–GR11) · **E1–E10** = `input/antworten.md` ·
@@ -8,9 +8,9 @@
 
 ## Summary
 Das System hat drei Vertrauensgrenzen: zum Erkennungsdienst, zu den Katalogen und zwischen Rechner und
-Container. Dreizehn Bedrohungen sind bewertet. Blockierend ist eine: der API-Schlüssel darf weder in
-Repository, Image noch Protokoll gelangen. Personenbezogene Daten verarbeitet das System nicht, solange nur
-Fotos ohne Personen verwendet werden.
+Container. Vierzehn Bedrohungen sind bewertet. Blockierend ist eine: der API-Schlüssel darf weder in
+Repository, Image noch Protokoll gelangen. Personenbezogene Daten können in den Metadaten der Fotos stehen (Ort, Gerät, Zeit); sie werden beim
+Einlesen verworfen. Verwendet werden nur Fotos ohne Personen.
 
 ## Datenfluss & Trust-Boundaries
 ```mermaid
@@ -30,6 +30,11 @@ flowchart LR
   CL -- Text der Buchrücken --> A
   A -- Ausgabe als CSV und Excel --> F
 ```
+Weitere Datenflüsse, im Diagramm nicht gezeichnet: Mitarbeiter legen Fotos von Kamera oder Telefon in das
+Datenverzeichnis; die Ausgabedatei geht vom Datenverzeichnis an die Eigentümerin und von dort weiter
+(Inventur); das Container-Image entsteht beim Entwickler aus einem Basis-Image und den Abhängigkeiten; der
+Entwickler nutzt in der Entwicklung einen eigenen API-Schlüssel.
+
 Grenzen: **B1** Rechner ↔ Erkennungsdienst · **B2** Rechner ↔ Kataloge · **B3** Container ↔ Rechner
 (Datenverzeichnis, Umgebungsvariable).
 
@@ -44,10 +49,11 @@ Grenzen: **B1** Rechner ↔ Erkennungsdienst · **B2** Rechner ↔ Kataloge · *
 | 6 | Kosten | D | Fehler in der Schleife wertet Fotos mehrfach aus und überschreitet die Kostenobergrenze | niedrig × hoch | Rohantworten werden wiederverwendet; Kostenanzeige je Lauf; Obergrenze je Lauf als Konfiguration (**Vorschlag der KI**) | offen bis Phase 07 |
 | 7 | Datenverzeichnis | T, R | Datenbank wird beschädigt oder überschrieben; nicht nachvollziehbar, wer eine Erfassung geändert hat | niedrig × hoch | Sicherung des Verzeichnisses (Betriebshandbuch); Weg und Zeitpunkt je Erfassung gespeichert | offen bis Phase 11 |
 | 8 | Oberfläche | S, E | Oberfläche ist im Netz des Antiquariats für Dritte erreichbar | niedrig × mittel | nur an die lokale Adresse des Rechners binden; keine Anmeldung nötig, solange lokal | offen bis Phase 10 |
-| 9 | Lieferkette | T | manipulierte Abhängigkeit oder Action | niedrig × hoch | Actions auf Commit-Hashes; Versionen der Entwicklungswerkzeuge in `requirements-dev.lock`; SBOM und Dependency-Review (Gate-Katalog) | Actions und Sperrdatei in dieser Phase |
+| 9 | Lieferkette | T | manipulierte Abhängigkeit oder Action | niedrig × hoch | Actions auf Commit-Hashes; Versionen der Entwicklungswerkzeuge in `requirements-dev.lock`, aus der `make setup` installiert; SBOM und Dependency-Review (Gate-Katalog) | Actions und Sperrdatei in dieser Phase |
 | 10 | Ausgabe CSV und Excel | T, E | Titel oder Autor aus Foto oder Katalog beginnt mit `=`, `+`, `-` oder `@` und wird beim Öffnen als Formel ausgeführt | niedrig × mittel | Zellen mit solchen Anfangszeichen beim Export als Text kennzeichnen; Test mit Grenzfall | offen bis Phase 07 |
 | 11 | B2, Antworten der Kataloge | T, D | manipulierte oder übergroße XML-Antwort (externe Entitäten, Entitäten-Expansion) trifft den Parser | niedrig × mittel | Parser ohne Auflösung externer Entitäten; Größen- und Zeitgrenze je Antwort; SAST prüft den Parser | offen bis Phase 07 |
 | 12 | Datenverzeichnis, Fotos | T, D | Dateiname mit Pfadanteilen oder beschädigte bzw. übergroße Bilddatei | niedrig × mittel | nur Dateien aus dem Datenverzeichnis, Namen nie als Pfad zusammensetzen; Bildgröße begrenzen; fehlerhafte Datei wird gemeldet (A13) | offen bis Phase 07 |
+| 14 | Fotos, Datenverzeichnis, Repository | I | Metadaten der Fotos (GPS-Ort, Gerät, Aufnahmezeit) gelangen an den Erkennungsdienst, in die Ausgabe oder in ein Repository | mittel × mittel | Metadaten beim Einlesen verwerfen; an den Dienst geht nur das neu kodierte, verkleinerte Bild. Befund des zweiten Prüflaufs: Die acht Testfotos im Repository trugen GPS-Koordinaten; in der Probe gingen sie nicht an die API | Testfotos bereinigt in dieser Phase; Umsetzung im Werkzeug offen bis Phase 07 |
 | 13 | Oberfläche | T | Text aus Erkennung oder Katalog enthält HTML oder Markdown und verändert die Anzeige | niedrig × niedrig | Fremdtexte nur maskiert anzeigen, nie als HTML rendern | offen bis Phase 07 |
 
 **STRIDE:** Spoofing · Tampering · Repudiation · Information Disclosure · Denial of Service · Elevation of Privilege.

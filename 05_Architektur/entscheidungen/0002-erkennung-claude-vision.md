@@ -8,7 +8,7 @@
 ## Kontext und Problemstellung
 Aus einem Regalfoto sind je Buchrücken Titel, Autor und, wo lesbar, Verlag zu lesen, dazu eine
 Lesesicherheit als Zahl, die Lage des Buchrückens im Foto (für den Bildausschnitt, A7) und die Zahl der
-Buchrücken (A1, A11). Lesesicherheit als Zahl und Lage im Foto sind an keinem Foto über die API erprobt.
+Buchrücken (A1, A11). Die Probe über die API am 06.12.2026 (acht Fotos, Modell `claude-sonnet-5-5`) lieferte alle Felder für jeden Buchrücken (`vorversuch/Bericht.md`); die Richtigkeit der Lage ist nicht geprüft.
 
 ## Decision Drivers
 - Erkennungsquote: Ziel 80 % mit Katalogabgleich (Z4)
@@ -26,7 +26,7 @@ Gewählt: **Option 1**, weil sie im Durchstich erprobt ist (Angabe des Autors: c
 
 ### Konsequenzen
 - **Gut:** ein Aufruf je Foto liefert alle Buchrücken; Rohantwort wird gespeichert und nicht erneut bezahlt (ADR 0007).
-- **Schlecht / Trade-off:** Abhängigkeit von einem externen Dienst; Kosten je Foto sind unbekannt, bis sie an den Testfotos gemessen sind (NFR-04). Die Lesesicherheit ist eine Selbstauskunft des Modells und nicht kalibriert (ADR 0006, Hypothese H4).
+- **Schlecht / Trade-off:** Abhängigkeit von einem externen Dienst; Die Probe ergab 5.091 Eingabetokens je Foto und im Mittel 121 Ausgabetokens je Buch; hochgerechnet bleibt der erste Lauf weit unter 500 EUR (NFR-04, `vorversuch/Bericht.md`). Eine erzwungene Werkzeugwahl lehnt das Modell ab; die Antwort kam mit freier Wahl in allen acht Aufrufen über das Werkzeug. Die Lesesicherheit ist eine Selbstauskunft des Modells und nicht kalibriert (ADR 0006, Hypothese H4).
 - **Folge-Aktionen:** Modellname als Konfiguration, nicht im Code; Antwort über ein festes Schema, kein Freitext; Fotos vor dem Aufruf verkleinern (Durchstich: längste Seite 2048 Pixel).
 
 ## Pro/Contra der Optionen

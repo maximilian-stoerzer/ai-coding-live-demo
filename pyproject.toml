@@ -72,4 +72,4 @@ layers = [
 name = "Kern und Anwendung ohne Fremdbibliotheken für Dienste, Datenbank, Oberfläche (arc42 Abschnitt 5)"
 type = "forbidden"
 source_modules = ["buecherkatalog.kern", "buecherkatalog.anwendung"]
-forbidden_modules = ["anthropic", "streamlit", "openpyxl", "PIL", "sqlite3", "requests", "httpx", "urllib"]
+forbidden_modules = ["anthropic", "streamlit", "openpyxl", "PIL", "sqlite3", "requests", "httpx", "urllib", "http", "socket", "ssl", "ftplib", "smtplib", "subprocess"]

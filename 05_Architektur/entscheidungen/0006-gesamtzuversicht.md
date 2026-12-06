@@ -38,9 +38,10 @@ entschieden; sie sind im Text mit (V) gekennzeichnet.
 | L Lesesicherheit | Zahl von 0 bis 1 aus der Antwort des Erkennungsdienstes je Buchrücken. Fehlt sie oder liegt sie außerhalb, gilt 0 (V). |
 | U Übereinstimmung | Anteil der gelesenen Wörter, die im Katalogeintrag vorkommen. Titel: gelesene Titelwörter gegen Titel und Untertitel des Eintrags. Autor: gelesene Autorwörter gegen alle Verfasserangaben des Eintrags. U = 0,7 × Titel + 0,3 × Autor; ist kein Autor gelesen, U = Titel (V: Gewichte). Zusätzliche Wörter im Katalogeintrag mindern U nicht. |
 | Werk sicher erkannt | U des besten Katalogeintrags ≥ 0,90 **und** L ≥ 0,50 (S1). Die Lesesicherheit ist damit Untergrenze gegen geratene Titel, die Übereinstimmung mit dem Katalog das tragende Signal. |
-| Ausgabe | Katalogeinträge werden nach ISBN-13 zusammengefasst; eine ISBN-10 wird in ISBN-13 umgerechnet. Einträge ohne ISBN bilden keine Ausgabe (GR11). |
+| Ausgabe | Katalogeinträge werden nach ISBN-13 zusammengefasst; eine ISBN-10 wird in ISBN-13 umgerechnet. Einträge ohne ISBN bilden keine Ausgabe (GR11) und zählen bei keiner Prüfung mit (V): „bester Katalogeintrag“ meint immer den besten Eintrag mit ISBN. |
+| Vergleich an den Schwellen (V) | U und L werden vor dem Vergleich auf zwei Nachkommastellen gerundet; „mindestens“ schließt den Schwellenwert ein (0,90 und 0,50 erfüllen die Bedingung). |
 | Gleichauf (V) | Ausgaben, deren U höchstens 0,1 unter dem besten U liegt. |
-| Eindeutig | Genau eine Ausgabe ist gleichauf, oder genau eine der gleichauf liegenden Ausgaben passt zum gelesenen Verlag. Der Verlag passt, wenn mindestens ein normalisiertes Wort übereinstimmt (V); eine Liste gleichbedeutender Verlagsnamen ist `OFFEN:` für Phase 06. |
+| Eindeutig | Genau eine Ausgabe ist gleichauf, oder genau eine der gleichauf liegenden Ausgaben passt zum gelesenen Verlag. Der Verlag passt, wenn mindestens ein normalisiertes Wort übereinstimmt, das kein Gattungswort ist (V: nicht gezählt werden „verlag“, „press“, „books“, „edition“, „editions“, „gmbh“, „publishing“); eine Liste gleichbedeutender Verlagsnamen ist `OFFEN:` für Phase 06. |
 
 ### Die drei Wege
 | Weg | Bedingung | Geschäftsregel |
@@ -53,7 +54,17 @@ Die Schwellen 0,90 und 0,50 und die Obergrenze von zehn Kandidaten sind Geschäf
 einstellbar. Gewichte, Stoppwortliste und der Abstand für „gleichauf“ sind Konfiguration und werden an den
 Testfotos kalibriert.
 
-### Rechenbeispiele (aus `vorversuch/ergebnis.txt`)
+### Reihenfolge der Prüfungen (V)
+1. Kein Katalogeintrag mit ISBN → Nacherfassung.
+2. U des besten Eintrags unter 0,90 oder L unter 0,50 → Nacherfassung.
+3. Gleichauf liegende Ausgaben bestimmen. Liegt genau eine gleichauf → automatische Übernahme.
+4. Passt genau eine der gleichauf liegenden Ausgaben zum gelesenen Verlag → automatische Übernahme, auch
+   wenn mehr als zehn gleichauf liegen. (So rechnete die Probe; in der Messung betrifft das ein Buch. Die
+   umgekehrte Reihenfolge ergäbe 27 statt 28 automatische Übernahmen.)
+5. Mehr als zehn Ausgaben gleichauf → Nacherfassung.
+6. Sonst → Ausgabe bestätigen.
+
+### Rechenbeispiele (aus `vorversuch/ergebnis.txt` und `ergebnis_api.txt`)
 | Buch | L | U | Ausgaben gleichauf | Weg |
 |---|---|---|---|---|
 | „Naturfotografie Die große Fotoschule“ | 0,95 | 1,00 | Verlag passt bei genau einer | automatische Übernahme |
@@ -62,6 +73,13 @@ Testfotos kalibriert.
 | „Harry Potter“ (API-Probe) | 0,60 | 1,00 | 54 | Nacherfassung (mehr als zehn Ausgaben) |
 | „Photographie des 20. Jahrhunderts“ | 0,95 | 0,30 | 1 | Nacherfassung |
 | „Der perfekte Moment“ | 0,60 | – | kein Treffer | Nacherfassung |
+| Grenzfall (konstruiert) | 0,50 | 0,90 | 1 | automatische Übernahme (beide Schwellen genau erreicht) |
+| Grenzfall (konstruiert) | 0,49 | 1,00 | 1 | Nacherfassung |
+| Grenzfall (konstruiert) | 0,95 | 0,89 | 1 | Nacherfassung |
+| Grenzfall (konstruiert) | 0,95 | 1,00 | 10, Verlag passt zu keiner | Ausgabe bestätigen |
+| Grenzfall (konstruiert) | 0,95 | 1,00 | 11, Verlag passt zu keiner | Nacherfassung |
+| Grenzfall (konstruiert) | 0,95 | 1,00 | 11, Verlag passt zu genau einer | automatische Übernahme |
+| Grenzfall (konstruiert) | 0,95 | Titel nur aus Stoppwörtern: 0 | – | Nacherfassung |
 
 **Messung mit dieser Regel an den sieben Messfotos** (`vorversuch/ergebnis_api.txt`, 249 Buchrücken): ohne
 Texteingabe 136 (55 %), davon automatisch 28 (11 %) und Ausgabe bestätigen 108 (43 %). Ohne die Obergrenze von
@@ -77,7 +95,7 @@ tolerantere Suche, bessere Fotos (34 Buchrücken ohne lesbaren Titel).
 
 ## Pro/Contra der Optionen
 ### Option 1
-- Gut: trennt „welches Werk“ von „welche Ausgabe“; erreichte im Vorversuch rechnerisch 85 % ohne Texteingabe · Schlecht: mehr Handgriffe als Vollautomatik
+- Gut: trennt „welches Werk“ von „welche Ausgabe“; ISBN nur bei eindeutiger Ausgabe ohne Menschen · Schlecht: mehr Handgriffe als Vollautomatik; an den Testfotos 55 % ohne Texteingabe
 ### Option 2
 - Gut: eine Zahl, eine Schwelle · Schlecht: im Vorversuch 19 %; Produkt fällt schon bei L = U = 0,9 auf 0,81
 ### Option 3

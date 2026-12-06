@@ -1,6 +1,6 @@
 # Prozesse (BPMN 2.0) — Bücherregal-Katalog
 
-> Phase 04 · Version 0.3 vom 06.12.2026 (abgenommen 21:07 als 0.2; geändert 21:46 nach Entscheidung C der Eigentümerin, **C** = `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
+> Phase 04 · Version 0.3 vom 06.12.2026 (abgenommen 21:07 als 0.2; geändert 21:46 nach Entscheidung C und 22:16 nach S1 und S3 der Eigentümerin; **C**, **S1–S3** = `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
 > **HD** = `00_Auftrag/Hypothesen-Dokument.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **KV** =
 > `02_Projektsetup/Kostenvoranschlag.md` · **D1–D12**, **V1–V10** = `input/antworten.md` · **N** =
 > `input/vormerkung.md` (ungeprüft) · **Annahme**. Das Vorhaben ist ein Beispiel; das Antiquariat ist
@@ -41,7 +41,7 @@ flowchart TD
     T5[T5 Foto auswerten: Buchrücken erkennen und zählen]
     G1{Foto auswertbar?}
     T6[T6 In Katalogen suchen]
-    T7[T7 Wahrscheinlichsten Treffer wählen, Gesamtzuversicht bilden]
+    T7[T7 Besten Treffer wählen, Übereinstimmung und Ausgaben bestimmen]
     G2{Werk sicher erkannt?}
     G2b{Ausgabe eindeutig?}
     G2c{Höchstens zehn Ausgaben gleichauf?}
@@ -80,9 +80,9 @@ flowchart TD
 | T4 Lauf starten | User | Mitarbeiter | A0 | geprüfte Regalfotos → Lauf | D6 |
 | T5 Foto auswerten | Service | Werkzeug | A3 | Regalfoto → Buchrücken mit gelesenem Titel und Autor; Zahl der Buchrücken; Status auswertbar | V2, D9 |
 | T6 In Katalogen suchen | Service | Werkzeug | A3 | Buchrücken → Katalogtreffer | V2 |
-| T7 Treffer wählen, Gesamtzuversicht bilden | Service | Werkzeug | A3 | Katalogtreffer → wahrscheinlichster Treffer mit Gesamtzuversicht; Kandidaten mit Rang | V2 |
+| T7 Besten Treffer wählen | Service | Werkzeug | A3 | Katalogtreffer → bester Treffer mit Übereinstimmung; Zahl der gleichauf liegenden Ausgaben; Kandidaten mit Rang | V2, S1 |
 | T8 Automatisch übernehmen | Service | Werkzeug | A3 | verifizierter Treffer → erledigte Erfassung | V2, V3, C |
-| T9b Zur Auswahl der Ausgabe stellen | Service | Werkzeug | A3 | Werk sicher, Ausgabe nicht eindeutig → offene Erfassung mit Ausgaben als Kandidaten | C |
+| T9b Zur Auswahl der Ausgabe stellen | Service | Werkzeug | A3 | Werk sicher, Ausgabe nicht eindeutig, höchstens zehn gleichauf → offene Erfassung mit Ausgaben als Kandidaten | C, S3 |
 | T10b Ausgabe wählen | User | Mitarbeiter | A2 | Buchrücken aus dem Foto, Ausgaben → erledigte Erfassung ohne Texteingabe | C |
 | T9 Zur Nacherfassung stellen | Service | Werkzeug | A3 | übrige Buchrücken → offene Erfassung mit Kandidaten | V2, D7 |
 | T10 Buch nacherfassen | User | Mitarbeiter | A1 | Buchrücken aus dem Foto, Kandidaten → erledigte Erfassung; Kandidat wählen oder Autor, Titel, ISBN eingeben | D7 |
@@ -97,7 +97,8 @@ flowchart TD
 - **Foto nicht auswertbar (G1):** Das Werkzeug meldet das Foto; die Mitarbeiter nehmen es neu auf (D5).
 - **Rücken am Foto nicht lesbar (T10):** Der Mitarbeiter sieht am Regal nach (D7).
 - **Buch in keinem Katalog (T10):** ISBN „ohne ISBN“ (D7).
-- **Katalogtreffer ohne ISBN (G2):** keine automatische Übernahme (V3).
+- **Kein Katalogeintrag mit ISBN (G2):** Das Werk gilt als nicht sicher erkannt; das Buch geht in die Nacherfassung (V3).
+- **Mehr als zehn Ausgaben gleichauf (G2c):** Nacherfassung statt Auswahl (S3).
 - **Unbeschrifteter Rücken (T5):** geht in die Nacherfassung (D8).
 - **Übersehenes oder doppelt erfasstes Buch (T11):** von Hand anlegen oder streichen (V1, V5).
 - **Verkäufe und Zugänge nach dem Fototag:** außerhalb des Prozesses, von Hand (D4).
@@ -106,6 +107,6 @@ flowchart TD
 
 ## Fazit
 Der Soll-Prozess ist teilautomatisiert: acht Aufgaben erledigt das Werkzeug, neun die Mitarbeiter, eine
-die Eigentümerin. Die Gateways G2 und G2b bestimmen den Weg eines Buches: automatische Übernahme, Auswahl
+die Eigentümerin. Die Gateways G2, G2b und G2c bestimmen den Weg eines Buches: automatische Übernahme, Auswahl
 der Ausgabe oder Nacherfassung. Offen sind der Ausfall eines Dienstes und der Prüfschritt vor der Freigabe.
 Fachlich abnehmen muss die Eigentümerin.

@@ -22,7 +22,8 @@ export PATH        := $(VENV)/bin:$(PATH)
 setup: ## install toolchain + dev dependencies (Python profile: uv)
 	@command -v uv >/dev/null 2>&1 || { echo "uv missing: https://docs.astral.sh/uv/ (macOS: curl -LsSf https://astral.sh/uv/install.sh | sh)"; exit 1; }
 	uv venv --allow-existing $(VENV)
-	uv pip install -e ".[dev]"
+	uv pip sync requirements-dev.lock
+	uv pip install --no-deps -e .
 
 lint: ## linter
 	ruff check $(PKG)

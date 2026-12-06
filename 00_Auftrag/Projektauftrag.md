@@ -24,7 +24,7 @@ Schätzung des Autors, Konfidenz niedrig, in Phase 01 zu bestätigen).
 | Z2 | Jeder Eintrag ist vollständig. | Pflichtfelder: Autor, Titel, ISBN. Optional: Verlag, Jahr, Auflage (die Notiz führt den Verlag als erfasstes Feld, geklärt durch F3). Je Eintrag eine Stückzahl von 1 oder mehr, getrennt von den Pflichtfeldern geführt. | F3, V9 |
 | Z3 | Das Verzeichnis ist genau. | mindestens 95 % der Einträge in den Pflichtfeldern korrekt, geprüft per Stichprobe | F7 |
 | Z4 | Die Erfassung läuft so weit wie möglich automatisch. | mindestens 80 % der Bücher ohne Texteingabe erfasst, bezogen auf die Zahl der Bücher: automatisch übernommen (Werk sicher erkannt, Ausgabe eindeutig) oder vom Mitarbeiter durch Auswahl der Ausgabe aus den Kandidaten bestätigt. Vollautomatik wird angestrebt, aber nicht erwartet. | F1, F8, V3; geändert durch Entscheidung C in `05_Architektur/input/antworten.md` |
-| Z5 | Was nicht automatisch erfasst wird, erfasst das Antiquariat nach. | jedes nicht erkannte Buch ist nacherfasst | N-00, N-04, V11 |
+| Z5 | Was nicht automatisch erfasst wird, erfasst das Antiquariat nach. | jedes Buch, das nicht ohne Texteingabe erfasst wurde, ist nacherfasst | N-00, N-04, V11 |
 | Z6 | Das Verzeichnis ist vollständig. | Aus den Fotos wird je Regal die Anzahl der Buchrücken ermittelt und gegen die Zahl der erfassten Bücher gehalten. Zählfehler kommen auch bei der Handzählung vor. | V5 |
 | Z7 | Die Lösung ist in den Folgejahren wiederverwendbar. | Inventur des Folgejahres ohne Neuentwicklung möglich | F4 |
 
@@ -76,11 +76,16 @@ Anforderung neben der Genauigkeit; ob die Metrik zielführend ist, wird geprüft
   (Vorversuch). Werden dort weniger als 80 % der Bücher erkannt, entscheidet die Eigentümerin über Abbruch.
 
 ## Änderungsvermerk
-- **1.1 (06.12.2026, 21:46):** Z4 neu gefasst. Bisher: „mindestens 80 % der Bücher automatisch erfasst … Ein
-  Buch ohne verifizierten Katalogtreffer gilt als nicht erkannt.“ Grund: Der Vorversuch
+- **1.1 (06.12.2026, 21:46):** Z4 neu gefasst. Bisher, ungekürzt: „mindestens 80 % der Bücher automatisch
+  erfasst, bezogen auf die Zahl der Bücher. Ein Buch ohne verifizierten Katalogtreffer gilt als nicht
+  erkannt. Vollautomatik wird angestrebt, aber nicht erwartet.“ Mit dem gestrichenen Satz entfällt die
+  Definition von „nicht erkannt“; Z5 ist deshalb sprachlich angeglichen (bisher: „jedes nicht erkannte Buch
+  ist nacherfasst“). Grund: Der Vorversuch
   (`05_Architektur/vorversuch/Bericht.md`) zeigte, dass der Buchrücken die Ausgabe in der Regel nicht
-  bestimmt (eindeutig 27 %, ISBN vorhanden 92 %). Entscheidung der Eigentümerin für zwei Stufen (C). Die
-  Auflage zum Vorversuch ist damit ausgewertet; das Vorhaben wird fortgeführt.
+  bestimmt (eindeutig 27 %, ISBN vorhanden 92 %). Entscheidung der Eigentümerin für zwei Stufen (C). Stand
+  der Probe über die API an 249 Buchrücken (22:10): 55 % ohne Texteingabe mit der entschiedenen Regel.
+  `OFFEN:` ob das Vorhaben trotz erreichter Abbruchgrenze der Auflage fortgeführt wird — Entscheidung der
+  Eigentümerin steht aus (bisher nur als Lesart der KI protokolliert).
 
 ## Freigabe
-- [x] Auftrag vollständig & widerspruchsfrei — **freigegeben durch die Eigentümerin (Autor in der Rolle) am 06.12.2026, 17:54**
+- [x] Auftrag vollständig & widerspruchsfrei — **freigegeben durch die Eigentümerin (Autor in der Rolle) am 06.12.2026, 17:54; Version 1.1 mit geändertem Z4 durch Entscheidung der Eigentümerin am 06.12.2026, 21:46**

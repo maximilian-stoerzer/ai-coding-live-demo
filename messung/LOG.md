@@ -39,3 +39,4 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2026-12-06 | 19:10 | M | 01 | Schritt 3 und 4: `rechnung.py` mit Ausgabe, `Business-Case.md` Version 0.1; Schritt 5 Selbstprüfung; Übergabe an die zweite Sitzung |
 | 2026-12-06 | 19:14 | M | 01 | Vorprüfung der zweiten Sitzung liegt vor (12 Befunde, Skript nachgerechnet: identisch, Laufzeit 3,5 min); Befunde mit Entscheidungsvorschlag an die Auftraggeberin übergeben |
 | 2026-12-06 | 19:17 | M | 01 | Plausibilisierung auf Frage der Auftraggeberin: bisherige Inventur 72–120 h gegen 1.250 h im Mengengerüst; Widerspruch zurückgegeben |
+| 2026-12-06 | 19:19 | M | 01 | Neue Vorgabe der Auftraggeberin (W6): 1,5 min je Buch von Hand, 1 min Nacherfassung; Skript neu gerechnet. Business Case noch Stand 0.1 |

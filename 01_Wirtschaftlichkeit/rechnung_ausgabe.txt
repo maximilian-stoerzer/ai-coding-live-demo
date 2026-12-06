@@ -1,30 +1,32 @@
 VERGLEICHSFALL: Erfassung aller Bücher von Hand (bisheriger Weg, Rückfall)
-  Stunden: 1250 h | Kosten Jahr 1: 87.500 EUR
+  Stunden: 625 h | Kosten Jahr 1: 43.750 EUR
+  Zum Vergleich: bisherige Inventur 72-120 h, 5.040 EUR bis 8.400 EUR; das sind 10-17 Sekunden je Buch (keine Neuerfassung)
+  Neuerfassung von Hand zu dritt: 26 Arbeitstage
 
 JAHR 1 (Inventur dieses Jahres)
-  Best: Quote 90%, Nacherfassung 2 min, Fotos 10 min/Regal
+  Best: Quote 90%, Nacherfassung 1 min, Fotos 10 min/Regal
+    Fotos 16.7 h + Nacherfassung 41.7 h = 58.3 h | Personal 4.083 EUR
+    Entwicklung einmalig 2.080 EUR | Gesamt 6.163 EUR
+    Ersparnis gegen Handerfassung 37.587 EUR (86%) | Ersparnis je EUR Entwicklung 18.1
+  Realistic: Quote 80%, Nacherfassung 1 min, Fotos 10 min/Regal
     Fotos 16.7 h + Nacherfassung 83.3 h = 100.0 h | Personal 7.000 EUR
-    Entwicklung einmalig 2.080 EUR | Gesamt 9.080 EUR
-    Ersparnis gegen Handerfassung 78.420 EUR (90%) | Ersparnis je EUR Entwicklung 37.7
-  Realistic: Quote 80%, Nacherfassung 3 min, Fotos 10 min/Regal
-    Fotos 16.7 h + Nacherfassung 250.0 h = 266.7 h | Personal 18.667 EUR
-    Entwicklung einmalig 4.500 EUR | Gesamt 23.167 EUR
-    Ersparnis gegen Handerfassung 64.333 EUR (74%) | Ersparnis je EUR Entwicklung 14.3
-  Worst: Quote 60%, Nacherfassung 3 min, Fotos 30 min/Regal
-    Fotos 50.0 h + Nacherfassung 500.0 h = 550.0 h | Personal 38.500 EUR
-    Entwicklung einmalig 5.000 EUR | Gesamt 43.500 EUR
-    Ersparnis gegen Handerfassung 44.000 EUR (50%) | Ersparnis je EUR Entwicklung 8.8
+    Entwicklung einmalig 4.500 EUR | Gesamt 11.500 EUR
+    Ersparnis gegen Handerfassung 32.250 EUR (74%) | Ersparnis je EUR Entwicklung 7.2
+  Worst: Quote 60%, Nacherfassung 1.5 min, Fotos 30 min/Regal
+    Fotos 50.0 h + Nacherfassung 250.0 h = 300.0 h | Personal 21.000 EUR
+    Entwicklung einmalig 5.000 EUR | Gesamt 26.000 EUR
+    Ersparnis gegen Handerfassung 17.750 EUR (41%) | Ersparnis je EUR Entwicklung 3.5
 
 FOLGEJAHRE (je Jahr gleicher Aufwand, keine Entwicklung, Lohn +3% je Jahr; Tokenkosten OFFEN)
-  Best: Jahr 2: Satz 72.10, Ersparnis 82.915 EUR | Jahr 3: Satz 74.26, Ersparnis 85.402 EUR | Jahr 4: Satz 76.49, Ersparnis 87.965 EUR
-    Ersparnis über 4 Jahre (nominal, nicht abgezinst): 334.702 EUR
-  Realistic: Jahr 2: Satz 72.10, Ersparnis 70.898 EUR | Jahr 3: Satz 74.26, Ersparnis 73.025 EUR | Jahr 4: Satz 76.49, Ersparnis 75.216 EUR
-    Ersparnis über 4 Jahre (nominal, nicht abgezinst): 283.473 EUR
-  Worst: Jahr 2: Satz 72.10, Ersparnis 50.470 EUR | Jahr 3: Satz 74.26, Ersparnis 51.984 EUR | Jahr 4: Satz 76.49, Ersparnis 53.544 EUR
-    Ersparnis über 4 Jahre (nominal, nicht abgezinst): 199.998 EUR
+  Best: Jahr 2: Satz 72.10, Ersparnis 40.857 EUR | Jahr 3: Satz 74.26, Ersparnis 42.082 EUR | Jahr 4: Satz 76.49, Ersparnis 43.345 EUR
+    Ersparnis über 4 Jahre (nominal, nicht abgezinst): 163.871 EUR
+  Realistic: Jahr 2: Satz 72.10, Ersparnis 37.853 EUR | Jahr 3: Satz 74.26, Ersparnis 38.988 EUR | Jahr 4: Satz 76.49, Ersparnis 40.158 EUR
+    Ersparnis über 4 Jahre (nominal, nicht abgezinst): 149.248 EUR
+  Worst: Jahr 2: Satz 72.10, Ersparnis 23.433 EUR | Jahr 3: Satz 74.26, Ersparnis 24.135 EUR | Jahr 4: Satz 76.49, Ersparnis 24.860 EUR
+    Ersparnis über 4 Jahre (nominal, nicht abgezinst): 90.178 EUR
 
 SCHWELLENWERTE (übrige Treiber wie Realistic bzw. Worst)
-  Realistic: Jahr 1 trägt ab einer Automatisierungsquote von 6.5%
-  Worst: Jahr 1 trägt ab einer Automatisierungsquote von 9.7%
-  Realistic: Entwicklung dürfte bis 68.833 EUR kosten
-  Realistic: Amortisation der Entwicklung nach 1286 automatisch erfassten Büchern
+  Realistic: Jahr 1 trägt bei jeder Automatisierungsquote, auch bei 0 % (Nacherfassung 1 min ist kürzer als Erfassung von Hand 1.5 min)
+  Worst: Jahr 1 trägt ab einer Automatisierungsquote von 19.4%
+  Realistic: Entwicklung dürfte bis 36.750 EUR kosten
+  Realistic: Amortisation der Entwicklung nach 2571 automatisch erfassten Büchern

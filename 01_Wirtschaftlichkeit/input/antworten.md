@@ -19,3 +19,7 @@ Bücher müssten dabei pro Minute erfasst werden? Rechnung der KI: 72 bis 120 St
 3,5 bis 5,8 Bücher je Person und Minute (10 bis 17 Sekunden je Buch); Kosten 5.040 bis 8.400 EUR bei
 70 EUR je Stunde. Mit 3 Minuten je Buch wären in dieser Zeit 1.440 bis 2.400 Bücher erfassbar.
 Status: Widerspruch zum Mengengerüst W1, Entscheidung der Auftraggeberin steht aus.
+
+| Nr. | Frage | Bestätigter Inhalt | Status |
+|---|---|---|---|
+| W6 | Widerspruch aus der Plausibilisierung | Nach kritischer Nachfrage bei der Eigentümerin (19:18): Erfassung eines Buches von Hand 1,5 Minuten (statt 3), Nacherfassung am Rechner 1 Minute. Bisherige Inventur: 3 Personen, 8 h täglich, 3 bis 5 Tage. | bestätigt; ersetzt die Zeiten aus W1 und W3 |

@@ -15,7 +15,12 @@ COV_BRANCH_MIN ?= 70
 # that cannot hold a virtual environment (network or Windows mounts).
 VENV ?= $(CURDIR)/.venv
 export VIRTUAL_ENV := $(VENV)
+# Windows keeps the tools in Scripts/ and separates PATH entries with a semicolon.
+ifeq ($(OS),Windows_NT)
+export PATH        := $(VENV)/Scripts;$(PATH)
+else
 export PATH        := $(VENV)/bin:$(PATH)
+endif
 
 .PHONY: setup lint format typecheck test coverage mutation property sast secrets sbom conformance all help
 

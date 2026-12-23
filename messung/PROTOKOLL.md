@@ -35,6 +35,10 @@ diese Zeiten sind H1 und H3 nicht prüfbar.
 Arbeitszeit des Autors ist die Summe aller Kategorien ohne `unterbrechung` und ohne `warten_agent`. Ein
 vergessener Eintrag wird nachgetragen und in der Notiz mit `nachtrag` markiert.
 
+Arbeit an der Optimierung der Erkennungsrate (Kalibrierung, Modellvergleich, Prompts des Werkzeugs) wird in der
+Notiz mit `optimierung` markiert. Sie ist in den klassischen Schätzungen nicht enthalten und wird getrennt
+berichtet.
+
 ## Nach jeder Phase
 
 - `python3 messung/zl.py stop`

@@ -55,8 +55,8 @@ def test_ak2_spine_reading_and_editions_are_shown(bench: Bench, erfassen: AppTes
     assert not erfassen.exception
     assert len(erfassen.get("image")) == 1
     shown = [element.value for element in erfassen.text]
-    assert "Titel: Digitale Fotografie\nAutor: Müller\nVerlag: –" in shown[1]
-    assert shown[2:] == [
+    assert "Titel: Digitale Fotografie\nAutor: Müller\nVerlag: –" in shown[2]
+    assert shown[3:] == [
         f"1. Digitale Fotografie\nAnna Müller\nVerlag 1, 2001, 1. Aufl., ISBN {isbn(1)}",
         f"2. Digitale Fotografie\nAnna Müller\nVerlag 2, 2002, 2. Aufl., ISBN {isbn(2)}",
         f"3. Digitale Fotografie\nAnna Müller\nISBN {isbn(3)}",
@@ -145,7 +145,7 @@ def test_skipped_record_comes_back_after_the_others(bench: Bench, erfassen: AppT
     erfassen.run()
     seen = []
     for _ in range(3):
-        seen.append(erfassen.text[0].value[-1])
+        seen.append(erfassen.text[1].value[-1])
         next(b for b in erfassen.button if b.label == "Später").click().run()
     assert seen == ["1", "2", "1"]
 

@@ -12,6 +12,7 @@ from types import TracebackType
 from typing import Self
 
 from buecherkatalog.kern.catalog import Candidate, CatalogEntry
+from buecherkatalog.kern.durations import Activity
 from buecherkatalog.kern.matching import Decision
 from buecherkatalog.kern.model import (
     Book,
@@ -118,6 +119,12 @@ CREATE TABLE record (
     corrected_at TEXT,
     original_book TEXT,
     CHECK (status <> 'erledigt' OR (path <> '' AND title <> '' AND author <> '' AND isbn <> ''))
+);
+CREATE TABLE activity (
+    id INTEGER PRIMARY KEY,
+    record_id INTEGER NOT NULL REFERENCES record(id),
+    at TEXT NOT NULL,
+    opened INTEGER NOT NULL
 );
 CREATE INDEX record_by_photo ON record (photo_id);
 """
@@ -297,6 +304,20 @@ class SqliteRepository:
                 (changed, record_id),
             )
         _expect_change(changed)
+
+    def add_activity(self, record_id: int, at: datetime, *, opened: bool) -> None:
+        with self._transaction():
+            self._db.execute(
+                "INSERT INTO activity (record_id, at, opened) VALUES (?, ?, ?)",
+                (record_id, at.isoformat(), opened),
+            )
+
+    def activities(self) -> Mapping[int, Sequence[Activity]]:
+        result: dict[int, list[Activity]] = {}
+        for row in self._rows("SELECT * FROM activity ORDER BY id"):
+            activity = Activity(datetime.fromisoformat(row["at"]), bool(row["opened"]))
+            result.setdefault(row["record_id"], []).append(activity)
+        return result
 
     def record_candidates(self, record: Record) -> Sequence[Candidate]:
         return self.candidates(record.spine_id) if record.spine_id else []

@@ -13,6 +13,7 @@ from buecherkatalog.kern.book_input import BookInput
 from buecherkatalog.kern.catalog import Candidate
 from buecherkatalog.kern.matching import tied_editions
 from buecherkatalog.kern.model import Book, Queue, Record
+from buecherkatalog.ui.activity import note_activity
 from buecherkatalog.ui.seiten.bausteine import (
     book_form,
     fill_form,
@@ -81,16 +82,17 @@ st.title("Erfassen")
 show_message()
 with open_repository() as repo:
     records = {queue: repo.open_records(queue) for queue in Queue}
-    chosen = st.radio(
-        "Aufgabe",
-        list(records),
-        format_func=lambda queue: f"{queue} ({len(records[queue])})",
-        horizontal=True,
-    )
+    if "task" not in st.session_state:
+        st.session_state["task"] = next((queue for queue in Queue if records[queue]), Queue.CONFIRM)
+    # The labels must not change, or the choice would be lost after every book.
+    chosen = st.radio("Aufgabe", list(Queue), key="task", horizontal=True) or Queue.CONFIRM
+    st.text(", ".join(f"{queue}: {len(records[queue])} offen" for queue in Queue))
     if not records[chosen]:
+        note_activity(repo, None)
         st.info("Hier ist nichts offen.")
         st.stop()
     record = next_record(records[chosen])
+    note_activity(repo, record.id)
     left, right = st.columns([1, 2])
     with left:
         if record.spine_id:

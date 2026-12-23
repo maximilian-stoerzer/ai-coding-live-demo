@@ -196,3 +196,13 @@ def test_open_record_can_only_be_struck_here(bench: Bench, kontrolle: AppTest) -
     labels = [button.label for button in kontrolle.run().button]
     assert "Streichen" in labels
     assert "Korrektur speichern" not in labels
+
+
+def test_record_stays_chosen_after_a_change(bench: Bench, kontrolle: AppTest) -> None:
+    _, second = bench.add_records([edition(1)], [edition(1)])
+    choice = kontrolle.run().selectbox[1]
+    choice.set_value(second.id).run()
+    press(kontrolle, "Streichen")
+    assert kontrolle.selectbox[1].value == second.id
+    press(kontrolle, "Streichung zurücknehmen")
+    assert reload(bench, second) == second

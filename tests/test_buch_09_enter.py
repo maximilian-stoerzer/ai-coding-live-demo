@@ -61,8 +61,8 @@ def test_ak3_spine_reading_and_candidates_are_shown(bench: Bench, erfassen: AppT
     open_page(erfassen)
     assert len(erfassen.get("image")) == 1
     shown = [element.value for element in erfassen.text]
-    assert "Titel: Digitale Fotografie" in shown[1]
-    assert [text[:2] for text in shown[2:]] == ["1.", "2.", "3."]
+    assert "Titel: Digitale Fotografie" in shown[2]
+    assert [text[:2] for text in shown[3:]] == ["1.", "2.", "3."]
 
 
 def test_ak4_changed_candidate_counts_as_text_entry(bench: Bench, erfassen: AppTest) -> None:
@@ -151,3 +151,11 @@ def test_ak10_on_the_page(bench: Bench, erfassen: AppTest) -> None:
 def test_text_that_is_no_isbn_is_refused(text: str) -> None:
     with pytest.raises(InvalidBookError):
         replace(VALID, isbn=text).check()
+
+
+def test_task_stays_chosen_after_a_book(bench: Bench, erfassen: AppTest) -> None:
+    bench.add_records([edition(1), edition(2)], [], [])
+    fill(open_page(erfassen), title="Der Garten", author="Eva Beet", isbn=isbn(7))
+    press(erfassen, "Speichern")
+    assert erfassen.radio[0].value == Queue.RECORD
+    assert erfassen.text[0].value == "Ausgabe bestätigen: 1 offen, Nacherfassung: 1 offen"

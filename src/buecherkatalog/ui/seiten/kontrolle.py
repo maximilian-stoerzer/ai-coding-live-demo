@@ -82,6 +82,7 @@ def change(repo: SqliteRepository, view: PhotoOverview, spines: Mapping[int, Spi
     chosen = st.selectbox(
         "Erfassung",
         list(records),
+        key=f"record_of_{view.photo.id}",
         format_func=lambda key: record_label(records[key], spines.get(records[key].spine_id or 0)),
     )
     record = records[chosen]

@@ -6,6 +6,7 @@ from datetime import date, datetime
 from typing import Protocol
 
 from buecherkatalog.kern.catalog import Candidate, CatalogEntry
+from buecherkatalog.kern.durations import Activity
 from buecherkatalog.kern.matching import Decision
 from buecherkatalog.kern.model import (
     Book,
@@ -130,6 +131,12 @@ class Repository(Protocol):
 
     def restore(self, record_id: int) -> None:
         """Raises RecordChangedError if the record is not struck."""
+        ...
+
+    def add_activity(self, record_id: int, at: datetime, *, opened: bool) -> None: ...
+
+    def activities(self) -> Mapping[int, Sequence[Activity]]:
+        """For each record in the order of time."""
         ...
 
     def record_candidates(self, record: Record) -> Sequence[Candidate]: ...

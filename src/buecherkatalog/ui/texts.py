@@ -61,7 +61,7 @@ def report_rows(report: RunReport) -> list[tuple[str, str]]:
         ("Tokens Eingabe", str(report.usage.input_tokens)),
         ("Tokens Ausgabe", str(report.usage.output_tokens)),
         ("Kosten", euros(report.cost)),
-        ("Sekunden je Buch", "–" if seconds is None else f"{seconds:.1f}".replace(".", ",")),
+        ("Sekunden je Buch", seconds_text(seconds)),
     ]
 
 
@@ -69,6 +69,10 @@ def startup_notice(settings: Settings) -> str:
     if settings.api_key:
         return "Bereit."
     return f"Der Schlüssel {API_KEY} ist nicht gesetzt. Die Auswertung von Fotos ist gesperrt."
+
+
+def seconds_text(seconds: float | None) -> str:
+    return "–" if seconds is None else f"{seconds:.1f}".replace(".", ",")
 
 
 def signed(number: int) -> str:

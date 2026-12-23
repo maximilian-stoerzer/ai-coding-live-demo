@@ -17,6 +17,14 @@ class Settings:
     secrets: Mapping[str, str] = field(repr=False)
 
     @property
+    def photo_dir(self) -> Path:
+        return self.data_dir / "fotos"
+
+    @property
+    def database(self) -> Path:
+        return self.data_dir / "katalog.sqlite"
+
+    @property
     def api_key(self) -> str | None:
         return self.secrets.get(API_KEY)
 

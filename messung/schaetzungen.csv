@@ -1,5 +1,5 @@
 phase,liefergegenstand,klassisch_stunden,begruendung,datum
 06,Stories mit Akzeptanzkriterien und Backlog,35,"125 Function Points x 2,53 h (eine Person) x 14,2 % (ISBSG Design) = 45 h; davon 50-100 % Spezifikation (Annahme) = 22-45 h; Mitte, festgelegt vom Autor",2026-12-23
-07+09,"Code, Tests und CI/CD-Pipeline (gemeinsam geschätzt)",140,"125 Function Points x 2,53 h x 41,2 % (ISBSG Build) = 130 h, dazu rund 10 h technischer Feinentwurf (Rest von Design nach Phase 06); ohne Optimierung der Erkennungsrate; bestätigt vom Autor",2026-12-23
-08,"Teststrategie, Abnahmetests, Messbericht",51,"125 Function Points x 2,53 h x 16,1 % (ISBSG Test); ohne Optimierung der Erkennungsrate; bestätigt vom Autor",2026-12-23
-10,"Auslieferung, Installationsanleitung, erprobtes Zurückrollen",28,"125 Function Points x 2,53 h x 9,0 % (ISBSG Einführung); bestätigt vom Autor",2026-12-23
+07+09,"Code, Tests und CI/CD-Pipeline (gemeinsam geschätzt)",183,"163 Function Points (Spezifikation 0.2) x 2,53 h x 41,2 % (ISBSG Build) = 170 h, dazu rund 13 h technischer Feinentwurf; ohne Optimierung der Erkennungsrate und HTTPS; bestätigt vom Autor; ersetzt 140 h aus baa36e8",2026-12-23
+08,"Teststrategie, Abnahmetests, Messbericht",66,"163 Function Points (Spezifikation 0.2) x 2,53 h x 16,1 % (ISBSG Test); ohne Optimierung der Erkennungsrate und HTTPS; bestätigt vom Autor; ersetzt 51 h aus baa36e8",2026-12-23
+10,"Auslieferung, Installationsanleitung, erprobtes Zurückrollen",37,"163 Function Points (Spezifikation 0.2) x 2,53 h x 9,0 % (ISBSG Einführung); ohne HTTPS; bestätigt vom Autor; ersetzt 28 h aus baa36e8",2026-12-23

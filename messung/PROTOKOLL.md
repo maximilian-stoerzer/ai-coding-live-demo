@@ -56,6 +56,10 @@ Arbeit an der Optimierung der Erkennungsrate (Kalibrierung, Modellvergleich, Pro
 Notiz mit `optimierung` markiert. Sie ist in den klassischen Schätzungen nicht enthalten und wird getrennt
 berichtet.
 
+Arbeit an HTTPS, Domain und Zertifikat wird in der Notiz mit `https` markiert. HTTPS ist keine Funktion im Sinn der
+Function Points und in den klassischen Schätzungen nicht enthalten. Die Zeit wird getrennt berichtet und geht nicht in
+das Verhältnis ein.
+
 ## Nach jeder Phase
 
 - Die KI beendet das Zeitlog mit `stop --um` zum Zeitpunkt der Freigabe.

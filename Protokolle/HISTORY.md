@@ -60,3 +60,13 @@
 - Das Zeitlog führt seit 16:55 die KI anhand der Zeitstempel. Die Reviewdauer von 2 Stunden ist eine Angabe des Autors
   und steht getrennt vom Messwert (`messung/PROTOKOLL.md`, `messung/auswertung.py`).
 - Nächster Schritt: Phase 07 Implementierung.
+
+## 2026-12-23 — Klassische Schätzung an die Spezifikation 0.2 angepasst
+- Nach der Freigabe der Phase 06 und vor dem Start der Phase 07 neu gezählt: 163 statt 125 Function Points. 22 entfallen
+  auf Barcode-Scan, Kennwort und Reservierung, 16 auf fünf weitere neue Funktionen (Sichtprüfung vermerken, Foto als
+  ersetzt markieren, Wiederherstellen, Kostengrenze erhöhen, Dauer auswerten). Zählung der KI ohne Zweitzählung.
+- Neue Werte, vom Autor bestätigt: Phasen 07 und 09 183 Stunden (bisher 140), 08 66 (51), 10 37 (28). Phase 06 bleibt
+  bei 35. Die bisherigen Werte stehen in Commit `baa36e8`.
+- Die Zählung ersetzt die Einschätzung „etwa sieben Function Points“ in der Übersicht der Spezifikation und im
+  Kostenvoranschlag; die freigegebenen Dokumente sind unverändert.
+- HTTPS, Domain und Zertifikat: keine Function Points, kein Stundenwert, im Zeitlog mit `https` markiert.

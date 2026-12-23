@@ -4,7 +4,8 @@ from collections.abc import Mapping, Sequence
 from datetime import date
 from typing import Protocol
 
-from buecherkatalog.kern.model import Photo, Shelf, Spine
+from buecherkatalog.kern.catalog import Candidate, CatalogEntry
+from buecherkatalog.kern.model import MatchStatus, Photo, Shelf, Spine
 from buecherkatalog.kern.recognition import Answer, Reading
 
 
@@ -39,6 +40,12 @@ class AnswerStore(Protocol):
     def set_aside(self, photo_id: int) -> None: ...
 
 
+class Catalog(Protocol):
+    def search(self, title: str, author: str) -> Sequence[CatalogEntry]:
+        """Entries for the text read on a spine; raises CatalogUnavailableError."""
+        ...
+
+
 class Repository(Protocol):
     def shelves(self) -> Sequence[Shelf]: ...
 
@@ -49,6 +56,18 @@ class Repository(Protocol):
         ...
 
     def spines(self, photo_id: int) -> Sequence[Spine]: ...
+
+    def unmatched_spines(self) -> Sequence[Spine]:
+        """Spines whose match is still to be done or was left open, photo by photo."""
+        ...
+
+    def candidates(self, spine_id: int) -> Sequence[Candidate]:
+        """Best candidate first."""
+        ...
+
+    def save_candidates(self, spine_id: int, candidates: Sequence[Candidate], status: MatchStatus) -> None:
+        """Replace the candidates of the spine."""
+        ...
 
     def save_readings(self, photo_id: int, readings: Sequence[Reading]) -> None:
         """Store the spines and mark the photo as evaluated."""

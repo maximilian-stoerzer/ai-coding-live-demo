@@ -18,6 +18,12 @@ class PhotoStatus(StrEnum):
     REPLACED = "ersetzt"
 
 
+class MatchStatus(StrEnum):
+    PENDING = "noch nicht abgeglichen"
+    OPEN = "Abgleich offen"
+    DONE = "abgeglichen"
+
+
 @dataclass(frozen=True, slots=True)
 class Shelf:
     id: int
@@ -44,3 +50,4 @@ class Spine:
     number: int
     """Position in the answer, starting at 1; shown on the photo."""
     reading: Reading
+    match_status: MatchStatus = MatchStatus.PENDING

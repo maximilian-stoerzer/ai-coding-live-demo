@@ -4,13 +4,18 @@ import json
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
+from xml.sax.saxutils import escape
 
 import anthropic
 import httpx2
 from PIL import Image
 
+from buecherkatalog.adapter.catalog_client import CatalogClient, user_agent
 from buecherkatalog.adapter.claude_recognizer import TOOL_NAME, ClaudeRecognizer
+from buecherkatalog.adapter.dnb import DnbCatalog
+from buecherkatalog.adapter.open_library import OpenLibraryCatalog
 from buecherkatalog.adapter.photo_files import PhotoDirectory
+from buecherkatalog.kern.matching import MatchRules
 
 
 def spine_item(title: str = "Digitale Fotografie", **changes: Any) -> dict[str, Any]:
@@ -66,3 +71,70 @@ def write_photo(path: Path, size: tuple[int, int] = (400, 300), **save_options: 
 def request_body(request: httpx2.Request) -> dict[str, Any]:
     body: dict[str, Any] = json.loads(request.content)
     return body
+
+
+def marc_record(
+    title: str = "Digitale Fotografie",
+    isbn: str | None = "9783831026371",
+    author: str = "Müller, Anna",
+    publisher: str = "Dorling Kindersley",
+) -> str:
+    def field(tag: str, **parts: str) -> str:
+        subfields = "".join(f'<subfield code="{c}">{escape(text)}</subfield>' for c, text in parts.items())
+        return f'<datafield tag="{tag}" ind1=" " ind2=" ">{subfields}</datafield>'
+
+    return (
+        '<record xmlns="http://www.loc.gov/MARC21/slim" type="Bibliographic">'
+        + (field("020", a=isbn, c="Festeinband : EUR 24.95") if isbn else "")
+        + (field("100", a=author) if author else "")
+        + field("245", a=title)
+        + field("250", a="2. Aufl.")
+        + field("264", a="München", b=publisher, c="[2014]")
+        + "</record>"
+    )
+
+
+def dnb_answer(*records: str) -> httpx2.Response:
+    wrapped = "".join(f"<record><recordData>{record}</recordData></record>" for record in records)
+    return httpx2.Response(
+        200,
+        text='<?xml version="1.0" encoding="UTF-8"?>'
+        '<searchRetrieveResponse xmlns="http://www.loc.gov/zing/srw/"><version>1.1</version>'
+        f"<numberOfRecords>{len(records)}</numberOfRecords><records>{wrapped}</records>"
+        "</searchRetrieveResponse>",
+    )
+
+
+def work(title: str = "Digitale Fotografie", *isbns: str, **changes: Any) -> dict[str, Any]:
+    return {"title": title, "author_name": ["Anna Müller"], "isbn": list(isbns)} | changes
+
+
+def open_library_answer(*works: dict[str, Any]) -> httpx2.Response:
+    return httpx2.Response(200, json={"docs": list(works)})
+
+
+Answering = httpx2.Response | Exception
+
+
+class FakeCatalogs:
+    """DNB and Open Library behind a transport that records the requests."""
+
+    def __init__(self) -> None:
+        self.dnb: Answering = dnb_answer()
+        self.open_library: Answering = open_library_answer()
+        self.requests: list[httpx2.Request] = []
+        http = httpx2.Client(
+            transport=httpx2.MockTransport(self._answer), headers={"User-Agent": user_agent("test")}
+        )
+        rules = MatchRules()
+        self.catalogs = [
+            DnbCatalog(CatalogClient(http, 10_000), rules),
+            OpenLibraryCatalog(CatalogClient(http, 10_000), rules),
+        ]
+
+    def _answer(self, request: httpx2.Request) -> httpx2.Response:
+        self.requests.append(request)
+        answer = self.dnb if "dnb" in request.url.host else self.open_library
+        if isinstance(answer, Exception):
+            raise answer
+        return httpx2.Response(answer.status_code, headers=answer.headers, content=answer.content)

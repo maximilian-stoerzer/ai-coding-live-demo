@@ -2,12 +2,14 @@
 
 import sqlite3
 from collections.abc import Sequence
+from dataclasses import astuple, fields
 from datetime import date, datetime
 from pathlib import Path
 from types import TracebackType
 from typing import Self
 
-from buecherkatalog.kern.model import Photo, PhotoStatus, Shelf, Spine
+from buecherkatalog.kern.catalog import Candidate, CatalogEntry
+from buecherkatalog.kern.model import MatchStatus, Photo, PhotoStatus, Shelf, Spine
 from buecherkatalog.kern.recognition import Box, Reading
 
 SCHEMA_VERSION = 1
@@ -37,7 +39,24 @@ CREATE TABLE spine (
     box_top REAL NOT NULL,
     box_right REAL NOT NULL,
     box_bottom REAL NOT NULL,
+    match_status TEXT NOT NULL,
     UNIQUE (photo_id, number)
+);
+CREATE TABLE candidate (
+    id INTEGER PRIMARY KEY,
+    spine_id INTEGER NOT NULL REFERENCES spine(id),
+    rank INTEGER NOT NULL,
+    similarity REAL NOT NULL,
+    source TEXT NOT NULL,
+    title TEXT NOT NULL,
+    author TEXT NOT NULL,
+    publisher TEXT NOT NULL,
+    year TEXT NOT NULL,
+    edition TEXT NOT NULL,
+    isbn TEXT,
+    all_authors TEXT NOT NULL,
+    all_publishers TEXT NOT NULL,
+    UNIQUE (spine_id, rank)
 );
 """
 
@@ -98,15 +117,43 @@ class SqliteRepository:
         rows = self._db.execute("SELECT * FROM spine WHERE photo_id = ? ORDER BY number", (photo_id,))
         return [_spine(row) for row in rows]
 
+    def unmatched_spines(self) -> Sequence[Spine]:
+        rows = self._db.execute(
+            "SELECT * FROM spine WHERE match_status <> ? ORDER BY photo_id, number", (MatchStatus.DONE,)
+        )
+        return [_spine(row) for row in rows]
+
+    def candidates(self, spine_id: int) -> Sequence[Candidate]:
+        rows = self._db.execute("SELECT * FROM candidate WHERE spine_id = ? ORDER BY rank", (spine_id,))
+        return [
+            Candidate(
+                row["rank"],
+                row["similarity"],
+                CatalogEntry(**{column.name: row[column.name] for column in fields(CatalogEntry)}),
+            )
+            for row in rows
+        ]
+
+    def save_candidates(self, spine_id: int, candidates: Sequence[Candidate], status: MatchStatus) -> None:
+        with self._db:
+            self._db.execute("DELETE FROM candidate WHERE spine_id = ?", (spine_id,))
+            self._db.executemany(
+                "INSERT INTO candidate (spine_id, rank, similarity, source, title, author, publisher, year,"
+                " edition, isbn, all_authors, all_publishers) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [(spine_id, c.rank, c.similarity, *astuple(c.entry)) for c in candidates],
+            )
+            self._db.execute("UPDATE spine SET match_status = ? WHERE id = ?", (status, spine_id))
+
     def save_readings(self, photo_id: int, readings: Sequence[Reading]) -> None:
         with self._db:
             self._set_status(photo_id, PhotoStatus.EVALUATED, None)
             self._db.executemany(
                 "INSERT INTO spine (photo_id, number, title, author, publisher, confidence,"
-                " box_left, box_top, box_right, box_bottom) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                " box_left, box_top, box_right, box_bottom, match_status)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 [
                     (photo_id, number, r.title, r.author, r.publisher, r.confidence)
-                    + (r.box.left, r.box.top, r.box.right, r.box.bottom)
+                    + (r.box.left, r.box.top, r.box.right, r.box.bottom, MatchStatus.PENDING)
                     for number, r in enumerate(readings, start=1)
                 ],
             )
@@ -141,7 +188,7 @@ def _photo(row: sqlite3.Row) -> Photo:
 def _spine(row: sqlite3.Row) -> Spine:
     box = Box(row["box_left"], row["box_top"], row["box_right"], row["box_bottom"])
     reading = Reading(row["title"], row["author"], row["publisher"], row["confidence"], box)
-    return Spine(row["id"], row["photo_id"], row["number"], reading)
+    return Spine(row["id"], row["photo_id"], row["number"], reading, MatchStatus(row["match_status"]))
 
 
 def _time(value: str | None) -> datetime | None:

@@ -43,9 +43,11 @@ def choose_photo(repo: SqliteRepository, records: Sequence[Record]) -> Sequence[
     files = {photo.id: photo.file for photo in repo.photos()}
     chosen = st.selectbox(
         "Foto",
-        [None, *photo_ids],
+        photo_ids,
+        index=None,
         key="photo",
-        format_func=lambda photo_id: files[photo_id] if photo_id else "Alle Fotos",
+        placeholder="Alle Fotos",
+        format_func=lambda photo_id: files[photo_id],
     )
     return [record for record in records if chosen in (None, record.photo_id)]
 

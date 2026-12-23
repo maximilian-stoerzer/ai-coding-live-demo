@@ -237,7 +237,9 @@ def test_book_on_the_screen_stays_when_others_come_in(bench: Bench, erfassen: Ap
 def test_books_of_one_photo_can_be_chosen(bench: Bench, erfassen: AppTest) -> None:
     bench.add_records([edition(1), edition(2)])
     (other,) = bench.add_records([edition(3), edition(4)])
-    erfassen.run().selectbox(key="photo").set_value(other.photo_id).run()
+    choice = erfassen.run().selectbox(key="photo")
+    assert (choice.value, choice.placeholder) == (None, "Alle Fotos")
+    choice.set_value(other.photo_id).run()
     assert not erfassen.exception
     assert "Foto R002/00.jpg" in erfassen.text[1].value
     erfassen.button(key(erfassen, "candidate_2_1")).click().run()

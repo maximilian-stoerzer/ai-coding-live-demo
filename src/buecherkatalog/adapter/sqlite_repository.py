@@ -32,6 +32,7 @@ from buecherkatalog.kern.recognition import Box, Reading, Usage
 
 log = logging.getLogger(__name__)
 
+UNREADABLE = "Der Datenbestand ist nicht lesbar oder nicht beschreibbar."
 SCHEMA_VERSION = 1
 SCHEMA = """
 CREATE TABLE shelf (
@@ -220,6 +221,9 @@ class SqliteRepository:
     def records(self, photo_id: int) -> Sequence[Record]:
         rows = self._rows("SELECT * FROM record WHERE photo_id = ? ORDER BY id", (photo_id,))
         return [_record(row) for row in rows]
+
+    def all_records(self) -> Sequence[Record]:
+        return [_record(row) for row in self._rows("SELECT * FROM record ORDER BY id")]
 
     def open_records(self, queue: Queue) -> Sequence[Record]:
         rows = self._rows(
@@ -460,7 +464,7 @@ class SqliteRepository:
 
 def _storage_error(error: sqlite3.Error) -> StorageError:
     log.error("database: %s", error)
-    return StorageError("Der Datenbestand ist nicht lesbar oder nicht beschreibbar.")
+    return StorageError(UNREADABLE)
 
 
 def _expect_change(changed: int) -> None:
@@ -504,20 +508,25 @@ def _spine(row: sqlite3.Row) -> Spine:
 
 
 def _record(row: sqlite3.Row) -> Record:
-    done = row["title"] is not None
-    return Record(
-        id=row["id"],
-        photo_id=row["photo_id"],
-        spine_id=row["spine_id"],
-        status=RecordStatus(row["status"]),
-        queue=Queue(row["queue"]),
-        path=Path(row["path"]) if row["path"] else None,
-        book=Book(**{column.name: row[column.name] for column in fields(Book)}) if done else None,
-        text_entered=bool(row["text_entered"]),
-        completed_at=_time(row["completed_at"]),
-        corrected_at=_time(row["corrected_at"]),
-        original_book=Book(**json.loads(row["original_book"])) if row["original_book"] else None,
-    )
+    try:
+        done = row["title"] is not None
+        return Record(
+            id=row["id"],
+            photo_id=row["photo_id"],
+            spine_id=row["spine_id"],
+            status=RecordStatus(row["status"]),
+            queue=Queue(row["queue"]),
+            path=Path(row["path"]) if row["path"] else None,
+            book=Book(**{column.name: row[column.name] for column in fields(Book)}) if done else None,
+            text_entered=bool(row["text_entered"]),
+            completed_at=_time(row["completed_at"]),
+            corrected_at=_time(row["corrected_at"]),
+            original_book=Book(**json.loads(row["original_book"])) if row["original_book"] else None,
+        )
+    except (ValueError, TypeError) as error:
+        # For example after a manual change of the file.
+        log.error("record %s cannot be read: %s", row["id"], error)
+        raise StorageError(UNREADABLE) from error
 
 
 def _time(value: str | None) -> datetime | None:

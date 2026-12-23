@@ -8,7 +8,7 @@ from buecherkatalog.adapter.settings import API_KEY, Settings
 from buecherkatalog.anwendung.execute_run import RunResult
 from buecherkatalog.anwendung.run_report import RunReport
 from buecherkatalog.kern.catalog import Candidate
-from buecherkatalog.kern.model import NO_AUTHOR, NO_ISBN, Photo, Record, RunOutcome, Spine
+from buecherkatalog.kern.model import NO_AUTHOR, NO_ISBN, Book, Photo, Record, RunOutcome, Spine
 from buecherkatalog.kern.recognition import Reading
 
 
@@ -113,3 +113,7 @@ def record_row(record: Record, spine: Spine | None) -> dict[str, str]:
         "ISBN": book.isbn if book else "",
         "Gelesen": ", ".join(filter(None, (reading.title, reading.author))) if reading else "",
     }
+
+
+def book_label(book: Book) -> str:
+    return f"{book.author}: {book.title} ({book.isbn})"

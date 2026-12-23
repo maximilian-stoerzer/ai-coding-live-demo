@@ -5,7 +5,7 @@ from collections.abc import Callable
 from pathlib import Path as FilePath
 
 import pytest
-from bench import NOW, Bench, edition, isbn
+from bench import NOW, Bench, edition, isbn, reload
 from PIL import Image
 from streamlit.testing.v1 import AppTest
 
@@ -13,7 +13,7 @@ from buecherkatalog.adapter.images import spine_image
 from buecherkatalog.adapter.sqlite_repository import SqliteRepository
 from buecherkatalog.anwendung.complete_record import confirm_edition, no_edition_fits
 from buecherkatalog.kern.matching import MatchRules
-from buecherkatalog.kern.model import Book, Path, Queue, Record, RecordStatus
+from buecherkatalog.kern.model import Book, Path, Queue, RecordStatus
 from buecherkatalog.kern.ports import RecordChangedError, StorageError
 from buecherkatalog.kern.recognition import Box
 
@@ -23,10 +23,6 @@ RULES = MatchRules()
 @pytest.fixture
 def erfassen(page: Callable[[str], AppTest]) -> AppTest:
     return page("erfassen.py")
-
-
-def reload(bench: Bench, record: Record) -> Record:
-    return next(r for r in bench.repo.records(record.photo_id) if r.id == record.id)
 
 
 def texts(page: AppTest) -> str:
@@ -45,6 +41,7 @@ def test_ak1_second_edition_is_taken_over(bench: Bench) -> None:
 def test_ak1_on_the_page(bench: Bench, erfassen: AppTest) -> None:
     (record,) = bench.add_records([edition(n) for n in range(1, 5)])
     erfassen.run().button("candidate_2").click().run()
+    assert not erfassen.exception
     assert erfassen.success[0].value == "Ausgabe bestätigt."
     done = reload(bench, record)
     assert done.book is not None

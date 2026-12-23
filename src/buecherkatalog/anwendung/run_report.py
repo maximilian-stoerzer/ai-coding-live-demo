@@ -43,19 +43,17 @@ def report_run(repo: Repository, run_id: int, prices: Prices) -> RunReport:
     records: Counter[str] = Counter()
     spines = open_matches = 0
     for photo in photos:
-        open_records = set()
         for record in repo.records(photo.id):
             match record.status:
                 case RecordStatus.OPEN:
                     records[record.queue] += 1
-                    open_records.add(record.spine_id)
                 case RecordStatus.STRUCK:
                     records[record.status] += 1
                 case RecordStatus.DONE:
                     records[record.path or ""] += 1
         for spine in repo.spines(photo.id):
             spines += 1
-            open_matches += spine.match_status is not MatchStatus.DONE and spine.id in open_records
+            open_matches += spine.match_status is not MatchStatus.DONE
     usage = repo.usage(run_id)
     seconds = sum(((p.ended_at or p.last_progress_at) - p.started_at).total_seconds() for p in parts)
     return RunReport(

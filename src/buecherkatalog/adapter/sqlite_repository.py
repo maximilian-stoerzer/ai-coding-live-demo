@@ -201,9 +201,7 @@ class SqliteRepository:
 
     def unmatched_spines(self) -> Sequence[Spine]:
         rows = self._rows(
-            "SELECT spine.* FROM spine JOIN record ON record.spine_id = spine.id"
-            " WHERE match_status <> ? AND status = ? ORDER BY spine.photo_id, number",
-            (MatchStatus.DONE, RecordStatus.OPEN),
+            "SELECT * FROM spine WHERE match_status <> ? ORDER BY photo_id, number", (MatchStatus.DONE,)
         )
         return [_spine(row) for row in rows]
 
@@ -315,9 +313,8 @@ class SqliteRepository:
     def open_run(self) -> int | None:
         (row,) = self._rows(
             "SELECT MAX(run_id) FROM photo WHERE status = ? OR id IN"
-            " (SELECT spine.photo_id FROM spine JOIN record ON record.spine_id = spine.id"
-            " WHERE match_status <> ? AND record.status = ?)",
-            (PhotoStatus.PENDING, MatchStatus.DONE, RecordStatus.OPEN),
+            " (SELECT photo_id FROM spine WHERE match_status <> ?)",
+            (PhotoStatus.PENDING, MatchStatus.DONE),
         )
         run_id: int | None = row[0]
         return run_id

@@ -179,7 +179,6 @@ def test_completed_record_is_never_changed_by_a_match(desk: Desk) -> None:
     before = desk.match(ENTRY)
     assert desk.match(replace(ENTRY, title="Digitale Fotografie II", isbn=isbn(1))) == before
     assert desk.match(complete=False) == before
-    assert desk.repo.unmatched_spines() == []
 
 
 def test_book_waits_for_the_choice_of_the_edition(desk: Desk) -> None:

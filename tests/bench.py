@@ -93,13 +93,15 @@ class Bench(FakeCatalogs):
     def statuses(self) -> list[PhotoStatus]:
         return [photo.status for photo in self.photos]
 
-    def add_records(self, *entries: Sequence[CatalogEntry], reading: Reading = READING) -> list[Record]:
+    def add_records(
+        self, *entries: Sequence[CatalogEntry], reading: Reading = READING, complete: bool = True
+    ) -> list[Record]:
         """An evaluated photo with one spine for each list of catalogue entries."""
         self.add(1, f"R{len(self.repo.shelves()) + 1:03}")
         photo = max(self.photos, key=lambda photo: photo.id)
         self.repo.save_readings(photo.id, [reading] * len(entries))
         for spine, found in zip(self.repo.spines(photo.id), entries, strict=True):
-            save_match(spine, SearchResult(found, True), self.repo, self.services.rules, NOW)
+            save_match(spine, SearchResult(found, complete), self.repo, self.services.rules, NOW)
         return list(self.repo.records(photo.id))
 
 
@@ -123,3 +125,7 @@ def isbn(number: int) -> str:
     """A valid ISBN-13."""
     digits = f"978{number:09}"
     return digits + str(-sum(int(d) * (3 if i % 2 else 1) for i, d in enumerate(digits)) % 10)
+
+
+def reload(bench: Bench, record: Record) -> Record:
+    return next(r for r in bench.repo.records(record.photo_id) if r.id == record.id)

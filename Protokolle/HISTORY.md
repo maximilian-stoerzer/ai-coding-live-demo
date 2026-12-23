@@ -47,3 +47,5 @@
   Oberfläche ist nicht nötig.
 - In den Phasen 00 bis 05 wurde kein Zeitlog nach Kategorien geführt. Die Hypothesen in EXP-08 gelten deshalb
   ab Phase 06; `messung/PROTOKOLL.md` ordnet die Kategorien den Schritten einer Phase zu.
+- Klassische Schätzungen für die Phasen 07 und 09 (gemeinsam 140 Stunden), 08 (51) und 10 (28) festgehalten,
+  hergeleitet aus demselben Raster. Für Phase 11 und die Optimierung der Erkennungsrate fehlt eine Schätzung.

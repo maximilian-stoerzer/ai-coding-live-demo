@@ -1,7 +1,7 @@
 # Messung je Phase
 
 Das Protokoll des Experiments steht im Buchprojekt: `Experimente/EXP-08_phasenbeispiel.md`. Es wird dort
-vor der ersten Phase committet (Präregistrierung). Diese Datei nennt nur, was im Lauf zu tun ist.
+vor Phase 06 committet (Präregistrierung). Diese Datei nennt nur, was im Lauf zu tun ist.
 
 ## Vor jeder Phase
 

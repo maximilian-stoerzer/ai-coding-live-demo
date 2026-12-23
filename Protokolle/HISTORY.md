@@ -68,5 +68,6 @@
 - Neue Werte, vom Autor bestätigt: Phasen 07 und 09 183 Stunden (bisher 140), 08 66 (51), 10 37 (28). Phase 06 bleibt
   bei 35. Die bisherigen Werte stehen in Commit `baa36e8`.
 - Die Zählung ersetzt die Einschätzung „etwa sieben Function Points“ in der Übersicht der Spezifikation und im
-  Kostenvoranschlag; die freigegebenen Dokumente sind unverändert.
+  Kostenvoranschlag. Beide Stellen sind nach Bestätigung des Autors als datierte Korrektur berichtigt; Anforderungen,
+  Kriterien und Festpreis sind unverändert.
 - HTTPS, Domain und Zertifikat: keine Function Points, kein Stundenwert, im Zeitlog mit `https` markiert.

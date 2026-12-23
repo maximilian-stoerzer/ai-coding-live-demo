@@ -1,6 +1,6 @@
 # Kostenvoranschlag — Bücherregal-Katalog
 
-> Phase 02 · Version 0.6 vom 23.12.2026. Leistung um Barcode-Scan, Netzzugang und HTTPS erweitert (F3 in `06_Spezifikation/input/antworten.md`). Termine auf die Inventur 2028 verschoben am 23.12.2026 (E7), Zuordnung alt zu neu im Änderungsvermerk von `02_Projektsetup/Terminplan.md`, Version 0.5. Fassung 0.5 vom 06.12.2026 (freigegeben 20:39 als 0.2; K1 und K2 geändert 21:46 nach Entscheidung C, K1 erneut geändert 22:39 nach T3 und T4, Nenner 22:57 nach U2 der Eigentümerin in `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md`
+> Phase 02 · Version 0.6 vom 23.12.2026, Mehrumfang am selben Tag nachträglich korrigiert (Abschnitt „Leistung“). Leistung um Barcode-Scan, Netzzugang und HTTPS erweitert (F3 in `06_Spezifikation/input/antworten.md`). Termine auf die Inventur 2028 verschoben am 23.12.2026 (E7), Zuordnung alt zu neu im Änderungsvermerk von `02_Projektsetup/Terminplan.md`, Version 0.5. Fassung 0.5 vom 06.12.2026 (freigegeben 20:39 als 0.2; K1 und K2 geändert 21:46 nach Entscheidung C, K1 erneut geändert 22:39 nach T3 und T4, Nenner 22:57 nach U2 der Eigentümerin in `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md`
 > · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **P1–P5**, **V1–V10** = `input/antworten.md` · **N** =
 > `input/vormerkung.md` · **Annahme**. Alle Beträge ohne Mehrwertsteuer (PA). Das Vorhaben ist ein Beispiel;
 > Auftraggeberin und Entwickler sind `konstruiert`. Kein Vertrag; die Einigung treffen die Parteien.
@@ -22,8 +22,9 @@ enthalten ist eine Stunde Einweisung der Mitarbeiter (P4).
 
 **Erweiterung vom 23.12.2026 (F3):** Zum Gewerk gehören auch der Barcode-Scan mit dem Handy (A20), die gleichzeitige
 Nacherfassung im lokalen Netz (A21) und der verschlüsselte Zugang (ADR 0008). Der Festpreis entstand ohne diese Leistungen.
-Der Mehrumfang liegt bei etwa sieben Function Points für Scan und Kennwort (Einschätzung der KI, keine Zählung); der Aufwand für
-HTTPS ist nicht beziffert. `OFFEN:` laufende Kosten der Domain, nicht im Festpreis — zuständig: Eigentümerin, vor Phase 10.
+Diese Erweiterung umfasst 22 Function Points; mit fünf weiteren neuen Funktionen der Spezifikation sind es 38 (Zählung der KI,
+ohne Zweitzählung). **Korrektur vom 23.12.2026:** Zuvor stand hier eine Einschätzung von etwa sieben. Der Festpreis bleibt
+unverändert. Der Aufwand für HTTPS ist nicht beziffert. `OFFEN:` laufende Kosten der Domain, nicht im Festpreis — zuständig: Eigentümerin, vor Phase 10.
 
 ## Vergütung
 | Position | Betrag | Grundlage · Konfidenz |

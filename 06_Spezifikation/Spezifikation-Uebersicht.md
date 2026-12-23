@@ -196,10 +196,15 @@ Die Spalte „Stand“ nennt die Annahmen V1 bis V14 der Fassung 0.1, die der Au
 
 ## Umfang gegenüber der klassischen Schätzung
 
-Die Schätzung für Phase 06 bleibt bei 35 Stunden. In den 125 Function Points sind Barcode-Scan und Kennwort nicht
-enthalten; die KI schätzt den Zuwachs auf etwa sieben Function Points (Einschätzung, keine Zählung). HTTPS erhöht die
-Function Points nicht, weil es keine fachliche Funktion ist, wohl aber den Aufwand für Auslieferung und Betrieb. Dieser
-ist nicht beziffert. Die Schätzungen der Phasen 07 bis 10 lassen sich vor deren Start noch anpassen.
+> **Korrektur vom 23.12.2026, nach der Freigabe** (vom Autor bestätigt, Anforderungen und Kriterien unverändert): Der
+> Mehrumfang beträgt 38 Function Points. Zuvor stand hier eine Einschätzung von etwa sieben ohne Zählung.
+
+Die Schätzung für Phase 06 bleibt bei 35 Stunden. Die Spezifikation umfasst 163 Function Points, 38 mehr als die 125 der
+Zählung nach Phase 05. 22 entfallen auf Barcode-Scan, Kennwort und Reservierung, 16 auf fünf weitere neue Funktionen:
+Sichtprüfung vermerken, Foto als ersetzt markieren, Erfassung wiederherstellen, Kostengrenze erhöhen, Dauer auswerten.
+Gezählt hat die KI, eine Zweitzählung gibt es nicht. Die klassischen Schätzungen der Phasen 07 bis 10 sind vor deren
+Start angepasst (`messung/schaetzungen.csv`). HTTPS erhöht die Function Points nicht, weil es keine fachliche Funktion
+ist, wohl aber den Aufwand für Auslieferung und Betrieb. Dieser ist nicht beziffert.
 
 ## Abgrenzung
 

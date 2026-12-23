@@ -1,5 +1,8 @@
 """BUCH-17: evaluate the records against a reference."""
 
+import os
+import subprocess
+import sys
 from collections.abc import Sequence
 from dataclasses import replace
 from fractions import Fraction
@@ -145,7 +148,7 @@ GOOD = f"R001/00.jpg;1;Anna Müller;Digitale Fotografie;{isbn(1)};ja"
 @pytest.mark.parametrize("encoding", ["utf-8", "utf-8-sig", "cp1252"])
 def test_reference_is_read(tmp_path: FilePath, encoding: str) -> None:
     rows = (GOOD, ";;;;;", "R001\\00.jpg;;;Der Garten;Ohne ISBN;Nein")
-    books = read_reference(write(tmp_path, *rows, encoding=encoding), {"R001/00.jpg": 1})
+    books = read_reference(write(tmp_path, *rows, encoding=encoding), {"R001/00.jpg": 1}, lambda _: {1})
     assert books == [
         ReferenceBook(1, 1, "Digitale Fotografie", "Anna Müller", isbn(1), True),
         ReferenceBook(1, None, "Der Garten", "ohne Autor", NO_ISBN, False),
@@ -165,20 +168,20 @@ def test_reference_is_read(tmp_path: FilePath, encoding: str) -> None:
 )
 def test_ak8_faulty_line_is_named(tmp_path: FilePath, row: str, problem: str) -> None:
     with pytest.raises(InvalidReferenceError, match=problem):
-        read_reference(write(tmp_path, GOOD, row), {"R001/00.jpg": 1})
+        read_reference(write(tmp_path, GOOD, row), {"R001/00.jpg": 1}, lambda _: {1})
 
 
 def test_ak8_missing_column_is_named(tmp_path: FilePath) -> None:
     header = HEADER.replace("ISBN;", "")
     with pytest.raises(InvalidReferenceError, match="fehlt: ISBN"):
-        read_reference(write(tmp_path, header=header), {})
+        read_reference(write(tmp_path, header=header), {}, lambda _: {1})
 
 
 def test_reference_without_books_or_file(tmp_path: FilePath) -> None:
     with pytest.raises(InvalidReferenceError, match="kein Buch"):
-        read_reference(write(tmp_path), {})
+        read_reference(write(tmp_path), {}, lambda _: {1})
     with pytest.raises(InvalidReferenceError, match="nicht lesbar"):
-        read_reference(tmp_path / "fehlt.csv", {})
+        read_reference(tmp_path / "fehlt.csv", {}, lambda _: {1})
 
 
 def test_command_line(bench: Bench, tmp_path: FilePath, capsys: pytest.CaptureFixture[str]) -> None:
@@ -199,3 +202,54 @@ def test_ak8_no_evaluation_on_the_command_line(
 ) -> None:
     assert main(["auswerten", str(write(tmp_path, GOOD))], {"BUCH_DATA_DIR": str(bench.root)}) == 1
     assert capsys.readouterr().out == "Referenz, Zeile 2: Foto „R001/00.jpg“ ist unbekannt.\n"
+
+
+def test_ak2_wrongly_confirmed_edition_is_no_wrong_takeover() -> None:
+    records = [record(1, wrong=True), record(2, Path.CONFIRMED, wrong=True), record(3)]
+    result = result_of([book(n) for n in range(1, 4)], records)
+    assert [wrong.book.number for wrong in result.wrong_takeovers] == [1]
+    assert (result.without_text.count, result.accuracy.count) == (1, 1)
+
+
+def test_ak7_number_goes_before_isbn(bench: Bench) -> None:
+    bench.add_records([edition(1)], [edition(1)])
+    reference = [
+        ReferenceBook(1, None, "Digitale Fotografie", "Anna Müller", isbn(1), True),
+        ReferenceBook(1, 1, "Der Wald", "Eva Beet", isbn(8), True),
+    ]
+    result = evaluate_reference(bench.repo, reference, RULES)
+    assert [wrong.book.title for wrong in result.wrong_takeovers] == ["Der Wald"]
+    assert (result.missing, result.additional) == ([], [])
+
+
+def test_ak7_struck_records_are_not_additional(bench: Bench) -> None:
+    _, second = bench.add_records([edition(1)], [edition(2)])
+    strike_record(bench.repo, second)
+    reference = [ReferenceBook(1, 1, "Digitale Fotografie", "Anna Müller", isbn(1), True)]
+    assert evaluate_reference(bench.repo, reference, RULES).additional == []
+
+
+def test_ak7_book_struck_and_added_anew(bench: Bench) -> None:
+    (wrong,) = bench.add_records([edition(1)])
+    strike_record(bench.repo, wrong)
+    add_book(bench.repo, 1, BookInput("Der Garten", "Eva Beet", isbn(7)), NOW)
+    reference = [ReferenceBook(1, 1, "Der Garten", "Eva Beet", isbn(7), True)]
+    result = evaluate_reference(bench.repo, reference, RULES)
+    assert (result.missing, result.additional) == ([], [])
+    assert (result.accuracy.count, result.without_text.count) == (1, 0)
+
+
+def test_ak8_number_that_is_not_on_the_photo(tmp_path: FilePath) -> None:
+    row = GOOD.replace(";1;", ";2;")
+    with pytest.raises(InvalidReferenceError, match="Zeile 3: Nummer 2 gibt es auf diesem Foto nicht"):
+        read_reference(write(tmp_path, GOOD, row), {"R001/00.jpg": 1}, lambda _: {1})
+
+
+def test_output_can_be_redirected_into_a_file(bench: Bench, tmp_path: FilePath) -> None:
+    bench.add_records([edition(1)])
+    path = write(tmp_path, GOOD, f"R001/00.jpg;;A;Übersehen;{isbn(4)};ja")
+    env = {**os.environ, "BUCH_DATA_DIR": str(bench.root), "PYTHONIOENCODING": "cp1252"}
+    command = [sys.executable, "-c", "import sys; from buecherkatalog.ui.cli import main; sys.exit(main())"]
+    result = subprocess.run([*command, "auswerten", str(path)], env=env, capture_output=True, check=False)
+    assert result.returncode == 0, result.stderr
+    assert "R001/00.jpg: −1" in result.stdout.decode("utf-8")

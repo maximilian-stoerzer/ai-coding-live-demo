@@ -6,7 +6,6 @@ from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal
 
-from buecherkatalog.kern.cost import Prices
 from buecherkatalog.kern.model import MatchStatus, Photo, PhotoStatus, RecordStatus, RunPart
 from buecherkatalog.kern.ports import Repository
 from buecherkatalog.kern.recognition import Usage
@@ -37,7 +36,7 @@ class RunReport:
         return self.parts[-1].ended_at
 
 
-def report_run(repo: Repository, run_id: int, prices: Prices) -> RunReport:
+def report_run(repo: Repository, run_id: int) -> RunReport:
     photos = [photo for photo in repo.photos() if photo.run_id == run_id]
     parts = repo.run_parts(run_id)
     records: Counter[str] = Counter()
@@ -54,7 +53,6 @@ def report_run(repo: Repository, run_id: int, prices: Prices) -> RunReport:
         for spine in repo.spines(photo.id):
             spines += 1
             open_matches += spine.match_status is not MatchStatus.DONE
-    usage = repo.usage(run_id)
     seconds = sum(((p.ended_at or p.last_progress_at) - p.started_at).total_seconds() for p in parts)
     return RunReport(
         run_id=run_id,
@@ -63,8 +61,8 @@ def report_run(repo: Repository, run_id: int, prices: Prices) -> RunReport:
         spines=spines,
         records=records,
         open_matches=open_matches,
-        usage=usage,
-        cost=prices.cost(usage),
+        usage=repo.usage(run_id),
+        cost=repo.cost(run_id),
         seconds_per_book=seconds / spines if spines else None,
         failures=[photo for photo in photos if photo.reason],
     )

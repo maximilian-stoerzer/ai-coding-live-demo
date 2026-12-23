@@ -9,18 +9,24 @@ from buecherkatalog.kern.model import MatchStatus, Spine
 from buecherkatalog.kern.ports import Catalog, Repository
 from buecherkatalog.kern.recognition import Reading
 
+MAX_CANDIDATES = 50
+"""Kept for a person to choose from; more than ten equal ones are not offered anyway (ADR 0006)."""
+
 
 def search_catalogs(reading: Reading, catalogs: Sequence[Catalog]) -> SearchResult:
     """Ask every catalogue. Touches no database, so it may run in a worker thread."""
     entries: list[CatalogEntry] = []
-    complete = True
+    complete = all_found = True
     if reading.title:
         for catalog in catalogs:
             try:
-                entries += catalog.search(reading.title, reading.author)
+                hits = catalog.search(reading.title, reading.author)
             except CatalogUnavailableError:
                 complete = False
-    return SearchResult(entries, complete)
+            else:
+                entries += hits.entries
+                all_found = all_found and hits.all_found
+    return SearchResult(entries, complete, all_found)
 
 
 def save_match(
@@ -32,5 +38,5 @@ def save_match(
         entries += [candidate.entry for candidate in repo.candidates(spine.id)]
     status = MatchStatus.DONE if result.complete else MatchStatus.OPEN
     candidates = rank_candidates(spine.reading, entries, rules)
-    decision = decide(spine.reading, candidates, result.complete, rules)
-    repo.save_match(spine.id, candidates, status, decision, now)
+    decision = decide(spine.reading, candidates, rules, complete=result.complete, all_found=result.all_found)
+    repo.save_match(spine.id, candidates[:MAX_CANDIDATES], status, decision, now)

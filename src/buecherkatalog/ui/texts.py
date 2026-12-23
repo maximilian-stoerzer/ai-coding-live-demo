@@ -5,7 +5,7 @@ from datetime import datetime
 from decimal import Decimal
 
 from buecherkatalog.adapter.settings import API_KEY, Settings
-from buecherkatalog.anwendung.execute_run import RunResult
+from buecherkatalog.anwendung.execute_run import Progress, RunResult
 from buecherkatalog.anwendung.run_report import RunReport
 from buecherkatalog.kern.catalog import Candidate
 from buecherkatalog.kern.evaluation import Evaluation, Share
@@ -26,9 +26,20 @@ def run_message(result: RunResult) -> str:
         case RunOutcome.NOTHING_TO_DO:
             return "Es ist nichts zu tun: kein neues Foto und kein offener Abgleich."
         case RunOutcome.FINISHED:
-            return "Lauf beendet."
+            text = "Lauf beendet."
         case _:
-            return f"Lauf angehalten: {result.outcome}."
+            text = f"Lauf angehalten: {result.outcome}."
+    if result.open_matches:
+        text += (
+            f" Bei {result.open_matches} Büchern hat ein Katalog nicht geantwortet;"
+            " der nächste Start holt den Abgleich nach."
+        )
+    return text
+
+
+def progress_text(progress: Progress) -> str:
+    text = f"{progress.finished} von {progress.total} Fotos fertig, bisher {euros(progress.cost)}"
+    return f"{text}, {progress.unmatched} Bücher im Abgleich" if progress.unmatched else text
 
 
 def failure_lines(photos: Sequence[Photo]) -> list[str]:
@@ -80,9 +91,10 @@ def signed(number: int) -> str:
 
 
 def record_label(record: Record, spine: Spine | None) -> str:
-    place = f"Buchrücken {spine.number}" if spine else "von Hand angelegt"
+    """Different for every record of a photo, as a choice is identified by its label."""
+    place = f"Buchrücken {spine.number}" if spine else f"von Hand angelegt, Nr. {record.id}"
     title = record.book.title if record.book else spine.reading.title if spine else ""
-    return f"{place}: {title or 'ohne Text'} ({record.status})"
+    return f"{place}: {title or 'ohne Text'}" + (f" ({record.book.isbn})" if record.book else "")
 
 
 def reading_text(reading: Reading) -> str:
@@ -109,7 +121,7 @@ def record_row(record: Record, spine: Spine | None) -> dict[str, str]:
     book = record.book
     reading = spine.reading if spine else None
     return {
-        "Buchrücken": str(spine.number) if spine else "–",
+        "Buchrücken": str(spine.number) if spine else f"– (Nr. {record.id})",
         "Stand": record.status,
         "Weg": record.path or record.queue,
         "Korrigiert": moment(record.corrected_at) if record.corrected_at else "",

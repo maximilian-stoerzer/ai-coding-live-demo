@@ -14,8 +14,10 @@ from streamlit.testing.v1 import AppTest
 from support import FakeCatalogs, claude, dnb_answer, marc_record, message, spine_item, write_photo
 
 from buecherkatalog.adapter.answer_files import AnswerDirectory
+from buecherkatalog.adapter.photo_files import PhotoDirectory
 from buecherkatalog.adapter.run_lock import FileRunLock
 from buecherkatalog.adapter.sqlite_repository import SqliteRepository
+from buecherkatalog.anwendung.complete_record import confirm_edition
 from buecherkatalog.anwendung.execute_run import Progress, RunResult, RunServices, execute_run
 from buecherkatalog.anwendung.match_spines import save_match
 from buecherkatalog.kern.catalog import CatalogEntry, SearchResult
@@ -48,7 +50,7 @@ class Bench(FakeCatalogs):
         self.shown: list[Progress] = []
         self.services = RunServices(
             recognizer=claude(self._recognize, root / "fotos"),
-            answers=AnswerDirectory(root / "antworten"),
+            answers=AnswerDirectory(root / "antworten", PhotoDirectory(root / "fotos")),
             catalogs=self.catalogs,
             rules=MatchRules(),
             prices=Prices(Decimal(2), Decimal(10), Decimal(1)),
@@ -130,6 +132,16 @@ def isbn(number: int) -> str:
 
 def reload(bench: Bench, record: Record) -> Record:
     return next(r for r in bench.repo.records(record.photo_id) if r.id == record.id)
+
+
+def confirm(bench: Bench, record: Record, rank: int, now: datetime = NOW) -> None:
+    confirm_edition(bench.repo, record, bench.repo.record_candidates(record)[rank - 1], now)
+
+
+def key(page: AppTest, start: str) -> str:
+    """The full key of the button; it goes on with the record and the edition."""
+    (found,) = [str(button.key) for button in page.button if str(button.key).startswith(f"{start}_")]
+    return found
 
 
 def press(page: AppTest, label: str) -> None:

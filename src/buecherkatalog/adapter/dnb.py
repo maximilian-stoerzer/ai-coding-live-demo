@@ -1,24 +1,22 @@
 """Catalogue of the Deutsche Nationalbibliothek: SRU interface, MARC 21 as XML (ADR 0003)."""
 
 import re
-import unicodedata
-from collections.abc import Sequence
 from xml.etree.ElementTree import Element, ParseError  # nosec B405 - types only, defusedxml parses
 
 from defusedxml.common import DefusedXmlException
 from defusedxml.ElementTree import fromstring
 
 from buecherkatalog.adapter.catalog_client import CatalogClient
-from buecherkatalog.kern.catalog import CatalogEntry, CatalogUnavailableError
+from buecherkatalog.kern.catalog import CatalogEntry, CatalogUnavailableError, Hits
 from buecherkatalog.kern.isbn import find_isbn
 from buecherkatalog.kern.matching import MatchRules
+from buecherkatalog.kern.text import clean
 
 URL = "https://services.dnb.de/sru/dnb"
 SRU = "{http://www.loc.gov/zing/srw/}"
 MARC = "{http://www.loc.gov/MARC21/slim}"
-MAX_RECORDS = 10
+MAX_RECORDS = 100
 TITLE_WORDS = 3
-_CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f]")
 _YEAR = re.compile(r"(?<!\d)(?:1[4-9]|20)\d\d(?!\d)")
 _TITLE_SEPARATORS = {"a": " ", "b": ": ", "n": ". ", "p": ". "}
 
@@ -30,10 +28,10 @@ class DnbCatalog:
         self._client = client
         self._rules = rules
 
-    def search(self, title: str, author: str) -> Sequence[CatalogEntry]:
+    def search(self, title: str, author: str) -> Hits:
         words = sorted(dict.fromkeys(self._rules.words(title)), key=len, reverse=True)[:TITLE_WORDS]
         if not words:
-            return []
+            return Hits(())
         # Words consist of letters and digits only, so the quotes cannot be broken out of.
         terms = [f'tit="{word}"' for word in words]
         terms += [f'per="{word}"' for word in self._rules.words(author)[-1:]]
@@ -50,15 +48,17 @@ class DnbCatalog:
         return parse(body)
 
 
-def parse(body: bytes) -> Sequence[CatalogEntry]:
+def parse(body: bytes) -> Hits:
     try:
         root = fromstring(body)
     except (ParseError, DefusedXmlException, ValueError, LookupError) as error:
         raise CatalogUnavailableError("DNB: Antwort ist kein lesbares XML") from error
     # An error report of the interface has the same root element but no number of records.
-    if root.tag != f"{SRU}searchRetrieveResponse" or root.find(f"{SRU}numberOfRecords") is None:
+    number = root.findtext(f"{SRU}numberOfRecords", "").strip()
+    if root.tag != f"{SRU}searchRetrieveResponse" or not number.isdecimal():
         raise CatalogUnavailableError("DNB: Antwort in unerwartetem Format")
-    return [_entry(record) for record in root.iter(f"{MARC}record")]
+    entries = [_entry(record) for record in root.iter(f"{MARC}record")]
+    return Hits(entries, int(number) <= len(entries))
 
 
 def _entry(record: Element) -> CatalogEntry:
@@ -92,7 +92,7 @@ def _title(record: Element) -> str:
     for field in _fields(record, "245")[:1]:
         for part in field.iter(f"{MARC}subfield"):
             separator = _TITLE_SEPARATORS.get(part.get("code", ""))
-            if separator and (text := _clean(part.text)):
+            if separator and (text := clean(part.text or "")):
                 title += (separator if title else "") + text
     return title
 
@@ -109,13 +109,8 @@ def _fields(record: Element, tag: str) -> list[Element]:
 
 def _subfields(field: Element, code: str) -> list[str]:
     parts = (part for part in field.iter(f"{MARC}subfield") if part.get("code") == code)
-    return [text for part in parts if (text := _clean(part.text))]
+    return [text for part in parts if (text := clean(part.text or ""))]
 
 
 def _values(record: Element, tag: str, code: str) -> list[str]:
     return [text for field in _fields(record, tag) for text in _subfields(field, code)]
-
-
-def _clean(text: str | None) -> str:
-    """The DNB marks articles with control characters and separates accents from their letters."""
-    return unicodedata.normalize("NFC", _CONTROL.sub("", text or "")).strip()

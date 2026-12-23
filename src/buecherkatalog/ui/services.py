@@ -25,7 +25,7 @@ OPEN_LIBRARY_PER_SECOND_WITH_CONTACT = 3
 def recognizer(settings: Settings) -> ClaudeRecognizer:
     client = None
     if settings.api_key:
-        client = anthropic.Anthropic(api_key=settings.api_key, timeout=RECOGNITION_TIMEOUT)
+        client = anthropic.Anthropic(api_key=settings.api_key, timeout=RECOGNITION_TIMEOUT, max_retries=0)
     photos = PhotoDirectory(settings.photo_dir)
     return ClaudeRecognizer(client, settings.model, photos, settings.max_photo_bytes)
 
@@ -40,9 +40,10 @@ def catalogs(settings: Settings) -> list[Catalog]:
 
 
 def run_services(settings: Settings) -> RunServices:
+    photos = PhotoDirectory(settings.photo_dir)
     return RunServices(
         recognizer=recognizer(settings),
-        answers=AnswerDirectory(settings.data_dir / "antworten"),
+        answers=AnswerDirectory(settings.data_dir / "antworten", photos),
         catalogs=catalogs(settings),
         rules=settings.match_rules,
         prices=settings.prices,

@@ -1,12 +1,14 @@
 """Command line of the tool."""
 
 import argparse
+import io
 import logging
 import os
 import subprocess
 import sys
 from collections.abc import Mapping, Sequence
 from datetime import date
+from functools import partial
 from pathlib import Path
 
 from buecherkatalog.adapter.photo_files import PhotoDirectory
@@ -14,12 +16,12 @@ from buecherkatalog.adapter.reference_file import COLUMNS, InvalidReferenceError
 from buecherkatalog.adapter.run_lock import FileRunLock
 from buecherkatalog.adapter.settings import Settings, SettingsError, load_settings
 from buecherkatalog.adapter.sqlite_repository import SqliteRepository
-from buecherkatalog.anwendung.evaluate_reference import evaluate_reference
+from buecherkatalog.anwendung.evaluate_reference import evaluate_reference, spine_numbers
 from buecherkatalog.anwendung.execute_run import Progress, execute_run
 from buecherkatalog.anwendung.import_photos import ConfirmationMissingError, import_photos
 from buecherkatalog.anwendung.run_report import report_run
 from buecherkatalog.kern.model import RunOutcome
-from buecherkatalog.kern.ports import RunActiveError
+from buecherkatalog.kern.ports import RunActiveError, StorageError
 from buecherkatalog.ui.logs import configure_logging
 from buecherkatalog.ui.services import run_services
 from buecherkatalog.ui.texts import (
@@ -27,6 +29,7 @@ from buecherkatalog.ui.texts import (
     evaluation_lines,
     failure_lines,
     part_lines,
+    progress_text,
     report_rows,
     run_message,
     startup_notice,
@@ -53,7 +56,7 @@ def report(settings: Settings) -> list[str]:
         runs = repo.runs()
         if not runs:
             return ["Es gab noch keinen Lauf."]
-        latest = report_run(repo, runs[-1], settings.prices)
+        latest = report_run(repo, runs[-1])
     lines = [f"{name}: {value}" for name, value in report_rows(latest)] + part_lines(latest)
     return lines + [f"Nicht verarbeitet, {line}" for line in failure_lines(latest.failures)]
 
@@ -63,6 +66,7 @@ def start(settings: Settings) -> int:
     options = {
         "server.address": "127.0.0.1",
         "browser.gatherUsageStats": "false",
+        "server.showEmailPrompt": "false",
         "client.showErrorDetails": "none",
         "client.toolbarMode": "viewer",
     }
@@ -73,8 +77,13 @@ def start(settings: Settings) -> int:
 
 
 def run(settings: Settings) -> tuple[int, list[str]]:
+    shown: list[Progress] = []
+
     def show(progress: Progress) -> None:
-        print(f"{progress.finished} von {progress.total} Fotos fertig, bisher {euros(progress.cost)}")
+        # A line for each photo, and now and then for the books, so that the display does not stand still.
+        if not shown or progress.finished != shown[-1].finished or progress.unmatched % 10 == 0:
+            shown.append(progress)
+            print(progress_text(progress), flush=True)
 
     with SqliteRepository(settings.database) as repo:
         try:
@@ -91,13 +100,18 @@ def evaluate(settings: Settings, file: Path) -> tuple[int, list[str]]:
     with SqliteRepository(settings.database) as repo:
         photos = {photo.id: photo for photo in repo.photos()}
         try:
-            reference = read_reference(file, {photo.file: photo.id for photo in photos.values()})
+            reference = read_reference(
+                file, {photo.file: photo.id for photo in photos.values()}, partial(spine_numbers, repo)
+            )
         except InvalidReferenceError as error:
             return 1, [str(error)]
         return 0, evaluation_lines(evaluate_reference(repo, reference, settings.match_rules), photos)
 
 
 def main(argv: Sequence[str] | None = None, env: Mapping[str, str] | None = None) -> int:
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        # Redirected into a file, Windows would use an encoding that lacks many characters.
+        sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(prog="buecherkatalog", description="Bücherregal-Katalog")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("status", help="prüft die Konfiguration")
@@ -123,6 +137,14 @@ def main(argv: Sequence[str] | None = None, env: Mapping[str, str] | None = None
         return 2
     configure_logging(settings)
     logging.getLogger(__name__).info("command %s, data directory %s", args.command, settings.data_dir)
+    try:
+        return execute(args, settings)
+    except StorageError as error:
+        print(error)
+        return 1
+
+
+def execute(args: argparse.Namespace, settings: Settings) -> int:
     match args.command:
         case "einlesen":
             code, lines = read_in(settings, args.ohne_personen)

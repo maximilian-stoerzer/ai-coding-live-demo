@@ -4,12 +4,13 @@ from collections.abc import Callable
 from dataclasses import replace
 
 import pytest
-from bench import NOW, READING, Bench, edition, fill, isbn, press, reload
+from bench import NOW, READING, Bench, edition, fill, isbn, key, press, reload
 from streamlit.testing.v1 import AppTest
 
 from buecherkatalog.anwendung.complete_record import record_book
 from buecherkatalog.kern.book_input import BookInput, InvalidBookError
 from buecherkatalog.kern.model import Book, MatchStatus, Path, Queue, Record, RecordStatus
+from buecherkatalog.ui import cli
 
 UNSURE = replace(READING, confidence=0.3)
 VALID = BookInput("Der Garten", "Eva Beet", isbn(7))
@@ -34,7 +35,7 @@ def done(bench: Bench, record: Record) -> tuple[RecordStatus, Path | None, bool]
 
 def test_ak1_candidate_is_taken_over(bench: Bench, erfassen: AppTest) -> None:
     (record,) = bench.add_records([edition(1), edition(2)], reading=UNSURE)
-    open_page(erfassen).button("candidate_2").click().run()
+    open_page(erfassen).button(key(erfassen, "candidate_1_2")).click().run()
     assert erfassen.success[0].value == "Buch erfasst."
     assert done(bench, record) == (RecordStatus.DONE, Path.RECORDED, False)
     assert reload(bench, record).book == Book.from_entry(edition(2))
@@ -42,7 +43,7 @@ def test_ak1_candidate_is_taken_over(bench: Bench, erfassen: AppTest) -> None:
 
 def test_ak1_candidate_put_into_the_form_and_saved_unchanged(bench: Bench, erfassen: AppTest) -> None:
     (record,) = bench.add_records([edition(1)], reading=UNSURE)
-    open_page(erfassen).button("edit_1").click().run()
+    open_page(erfassen).button(key(erfassen, "edit_1_1")).click().run()
     press(erfassen, "Speichern")
     assert done(bench, record) == (RecordStatus.DONE, Path.RECORDED, False)
 
@@ -67,17 +68,17 @@ def test_ak3_spine_reading_and_candidates_are_shown(bench: Bench, erfassen: AppT
 
 def test_ak4_changed_candidate_counts_as_text_entry(bench: Bench, erfassen: AppTest) -> None:
     (record,) = bench.add_records([edition(1)], reading=UNSURE)
-    open_page(erfassen).button("edit_1").click().run()
+    open_page(erfassen).button(key(erfassen, "edit_1_1")).click().run()
     fill(erfassen, title="Digitale Fotografie heute")
     press(erfassen, "Speichern")
     assert done(bench, record) == (RecordStatus.DONE, Path.RECORDED, True)
 
 
-@pytest.mark.parametrize("button", ["candidate_1", "edit_1"])
+@pytest.mark.parametrize("button", ["candidate_1_1", "edit_1_1"])
 def test_ak5_candidate_without_isbn_and_author(bench: Bench, erfassen: AppTest, button: str) -> None:
     (record,) = bench.add_records([edition(1, isbn=None, author="")], reading=UNSURE)
-    open_page(erfassen).button(button).click().run()
-    if button == "edit_1":
+    open_page(erfassen).button(key(erfassen, button)).click().run()
+    if button == "edit_1_1":
         press(erfassen, "Speichern")
     assert done(bench, record) == (RecordStatus.DONE, Path.RECORDED, False)
     book = reload(bench, record).book
@@ -159,3 +160,36 @@ def test_task_stays_chosen_after_a_book(bench: Bench, erfassen: AppTest) -> None
     press(erfassen, "Speichern")
     assert erfassen.radio[0].value == Queue.RECORD
     assert erfassen.text[0].value == "Ausgabe bestätigen: 1 offen, Nacherfassung: 1 offen"
+
+
+def titles(page: AppTest) -> list[str]:
+    return [str(field.value) for field in page.text_input if str(field.key).endswith("_title")]
+
+
+def test_what_was_entered_is_kept(bench: Bench, page: Callable[[str], AppTest]) -> None:
+    bench.add_records([], [])
+    page("erfassen.py")
+    app = AppTest.from_file(str(cli.APP), default_timeout=20).run()
+    app.switch_page("seiten/erfassen.py").run()
+    fill(app, title="Der Garten")
+    press(app, "Später")
+    assert titles(app) == ["Digitale Fotografie"]
+    press(app, "Später")
+    assert titles(app) == ["Der Garten"]
+    app.switch_page("seiten/verzeichnis.py").run()
+    app.switch_page("seiten/erfassen.py").run()
+    assert not app.exception
+    assert titles(app) == ["Der Garten"]
+
+
+def test_data_entered_are_not_saved_for_another_book(bench: Bench, erfassen: AppTest) -> None:
+    first, second = bench.add_records([], [])
+    fill(open_page(erfassen), title="Der Garten", author="Eva Beet", isbn=isbn(7))
+    button = next(b for b in erfassen.button if b.label == "Speichern")
+    record_book(bench.repo, first, replace(VALID, title="Der Wald"), None, NOW)
+    button.click().run()
+    assert erfassen.warning
+    book = reload(bench, first).book
+    assert book is not None
+    assert book.title == "Der Wald"
+    assert reload(bench, second).status is RecordStatus.OPEN

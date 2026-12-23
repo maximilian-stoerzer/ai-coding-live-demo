@@ -3,18 +3,17 @@
 import streamlit as st
 
 from buecherkatalog.kern.durations import duration_statistics
-from buecherkatalog.kern.ports import StorageError
+from buecherkatalog.ui.seiten.bausteine import storage_errors_shown
 from buecherkatalog.ui.session import open_repository
 from buecherkatalog.ui.texts import seconds_text
 
 st.title("Dauer je Buch")
-st.text("Pausen von mehr als fünf Minuten zählen nicht mit.")
-try:
-    with open_repository() as repo:
-        statistics = duration_statistics(repo.all_records(), repo.activities())
-except StorageError as error:
-    st.error(f"Die Dauer kann nicht angezeigt werden. {error}")
-else:
+st.text(
+    "Pausen von mehr als fünf Minuten zählen nicht mit. Gemessen wird von Klick zu Klick: Wer vor einer"
+    " langen Pause nur liest, dessen Lesezeit fehlt. Der Median ist deshalb aussagekräftiger."
+)
+with storage_errors_shown(), open_repository() as repo:
+    statistics = duration_statistics(repo.all_records(), repo.activities())
     st.dataframe(
         [
             {

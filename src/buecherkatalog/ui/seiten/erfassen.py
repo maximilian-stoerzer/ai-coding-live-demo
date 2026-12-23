@@ -1,9 +1,14 @@
-"""Complete open records (BUCH-8, BUCH-9)."""
+"""Complete open records (BUCH-8, BUCH-9).
 
-from collections.abc import Sequence
+What a button does belongs to the book on the screen: its key names the record and the edition. If the
+book was completed elsewhere or its editions have changed, the key is gone and the click does nothing.
+"""
+
+from collections.abc import Callable, Sequence
 from dataclasses import asdict
 from datetime import datetime
 from functools import partial
+from zlib import crc32
 
 import streamlit as st
 
@@ -18,35 +23,92 @@ from buecherkatalog.ui.seiten.bausteine import (
     book_form,
     fill_form,
     save,
-    show_candidate,
     show_message,
     show_spine,
+    storage_errors_shown,
 )
 from buecherkatalog.ui.session import current_settings, open_repository
-from buecherkatalog.ui.texts import candidate_text
+from buecherkatalog.ui.texts import candidate_text, reading_text
 
 settings = current_settings()
+SHOWN = "shown_record"
+CANDIDATES = "shown_candidates"
+
+
+def choose_photo(repo: SqliteRepository, records: Sequence[Record]) -> Sequence[Record]:
+    """The records of the photo chosen, or all of them."""
+    photo_ids = list(dict.fromkeys(record.photo_id for record in records))
+    if st.session_state.get("photo") not in photo_ids:
+        st.session_state["photo"] = None
+    files = {photo.id: photo.file for photo in repo.photos()}
+    chosen = st.selectbox(
+        "Foto",
+        [None, *photo_ids],
+        key="photo",
+        format_func=lambda photo_id: files[photo_id] if photo_id else "Alle Fotos",
+    )
+    return [record for record in records if chosen in (None, record.photo_id)]
+
+
+def notice_lost_record(records: Sequence[Record]) -> None:
+    shown: Record | None = st.session_state.get(SHOWN)
+    if shown and shown not in records:
+        del st.session_state[SHOWN]
+        st.warning(
+            "Das zuletzt angezeigte Buch wurde inzwischen anderswo bearbeitet, in einem anderen Fenster oder"
+            " durch den Katalogabgleich. Von hier wurde dafür nichts gespeichert."
+        )
 
 
 def next_record(records: Sequence[Record]) -> Record:
-    """The first one not skipped; after the last one it starts all over."""
+    """The one on the screen as long as it is open, else the first one not skipped."""
+    shown: Record | None = st.session_state.get(SHOWN)
+    if shown and shown in records:
+        return shown
     skipped: set[int] = st.session_state.setdefault("skipped", set())
     remaining = [record for record in records if record.id not in skipped]
     if not remaining:
-        skipped.clear()
+        # After the last one it starts all over.
+        skipped.difference_update(record.id for record in records)
         remaining = list(records)
+    st.session_state[SHOWN] = remaining[0]
+    st.session_state.pop(CANDIDATES, None)
     return remaining[0]
+
+
+def finish(action: Callable[[], None], success: str) -> None:
+    """Save and go on to the next book."""
+
+    def act() -> None:
+        action()
+        st.session_state.pop(SHOWN)
+
+    save(act, success)
+
+
+def notice_changes(candidates: Sequence[Candidate]) -> None:
+    entries = [candidate.entry for candidate in candidates]
+    if st.session_state.get(CANDIDATES, entries) != entries:
+        st.warning("Die Vorschläge der Kataloge haben sich geändert. Bitte prüfen Sie sie noch einmal.")
+    st.session_state[CANDIDATES] = entries
+
+
+def button_key(name: str, record: Record, candidate: Candidate) -> str:
+    return f"{name}_{record.id}_{candidate.rank}_{crc32(repr(candidate.entry).encode())}"
 
 
 def confirm(repo: SqliteRepository, record: Record) -> None:
     st.subheader("Welche Ausgabe steht im Regal?")
-    for candidate in tied_editions(repo.record_candidates(record), settings.match_rules):
-        if show_candidate(candidate, "Diese"):
+    candidates = repo.record_candidates(record)
+    notice_changes(candidates)
+    for candidate in tied_editions(candidates, settings.match_rules):
+        text, button = st.columns([4, 1], vertical_alignment="center")
+        text.text(candidate_text(candidate))
+        if button.button("Diese", key=button_key("candidate", record, candidate)):
             now = datetime.now().astimezone()
-            take = partial(confirm_edition, repo, record, candidate.rank, settings.match_rules, now)
-            save(take, "Ausgabe bestätigt.")
-    if st.button("Keine passt"):
-        save(lambda: no_edition_fits(repo, record), "Das Buch steht jetzt in der Nacherfassung.")
+            finish(partial(confirm_edition, repo, record, candidate, now), "Ausgabe bestätigt.")
+    if st.button("Keine passt", key=f"none_{record.id}"):
+        finish(lambda: no_edition_fits(repo, record), "Das Buch steht jetzt in der Nacherfassung.")
 
 
 def as_input(candidate: Candidate) -> BookInput:
@@ -63,51 +125,65 @@ def enter(repo: SqliteRepository, record: Record) -> None:
     key = f"record_{record.id}"
     now = datetime.now().astimezone()
     candidates = repo.record_candidates(record)
+    notice_changes(candidates)
     if candidates:
         st.subheader("Ist es eines dieser Bücher?")
         with st.container(height=360):
             for candidate in candidates:
                 st.text(candidate_text(candidate))
                 with st.container(horizontal=True):
-                    chosen = st.button("Übernehmen", key=f"candidate_{candidate.rank}")
+                    chosen = st.button("Übernehmen", key=button_key("candidate", record, candidate))
                     st.button(
-                        "Bearbeiten", key=f"edit_{candidate.rank}", on_click=edit, args=(key, candidate)
+                        "Bearbeiten",
+                        key=button_key("edit", record, candidate),
+                        on_click=edit,
+                        args=(key, candidate),
                     )
                 if chosen:
                     take = partial(record_book, repo, record, as_input(candidate), candidate, now)
-                    save(take, "Buch erfasst.")
+                    finish(take, "Buch erfasst.")
     st.subheader("Oder geben Sie die Angaben ein")
     read = repo.spine(record.spine_id).reading if record.spine_id else None
     entered = book_form(key, BookInput(read.title, read.author, "", read.publisher) if read else BookInput())
-    if st.button("Speichern", type="primary"):
+    if st.button("Speichern", type="primary", key=f"save_{record.id}"):
         template = st.session_state.get(f"{key}_template")
-        save(partial(record_book, repo, record, entered, template, now), "Buch erfasst.")
+        finish(partial(record_book, repo, record, entered, template, now), "Buch erfasst.")
 
 
 st.title("Erfassen")
 show_message()
-with open_repository() as repo:
+with storage_errors_shown(), open_repository() as repo:
     records = {queue: repo.open_records(queue) for queue in Queue}
     if "task" not in st.session_state:
         st.session_state["task"] = next((queue for queue in Queue if records[queue]), Queue.CONFIRM)
     # The labels must not change, or the choice would be lost after every book.
     chosen = st.radio("Aufgabe", list(Queue), key="task", horizontal=True) or Queue.CONFIRM
     st.text(", ".join(f"{queue}: {len(records[queue])} offen" for queue in Queue))
+    notice_lost_record([record for queue in Queue for record in records[queue]])
     if not records[chosen]:
         note_activity(repo, None)
+        st.session_state.pop(SHOWN, None)
         st.info("Hier ist nichts offen.")
         st.stop()
-    record = next_record(records[chosen])
+    record = next_record(choose_photo(repo, records[chosen]))
     note_activity(repo, record.id)
     left, right = st.columns([1, 2])
     with left:
-        if record.spine_id:
-            show_spine(repo.photo(record.photo_id), repo.spine(record.spine_id))
-        if st.button("Später"):
-            st.session_state["skipped"].add(record.id)
-            st.rerun()
+        photo = repo.photo(record.photo_id)
+        spine = repo.spine(record.spine_id) if record.spine_id else None
+        if spine:
+            st.text(f"Regal {photo.shelf.label}, Foto {photo.file}, Buchrücken {spine.number}")
+            st.text(reading_text(spine.reading))
+        later = st.button("Später", key=f"later_{record.id}")
+        if spine:
+            show_spine(photo, spine)
     with right:
         if chosen is Queue.CONFIRM:
             confirm(repo, record)
         else:
             enter(repo, record)
+    if later:
+        # Only now, so that the form has kept what was entered.
+        st.session_state["skipped"].add(record.id)
+        st.session_state.pop(SHOWN)
+        st.rerun()

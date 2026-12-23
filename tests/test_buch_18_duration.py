@@ -11,11 +11,9 @@ from buecherkatalog.anwendung.change_record import correct_record, strike_record
 from buecherkatalog.anwendung.complete_record import confirm_edition, record_book
 from buecherkatalog.kern.book_input import BookInput
 from buecherkatalog.kern.durations import Activity, DurationStatistics, Group, duration, duration_statistics
-from buecherkatalog.kern.matching import MatchRules
 from buecherkatalog.kern.model import Book, Record
 from buecherkatalog.ui import cli
 
-RULES = MatchRules()
 BOOK = BookInput("Der Garten", "Eva Beet", isbn(7))
 NOTHING = DurationStatistics(0, None, None)
 
@@ -37,7 +35,8 @@ def test_ak1_mean_and_median_of_each_group(bench: Bench) -> None:
     tied = [edition(1), edition(2)]
     records = bench.add_records(*[tied] * 3, *[[]] * 5, [edition(1)])
     for record, took in zip(records[:3], (2, 3, 10), strict=True):
-        work(bench, record, confirm_edition, 1, RULES, took=took)
+        first = bench.repo.record_candidates(record)[0]
+        work(bench, record, confirm_edition, first, took=took)
     entry = bench.repo.record_candidates(records[0])[0]
     template = Book.from_entry(entry.entry)
     unchanged = BookInput(template.title, template.author, template.isbn, *_details(template))
@@ -83,7 +82,7 @@ def test_activity_after_the_completion_does_not_count() -> None:
 
 def test_correction_does_not_change_the_group(bench: Bench) -> None:
     (record,) = bench.add_records([edition(1), edition(2)])
-    work(bench, record, confirm_edition, 1, RULES, took=5)
+    work(bench, record, confirm_edition, bench.repo.record_candidates(record)[0], took=5)
     (done,) = bench.repo.records(record.photo_id)
     correct_record(bench.repo, done, BOOK, NOW + timedelta(days=1))
     statistics = duration_statistics(bench.repo.all_records(), bench.repo.activities())

@@ -33,6 +33,9 @@ class RunOutcome(StrEnum):
     FINISHED = "beendet"
     LIMIT_REACHED = "Kostengrenze erreicht"
     KEY_MISSING = "Schlüssel des Erkennungsdienstes fehlt"
+    KEY_REJECTED = "Erkennungsdienst lehnt den Schlüssel ab"
+    SERVICE_FAILED = "Erkennungsdienst antwortet mehrfach nacheinander nicht oder mit Fehlern"
+    NOT_STORED = "Antworten des Erkennungsdienstes lassen sich nicht speichern"
     NOTHING_TO_DO = "nichts zu tun"
 
 
@@ -149,8 +152,10 @@ class Record:
     corrected_at: datetime | None = None
     original_book: Book | None = None
     """The data before the first correction; the path stays as it was."""
+    text_corrected: bool = False
+    """Whether a correction has changed title, author or ISBN."""
 
     @property
     def without_text_entry(self) -> bool:
         """Whether a completed record counts as recorded without text entry (Z4, E2)."""
-        return not self.text_entered and self.corrected_at is None
+        return not self.text_entered and not self.text_corrected

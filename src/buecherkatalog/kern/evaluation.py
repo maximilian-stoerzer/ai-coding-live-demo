@@ -92,23 +92,26 @@ def evaluate(
 def _assign(
     reference: Sequence[ReferenceBook], photos: Mapping[int, PhotoRecords], rules: MatchRules
 ) -> tuple[Sequence[tuple[ReferenceBook, Record | None]], Sequence[tuple[int | None, Record]]]:
-    """By photo and number; books the tool has missed by photo and ISBN, or title without an ISBN."""
+    """By photo and number.
+
+    By photo and ISBN, or title without an ISBN: books the tool has missed, and books whose record
+    was struck and that may have been added anew (AN-16).
+    """
     rest = {(photo_id, r.id): (n, r) for photo_id, p in photos.items() for n, r in p.records}
     numbers = {(photo_id, n): r.id for (photo_id, _), (n, r) in rest.items() if n is not None}
     pairs: list[tuple[ReferenceBook, Record | None]] = []
-    for book in sorted(reference, key=lambda book: book.number is None):
-        if book.number is not None:
-            found = numbers.get((book.photo_id, book.number))
+    searched: list[tuple[ReferenceBook, Record | None]] = []
+    for book in reference:
+        found = numbers.get((book.photo_id, book.number)) if book.number is not None else None
+        record = rest.pop((book.photo_id, found))[1] if found is not None else None
+        if record and record.status is not RecordStatus.STRUCK:
+            pairs.append((book, record))
         else:
-            found = next(
-                (
-                    r.id
-                    for (photo_id, _), (_, r) in rest.items()
-                    if photo_id == book.photo_id and _same_book(book, r, rules)
-                ),
-                None,
-            )
-        pairs.append((book, rest.pop((book.photo_id, found))[1] if found is not None else None))
+            searched.append((book, record))
+    for book, struck in searched:
+        same = (key for key, (_, r) in rest.items() if key[0] == book.photo_id and _same_book(book, r, rules))
+        key = next(same, None)
+        pairs.append((book, rest.pop(key)[1] if key else struck))
     return pairs, [(n, r) for n, r in rest.values() if r.status is not RecordStatus.STRUCK]
 
 

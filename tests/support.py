@@ -60,7 +60,7 @@ def claude(
         max_retries=0,
         http_client=anthropic.DefaultHttpxClient(transport=httpx2.MockTransport(handler)),
     )
-    return ClaudeRecognizer(client, "test-model", PhotoDirectory(photos), max_bytes)
+    return ClaudeRecognizer(client, "test-model", PhotoDirectory(photos), max_bytes, retry_pause=0)
 
 
 def write_photo(path: Path, size: tuple[int, int] = (400, 300), **save_options: Any) -> None:
@@ -94,13 +94,15 @@ def marc_record(
     )
 
 
-def dnb_answer(*records: str) -> httpx2.Response:
+def dnb_answer(*records: str, total: int | None = None) -> httpx2.Response:
+    """``total``: hits the DNB has, if it does not tell all of them."""
+    found = len(records) if total is None else total
     wrapped = "".join(f"<record><recordData>{record}</recordData></record>" for record in records)
     return httpx2.Response(
         200,
         text='<?xml version="1.0" encoding="UTF-8"?>'
         '<searchRetrieveResponse xmlns="http://www.loc.gov/zing/srw/"><version>1.1</version>'
-        f"<numberOfRecords>{len(records)}</numberOfRecords><records>{wrapped}</records>"
+        f"<numberOfRecords>{found}</numberOfRecords><records>{wrapped}</records>"
         "</searchRetrieveResponse>",
     )
 
@@ -109,8 +111,9 @@ def work(title: str = "Digitale Fotografie", *isbns: str, **changes: Any) -> dic
     return {"title": title, "author_name": ["Anna Müller"], "isbn": list(isbns)} | changes
 
 
-def open_library_answer(*works: dict[str, Any]) -> httpx2.Response:
-    return httpx2.Response(200, json={"docs": list(works)})
+def open_library_answer(*works: dict[str, Any], total: int | None = None) -> httpx2.Response:
+    found = len(works) if total is None else total
+    return httpx2.Response(200, json={"numFound": found, "docs": list(works)})
 
 
 Answering = httpx2.Response | Exception

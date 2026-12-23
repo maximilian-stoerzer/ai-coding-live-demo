@@ -6,6 +6,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps, UnidentifiedImageError
 
+from buecherkatalog.adapter.photo_files import PhotoDirectory
 from buecherkatalog.kern.recognition import Box, UnusablePhotoError
 
 MAX_SIDE = 2048
@@ -15,12 +16,15 @@ _FORMATS = {"JPEG", "MPO", "PNG"}
 _SUFFIXES = {".jpg", ".jpeg", ".png"}
 
 
-def upright_image(path: Path, max_bytes: int) -> Image.Image:
-    """The photo, turned upright; raises UnusablePhotoError with the reason."""
-    if path.stat().st_size > max_bytes:
+def upright_image(photos: PhotoDirectory, file: str, max_bytes: int) -> Image.Image:
+    """The photo, turned upright; raises UnusablePhotoError with the reason, or PhotoAccessError."""
+    # Read as a whole first: a file that is locked for a moment is not a damaged one.
+    data = photos.read(file)
+    if len(data) > max_bytes:
         raise UnusablePhotoError("Datei zu groß")
+    path = Path(file)
     try:
-        with Image.open(path) as image:
+        with Image.open(io.BytesIO(data)) as image:
             if image.format not in _FORMATS:
                 raise UnusablePhotoError(f"Bildformat {image.format} wird nicht unterstützt")
             return ImageOps.exif_transpose(image).convert("RGB")
@@ -35,9 +39,9 @@ def upright_image(path: Path, max_bytes: int) -> Image.Image:
         raise UnusablePhotoError("Datei beschädigt") from None
 
 
-def spine_image(path: Path, box: Box, max_bytes: int) -> Image.Image:
+def spine_image(photos: PhotoDirectory, file: str, box: Box, max_bytes: int) -> Image.Image:
     """The part of the photo that shows one spine, with a little of its surroundings."""
-    image = upright_image(path, max_bytes)
+    image = upright_image(photos, file, max_bytes)
     margin_x, margin_y = (0.15 * (box.right - box.left), 0.03 * (box.bottom - box.top))
     left, right = (box.left - margin_x) * image.width, (box.right + margin_x) * image.width
     top, bottom = (box.top - margin_y) * image.height, (box.bottom + margin_y) * image.height
@@ -47,9 +51,11 @@ def spine_image(path: Path, box: Box, max_bytes: int) -> Image.Image:
     )
 
 
-def numbered_image(path: Path, boxes: Mapping[int, Box], max_bytes: int) -> Image.Image:
+def numbered_image(
+    photos: PhotoDirectory, file: str, boxes: Mapping[int, Box], max_bytes: int
+) -> Image.Image:
     """A scaled copy of the photo with a frame and a number for each spine."""
-    image = upright_image(path, max_bytes)
+    image = upright_image(photos, file, max_bytes)
     image.thumbnail((MAX_SIDE, MAX_SIDE))
     draw = ImageDraw.Draw(image)
     font = ImageFont.load_default(max(12, image.width // 60))
@@ -62,9 +68,9 @@ def numbered_image(path: Path, boxes: Mapping[int, Box], max_bytes: int) -> Imag
     return image
 
 
-def scaled_jpeg(path: Path, max_bytes: int) -> bytes:
+def scaled_jpeg(photos: PhotoDirectory, file: str, max_bytes: int) -> bytes:
     """Newly encoded copy for the recognition service; carries nothing but pixels."""
-    image = upright_image(path, max_bytes)
+    image = upright_image(photos, file, max_bytes)
     image.thumbnail((MAX_SIDE, MAX_SIDE))
     image.info.clear()
     buffer = io.BytesIO()

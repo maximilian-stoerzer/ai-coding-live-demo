@@ -3,7 +3,7 @@
 import base64
 import json
 import logging
-from pathlib import Path
+import time
 from typing import Any
 
 import anthropic
@@ -13,13 +13,19 @@ from buecherkatalog.adapter.photo_files import PhotoDirectory
 from buecherkatalog.kern.recognition import (
     Answer,
     Box,
+    KeyRejectedError,
     Reading,
     RecognitionError,
+    ServiceError,
     Usage,
     confidence_or_zero,
 )
+from buecherkatalog.kern.text import clean
 
 log = logging.getLogger(__name__)
+
+ATTEMPTS = 3
+RETRY_PAUSE = 5.0
 
 MAX_TOKENS = 16000
 TOOL_NAME = "buchruecken_melden"
@@ -70,9 +76,15 @@ TOOL: anthropic.types.ToolParam = {
 
 class ClaudeRecognizer:
     def __init__(
-        self, client: anthropic.Anthropic | None, model: str, photos: PhotoDirectory, max_bytes: int
+        self,
+        client: anthropic.Anthropic | None,
+        model: str,
+        photos: PhotoDirectory,
+        max_bytes: int,
+        retry_pause: float = RETRY_PAUSE,
     ) -> None:
         """Without a client (no API key) stored answers can still be interpreted."""
+        self._retry_pause = retry_pause
         self._client = client
         self._model = model
         self._photos = photos
@@ -85,51 +97,60 @@ class ClaudeRecognizer:
     def ask(self, file: str) -> str:
         if self._client is None:
             raise RecognitionError("Schlüssel des Erkennungsdienstes fehlt")
-        path: Path = self._photos.path(file)
-        if not path.exists():
-            raise RecognitionError("Bilddatei fehlt")
-        image = base64.standard_b64encode(scaled_jpeg(path, self._max_bytes)).decode()
-        try:
-            # A forced tool choice is rejected by the model (ADR 0002), so the prompt asks for the tool.
-            response = self._client.messages.with_raw_response.create(
-                model=self._model,
-                max_tokens=MAX_TOKENS,
-                system=INSTRUCTION,
-                tools=[TOOL],
-                tool_choice={"type": "auto"},
-                messages=[
-                    {
-                        "role": "user",
-                        "content": [
-                            {
-                                "type": "image",
-                                "source": {"type": "base64", "media_type": "image/jpeg", "data": image},
-                            },
-                            {"type": "text", "text": REQUEST},
-                        ],
-                    }
-                ],
-            )
-        except anthropic.APIConnectionError as error:
-            log.warning("recognition service unreachable: %s", error)
-            raise RecognitionError("Erkennungsdienst nicht erreichbar") from error
-        except anthropic.APIStatusError as error:
-            log.warning("recognition service refused the request: %s", error)
-            raise RecognitionError(_status_reason(error.status_code)) from error
+        image = base64.standard_b64encode(scaled_jpeg(self._photos, file, self._max_bytes)).decode()
+        for attempt in range(1, ATTEMPTS + 1):
+            try:
+                return self._send(self._client, image)
+            except anthropic.APITimeoutError as error:
+                # Never sent again unasked: the first request may have been worked on and billed.
+                log.warning("recognition service timed out")
+                raise ServiceError("Zeitüberschreitung, möglicherweise trotzdem berechnet") from error
+            except anthropic.APIConnectionError as error:
+                log.warning("recognition service unreachable: %s", error)
+                raise ServiceError("Erkennungsdienst nicht erreichbar") from error
+            except anthropic.APIStatusError as error:
+                log.warning("recognition service refused the request: %s", error)
+                # A refused request is not billed. Overload and limits pass.
+                if attempt == ATTEMPTS or not (error.status_code == 429 or error.status_code >= 500):
+                    raise _status_error(error.status_code) from error
+                time.sleep(attempt * self._retry_pause)
+        raise AssertionError("unreachable")
+
+    def _send(self, client: anthropic.Anthropic, image: str) -> str:
+        # A forced tool choice is rejected by the model (ADR 0002), so the prompt asks for the tool.
+        response = client.messages.with_raw_response.create(
+            model=self._model,
+            max_tokens=MAX_TOKENS,
+            system=INSTRUCTION,
+            tools=[TOOL],
+            tool_choice={"type": "auto"},
+            messages=[
+                {
+                    "role": "user",
+                    "content": [
+                        {
+                            "type": "image",
+                            "source": {"type": "base64", "media_type": "image/jpeg", "data": image},
+                        },
+                        {"type": "text", "text": REQUEST},
+                    ],
+                }
+            ],
+        )
         return response.http_response.text
 
     def interpret(self, payload: str) -> Answer:
         return interpret(payload)
 
 
-def _status_reason(status: int) -> str:
+def _status_error(status: int) -> ServiceError:
     match status:
         case 401 | 403:
-            return "Erkennungsdienst lehnt den Schlüssel ab"
+            return KeyRejectedError("Erkennungsdienst lehnt den Schlüssel ab")
         case 429:
-            return "Anfragegrenze des Erkennungsdienstes erreicht"
+            return ServiceError("Anfragegrenze des Erkennungsdienstes erreicht")
         case _:
-            return f"Erkennungsdienst meldet Fehler {status}"
+            return ServiceError(f"Erkennungsdienst meldet Fehler {status}")
 
 
 def interpret(payload: str) -> Answer:
@@ -183,4 +204,4 @@ def _text(value: object) -> str:
         return ""
     if not isinstance(value, str):
         raise TypeError("text expected")
-    return value.strip()
+    return clean(value)

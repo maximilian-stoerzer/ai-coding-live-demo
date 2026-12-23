@@ -7,6 +7,7 @@ from collections.abc import Iterator, Mapping, Sequence
 from contextlib import contextmanager
 from dataclasses import astuple, fields
 from datetime import date, datetime
+from decimal import Decimal
 from pathlib import Path as FilePath
 from types import TracebackType
 from typing import Self
@@ -34,7 +35,7 @@ from buecherkatalog.kern.recognition import Box, Reading, Usage
 log = logging.getLogger(__name__)
 
 UNREADABLE = "Der Datenbestand ist nicht lesbar oder nicht beschreibbar."
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 SCHEMA = """
 CREATE TABLE shelf (
     id INTEGER PRIMARY KEY,
@@ -66,7 +67,8 @@ CREATE TABLE usage (
     run_id INTEGER NOT NULL REFERENCES run(id),
     photo_id INTEGER NOT NULL REFERENCES photo(id),
     input_tokens INTEGER NOT NULL,
-    output_tokens INTEGER NOT NULL
+    output_tokens INTEGER NOT NULL,
+    cost_eur TEXT NOT NULL
 );
 CREATE TABLE spine (
     id INTEGER PRIMARY KEY,
@@ -118,6 +120,7 @@ CREATE TABLE record (
     completed_at TEXT,
     corrected_at TEXT,
     original_book TEXT,
+    text_corrected INTEGER NOT NULL DEFAULT 0,
     CHECK (status <> 'erledigt' OR (path <> '' AND title <> '' AND author <> '' AND isbn <> ''))
 );
 CREATE TABLE activity (
@@ -134,6 +137,7 @@ COMPLETE = (
 )
 CORRECT = """
     UPDATE record SET corrected_at = ?,
+        text_corrected = text_corrected OR title <> ? OR author <> ? OR isbn <> ?,
         original_book = COALESCE(original_book, json_object('title', title, 'author', author, 'isbn', isbn,
             'publisher', publisher, 'year', year, 'edition', edition)),
         title = ?, author = ?, isbn = ?, publisher = ?, year = ?, edition = ?"""
@@ -181,11 +185,27 @@ class SqliteRepository:
             raise _storage_error(error) from error
 
     def _create_schema(self) -> None:
-        version = self._db.execute("PRAGMA user_version").fetchone()[0]
+        version = self._version()
         if version == 0:
-            self._db.executescript(f"BEGIN; {SCHEMA} PRAGMA user_version = {SCHEMA_VERSION}; COMMIT;")
-        elif version != SCHEMA_VERSION:
-            raise RuntimeError(f"Datenbank hat Schema {version}, erwartet wird {SCHEMA_VERSION}")
+            with self._db:
+                # Two programs may meet at a new file: the second one waits here and finds it complete.
+                self._db.execute("BEGIN IMMEDIATE")
+                version = self._version()
+                if version == 0:
+                    for statement in SCHEMA.split(";"):
+                        self._db.execute(statement)
+                    self._db.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+                    version = SCHEMA_VERSION
+        if version != SCHEMA_VERSION:
+            self._db.close()
+            raise StorageError(
+                f"Der Datenbestand stammt aus einer anderen Fassung des Werkzeugs (Schema {version},"
+                f" erwartet {SCHEMA_VERSION}). Er wurde nicht verändert."
+            )
+
+    def _version(self) -> int:
+        version: int = self._db.execute("PRAGMA user_version").fetchone()[0]
+        return version
 
     def shelves(self) -> Sequence[Shelf]:
         return [_shelf(row, row["id"]) for row in self._rows("SELECT * FROM shelf ORDER BY label")]
@@ -262,6 +282,14 @@ class SqliteRepository:
             ).rowcount
         return changed > 0
 
+    def take_back_replacement(self, photo_id: int) -> bool:
+        with self._transaction():
+            changed = self._db.execute(
+                "UPDATE photo SET status = ? WHERE id = ? AND status = ?",
+                (PhotoStatus.UNUSABLE, photo_id, PhotoStatus.REPLACED),
+            ).rowcount
+        return changed > 0
+
     def add_record(self, photo_id: int, book: Book, now: datetime) -> None:
         with self._transaction():
             self._db.execute(
@@ -280,7 +308,8 @@ class SqliteRepository:
             self._db.execute("UPDATE photo SET reviewed_at = NULL WHERE id = ?", (photo_id,))
 
     def correct(self, record_id: int, book: Book, now: datetime) -> None:
-        self._change(CORRECT, (now.isoformat(), *astuple(book)), record_id, RecordStatus.DONE)
+        values = (now.isoformat(), book.title, book.author, book.isbn, *astuple(book))
+        self._change(CORRECT, values, record_id, RecordStatus.DONE)
 
     def strike(self, record_id: int) -> None:
         update = "UPDATE record SET status = ?"
@@ -418,22 +447,19 @@ class SqliteRepository:
         run_id: int | None = row[0]
         return run_id
 
-    def add_run(self) -> int:
+    def begin_part(self, run_id: int | None, now: datetime) -> tuple[int, int]:
         with self._transaction():
-            return _new_id(self._db.execute("INSERT INTO run DEFAULT VALUES"))
-
-    def begin_part(self, run_id: int, now: datetime) -> int:
-        with self._transaction():
+            if run_id is None:
+                run_id = _new_id(self._db.execute("INSERT INTO run DEFAULT VALUES"))
             self._db.execute(
                 "UPDATE photo SET run_id = ? WHERE run_id IS NULL AND status = ?",
                 (run_id, PhotoStatus.PENDING),
             )
-            return _new_id(
-                self._db.execute(
-                    "INSERT INTO run_part (run_id, started_at, last_progress_at) VALUES (?, ?, ?)",
-                    (run_id, now.isoformat(), now.isoformat()),
-                )
+            part = self._db.execute(
+                "INSERT INTO run_part (run_id, started_at, last_progress_at) VALUES (?, ?, ?)",
+                (run_id, now.isoformat(), now.isoformat()),
             )
+            return run_id, _new_id(part)
 
     def save_progress(self, part_id: int, now: datetime) -> None:
         with self._transaction():
@@ -448,12 +474,12 @@ class SqliteRepository:
                 (now.isoformat(), outcome, part_id),
             )
 
-    def record_usage(self, run_id: int, photo_id: int, answer_id: str, usage: Usage) -> None:
+    def record_usage(self, run_id: int, photo_id: int, answer_id: str, usage: Usage, cost: Decimal) -> None:
         with self._transaction():
             self._db.execute(
-                "INSERT OR IGNORE INTO usage (answer_id, run_id, photo_id, input_tokens, output_tokens)"
-                " VALUES (?, ?, ?, ?, ?)",
-                (answer_id, run_id, photo_id, usage.input_tokens, usage.output_tokens),
+                "INSERT OR IGNORE INTO usage (answer_id, run_id, photo_id, input_tokens, output_tokens,"
+                " cost_eur) VALUES (?, ?, ?, ?, ?, ?)",
+                (answer_id, run_id, photo_id, usage.input_tokens, usage.output_tokens, str(cost)),
             )
 
     def usage(self, run_id: int) -> Usage:
@@ -463,6 +489,10 @@ class SqliteRepository:
             (run_id,),
         )
         return Usage(*row)
+
+    def cost(self, run_id: int) -> Decimal:
+        rows = self._rows("SELECT cost_eur FROM usage WHERE run_id = ?", (run_id,))
+        return sum((Decimal(row["cost_eur"]) for row in rows), Decimal(0))
 
     def runs(self) -> Sequence[int]:
         return [row["id"] for row in self._rows("SELECT id FROM run ORDER BY id")]
@@ -543,6 +573,7 @@ def _record(row: sqlite3.Row) -> Record:
             completed_at=_time(row["completed_at"]),
             corrected_at=_time(row["corrected_at"]),
             original_book=Book(**json.loads(row["original_book"])) if row["original_book"] else None,
+            text_corrected=bool(row["text_corrected"]),
         )
     except (ValueError, TypeError) as error:
         # For example after a manual change of the file.

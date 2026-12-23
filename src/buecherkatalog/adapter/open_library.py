@@ -5,13 +5,13 @@ from collections.abc import Sequence
 from typing import Any
 
 from buecherkatalog.adapter.catalog_client import CatalogClient
-from buecherkatalog.kern.catalog import CatalogEntry, CatalogUnavailableError
+from buecherkatalog.kern.catalog import CatalogEntry, CatalogUnavailableError, Hits
 from buecherkatalog.kern.isbn import find_isbn
 from buecherkatalog.kern.matching import MatchRules, all_words
+from buecherkatalog.kern.text import clean
 
 URL = "https://openlibrary.org/search.json"
-MAX_WORKS = 10
-MAX_ISBNS_PER_WORK = 5
+MAX_WORKS = 100
 
 
 class OpenLibraryCatalog:
@@ -21,9 +21,9 @@ class OpenLibraryCatalog:
         self._client = client
         self._rules = rules
 
-    def search(self, title: str, author: str) -> Sequence[CatalogEntry]:
+    def search(self, title: str, author: str) -> Hits:
         if not self._rules.words(title):
-            return []
+            return Hits(())
         params = {
             "title": " ".join(all_words(title)),
             "limit": str(MAX_WORKS),
@@ -34,9 +34,12 @@ class OpenLibraryCatalog:
         return parse(self._client.get(URL, params))
 
 
-def parse(body: bytes) -> Sequence[CatalogEntry]:
+def parse(body: bytes) -> Hits:
     try:
-        return [entry for work in json.loads(body)["docs"] for entry in _entries(work)]
+        answer = json.loads(body)
+        works = answer["docs"]
+        entries = [entry for work in works for entry in _entries(work)]
+        return Hits(entries, int(answer["numFound"]) <= len(works))
     except (ValueError, KeyError, TypeError, AttributeError, RecursionError) as error:
         raise CatalogUnavailableError("Open Library: Antwort in unerwartetem Format") from error
 
@@ -47,12 +50,12 @@ def _entries(work: dict[str, Any]) -> Sequence[CatalogEntry]:
     publishers = _texts(work, "publisher")
     years = _texts(work, "publish_year")
     found = {isbn for number in _texts(work, "isbn") if (isbn := find_isbn(number))}
-    isbns: list[str | None] = [*sorted(found)[:MAX_ISBNS_PER_WORK]]
+    isbns: list[str | None] = [*sorted(found)]
     return [
         CatalogEntry(
             source=OpenLibraryCatalog.name,
             title=": ".join(
-                filter(None, (str(work["title"]).strip(), str(work.get("subtitle") or "").strip()))
+                filter(None, (clean(str(work["title"])), clean(str(work.get("subtitle") or ""))))
             ),
             author="; ".join(authors),
             publisher=publishers[0] if len(publishers) == 1 else "",
@@ -70,4 +73,4 @@ def _texts(work: dict[str, Any], name: str) -> list[str]:
     values = work.get(name) or []
     if not isinstance(values, list):
         raise TypeError(name)
-    return [str(value).strip() for value in values]
+    return [clean(str(value)) for value in values]

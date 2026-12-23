@@ -69,7 +69,7 @@ def test_ak2_table_1(
     confidence: float, similarity: float, ties: int, matching: int, queue: Queue | None
 ) -> None:
     decision = decide(
-        replace(READING, confidence=confidence), candidates([similarity] * ties, matching), True, RULES
+        replace(READING, confidence=confidence), candidates([similarity] * ties, matching), RULES
     )
     assert (decision.queue, decision.ties) == (queue, ties)
     assert (decision.chosen is None) == (queue is not None)
@@ -96,7 +96,7 @@ def test_ak3_table_2(title: str, author: str, known_title: str, known_author: st
 
 @pytest.mark.parametrize(("similarities", "ties"), [([1.0, 0.9], 2), ([1.0, 0.89], 1), ([1.0, 0.896], 2)])
 def test_ak4_table_3(similarities: list[float], ties: int) -> None:
-    assert decide(READING, candidates(similarities), True, RULES).ties == ties
+    assert decide(READING, candidates(similarities), RULES).ties == ties
 
 
 @pytest.mark.parametrize(
@@ -223,3 +223,24 @@ def test_unusable_setting_is_reported(
 ) -> None:
     assert main(["status"], {"BUCH_DATA_DIR": str(tmp_path), "BUCH_TIE_DISTANCE": value}) == 2
     assert "BUCH_TIE_DISTANCE" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    ("ties", "matching", "queue"),
+    [(1, 0, Queue.CONFIRM), (2, 1, Queue.CONFIRM), (11, 1, Queue.RECORD), (0, 0, Queue.RECORD)],
+)
+def test_no_takeover_if_editions_may_be_missing(ties: int, matching: int, queue: Queue) -> None:
+    decision = decide(READING, candidates([1.0] * ties, matching), RULES, all_found=False)
+    assert (decision.queue, decision.chosen) == (queue, None)
+
+
+def test_ak2_entries_without_isbn_are_no_editions(desk: Desk) -> None:
+    record = desk.match(replace(ENTRY, isbn=None), replace(ENTRY, isbn=None, year="2015"))
+    assert (record.status, record.queue) == (RecordStatus.OPEN, Queue.RECORD)
+    assert (desk.spine.similarity, desk.spine.ties) == (None, 0)
+    assert len(desk.repo.candidates(desk.spine.id)) == 2
+
+
+@pytest.mark.parametrize("author", ["J. R.", "der", "J.-P."])
+def test_ak3_author_of_initials_only_counts_as_not_read(author: str) -> None:
+    assert RULES.similarity(replace(READING, author=author), ENTRY) == 1.0

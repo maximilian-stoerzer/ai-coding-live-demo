@@ -52,7 +52,27 @@ class UnusablePhotoError(Exception):
 
 
 class RecognitionError(Exception):
-    """The service gave no answer; the message is a reason fit for display."""
+    """There is no answer; the message is a reason fit for display. The photo may be tried again."""
+
+
+class PhotoAccessError(RecognitionError):
+    """The photo file is missing or cannot be read at the moment."""
+
+
+class ServiceError(RecognitionError):
+    """The service gave no answer; the next photo may fare the same."""
+
+
+class KeyRejectedError(ServiceError):
+    """No photo will be evaluated with this key."""
+
+
+class AnswerNotStoredError(Exception):
+    """The answer was paid for but cannot be stored; it must not be lost, and no other be asked for."""
+
+    def __init__(self, answer: Answer) -> None:
+        super().__init__("answer not stored")
+        self.answer = answer
 
 
 def confidence_or_zero(value: object) -> float:

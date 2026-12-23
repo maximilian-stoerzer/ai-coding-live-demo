@@ -206,3 +206,30 @@ def test_record_stays_chosen_after_a_change(bench: Bench, kontrolle: AppTest) ->
     assert kontrolle.selectbox[1].value == second.id
     press(kontrolle, "Streichung zurücknehmen")
     assert reload(bench, second) == second
+
+
+def test_books_that_look_alike_can_be_told_apart(bench: Bench, kontrolle: AppTest) -> None:
+    (record,) = bench.add_records([edition(1)])
+    for _ in range(3):
+        add_book(bench.repo, record.photo_id, BOOK, NOW)
+    kontrolle.run()
+    choice = kontrolle.selectbox(key=f"record_of_{record.photo_id}")
+    assert len(set(choice.options)) == 4
+    _, first, *others = bench.repo.records(record.photo_id)
+    choice.set_value(first.id).run()
+    press(kontrolle, "Streichen")
+    assert reload(bench, first).status is RecordStatus.STRUCK
+    assert {reload(bench, other).status for other in others} == {RecordStatus.DONE}
+
+
+@pytest.mark.parametrize("change", [{"publisher": "Neu"}, {"year": "1999"}, {"edition": "9."}])
+def test_ak3_only_title_author_and_isbn_count_as_text_entry(bench: Bench, change: dict[str, str]) -> None:
+    (record,) = bench.add_records([edition(1)])
+    correct_record(bench.repo, record, corrected(record, **change), LATER)
+    after = reload(bench, record)
+    assert after.corrected_at == LATER
+    assert after.without_text_entry
+    correct_record(bench.repo, after, corrected(after, title="Neu"), LATER)
+    title_changed = reload(bench, record)
+    correct_record(bench.repo, title_changed, corrected(title_changed, publisher="Neuer"), LATER)
+    assert not reload(bench, record).without_text_entry

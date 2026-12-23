@@ -2,26 +2,27 @@
 
 from buecherkatalog.kern.model import Photo
 from buecherkatalog.kern.ports import AnswerStore, Recognizer, Repository
-from buecherkatalog.kern.recognition import Answer, RecognitionError
+from buecherkatalog.kern.recognition import Answer, AnswerNotStoredError, RecognitionError
 
 
 def obtain_answer(photo: Photo, recognizer: Recognizer, store: AnswerStore) -> Answer:
     """Stored answer of the photo, or a new one from the service, stored before anything else happens.
 
-    Raises UnusablePhotoError or RecognitionError. Touches no database, so it may run in a worker thread.
+    Raises UnusablePhotoError, RecognitionError or AnswerNotStoredError.
+    Touches no database, so it may run in a worker thread.
     """
-    payload = store.load(photo.id)
+    payload = store.load(photo)
     if payload is None:
         payload = recognizer.ask(photo.file)
-        store.save(photo.id, payload)
+        try:
+            store.save(photo, payload)
+        except (OSError, RecognitionError) as error:
+            raise AnswerNotStoredError(recognizer.interpret(payload)) from error
     try:
-        answer = recognizer.interpret(payload)
+        return recognizer.interpret(payload)
     except RecognitionError:
-        store.set_aside(photo.id)
+        store.set_aside(photo)
         raise
-    if answer.failure:
-        store.set_aside(photo.id)
-    return answer
 
 
 def save_result(photo: Photo, answer: Answer, repo: Repository) -> None:

@@ -24,6 +24,15 @@ class CatalogEntry:
 
 
 @dataclass(frozen=True, slots=True)
+class Hits:
+    """What one catalogue found."""
+
+    entries: Sequence[CatalogEntry]
+    all_found: bool = True
+    """False if the catalogue has more hits than it was asked for."""
+
+
+@dataclass(frozen=True, slots=True)
 class Candidate:
     """A catalogue entry that may be the book on the spine."""
 
@@ -37,6 +46,8 @@ class SearchResult:
     entries: Sequence[CatalogEntry]
     complete: bool
     """True if every main catalogue answered (ADR 0008 no. 5)."""
+    all_found: bool = True
+    """False if a catalogue has more hits, so that an edition may be missing (ADR 0006)."""
 
 
 class CatalogUnavailableError(Exception):

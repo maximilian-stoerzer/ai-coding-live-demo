@@ -2,7 +2,8 @@
 
 import csv
 import io
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Collection, Mapping, Sequence
+from functools import cache
 from pathlib import Path
 
 from buecherkatalog.kern.book_input import parse_isbn
@@ -17,8 +18,14 @@ class InvalidReferenceError(Exception):
     """The reference cannot be used; the message names the column or line."""
 
 
-def read_reference(path: Path, photo_ids: Mapping[str, int]) -> Sequence[ReferenceBook]:
-    """``photo_ids``: the known photos by file, as the photo list shows them."""
+def read_reference(
+    path: Path, photo_ids: Mapping[str, int], numbers: Callable[[int], Collection[int]]
+) -> Sequence[ReferenceBook]:
+    """``photo_ids``: the known photos by file, as the photo list shows them.
+
+    ``numbers``: the numbers of the spines on a photo.
+    """
+    known = cache(numbers)
     text = _text(path)
     header = text.partition("\n")[0]
     rows = csv.DictReader(io.StringIO(text), delimiter=";" if ";" in header else ",", strict=True)
@@ -35,6 +42,8 @@ def read_reference(path: Path, photo_ids: Mapping[str, int]) -> Sequence[Referen
             try:
                 book = _book(values, photo_ids)
                 if book.number is not None:
+                    if book.number not in known(book.photo_id):
+                        raise ValueError(f"Nummer {book.number} gibt es auf diesem Foto nicht")
                     if (book.photo_id, book.number) in used:
                         raise ValueError(f"Nummer {book.number} kommt auf diesem Foto doppelt vor")
                     used.add((book.photo_id, book.number))

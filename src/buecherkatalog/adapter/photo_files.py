@@ -3,6 +3,8 @@
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 
+from buecherkatalog.kern.recognition import PhotoAccessError
+
 _IGNORED = {"thumbs.db", "desktop.ini"}
 
 
@@ -29,6 +31,15 @@ class PhotoDirectory:
             if folder.is_dir():
                 stray += [f"{folder.name}/{p.name}" for p in _visible(folder) if p.is_dir()]
         return stray
+
+    def read(self, file: str) -> bytes:
+        """Raises PhotoAccessError if the file is missing or, for the moment, locked."""
+        try:
+            return self.path(file).read_bytes()
+        except FileNotFoundError:
+            raise PhotoAccessError("Bilddatei fehlt") from None
+        except OSError:
+            raise PhotoAccessError("Bilddatei ist zurzeit nicht lesbar") from None
 
     def path(self, file: str) -> Path:
         """Absolute path of a photo; refuses anything outside the photo directory (threat model no. 12)."""

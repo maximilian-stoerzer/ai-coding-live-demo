@@ -1,10 +1,14 @@
 """Evaluate the recorded books against a reference (BUCH-17)."""
 
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 
 from buecherkatalog.kern.evaluation import Evaluation, PhotoRecords, ReferenceBook, evaluate
 from buecherkatalog.kern.matching import MatchRules
 from buecherkatalog.kern.ports import Repository
+
+
+def spine_numbers(repo: Repository, photo_id: int) -> Collection[int]:
+    return {spine.number for spine in repo.spines(photo_id)}
 
 
 def evaluate_reference(repo: Repository, reference: Sequence[ReferenceBook], rules: MatchRules) -> Evaluation:

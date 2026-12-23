@@ -36,7 +36,7 @@ def clocked(bench: Bench) -> Bench:
 
 
 def report(bench: Bench) -> RunReport:
-    return report_run(bench.repo, bench.repo.runs()[-1], bench.services.prices)
+    return report_run(bench.repo, bench.repo.runs()[-1])
 
 
 def test_ak1_summary_of_a_run(clocked: Bench) -> None:
@@ -98,7 +98,7 @@ def test_ak3_continued_run(clocked: Bench) -> None:
 def test_ak4_failed_photos_with_reason(bench: Bench) -> None:
     bench.add(3)
     (bench.root / "fotos" / "R012" / "01.jpg").write_bytes(b"no image")
-    bench.answer = lambda n: httpx2.Response(500, text="secret details") if n == 1 else good(n)
+    bench.answer = lambda n: httpx2.Response(500, text="secret details") if n <= 3 else good(n)
     good = Bench(bench.root, bench.repo).answer
     bench.run()
     assert failure_lines(report(bench).failures) == [
@@ -142,6 +142,7 @@ def test_interface_is_served_to_this_computer_only(tmp_path: Path, monkeypatch: 
     assert cli.main(["start"], {"BUCH_DATA_DIR": str(tmp_path)}) == 0
     assert "--server.address=127.0.0.1" in commands[0]
     assert "--browser.gatherUsageStats=false" in commands[0]
+    assert "--server.showEmailPrompt=false" in commands[0]
 
 
 def test_page_reads_in_photos_only_after_confirmation(bench: Bench, lauf: AppTest) -> None:

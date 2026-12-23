@@ -2,6 +2,7 @@
 
 import base64
 import io
+import json
 from collections.abc import Callable
 from datetime import date
 from pathlib import Path
@@ -15,10 +16,12 @@ from support import claude, message, request_body, spine_item, write_photo
 from buecherkatalog.adapter.answer_files import AnswerDirectory
 from buecherkatalog.adapter.claude_recognizer import ClaudeRecognizer, interpret
 from buecherkatalog.adapter.photo_files import PhotoDirectory
+from buecherkatalog.adapter.settings import load_settings
 from buecherkatalog.adapter.sqlite_repository import SqliteRepository
 from buecherkatalog.anwendung.evaluate_photo import obtain_answer, save_result
 from buecherkatalog.kern.model import Photo, PhotoStatus, Spine
 from buecherkatalog.kern.recognition import Box, RecognitionError, UnusablePhotoError
+from buecherkatalog.ui import services
 
 FILE = "R012_2028-12-15/privat.jpg"
 
@@ -31,7 +34,7 @@ class Bench:
         self.path = self.photo_dir / FILE
         self.repo = SqliteRepository(root / "k.sqlite")
         self.repo.add_photos("R012", date(2028, 12, 15), [FILE])
-        self.store = AnswerDirectory(root / "rohantworten")
+        self.store = AnswerDirectory(root / "rohantworten", PhotoDirectory(self.photo_dir))
         self.requests: list[httpx2.Request] = []
         self.max_bytes = 10_000_000
 
@@ -116,7 +119,7 @@ def test_ak4_missing_or_invalid_confidence_is_zero(bench: Bench, value: object) 
     # NaN cannot be sent as JSON by httpx2, so the raw answer is written directly.
     import json
 
-    bench.store.save(bench.photo.id, json.dumps(message([without, spine_item(lesesicherheit=value)])))
+    bench.store.save(bench.photo, json.dumps(message([without, spine_item(lesesicherheit=value)])))
     bench.evaluate(message([]))
     assert [s.reading.confidence for s in bench.spines] == [0.0, 0.0]
 
@@ -133,6 +136,21 @@ def test_ak5_photo_is_sent_upright(bench: Bench) -> None:
     write_photo(bench.path, (400, 300), exif=exif)
     bench.evaluate(message([spine_item()]))
     assert Image.open(io.BytesIO(bench.sent_image())).size == (300, 400)
+
+
+def test_ak5_photo_is_turned_in_the_right_direction(bench: Bench) -> None:
+    exif = Image.Exif()
+    exif[0x0112] = 6  # to be turned clockwise: what is stored on the left belongs to the top
+    image = Image.new("RGB", (400, 300), "white")
+    image.paste("black", (0, 0, 200, 300))
+    bench.path.parent.mkdir(parents=True, exist_ok=True)
+    image.save(bench.path, exif=exif)
+    bench.evaluate(message([spine_item()]))
+    sent = Image.open(io.BytesIO(bench.sent_image())).convert("L")
+    top, bottom = sent.getpixel((150, 50)), sent.getpixel((150, 350))
+    assert isinstance(top, int | float)
+    assert isinstance(bottom, int | float)
+    assert top < 50 < 200 < bottom
 
 
 def test_ak6_text_like_an_instruction_is_plain_data(bench: Bench, tmp_path: Path) -> None:
@@ -207,7 +225,7 @@ def test_ak9_truncated_answer_is_not_used(bench: Bench) -> None:
 
 def test_stored_answer_is_used_instead_of_a_new_request(bench: Bench) -> None:
     bench.evaluate(message([spine_item()]))
-    stored = bench.store.load(bench.photo.id)
+    stored = bench.store.load(bench.photo)
     assert stored is not None
     obtain_answer(bench.photo, claude(lambda _: httpx2.Response(500), bench.photo_dir), bench.store)
     assert len(bench.requests) == 1
@@ -261,8 +279,72 @@ def test_unreadable_answer_is_an_error() -> None:
 
 
 def test_unreadable_stored_answer_is_set_aside(bench: Bench) -> None:
-    bench.store.save(bench.photo.id, "<html>")
+    bench.store.save(bench.photo, "<html>")
     bench.evaluate(message([spine_item()]))
     assert bench.photo.reason == "Antwort des Erkennungsdienstes ist nicht lesbar"
     bench.evaluate(message([spine_item()]))
     assert bench.photo.status is PhotoStatus.EVALUATED
+
+
+def test_answer_belongs_to_the_photo_not_to_its_number(bench: Bench, tmp_path: Path) -> None:
+    bench.evaluate(message([spine_item()]))
+    other = "R001_2028-12-15/anders.jpg"
+    write_photo(bench.photo_dir / other)
+    with SqliteRepository(tmp_path / "neu.sqlite") as repo:
+        repo.add_photos("R001", date(2028, 12, 15), [other])
+        repo.add_photos("R012", date(2028, 12, 15), [FILE])
+        stranger, same = repo.photos()
+    assert stranger.id == bench.photo.id
+    assert not bench.store.has(stranger)
+    assert bench.store.load(stranger) is None
+    assert bench.store.has(same)
+
+
+def test_answer_does_not_fit_an_exchanged_file(bench: Bench) -> None:
+    bench.evaluate(message([spine_item()]))
+    write_photo(bench.path, (300, 200))
+    assert not bench.store.has(bench.photo)
+
+
+def test_locked_file_is_tried_again(bench: Bench, monkeypatch: pytest.MonkeyPatch) -> None:
+    def refuse(_: Path) -> bytes:
+        raise PermissionError("used by another process")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "read_bytes", refuse)
+        assert not bench.store.has(bench.photo)
+        bench.evaluate(message([spine_item()]))
+    assert (bench.photo.status, bench.photo.reason) == (
+        PhotoStatus.PENDING,
+        "Bilddatei ist zurzeit nicht lesbar",
+    )
+    bench.evaluate(message([spine_item()]))
+    assert bench.photo.status is PhotoStatus.EVALUATED
+
+
+def test_photo_is_not_sent_again_after_a_timeout(bench: Bench) -> None:
+    def late(_: httpx2.Request) -> httpx2.Response:
+        raise httpx2.ReadTimeout("no answer")
+
+    bench.evaluate(late)
+    assert len(bench.requests) == 1
+    assert bench.photo.reason == "Zeitüberschreitung, möglicherweise trotzdem berechnet"
+    assert bench.photo.status is PhotoStatus.PENDING
+
+
+@pytest.mark.parametrize(("status", "requests"), [(429, 3), (529, 3), (400, 1), (401, 1)])
+def test_only_passing_refusals_are_tried_again(bench: Bench, status: int, requests: int) -> None:
+    bench.evaluate(lambda _: httpx2.Response(status))
+    assert len(bench.requests) == requests
+
+
+def test_client_does_not_repeat_requests_by_itself() -> None:
+    recognizer = services.recognizer(load_settings({"ANTHROPIC_API_KEY": "sk-test"}))
+    assert recognizer._client is not None
+    assert recognizer._client.max_retries == 0
+
+
+def test_text_that_cannot_be_stored_is_cleaned(bench: Bench) -> None:
+    broken = message([spine_item("Der\ud800 \x00Garten\n", autor="U\u0308nal")])
+    bench.evaluate(lambda _: httpx2.Response(200, content=json.dumps(broken)))
+    assert (bench.spines[0].reading.title, bench.spines[0].reading.author) == ("Der Garten", "Ünal")

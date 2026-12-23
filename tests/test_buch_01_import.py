@@ -1,5 +1,7 @@
 """BUCH-1: read in photo folders."""
 
+import sqlite3
+import threading
 from datetime import date
 from pathlib import Path
 
@@ -9,6 +11,7 @@ from buecherkatalog.adapter.photo_files import PhotoDirectory
 from buecherkatalog.adapter.sqlite_repository import SqliteRepository
 from buecherkatalog.anwendung.import_photos import ConfirmationMissingError, ImportResult, import_photos
 from buecherkatalog.kern.model import PhotoStatus
+from buecherkatalog.kern.ports import StorageError
 from buecherkatalog.ui.cli import main
 
 TODAY = date(2028, 12, 18)
@@ -127,7 +130,7 @@ def test_photo_path_stays_inside_the_photo_directory(inventory: Inventory) -> No
 def test_unknown_schema_version_is_refused(tmp_path: Path) -> None:
     with SqliteRepository(tmp_path / "k.sqlite") as repo:
         repo._db.execute("PRAGMA user_version = 99")
-    with pytest.raises(RuntimeError, match="Schema 99"):
+    with pytest.raises(StorageError, match="Schema 99"):
         SqliteRepository(tmp_path / "k.sqlite")
 
 
@@ -143,3 +146,67 @@ def test_command_line_reads_in_after_confirmation(tmp_path: Path, capsys: pytest
     output = capsys.readouterr().out
     assert "1 neue Fotos" in output
     assert "falsch: Name entspricht nicht" in output
+
+
+@pytest.mark.parametrize("name", ["r012_2028-12-15", "KÜCHE_2028-12-15"])
+def test_ak4_folder_renamed_in_case_only_is_not_read_again(inventory: Inventory, name: str) -> None:
+    old = {"r": "R012_2028-12-15", "K": "Küche_2028-12-15"}[name[0]]
+    inventory.put(old, "a.jpg")
+    inventory.read()
+    (inventory.source.root / old).rename(inventory.source.root / name)
+    inventory.put(name, "b.jpg")
+    assert inventory.read() == ImportResult(added=1)
+    assert inventory.files() == sorted([f"{old}/a.jpg", f"{name}/b.jpg"])
+    assert len(inventory.repo.shelves()) == 1
+
+
+def test_ak5_folders_that_differ_in_case_only_conflict(inventory: Inventory) -> None:
+    class Source:
+        """As on Linux, where both may exist."""
+
+        def folders(self) -> dict[str, list[str]]:
+            return {"R012_2028-12-15": ["a.jpg"], "r012_2028-12-15": ["a.jpg"], "R013_2028-12-15": ["a.jpg"]}
+
+        def stray_entries(self) -> list[str]:
+            return []
+
+    result = import_photos(Source(), inventory.repo, confirmed=True, today=TODAY)
+    assert set(result.problems) == {"R012_2028-12-15", "r012_2028-12-15"}
+    assert result.added == 1
+
+
+def test_ak7_umlaut_stored_as_two_characters(inventory: Inventory) -> None:
+    inventory.put("Ku\u0308che_2028-12-15", "a.jpg")
+    assert inventory.read() == ImportResult(added=1)
+    assert inventory.repo.shelves()[0].label == "K\u00fcche"
+    assert inventory.read() == ImportResult(added=0)
+
+
+def test_older_database_is_refused_with_the_reason(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    with sqlite3.connect(tmp_path / "katalog.sqlite") as connection:
+        connection.execute("PRAGMA user_version = 1")
+    connection.close()
+    assert main(["protokoll"], {"BUCH_DATA_DIR": str(tmp_path)}) == 1
+    assert "anderen Fassung des Werkzeugs (Schema 1, erwartet 2)" in capsys.readouterr().out
+
+
+def test_new_database_is_created_once(tmp_path: Path) -> None:
+    failures: list[Exception] = []
+    start = threading.Barrier(8)
+
+    def open_it(path: Path) -> None:
+        start.wait()
+        try:
+            SqliteRepository(path).close()
+        except StorageError as error:
+            failures.append(error)
+
+    for attempt in range(5):
+        threads = [threading.Thread(target=open_it, args=(tmp_path / f"{attempt}.sqlite",)) for _ in range(8)]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join()
+    assert failures == []

@@ -6,6 +6,7 @@ from pathlib import Path
 
 import httpx2
 import pytest
+from bench import isbn
 from support import FakeCatalogs, dnb_answer, marc_record, open_library_answer, work
 
 from buecherkatalog.adapter import catalog_client
@@ -15,7 +16,7 @@ from buecherkatalog.anwendung.match_spines import save_match, search_catalogs
 from buecherkatalog.kern.catalog import Candidate, CatalogUnavailableError
 from buecherkatalog.kern.isbn import find_isbn
 from buecherkatalog.kern.matching import MatchRules
-from buecherkatalog.kern.model import MatchStatus, Spine
+from buecherkatalog.kern.model import MatchStatus, Queue, RecordStatus, Spine
 from buecherkatalog.kern.recognition import Box, Reading
 
 ISBN_A, ISBN_B, ISBN_C = "9783831026371", "9783864915970", "9783836218573"
@@ -72,12 +73,12 @@ def test_ak2_only_the_text_read_and_the_application_are_sent(desk: Desk) -> None
         "version": "1.1",
         "operation": "searchRetrieve",
         "recordSchema": "MARC21-xml",
-        "maximumRecords": "10",
+        "maximumRecords": "100",
         "query": 'tit="garten" and tit="ideen" and tit="100" and per="müller"',
     }
     assert dict(open_library.url.params) == {
         "title": "der garten 100 ideen",
-        "limit": "10",
+        "limit": "100",
         "fields": "title,subtitle,author_name,isbn,publisher,publish_year",
         "author": "müller",
     }
@@ -202,7 +203,9 @@ def test_details_of_a_dnb_record(desk: Desk) -> None:
         '<subfield code="4">ctb</subfield></datafield>'
         "</record>"
     )
-    desk.dnb = dnb_answer(record, record.replace("ctb", "aut"), marc_record(author="Voltaire"))
+    desk.dnb = dnb_answer(
+        record, record.replace("ctb", "aut").replace("Bd. 2", "Bd. 3"), marc_record(author="Voltaire")
+    )
     desk.match(reading("Garten", ""))
     entries = [candidate.entry for candidate in desk.candidates()]
     assert [entry.author for entry in entries] == ["Tom Ang", "Tom Ang", "Voltaire"]
@@ -290,3 +293,38 @@ def test_plain_http_is_never_used() -> None:
 
 def test_application_names_itself_without_contact() -> None:
     assert user_agent("") == "buecherkatalog/0.1.0"
+
+
+@pytest.mark.parametrize("failing", ["dnb", "open_library"])
+def test_list_of_hits_that_is_not_complete_is_noticed(desk: Desk, failing: str) -> None:
+    desk.dnb = dnb_answer(marc_record(isbn=ISBN_A), total=101 if failing == "dnb" else 1)
+    desk.open_library = open_library_answer(
+        work("Digitale Fotografie", ISBN_A), total=101 if failing == "open_library" else 1
+    )
+    result = search_catalogs(reading(), desk.catalogs)
+    assert (result.complete, result.all_found) == (True, False)
+    desk.match(reading())
+    (record,) = desk.repo.records(desk.photo.id)
+    assert (record.status, record.queue) == (RecordStatus.OPEN, Queue.CONFIRM)
+
+
+def test_all_editions_of_a_work_count(desk: Desk) -> None:
+    desk.open_library = open_library_answer(work("Digitale Fotografie", *(isbn(n) for n in range(12))))
+    desk.match(reading())
+    assert desk.spines[0].ties == 12
+    assert desk.repo.records(desk.photo.id)[0].queue is Queue.RECORD
+
+
+def test_ak6_entries_without_isbn_do_not_multiply(desk: Desk) -> None:
+    desk.dnb = dnb_answer(marc_record(isbn=None))
+    desk.open_library = DOWN
+    desk.match(reading())
+    desk.match()
+    desk.match()
+    assert len(desk.candidates()) == 1
+
+
+def test_only_the_best_candidates_are_kept(desk: Desk) -> None:
+    desk.open_library = open_library_answer(work("Fotografie", *(isbn(n) for n in range(60))))
+    desk.match(reading())
+    assert [candidate.rank for candidate in desk.candidates()] == list(range(1, 51))

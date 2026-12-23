@@ -1,9 +1,14 @@
 """BUCH-6: protect credentials."""
 
+import json
 import logging
+from collections.abc import Callable
+from html import escape
 from pathlib import Path
+from urllib.parse import quote_plus
 
 import pytest
+from support import FakeCatalogs
 
 from buecherkatalog.adapter.redaction import RedactingFormatter, Redactor
 from buecherkatalog.adapter.settings import SECRET_NAMES, load_settings
@@ -61,3 +66,21 @@ def test_ak3_missing_key_is_named_and_the_tool_starts(
     output = capsys.readouterr().out
     assert "ANTHROPIC_API_KEY" in output
     assert "Auswertung von Fotos ist gesperrt" in output
+
+
+@pytest.mark.parametrize(
+    "spelling",
+    [quote_plus, escape, repr, ascii, json.dumps, lambda text: json.dumps(text, ensure_ascii=False)],
+)
+def test_ak2_other_spellings_are_masked(spelling: Callable[[str], str]) -> None:
+    secret = 'Käse & "Brot"\\1'
+    assert Redactor([secret])(spelling(secret)).strip("'\"") == "***"
+
+
+def test_search_terms_are_not_logged(tmp_path: Path) -> None:
+    assert main(["status"], {"BUCH_DATA_DIR": str(tmp_path)}) == 0
+    catalogs = FakeCatalogs().catalogs
+    catalogs[0].search("Geheimer Titel", "")
+    for handler in logging.getLogger().handlers:
+        handler.flush()
+    assert "geheimer" not in (tmp_path / "protokoll.log").read_text(encoding="utf-8").lower()

@@ -1,4 +1,4 @@
-"""The directory of books: equal books become one entry with a number of copies (GR6)."""
+"""The directory of books: equal books become one entry with a number of copies (GR4)."""
 
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass

@@ -17,7 +17,7 @@ def add_book(repo: Repository, photo_id: int, entered: BookInput, now: datetime)
 
 
 def correct_record(repo: Repository, record: Record, entered: BookInput, now: datetime) -> None:
-    """Change a completed record; it then counts as recorded with text entry (E2)."""
+    """Change a completed record; a new title, author or ISBN counts as text entry (E2)."""
     book = entered.check()
     if book == record.book:
         raise RefusedError("Die Angaben sind unverändert.")

@@ -3,9 +3,10 @@
 from collections.abc import Mapping, Sequence
 from contextlib import AbstractContextManager
 from datetime import date, datetime
+from decimal import Decimal
 from typing import Protocol
 
-from buecherkatalog.kern.catalog import Candidate, CatalogEntry
+from buecherkatalog.kern.catalog import Candidate, Hits
 from buecherkatalog.kern.durations import Activity
 from buecherkatalog.kern.matching import Decision
 from buecherkatalog.kern.model import (
@@ -47,17 +48,17 @@ class Recognizer(Protocol):
 
 
 class AnswerStore(Protocol):
-    def has(self, photo_id: int) -> bool: ...
+    def has(self, photo: Photo) -> bool: ...
 
-    def load(self, photo_id: int) -> str | None: ...
+    def load(self, photo: Photo) -> str | None: ...
 
-    def save(self, photo_id: int, payload: str) -> None: ...
+    def save(self, photo: Photo, payload: str) -> None: ...
 
-    def set_aside(self, photo_id: int) -> None: ...
+    def set_aside(self, photo: Photo) -> None: ...
 
 
 class Catalog(Protocol):
-    def search(self, title: str, author: str) -> Sequence[CatalogEntry]:
+    def search(self, title: str, author: str) -> Hits:
         """Entries for the text read on a spine; raises CatalogUnavailableError."""
         ...
 
@@ -155,6 +156,10 @@ class Repository(Protocol):
         """False, and nothing is changed, unless the photo is unusable."""
         ...
 
+    def take_back_replacement(self, photo_id: int) -> bool:
+        """The photo is unusable again. False, and nothing is changed, unless it is replaced."""
+        ...
+
     def spine(self, spine_id: int) -> Spine: ...
 
     def candidates(self, spine_id: int) -> Sequence[Candidate]:
@@ -186,10 +191,11 @@ class Repository(Protocol):
         """The latest run that has a pending photo or an open match (AN-8)."""
         ...
 
-    def add_run(self) -> int: ...
+    def begin_part(self, run_id: int | None, now: datetime) -> tuple[int, int]:
+        """Continue the run or begin a new one; photos without a run join it.
 
-    def begin_part(self, run_id: int, now: datetime) -> int:
-        """Note the start or continuation of the run; photos without a run join it."""
+        Returns the numbers of the run and of its new part.
+        """
         ...
 
     def save_progress(self, part_id: int, now: datetime) -> None:
@@ -198,11 +204,15 @@ class Repository(Protocol):
 
     def end_part(self, part_id: int, now: datetime, outcome: RunOutcome) -> None: ...
 
-    def record_usage(self, run_id: int, photo_id: int, answer_id: str, usage: Usage) -> None:
-        """Each answer counts once, however often it is interpreted."""
+    def record_usage(self, run_id: int, photo_id: int, answer_id: str, usage: Usage, cost: Decimal) -> None:
+        """Each answer counts once, however often it is interpreted. The cost is in EUR."""
         ...
 
     def usage(self, run_id: int) -> Usage: ...
+
+    def cost(self, run_id: int) -> Decimal:
+        """In EUR, with the prices at the time of each answer."""
+        ...
 
     def runs(self) -> Sequence[int]:
         """Oldest first."""

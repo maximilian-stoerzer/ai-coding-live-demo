@@ -50,7 +50,8 @@ class MatchRules:
 
     def similarity(self, reading: Reading, entry: CatalogEntry) -> float:
         title = self._share(reading.title, entry.title)
-        if not reading.author:
+        if not self.words(reading.author):
+            # Nothing read, or only initials (ADR 0006).
             return float(title)
         author = self._share(reading.author, entry.all_authors)
         return float(self.title_weight * title + (1 - self.title_weight) * author)
@@ -78,9 +79,9 @@ def rank_candidates(
 
     Best similarity first, then matching publishers, then entries with an ISBN.
     """
-    best: dict[str, tuple[float, CatalogEntry]] = {}
-    for number, entry in enumerate(entries):
-        key = entry.isbn or f"without ISBN {number}"
+    best: dict[str | CatalogEntry, tuple[float, CatalogEntry]] = {}
+    for entry in entries:
+        key = entry.isbn or entry
         similarity = rules.similarity(reading, entry)
         if key not in best or similarity > best[key][0]:
             best[key] = (similarity, entry)
@@ -114,8 +115,19 @@ def tied_editions(candidates: Sequence[Candidate], rules: MatchRules) -> Sequenc
     return [c for c in editions if best - _rounded(c.similarity) <= rules.tie_distance]
 
 
-def decide(reading: Reading, candidates: Sequence[Candidate], complete: bool, rules: MatchRules) -> Decision:
-    """The way of the book, checked in the order of ADR 0006; ``complete``: all main catalogues answered."""
+def decide(
+    reading: Reading,
+    candidates: Sequence[Candidate],
+    rules: MatchRules,
+    *,
+    complete: bool = True,
+    all_found: bool = True,
+) -> Decision:
+    """The way of the book, checked in the order of ADR 0006.
+
+    ``complete``: all main catalogues answered. ``all_found``: none has more hits than it told; otherwise
+    another edition may be missing, and no edition is taken over automatically.
+    """
     tied = [candidate.entry for candidate in tied_editions(candidates, rules)]
     if not tied:
         return Decision(Queue.RECORD, None, 0)
@@ -123,10 +135,10 @@ def decide(reading: Reading, candidates: Sequence[Candidate], complete: bool, ru
     best = _rounded(similarity)
     if not complete or best < MIN_SIMILARITY or _rounded(reading.confidence) < MIN_CONFIDENCE:
         return Decision(Queue.RECORD, similarity, len(tied))
-    if len(tied) == 1:
+    if all_found and len(tied) == 1:
         return Decision(None, similarity, 1, tied[0])
     matching = [entry for entry in tied if rules.same_publisher(reading.publisher, entry.all_publishers)]
-    if len(matching) == 1:
+    if all_found and len(matching) == 1:
         return Decision(None, similarity, len(tied), matching[0])
     queue = Queue.RECORD if len(tied) > MAX_CHOICES else Queue.CONFIRM
     return Decision(queue, similarity, len(tied))

@@ -1,7 +1,7 @@
 """Compare a photo with its records (BUCH-11)."""
 
 from collections import Counter
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -56,3 +56,19 @@ def mark_replaced(repo: Repository, photo_id: int) -> None:
     """The unusable photo has been taken anew; raises RefusedError."""
     if not repo.mark_replaced(photo_id):
         raise RefusedError("Nur ein nicht auswertbares Foto kann ersetzt werden.")
+
+
+def take_back_replacement(repo: Repository, photo_id: int) -> None:
+    """The photo was marked as replaced by mistake; raises RefusedError."""
+    if not repo.take_back_replacement(photo_id):
+        raise RefusedError("Das Foto ist nicht als ersetzt markiert.")
+
+
+def has_successor(photo: Photo, photos: Iterable[Photo]) -> bool:
+    """Whether the shelf has a photo read in later that may replace this one."""
+    return any(
+        other.id > photo.id
+        and other.shelf.id == photo.shelf.id
+        and other.status in (PhotoStatus.PENDING, PhotoStatus.EVALUATED)
+        for other in photos
+    )

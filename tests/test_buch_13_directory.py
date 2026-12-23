@@ -90,10 +90,21 @@ def test_ak6_unreadable_data_are_reported(bench: Bench, verzeichnis: AppTest, da
         connection.close()
     verzeichnis.run()
     assert not verzeichnis.exception
-    assert verzeichnis.error[0].value.startswith("Das Verzeichnis kann nicht angezeigt werden.")
+    assert verzeichnis.error[0].value.startswith("Die Seite kann nicht angezeigt werden.")
     assert not verzeichnis.dataframe
     assert not verzeichnis.info
 
 
 def test_no_book_yet(verzeichnis: AppTest) -> None:
     assert verzeichnis.run().info[0].value == "Es ist noch kein Buch erfasst."
+
+
+def test_ak1_books_that_look_alike_can_be_told_apart(bench: Bench, verzeichnis: AppTest) -> None:
+    for _ in range(3):
+        (record,) = bench.add_records([])
+        record_book(bench.repo, record, BookInput("Der Garten", "Eva Beet", NO_ISBN), None, NOW)
+    choice = verzeichnis.run().selectbox[0]
+    assert len(set(choice.options)) == 3
+    assert list(verzeichnis.dataframe[0].value["Nr."]) == [1, 2, 3]
+    choice.set_value(0).run()
+    assert [e.value for e in verzeichnis.text][1:] == ["Regal R001, Foto R001/00.jpg"]

@@ -2,21 +2,29 @@
 
 from collections.abc import Callable, Mapping
 from dataclasses import replace
+from datetime import date
 from pathlib import Path as FilePath
 
 import pytest
-from bench import NOW, READING, Bench, edition, isbn, press
+from bench import NOW, READING, Bench, confirm, edition, isbn, press
 from PIL import Image
 from streamlit.testing.v1 import AppTest
 
 from buecherkatalog.adapter.images import numbered_image
-from buecherkatalog.anwendung.check_photo import is_open, mark_replaced, mark_reviewed, overview
-from buecherkatalog.anwendung.complete_record import confirm_edition, record_book
+from buecherkatalog.adapter.photo_files import PhotoDirectory
+from buecherkatalog.anwendung.check_photo import (
+    is_open,
+    mark_replaced,
+    mark_reviewed,
+    overview,
+    take_back_replacement,
+)
+from buecherkatalog.anwendung.complete_record import record_book
 from buecherkatalog.kern.book_input import BookInput
-from buecherkatalog.kern.matching import MatchRules
-from buecherkatalog.kern.model import PhotoStatus, RecordStatus
+from buecherkatalog.kern.model import PhotoStatus, Queue, RecordStatus
 from buecherkatalog.kern.ports import RefusedError
 from buecherkatalog.kern.recognition import Box
+from buecherkatalog.ui import cli
 
 BOOK = BookInput("Der Garten", "Eva Beet", isbn(7))
 
@@ -31,7 +39,7 @@ def fill_photo(bench: Bench) -> int:
     automatic, tied, nothing = [edition(1)], [edition(1), edition(2)], []
     records = bench.add_records(*[automatic] * 3, *[tied] * 12, *[nothing] * 19)
     for record in records[3:14]:
-        confirm_edition(bench.repo, record, 1, MatchRules(), NOW)
+        confirm(bench, record, 1)
     for record in records[15:33]:
         record_book(bench.repo, record, BOOK, None, NOW)
     return records[0].photo_id
@@ -60,7 +68,9 @@ def test_ak1_on_the_page(bench: Bench, kontrolle: AppTest) -> None:
 
 def test_ak1_spines_are_marked_on_the_photo(tmp_path: FilePath) -> None:
     Image.new("RGB", (400, 300), "white").save(tmp_path / "a.png")
-    image = numbered_image(tmp_path / "a.png", {1: Box(0.5, 0.5, 0.75, 0.9), 2: Box(1, 1, 1, 1)}, 10_000)
+    image = numbered_image(
+        PhotoDirectory(tmp_path), "a.png", {1: Box(0.5, 0.5, 0.75, 0.9), 2: Box(1, 1, 1, 1)}, 10_000
+    )
     assert image.size == (400, 300)
     assert image.getpixel((299, 200)) != (255, 255, 255)
     assert image.getpixel((100, 100)) == (255, 255, 255)
@@ -148,3 +158,64 @@ def test_photo_without_spines(bench: Bench, kontrolle: AppTest) -> None:
 
 def test_no_photo_yet(kontrolle: AppTest) -> None:
     assert kontrolle.run().info[0].value == "Es ist noch kein Foto eingelesen."
+
+
+def test_ak1_numbers_are_written_on_the_photo(tmp_path: FilePath) -> None:
+    Image.new("RGB", (400, 300), "white").save(tmp_path / "a.png")
+    box = Box(0.25, 0.25, 0.75, 0.9)
+    one, other = (numbered_image(PhotoDirectory(tmp_path), "a.png", {n: box}, 10_000) for n in (1, 8))
+    assert one.tobytes() != other.tobytes()
+
+
+def test_ak4_replacement_is_taken_back(bench: Bench, kontrolle: AppTest) -> None:
+    bench.add(1)
+    bench.repo.mark_unusable(1, "Datei beschädigt")
+    press(kontrolle.run(), "Durch Neuaufnahme ersetzt")
+    press(kontrolle, "Markierung zurücknehmen")
+    (photo,) = bench.photos
+    assert (photo.status, photo.reason) == (PhotoStatus.UNUSABLE, "Datei beschädigt")
+    with pytest.raises(RefusedError):
+        take_back_replacement(bench.repo, 1)
+
+
+def test_ak4_missing_new_photo_is_pointed_out(bench: Bench, kontrolle: AppTest) -> None:
+    bench.add(1)
+    bench.repo.mark_unusable(1, "Datei beschädigt")
+    assert "noch keine Neuaufnahme" in kontrolle.run().warning[0].value
+    bench.add(2)
+    assert not kontrolle.run().warning
+
+
+def test_ak6_file_that_goes_missing_later_is_named(bench: Bench, kontrolle: AppTest) -> None:
+    bench.add_records([edition(1)])
+    assert len(kontrolle.run().get("image")) == 1
+    (bench.root / "fotos" / "R001" / "00.jpg").unlink()
+    kontrolle.run()
+    assert not kontrolle.get("image")
+    assert "Die Bilddatei fehlt oder ist nicht lesbar: R001/00.jpg" in [e.value for e in kontrolle.text]
+
+
+def test_open_records_of_the_photo_are_one_click_away(bench: Bench, page: Callable[[str], AppTest]) -> None:
+    bench.add_records([edition(1), edition(2)])
+    (waiting,) = bench.add_records([])
+    page("kontrolle.py")
+    app = AppTest.from_file(str(cli.APP), default_timeout=20).run()
+    app.switch_page("seiten/kontrolle.py").run()
+    app.selectbox(key="checked_photo").set_value(waiting.photo_id).run()
+    press(app, "Offene Erfassungen ergänzen")
+    assert app.title[0].value == "Erfassen"
+    assert app.radio[0].value == Queue.RECORD
+    assert "Foto R002/00.jpg" in app.text[1].value
+
+
+def test_photo_stays_chosen_when_others_are_read_in(bench: Bench, kontrolle: AppTest) -> None:
+    bench.add_records([edition(1)])
+    (record,) = bench.add_records([edition(2)])
+    kontrolle.run().selectbox(key="checked_photo").set_value(record.photo_id).run()
+    bench.repo.add_photos("A001", date(2028, 12, 1), ["A001/00.jpg"])
+    press(kontrolle, "Streichen")
+    assert kontrolle.selectbox(key="checked_photo").value == record.photo_id
+    assert [r.status for photo in bench.photos for r in bench.repo.records(photo.id)] == [
+        RecordStatus.DONE,
+        RecordStatus.STRUCK,
+    ]

@@ -31,16 +31,31 @@ uv run --no-project --env-file .env .venv\Scripts\buecherkatalog.exe start
 
 Der Browser öffnet die Oberfläche. `Strg+C` im Terminal beendet sie.
 
+## Mit Probedaten ausprobieren
+
+Unter `daten/probe` liegen auf dem Entwicklungsrechner sieben ausgewertete Testfotos mit 249 Buchrücken (nicht im Repository). Zum
+Ausprobieren braucht es weder Schlüssel noch Geld:
+
+```powershell
+$env:BUCH_DATA_DIR = "daten/probe"; .venv\Scripts\buecherkatalog.exe start
+```
+
+Was dort erfasst wird, bleibt in den Probedaten. Für den normalen Betrieb ein neues Terminal öffnen.
+
 ## Ablauf
 
 1. **Fotos ablegen:** je Regal ein Ordner unter `daten/fotos/`, benannt nach Regal und Fototag, zum Beispiel `R012_2026-12-16`.
    JPEG oder PNG, keine Personen und keine Unterlagen im Bild.
 2. **Fotos und Lauf:** Fotos einlesen, dann den Lauf starten. Er sendet jedes neue Foto an den Erkennungsdienst und **kostet Geld**.
-   An der Kostengrenze hält er an. Ein abgebrochener Lauf wird fortgesetzt, ohne Fotos doppelt zu bezahlen.
+   Er hält an der Kostengrenze an, bei abgelehntem Schlüssel und wenn der Dienst fünfmal hintereinander versagt. Der nächste Start setzt
+   ihn fort; gespeicherte Antworten werden nicht erneut bezahlt. Nach einer Zeitüberschreitung kann der Dienst ein Foto trotzdem
+   berechnet haben; das steht dann als Grund beim Foto. Automatisch übernommen wird nur, wenn die Kataloge alle Treffer geliefert haben.
 3. **Erfassen:** Unter „Ausgabe bestätigen“ die Ausgabe wählen, die im Regal steht. Unter „Nacherfassung“ einen Kandidaten übernehmen
-   oder die Angaben eintippen. „Später“ überspringt ein Buch.
+   oder die Angaben eintippen. „Später“ überspringt ein Buch, Eingetipptes bleibt dabei erhalten, solange das Browserfenster offen ist.
+   Unter „Foto“ lassen sich die Bücher eines Fotos auswählen.
 4. **Fotos prüfen:** Foto und nummerierte Buchrücken vergleichen, übersehene Bücher anlegen, falsche Erfassungen streichen oder
-   korrigieren, dann „Auf Sicht geprüft“. Jede spätere Änderung hebt den Vermerk auf.
+   korrigieren, dann „Auf Sicht geprüft“. Jede spätere Änderung hebt den Vermerk auf. „Offene Erfassungen ergänzen“ führt zu den offenen
+   Büchern des Fotos. „Durch Neuaufnahme ersetzt“ lässt sich zurücknehmen.
 5. **Verzeichnis:** gleiche Bücher mit Stückzahl, zu jedem Eintrag die Fotos.
 6. **Dauer je Buch:** Mittelwert und Median der Bedienzeit.
 
@@ -81,4 +96,6 @@ Alle Einstellungen sind Umgebungsvariablen, am einfachsten in `.env`. Nur der Sc
 ## Daten und Sicherung
 
 Im Datenverzeichnis liegen `fotos/`, `antworten/` (bezahlte Antworten), `katalog.sqlite` und das Protokoll. Gesichert wird das ganze
-Verzeichnis, während kein Lauf aktiv ist. Die Datenbank ist bis zur ersten Freigabe des Werkzeugs nicht zwischen Versionen übertragbar.
+Verzeichnis, während kein Lauf aktiv ist. Die Datenbank ist bis zur ersten Freigabe des Werkzeugs nicht
+zwischen Versionen übertragbar. Meldet das Werkzeug eine andere Fassung (Schema), hilft ein neues Datenverzeichnis: Fotos und `antworten/`
+hineinkopieren und neu einlesen. Eine Antwort gehört zu Name und Inhalt der Fotodatei; Ordner und Dateien deshalb nicht umbenennen.

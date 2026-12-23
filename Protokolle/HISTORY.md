@@ -77,3 +77,12 @@
 - Zwei Vorprüfungen durch getrennte KI-Sitzungen: 21 und 19 Befunde (`07_Implementierung/vorpruefung.md`), Entscheidung offen.
 - Probelauf mit den gespeicherten Antworten des Vorversuchs, ohne API-Kosten; Anleitung unter `07_Implementierung/Anleitung.md`.
 - Nächster Schritt: Befunde beheben, dann HTTPS-Test und BUCH-7.
+
+## 2026-12-23 — Phase 07, Befunde der beiden Vorprüfungen behoben
+- 38 von 40 Befunden behoben, Z11 und Z12 folgen mit BUCH-10. Freigabe des Autors auf Grundlage der Zusammenfassung.
+  Tests: 372 statt 292. Lokal committet, nicht gepusht.
+- ADR 0006 ergänzt: automatische Übernahme nur bei vollständiger Trefferliste. AN-16 ergänzt: gestrichene und neu angelegte Bücher.
+- Folge im Probelauf: 110 statt 137 von 249 Büchern kommen ohne Nacherfassung aus (44 statt 55 %). Offen: Schritt 4 der ADR 0006
+  bei sehr vielen Ausgaben (Beispiel „Arthur Gordon Pym“).
+- Schema der Datenbank 2; ältere Probedaten sind nicht mehr lesbar und liegen unter `daten/_to_del/`.
+- Nächster Schritt: HTTPS-Test, dann BUCH-7.

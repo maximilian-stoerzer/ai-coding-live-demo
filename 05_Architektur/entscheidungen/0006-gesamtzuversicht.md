@@ -1,6 +1,6 @@
 # ADR 0006 — Zuversicht für das Werk, Eindeutigkeit der Ausgabe, drei Wege der Erfassung
 
-- **Status:** accepted (06.12.2026, 22:57, Autor als Architekt); klargestellt 23.12.2026 (F1): Rundung beim Abstand, Liste der Verlagsnamen
+- **Status:** accepted (06.12.2026, 22:57, Autor als Architekt); klargestellt 23.12.2026 (F1): Rundung beim Abstand, Liste der Verlagsnamen; ergänzt 23.12.2026 (Phase 07, A5): vollständige Trefferliste, Autor nur aus Initialen
 - **Datum:** 2026-12-06 (Fassung 3 nach Vorprüfung, Vorversuch und Probe über die API)
 - **Entscheider:** Autor als Architekt und in der Rolle der Eigentümerin (Entscheidungen E6, V1, V2, C, „Schwelle“ und S1 bis S3 in `05_Architektur/input/antworten.md`)
 - **Bezug:** arc42 §9 · GR1 bis GR3; Anforderungen A3, A4, A7; Hypothesen H1, H4; `vorversuch/Bericht.md`
@@ -36,11 +36,12 @@ entschieden; sie sind im Text mit (V) gekennzeichnet.
 |---|---|
 | Normalisierung (V) | Kleinschreibung, Unicode NFKC, Zerlegung in Wörter aus Buchstaben und Ziffern; entfernt werden Wörter einer festen Stoppwortliste (Artikel, „und“, „of“, „the“ und ähnliche) und einzelne Buchstaben. Ziffernfolgen bleiben erhalten. |
 | L Lesesicherheit | Zahl von 0 bis 1 aus der Antwort des Erkennungsdienstes je Buchrücken. Fehlt sie oder liegt sie außerhalb, gilt 0 (V). |
-| U Übereinstimmung | Anteil der gelesenen Wörter, die im Katalogeintrag vorkommen. Titel: gelesene Titelwörter gegen Titel und Untertitel des Eintrags. Autor: gelesene Autorwörter gegen alle Verfasserangaben des Eintrags. U = 0,7 × Titel + 0,3 × Autor; ist kein Autor gelesen, U = Titel (V: Gewichte). Zusätzliche Wörter im Katalogeintrag mindern U nicht. |
+| U Übereinstimmung | Anteil der gelesenen Wörter, die im Katalogeintrag vorkommen. Titel: gelesene Titelwörter gegen Titel und Untertitel des Eintrags. Autor: gelesene Autorwörter gegen alle Verfasserangaben des Eintrags. U = 0,7 × Titel + 0,3 × Autor; ist kein Autor gelesen, U = Titel (V: Gewichte). Zusätzliche Wörter im Katalogeintrag mindern U nicht. Besteht der gelesene Autor nach der Normalisierung aus keinem Wort (nur Initialen), gilt er als nicht gelesen (ergänzt 23.12.2026). |
 | Werk sicher erkannt | U des besten Katalogeintrags ≥ 0,90 **und** L ≥ 0,50 (S1). Die Lesesicherheit ist damit Untergrenze gegen geratene Titel, die Übereinstimmung mit dem Katalog das tragende Signal. |
 | Ausgabe | Katalogeinträge werden nach ISBN-13 zusammengefasst; eine ISBN-10 wird in ISBN-13 umgerechnet. Einträge ohne ISBN bilden keine Ausgabe (GR11) und zählen bei keiner Prüfung mit (V): „bester Katalogeintrag“ meint immer den besten Eintrag mit ISBN. |
 | Vergleich an den Schwellen (V) | U und L werden vor dem Vergleich auf zwei Nachkommastellen gerundet; „mindestens“ schließt den Schwellenwert ein (0,90 und 0,50 erfüllen die Bedingung). |
 | Gleichauf (V) | Ausgaben, deren U höchstens 0,1 unter dem besten U liegt. Auch hier werden die Werte vorher auf zwei Nachkommastellen gerundet (Klarstellung vom 23.12.2026; an den 249 Buchrücken der Probe ändert sie kein Ergebnis). |
+| Vollständige Trefferliste (ergänzt 23.12.2026) | Beide Kataloge haben geantwortet und alle Treffer geliefert. Abgefragt werden bis zu 100 Sätze der DNB und 100 Werke von Open Library mit allen ISBN; meldet ein Katalog mehr Treffer, ist die Liste unvollständig. |
 | Eindeutig | Genau eine Ausgabe ist gleichauf, oder genau eine der gleichauf liegenden Ausgaben passt zum gelesenen Verlag. Der Verlag passt, wenn mindestens ein normalisiertes Wort übereinstimmt, das kein Gattungswort ist (V: nicht gezählt werden „verlag“, „press“, „books“, „edition“, „editions“, „gmbh“, „publishing“); eine Liste gleichbedeutender Verlagsnamen ist einstellbar und beginnt mit „DK“ und „Dorling Kindersley“ (BUCH-4, 23.12.2026). |
 
 ### Die drei Wege
@@ -63,6 +64,11 @@ Testfotos kalibriert.
    umgekehrte Reihenfolge ergäbe 27 statt 28 automatische Übernahmen.)
 5. Mehr als zehn Ausgaben gleichauf → Nacherfassung.
 6. Sonst → Ausgabe bestätigen.
+
+**Ergänzung vom 23.12.2026 (A5):** Die Schritte 3 und 4 gelten nur bei vollständiger Trefferliste. Ist sie
+unvollständig, weil ein Katalog mehr als 100 Treffer meldet, wird nie automatisch übernommen; es gelten die Schritte
+5 und 6. Anlass: Der Probelauf prüfte „genau eine Ausgabe“ an höchstens zehn Treffern und übernahm so ein Buch, zu dem
+16 Ausgaben gleichauf liegen (`07_Implementierung/vorpruefung.md`, Nr. 1).
 
 ### Rechenbeispiele (aus `vorversuch/ergebnis.txt` und `ergebnis_api.txt`)
 | Buch | L | U | Ausgaben gleichauf | Weg |

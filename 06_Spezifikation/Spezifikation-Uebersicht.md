@@ -171,7 +171,7 @@ Die Spalte „Stand“ nennt die Annahmen V1 bis V14 der Fassung 0.1, die der Au
 | AN-13 | Ein nicht auswertbares Foto lässt sich als ersetzt markieren und hält die Freigabe dann nicht auf. Neu: Der Vermerk „auf Sicht geprüft“ setzt voraus, dass nichts offen ist, und entfällt bei jeder späteren Änderung. | BUCH-11, BUCH-14 | V8, ergänzt |
 | AN-14 | Streichen lässt sich zurücknehmen; eine korrigierte Erfassung behält ursprünglichen Weg und ursprüngliche Werte. | BUCH-12 | V9 |
 | AN-15 | Bei verschiedenen Schreibweisen gilt die zuerst erledigte Erfassung; ein leeres Verzeichnis lässt sich nicht freigeben; neue Fotos heben die Freigabe auf; Abweichungen meldet die Eigentümerin außerhalb des Werkzeugs. | BUCH-13, BUCH-14 | V10, V11 |
-| AN-16 | Die Referenz wird über Foto und Nummer zugeordnet. Neu: angelegte Bücher über Foto und ISBN oder Titel; Autor und Titel werden normalisiert verglichen. | BUCH-17 | V12, ergänzt |
+| AN-16 | Die Referenz wird über Foto und Nummer zugeordnet. Neu: angelegte Bücher über Foto und ISBN oder Titel, ebenso Bücher, deren Erfassung gestrichen ist (ergänzt 23.12.2026, Phase 07 A6); Autor und Titel werden normalisiert verglichen. | BUCH-17 | V12, ergänzt |
 | AN-17 | Ziele werden am genauen Verhältnis geprüft, nicht am gerundeten Wert. | BUCH-17 | neu |
 | AN-18 | Die Zeit eines abgebrochenen Vorgangs zählt zur späteren Erledigung desselben Buches. | BUCH-18 | neu |
 | AN-19 | Die Handyseite ist ab 360 Pixeln Breite bedienbar; ein Scan endet nach 15 Sekunden ohne Ergebnis. V13 (Barcode-Foto wird verworfen) entfällt durch E8, weil kein Bild das Handy verlässt. | BUCH-21 | neu, ersetzt V13 |

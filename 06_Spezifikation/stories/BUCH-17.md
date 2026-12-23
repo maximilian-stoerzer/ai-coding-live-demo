@@ -81,7 +81,7 @@ Then  findet keine Auswertung statt, und die Meldung nennt Spalte oder Zeile
 ```
 
 ## Hinweise
-Pflichtspalten der Referenz: Foto, Nummer des Buchrückens, Autor, Titel, ISBN, Rücken beschriftet (ja oder nein). Die Zuordnung läuft über Foto und Nummer; bei übersehenen Büchern bleibt die Nummer leer, dann gelten Foto und ISBN, bei „ohne ISBN“ Foto und Titel (AN-16). Ziele werden am genauen Verhältnis geprüft, nicht am gerundeten Wert (AN-17). Falsche Übernahmen werden an den ursprünglichen Werten gemessen, die Genauigkeit an den endgültigen. Autor und Titel werden nach der Normalisierung der ADR 0006 verglichen, die ISBN exakt (AN-16). Das Stichprobenverfahren für die Inventur bleibt `OFFEN:` (HD O1, Phase 08).
+Pflichtspalten der Referenz: Foto, Nummer des Buchrückens, Autor, Titel, ISBN, Rücken beschriftet (ja oder nein). Die Zuordnung läuft über Foto und Nummer; bei übersehenen Büchern bleibt die Nummer leer, dann gelten Foto und ISBN, bei „ohne ISBN“ Foto und Titel (AN-16). Ist die Erfassung zur Nummer gestrichen, wird ebenso nach einem neu angelegten Buch gesucht; eine Nummer, die es auf dem Foto nicht gibt, ist eine fehlerhafte Zeile (ergänzt 23.12.2026, Phase 07 A6). Ziele werden am genauen Verhältnis geprüft, nicht am gerundeten Wert (AN-17). Falsche Übernahmen werden an den ursprünglichen Werten gemessen, die Genauigkeit an den endgültigen. Autor und Titel werden nach der Normalisierung der ADR 0006 verglichen, die ISBN exakt (AN-16). Das Stichprobenverfahren für die Inventur bleibt `OFFEN:` (HD O1, Phase 08).
 
 ## INVEST und Definition of Ready
 - [x] Independent: baut auf BUCH-8, BUCH-9, BUCH-11, BUCH-12 auf, danach für sich lieferbar

@@ -37,7 +37,7 @@ Deckt: E8, TM-15
 ```gherkin
 Given das Werkzeug läuft
 When  ein Gerät im lokalen Netz es unter seinem Namen öffnet
-Then  ist die Verbindung mit einem Zertifikat verschlüsselt, das iPhone und Android ohne Einrichtung am Gerät und ohne Warnung annehmen
+Then  ist die Verbindung mit einem Zertifikat verschlüsselt, das ein Android-Handy ohne Einrichtung am Gerät und ohne Warnung annimmt
 ```
 
 ### BUCH-7-AK4 · Grenzfall · Unverschlüsselter Aufruf
@@ -89,7 +89,7 @@ Then  bleibt der Zugang aus dem Netz gesperrt, und die Meldung am Rechner nennt 
 ```
 
 ## Hinweise
-AK3 ist mit je einem iPhone und einem Android-Gerät im Abnahmetest zu prüfen; automatisiert prüfbar ist die Gültigkeit der Zertifikatskette. Dauer der Sitzung und Sperre nach Fehlversuchen sind Annahmen (AN-10).
+Geändert am 23.12.2026, 17:37 (Entscheidung des Autors): Zielgeräte sind nur Android-Handys; zuvor nannte AK3 auch das iPhone. AK3 ist mit einem Android-Gerät im Abnahmetest zu prüfen; automatisiert prüfbar ist die Gültigkeit der Zertifikatskette. Dauer der Sitzung und Sperre nach Fehlversuchen sind Annahmen (AN-10).
 
 ## INVEST und Definition of Ready
 - [x] Independent: baut auf BUCH-5, BUCH-6 auf, danach für sich lieferbar

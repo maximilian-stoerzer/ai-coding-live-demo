@@ -153,7 +153,7 @@ Phase 08 und die Probe in Phase 10.
 
 ADR 0008 ist seit dem 23.12.2026, 17:17, angenommen (F2;
 `05_Architektur/entscheidungen/0008-zugriff-lokales-netz.md`). Auf ihr bauen auf: BUCH-7, BUCH-10, BUCH-14, BUCH-15, BUCH-20, BUCH-21. Die Liste folgt aus den
-Abhängigkeiten im Backlog und wird vom Prüfskript nachgerechnet. Vor BUCH-7 ist der Weg an einem iPhone und einem
+Abhängigkeiten im Backlog und wird vom Prüfskript nachgerechnet. Vor BUCH-7 ist der Weg an einem
 Android-Gerät auszuprobieren; scheitert er, betrifft das diese sechs Stories und nicht die übrigen 15.
 
 ## Annahmen der KI
@@ -186,7 +186,7 @@ Die Spalte „Stand“ nennt die Annahmen V1 bis V14 der Fassung 0.1, die der Au
 
 ## Offene Punkte
 
-- `OFFEN:` Domain, Zertifikat und Scan im Livebild an einem iPhone und einem Android-Gerät ausprobieren; vor der Umsetzung von BUCH-7, zuständig: Autor.
+- `OFFEN:` Domain, Zertifikat und Scan im Livebild an einem Android-Gerät ausprobieren; vom Autor am 23.12.2026 zurückgestellt, vor der Umsetzung von BUCH-7 nachzuholen, zuständig: Autor.
 - `OFFEN:` Kosten der Domain und ihr Inhaber; vor Phase 10, zuständig: Eigentümerin.
 - `OFFEN:` Nutzungsbedingungen von Google Books, Lizenzen von K10plus und lobid, Verschlüsselung bei B3Kat; vor dem Einschalten, zuständig: Autor.
 - `OFFEN:` Stichprobe der Eigentümerin vor der Freigabe (HD O1); Phase 08, zuständig: Autor.
@@ -200,6 +200,12 @@ Die Spalte „Stand“ nennt die Annahmen V1 bis V14 der Fassung 0.1, die der Au
 - ADR 0003, 0004, 0005 und 0007 mit Verweis auf ADR 0008; Architekturdokument 0.3, NFR 0.5, Threat-Model 0.4.
 - Projektauftrag und Kostenvoranschlag 0.6: erweiterter Umfang (F3).
 - ADR 0006: Klarstellung zum Runden (AN-7) und Verlagsnamen (AN-6).
+
+## Änderungen nach der Freigabe
+
+| Datum | Änderung | Betroffen | Entscheidung |
+|---|---|---|---|
+| 23.12.2026, 17:37 | Zielgeräte für den Zugang vom Handy sind nur Android-Handys, das iPhone entfällt. | BUCH-7-AK3, BUCH-21 (Hinweis), ADR 0008 | Autor |
 
 ## Umfang gegenüber der klassischen Schätzung
 
@@ -1506,7 +1512,7 @@ Deckt: E8, TM-15
 ```gherkin
 Given das Werkzeug läuft
 When  ein Gerät im lokalen Netz es unter seinem Namen öffnet
-Then  ist die Verbindung mit einem Zertifikat verschlüsselt, das iPhone und Android ohne Einrichtung am Gerät und ohne Warnung annehmen
+Then  ist die Verbindung mit einem Zertifikat verschlüsselt, das ein Android-Handy ohne Einrichtung am Gerät und ohne Warnung annimmt
 ```
 
 ### BUCH-7-AK4 · Grenzfall · Unverschlüsselter Aufruf
@@ -1558,7 +1564,7 @@ Then  bleibt der Zugang aus dem Netz gesperrt, und die Meldung am Rechner nennt 
 ```
 
 ## Hinweise
-AK3 ist mit je einem iPhone und einem Android-Gerät im Abnahmetest zu prüfen; automatisiert prüfbar ist die Gültigkeit der Zertifikatskette. Dauer der Sitzung und Sperre nach Fehlversuchen sind Annahmen (AN-10).
+Geändert am 23.12.2026, 17:37 (Entscheidung des Autors): Zielgeräte sind nur Android-Handys; zuvor nannte AK3 auch das iPhone. AK3 ist mit einem Android-Gerät im Abnahmetest zu prüfen; automatisiert prüfbar ist die Gültigkeit der Zertifikatskette. Dauer der Sitzung und Sperre nach Fehlversuchen sind Annahmen (AN-10).
 
 ## INVEST und Definition of Ready
 - [x] Independent: baut auf BUCH-5, BUCH-6 auf, danach für sich lieferbar
@@ -2006,7 +2012,7 @@ Then  ist die ISBN eingetragen, und die Meldung nennt den Ausfall; Autor und Tit
 ```
 
 ## Hinweise
-Wer eine Erfassung am Handy öffnet, reserviert ihr Foto (BUCH-10). Viele ältere Bücher tragen keinen Barcode; für sie bleibt BUCH-9. Anzeigebreite und 15 Sekunden sind Annahmen (AN-19). Der Scan ist im Abnahmetest an einem iPhone und einem Android-Gerät zu prüfen.
+Wer eine Erfassung am Handy öffnet, reserviert ihr Foto (BUCH-10). Viele ältere Bücher tragen keinen Barcode; für sie bleibt BUCH-9. Anzeigebreite und 15 Sekunden sind Annahmen (AN-19). Der Scan ist im Abnahmetest an einem Android-Gerät zu prüfen (geändert am 23.12.2026, 17:37, Entscheidung des Autors: kein iPhone).
 
 ## INVEST und Definition of Ready
 - [x] Independent: baut auf BUCH-7, BUCH-9, BUCH-10, BUCH-17, BUCH-18 auf, danach für sich lieferbar
@@ -2021,7 +2027,7 @@ Wer eine Erfassung am Handy öffnet, reserviert ihr Foto (BUCH-10). Viele älter
 
 # ADR 0008 — Zugriff im lokalen Netz über HTTPS, Kennwörter, Barcode-Scan; Änderungen an 0003, 0004, 0005 und 0007
 
-- **Status:** accepted (23.12.2026, 17:17, Autor als Architekt; F2). Vorbehalt: Der Weg ist recherchiert, aber noch an keinem Gerät ausprobiert
+- **Status:** accepted (23.12.2026, 17:17, Autor als Architekt; F2). Vorbehalt: Der Weg ist recherchiert, aber noch an keinem Gerät ausprobiert. Geändert 23.12.2026, 17:37: Zielgeräte nur Android (Abschnitt „Änderung vom 23.12.2026“)
 - **Datum:** 2026-12-23
 - **Entscheider:** Autor als Architekt
 - **Bezug:** `06_Spezifikation/input/antworten.md` (Q1, Q5, Q6, Q7, E1, E8, F2, F3) · BUCH-3, BUCH-7, BUCH-10, BUCH-14, BUCH-20, BUCH-21 · Threat-Model Nr. 4, 8, 15, 16
@@ -2060,6 +2066,12 @@ Gewählt: **Option 1**. An den Handys ist nichts einzurichten, weil sie der auss
 - **Gut:** Kennwörter und Daten gehen verschlüsselt durch das Netz. Ein eigenes WLAN nur für das Werkzeug ist nicht mehr nötig; die Handys müssen im selben Netz sein wie der Rechner, Gäste gehören ins Gästenetz.
 - **Schlecht / Trade-off:** Domain mit laufenden Kosten (`OFFEN:` Höhe) und ein weiterer geheimer Zugangsschlüssel für das DNS. Der Name der Domain erscheint in öffentlichen Zertifikatsverzeichnissen. Der Rechner braucht zum Erneuern Internet; ab Februar 2028 gelten Zertifikate von Let's Encrypt höchstens 45 Tage, nach längerer Pause wird also beim ersten Start erneuert. Manche Router verwerfen Namen, die auf Adressen im lokalen Netz zeigen; dann ist dort eine Ausnahme einzutragen (bei der FRITZ!Box: DNS-Rebind-Schutz).
 - **Folge-Aktionen:** Vor BUCH-7 den ganzen Weg an einem iPhone und einem Android-Gerät ausprobieren, einschließlich Livebild in Streamlit. Einrichtung in die Installationsanleitung (Phase 10), Erneuerung und Schlüssel ins Betriebshandbuch (Phase 11). Bibliothek für Barcodes in Phase 07 auswählen.
+
+## Änderung vom 23.12.2026, nach der Annahme
+Entscheidung des Autors (17:37): Die Handys sind Android-Geräte; für das iPhone wird nicht gebaut und nicht geprüft. Der
+Versuch am Gerät ist zurückgestellt und steht weiterhin vor BUCH-7. Wo diese ADR „iPhone und Android“ nennt, gilt Android.
+- **Zu Nr. 8:** Chrome auf Android bringt einen eigenen Barcode-Leser mit (`BarcodeDetector`, Format `ean_13`, nur über HTTPS). Er wird zuerst versucht, eine mitgelieferte Bibliothek nur, wenn er am Gerät nicht genügt. Die Quellen widersprechen sich: Chrome nennt Android ab Version 83 mit Google Play Services (https://developer.chrome.com/docs/capabilities/shape-detection), caniuse erst ab Version 151 (https://caniuse.com/mdn-api_barcodedetector). Der Versuch am Gerät entscheidet.
+- **Unverändert:** HTTPS mit eigener Domain, Kennwörter, kein Kamerabild verlässt das Handy.
 
 ## Pro/Contra der Optionen
 ### Option 1

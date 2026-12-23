@@ -81,7 +81,7 @@ Then  ist die ISBN eingetragen, und die Meldung nennt den Ausfall; Autor und Tit
 ```
 
 ## Hinweise
-Wer eine Erfassung am Handy öffnet, reserviert ihr Foto (BUCH-10). Viele ältere Bücher tragen keinen Barcode; für sie bleibt BUCH-9. Anzeigebreite und 15 Sekunden sind Annahmen (AN-19). Der Scan ist im Abnahmetest an einem iPhone und einem Android-Gerät zu prüfen.
+Wer eine Erfassung am Handy öffnet, reserviert ihr Foto (BUCH-10). Viele ältere Bücher tragen keinen Barcode; für sie bleibt BUCH-9. Anzeigebreite und 15 Sekunden sind Annahmen (AN-19). Der Scan ist im Abnahmetest an einem Android-Gerät zu prüfen (geändert am 23.12.2026, 17:37, Entscheidung des Autors: kein iPhone).
 
 ## INVEST und Definition of Ready
 - [x] Independent: baut auf BUCH-7, BUCH-9, BUCH-10, BUCH-17, BUCH-18 auf, danach für sich lieferbar

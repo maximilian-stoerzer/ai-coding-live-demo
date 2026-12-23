@@ -195,7 +195,7 @@ Siehe `NFR-Spezifikation.md` (NFR-01 bis NFR-11) und Abschnitt 1.
 | 5 | Anfragegrenzen der Kataloge (ADR 0003) | Lauf dauert länger als einen Tag | Drossel, mehrere Quellen, Messung der Sekunden je Buch |
 | 6 | Vorversuch und Probe an Fotos eines privaten Regals, ohne Handerfassung als Referenz (`vorversuch/Bericht.md`) | Richtigkeit der Titel und ISBN und die Quote im Antiquariat unbekannt | Nachmessung mit Handerfassung zur Abnahme; Fotos aus dem Antiquariat |
 | 7 | Oberfläche ohne Unit-Tests (ADR 0005) | Fehler in der Bedienung fallen erst im UAT auf | Fachlogik im Kern; UAT-Drehbuch |
-| 8 | Weg über Domain, Zertifikat und Livebild der Handykamera nur recherchiert (ADR 0008) | kein Zugang vom Handy, keine gleichzeitige Nacherfassung | Versuch an iPhone und Android vor BUCH-7; ohne ihn bleibt ein Arbeitsplatz |
+| 8 | Weg über Domain, Zertifikat und Livebild der Handykamera nur recherchiert (ADR 0008) | kein Zugang vom Handy, keine gleichzeitige Nacherfassung | Versuch an einem Android-Gerät vor BUCH-7 (Zielgeräte seit 23.12.2026 nur Android); ohne ihn bleibt ein Arbeitsplatz |
 
 ## 12. Glossar
 `04_Grobkonzept/Glossar.md`. Zusätzlich hier verwendet: **Port** (Schnittstelle des Kerns zu einem Dienst),

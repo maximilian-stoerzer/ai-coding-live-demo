@@ -146,7 +146,7 @@ Phase 08 und die Probe in Phase 10.
 
 ADR 0008 ist seit dem 23.12.2026, 17:17, angenommen (F2;
 `05_Architektur/entscheidungen/0008-zugriff-lokales-netz.md`). Auf ihr bauen auf: BUCH-7, BUCH-10, BUCH-14, BUCH-15, BUCH-20, BUCH-21. Die Liste folgt aus den
-Abhängigkeiten im Backlog und wird vom Prüfskript nachgerechnet. Vor BUCH-7 ist der Weg an einem iPhone und einem
+Abhängigkeiten im Backlog und wird vom Prüfskript nachgerechnet. Vor BUCH-7 ist der Weg an einem
 Android-Gerät auszuprobieren; scheitert er, betrifft das diese sechs Stories und nicht die übrigen 15.
 
 ## Annahmen der KI
@@ -179,7 +179,7 @@ Die Spalte „Stand“ nennt die Annahmen V1 bis V14 der Fassung 0.1, die der Au
 
 ## Offene Punkte
 
-- `OFFEN:` Domain, Zertifikat und Scan im Livebild an einem iPhone und einem Android-Gerät ausprobieren; vor der Umsetzung von BUCH-7, zuständig: Autor.
+- `OFFEN:` Domain, Zertifikat und Scan im Livebild an einem Android-Gerät ausprobieren; vom Autor am 23.12.2026 zurückgestellt, vor der Umsetzung von BUCH-7 nachzuholen, zuständig: Autor.
 - `OFFEN:` Kosten der Domain und ihr Inhaber; vor Phase 10, zuständig: Eigentümerin.
 - `OFFEN:` Nutzungsbedingungen von Google Books, Lizenzen von K10plus und lobid, Verschlüsselung bei B3Kat; vor dem Einschalten, zuständig: Autor.
 - `OFFEN:` Stichprobe der Eigentümerin vor der Freigabe (HD O1); Phase 08, zuständig: Autor.
@@ -193,6 +193,12 @@ Die Spalte „Stand“ nennt die Annahmen V1 bis V14 der Fassung 0.1, die der Au
 - ADR 0003, 0004, 0005 und 0007 mit Verweis auf ADR 0008; Architekturdokument 0.3, NFR 0.5, Threat-Model 0.4.
 - Projektauftrag und Kostenvoranschlag 0.6: erweiterter Umfang (F3).
 - ADR 0006: Klarstellung zum Runden (AN-7) und Verlagsnamen (AN-6).
+
+## Änderungen nach der Freigabe
+
+| Datum | Änderung | Betroffen | Entscheidung |
+|---|---|---|---|
+| 23.12.2026, 17:37 | Zielgeräte für den Zugang vom Handy sind nur Android-Handys, das iPhone entfällt. | BUCH-7-AK3, BUCH-21 (Hinweis), ADR 0008 | Autor |
 
 ## Umfang gegenüber der klassischen Schätzung
 

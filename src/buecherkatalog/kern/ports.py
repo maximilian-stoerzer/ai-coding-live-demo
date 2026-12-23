@@ -7,7 +7,18 @@ from typing import Protocol
 
 from buecherkatalog.kern.catalog import Candidate, CatalogEntry
 from buecherkatalog.kern.matching import Decision
-from buecherkatalog.kern.model import MatchStatus, Photo, Record, RunOutcome, RunPart, Shelf, Spine
+from buecherkatalog.kern.model import (
+    Book,
+    MatchStatus,
+    Path,
+    Photo,
+    Queue,
+    Record,
+    RunOutcome,
+    RunPart,
+    Shelf,
+    Spine,
+)
 from buecherkatalog.kern.recognition import Answer, Reading, Usage
 
 
@@ -60,7 +71,17 @@ class RunLock(Protocol):
         ...
 
 
+class StorageError(Exception):
+    """The database cannot be read or written; nothing was changed."""
+
+
+class RecordChangedError(Exception):
+    """Somebody else has completed or struck the record in the meantime."""
+
+
 class Repository(Protocol):
+    """Every method raises StorageError if the database cannot be used."""
+
     def shelves(self) -> Sequence[Shelf]: ...
 
     def photos(self) -> Sequence[Photo]: ...
@@ -77,12 +98,35 @@ class Repository(Protocol):
 
     def records(self, photo_id: int) -> Sequence[Record]: ...
 
+    def open_records(self, queue: Queue) -> Sequence[Record]:
+        """Photo by photo in the order of their spines."""
+        ...
+
+    def complete(self, record_id: int, path: Path, book: Book, *, text_entered: bool, now: datetime) -> None:
+        """Complete an open record; raises RecordChangedError if it is not open any more."""
+        ...
+
+    def move_to_queue(self, record_id: int, queue: Queue) -> None:
+        """Raises RecordChangedError if the record is not open any more."""
+        ...
+
+    def record_candidates(self, record: Record) -> Sequence[Candidate]: ...
+
+    def photo(self, photo_id: int) -> Photo: ...
+
+    def spine(self, spine_id: int) -> Spine: ...
+
     def candidates(self, spine_id: int) -> Sequence[Candidate]:
         """Best candidate first."""
         ...
 
     def save_match(
-        self, spine_id: int, candidates: Sequence[Candidate], status: MatchStatus, decision: Decision
+        self,
+        spine_id: int,
+        candidates: Sequence[Candidate],
+        status: MatchStatus,
+        decision: Decision,
+        now: datetime,
     ) -> None:
         """Replace the candidates of the spine; its record follows the decision as long as it is open."""
         ...

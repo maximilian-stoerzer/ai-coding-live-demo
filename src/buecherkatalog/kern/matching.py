@@ -107,14 +107,20 @@ class Decision:
     """The edition taken over automatically."""
 
 
+def tied_editions(candidates: Sequence[Candidate], rules: MatchRules) -> Sequence[Candidate]:
+    """The editions as good as the best one; entries without an ISBN are no editions."""
+    editions = [candidate for candidate in candidates if candidate.entry.isbn]
+    best = max((_rounded(candidate.similarity) for candidate in editions), default=Decimal(0))
+    return [c for c in editions if best - _rounded(c.similarity) <= rules.tie_distance]
+
+
 def decide(reading: Reading, candidates: Sequence[Candidate], complete: bool, rules: MatchRules) -> Decision:
     """The way of the book, checked in the order of ADR 0006; ``complete``: all main catalogues answered."""
-    editions = [candidate for candidate in candidates if candidate.entry.isbn]
-    if not editions:
+    tied = [candidate.entry for candidate in tied_editions(candidates, rules)]
+    if not tied:
         return Decision(Queue.RECORD, None, 0)
-    similarity = max(candidate.similarity for candidate in editions)
+    similarity = max(candidate.similarity for candidate in candidates if candidate.entry.isbn)
     best = _rounded(similarity)
-    tied = [c.entry for c in editions if best - _rounded(c.similarity) <= rules.tie_distance]
     if not complete or best < MIN_SIMILARITY or _rounded(reading.confidence) < MIN_CONFIDENCE:
         return Decision(Queue.RECORD, similarity, len(tied))
     if len(tied) == 1:

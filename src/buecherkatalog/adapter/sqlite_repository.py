@@ -1,7 +1,9 @@
 """Storage in one SQLite file (ADR 0004)."""
 
+import logging
 import sqlite3
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
 from dataclasses import astuple, fields
 from datetime import date, datetime
 from pathlib import Path as FilePath
@@ -24,7 +26,10 @@ from buecherkatalog.kern.model import (
     Shelf,
     Spine,
 )
+from buecherkatalog.kern.ports import RecordChangedError, StorageError
 from buecherkatalog.kern.recognition import Box, Reading, Usage
+
+log = logging.getLogger(__name__)
 
 SCHEMA_VERSION = 1
 SCHEMA = """
@@ -106,10 +111,17 @@ CREATE TABLE record (
     publisher TEXT,
     year TEXT,
     edition TEXT,
+    text_entered INTEGER NOT NULL DEFAULT 0,
+    completed_at TEXT,
     CHECK (status <> 'erledigt' OR (path <> '' AND title <> '' AND author <> '' AND isbn <> ''))
 );
 CREATE INDEX record_by_photo ON record (photo_id);
 """
+COMPLETE = (
+    "UPDATE record SET status = ?, path = ?, text_entered = ?, completed_at = ?,"
+    " title = ?, author = ?, isbn = ?, publisher = ?, year = ?, edition = ?"
+)
+PHOTOS = "SELECT photo.*, label, photo_date FROM photo JOIN shelf ON shelf.id = shelf_id"
 
 
 class SqliteRepository:
@@ -119,8 +131,12 @@ class SqliteRepository:
         path.parent.mkdir(parents=True, exist_ok=True)
         self._db = sqlite3.connect(path, timeout=10)
         self._db.row_factory = sqlite3.Row
-        self._db.execute("PRAGMA foreign_keys = ON")
-        self._create_schema()
+        try:
+            self._db.execute("PRAGMA foreign_keys = ON")
+            self._create_schema()
+        except sqlite3.Error as error:
+            self._db.close()
+            raise _storage_error(error) from error
 
     def __enter__(self) -> Self:
         return self
@@ -133,6 +149,21 @@ class SqliteRepository:
     def close(self) -> None:
         self._db.close()
 
+    def _rows(self, sql: str, parameters: Sequence[object] = ()) -> Sequence[sqlite3.Row]:
+        try:
+            return self._db.execute(sql, parameters).fetchall()
+        except sqlite3.Error as error:
+            raise _storage_error(error) from error
+
+    @contextmanager
+    def _transaction(self) -> Iterator[None]:
+        """Everything in the block is stored, or nothing."""
+        try:
+            with self._db:
+                yield
+        except sqlite3.Error as error:
+            raise _storage_error(error) from error
+
     def _create_schema(self) -> None:
         version = self._db.execute("PRAGMA user_version").fetchone()[0]
         if version == 0:
@@ -141,17 +172,17 @@ class SqliteRepository:
             raise RuntimeError(f"Datenbank hat Schema {version}, erwartet wird {SCHEMA_VERSION}")
 
     def shelves(self) -> Sequence[Shelf]:
-        return [_shelf(row, row["id"]) for row in self._db.execute("SELECT * FROM shelf ORDER BY label")]
+        return [_shelf(row, row["id"]) for row in self._rows("SELECT * FROM shelf ORDER BY label")]
 
     def photos(self) -> Sequence[Photo]:
-        rows = self._db.execute(
-            "SELECT photo.*, label, photo_date FROM photo JOIN shelf ON shelf.id = shelf_id"
-            " ORDER BY label, file"
-        )
-        return [_photo(row) for row in rows]
+        return [_photo(row) for row in self._rows(f"{PHOTOS} ORDER BY label, file")]
+
+    def photo(self, photo_id: int) -> Photo:
+        (row,) = self._rows(f"{PHOTOS} WHERE photo.id = ?", (photo_id,))
+        return _photo(row)
 
     def add_photos(self, label: str, photo_date: date, files: Sequence[str]) -> int:
-        with self._db:
+        with self._transaction():
             self._db.execute(
                 "INSERT OR IGNORE INTO shelf (label, photo_date) VALUES (?, ?)",
                 (label, photo_date.isoformat()),
@@ -165,23 +196,54 @@ class SqliteRepository:
             return self._db.total_changes - before
 
     def spines(self, photo_id: int) -> Sequence[Spine]:
-        rows = self._db.execute("SELECT * FROM spine WHERE photo_id = ? ORDER BY number", (photo_id,))
+        rows = self._rows("SELECT * FROM spine WHERE photo_id = ? ORDER BY number", (photo_id,))
         return [_spine(row) for row in rows]
 
     def unmatched_spines(self) -> Sequence[Spine]:
-        rows = self._db.execute(
+        rows = self._rows(
             "SELECT spine.* FROM spine JOIN record ON record.spine_id = spine.id"
             " WHERE match_status <> ? AND status = ? ORDER BY spine.photo_id, number",
             (MatchStatus.DONE, RecordStatus.OPEN),
         )
         return [_spine(row) for row in rows]
 
+    def spine(self, spine_id: int) -> Spine:
+        (row,) = self._rows("SELECT * FROM spine WHERE id = ?", (spine_id,))
+        return _spine(row)
+
     def records(self, photo_id: int) -> Sequence[Record]:
-        rows = self._db.execute("SELECT * FROM record WHERE photo_id = ? ORDER BY id", (photo_id,))
+        rows = self._rows("SELECT * FROM record WHERE photo_id = ? ORDER BY id", (photo_id,))
         return [_record(row) for row in rows]
 
+    def open_records(self, queue: Queue) -> Sequence[Record]:
+        rows = self._rows(
+            "SELECT * FROM record WHERE status = ? AND queue = ? ORDER BY photo_id, id",
+            (RecordStatus.OPEN, queue),
+        )
+        return [_record(row) for row in rows]
+
+    def record_candidates(self, record: Record) -> Sequence[Candidate]:
+        return self.candidates(record.spine_id) if record.spine_id else []
+
+    def complete(self, record_id: int, path: Path, book: Book, *, text_entered: bool, now: datetime) -> None:
+        with self._transaction():
+            changed = self._db.execute(
+                f"{COMPLETE} WHERE id = ? AND status = ?",
+                (RecordStatus.DONE, path, text_entered, now.isoformat(), *astuple(book))
+                + (record_id, RecordStatus.OPEN),
+            ).rowcount
+        _expect_change(changed)
+
+    def move_to_queue(self, record_id: int, queue: Queue) -> None:
+        with self._transaction():
+            changed = self._db.execute(
+                "UPDATE record SET queue = ? WHERE id = ? AND status = ?",
+                (queue, record_id, RecordStatus.OPEN),
+            ).rowcount
+        _expect_change(changed)
+
     def candidates(self, spine_id: int) -> Sequence[Candidate]:
-        rows = self._db.execute("SELECT * FROM candidate WHERE spine_id = ? ORDER BY rank", (spine_id,))
+        rows = self._rows("SELECT * FROM candidate WHERE spine_id = ? ORDER BY rank", (spine_id,))
         return [
             Candidate(
                 row["rank"],
@@ -192,9 +254,14 @@ class SqliteRepository:
         ]
 
     def save_match(
-        self, spine_id: int, candidates: Sequence[Candidate], status: MatchStatus, decision: Decision
+        self,
+        spine_id: int,
+        candidates: Sequence[Candidate],
+        status: MatchStatus,
+        decision: Decision,
+        now: datetime,
     ) -> None:
-        with self._db:
+        with self._transaction():
             self._db.execute("DELETE FROM candidate WHERE spine_id = ?", (spine_id,))
             self._db.executemany(
                 "INSERT INTO candidate (spine_id, rank, similarity, source, title, author, publisher, year,"
@@ -207,15 +274,10 @@ class SqliteRepository:
             )
             open_record = (spine_id, RecordStatus.OPEN)
             if decision.chosen:
+                book = Book.from_entry(decision.chosen)
                 self._db.execute(
-                    "UPDATE record SET status = ?, path = ?, title = ?, author = ?, isbn = ?, publisher = ?,"
-                    " year = ?, edition = ? WHERE spine_id = ? AND status = ?",
-                    (
-                        RecordStatus.DONE,
-                        Path.AUTOMATIC,
-                        *astuple(Book.from_entry(decision.chosen)),
-                        *open_record,
-                    ),
+                    f"{COMPLETE} WHERE spine_id = ? AND status = ?",
+                    (RecordStatus.DONE, Path.AUTOMATIC, False, now.isoformat(), *astuple(book), *open_record),
                 )
             else:
                 self._db.execute(
@@ -224,7 +286,7 @@ class SqliteRepository:
                 )
 
     def save_readings(self, photo_id: int, readings: Sequence[Reading]) -> None:
-        with self._db:
+        with self._transaction():
             self._set_status(photo_id, PhotoStatus.EVALUATED, None)
             self._db.executemany(
                 "INSERT INTO spine (photo_id, number, title, author, publisher, confidence,"
@@ -243,29 +305,29 @@ class SqliteRepository:
             )
 
     def mark_unusable(self, photo_id: int, reason: str) -> None:
-        with self._db:
+        with self._transaction():
             self._set_status(photo_id, PhotoStatus.UNUSABLE, reason)
 
     def mark_failed(self, photo_id: int, reason: str) -> None:
-        with self._db:
+        with self._transaction():
             self._set_status(photo_id, PhotoStatus.PENDING, reason)
 
     def open_run(self) -> int | None:
-        row = self._db.execute(
+        (row,) = self._rows(
             "SELECT MAX(run_id) FROM photo WHERE status = ? OR id IN"
             " (SELECT spine.photo_id FROM spine JOIN record ON record.spine_id = spine.id"
             " WHERE match_status <> ? AND record.status = ?)",
             (PhotoStatus.PENDING, MatchStatus.DONE, RecordStatus.OPEN),
-        ).fetchone()
+        )
         run_id: int | None = row[0]
         return run_id
 
     def add_run(self) -> int:
-        with self._db:
+        with self._transaction():
             return _new_id(self._db.execute("INSERT INTO run DEFAULT VALUES"))
 
     def begin_part(self, run_id: int, now: datetime) -> int:
-        with self._db:
+        with self._transaction():
             self._db.execute(
                 "UPDATE photo SET run_id = ? WHERE run_id IS NULL AND status = ?",
                 (run_id, PhotoStatus.PENDING),
@@ -278,20 +340,20 @@ class SqliteRepository:
             )
 
     def save_progress(self, part_id: int, now: datetime) -> None:
-        with self._db:
+        with self._transaction():
             self._db.execute(
                 "UPDATE run_part SET last_progress_at = ? WHERE id = ?", (now.isoformat(), part_id)
             )
 
     def end_part(self, part_id: int, now: datetime, outcome: RunOutcome) -> None:
-        with self._db:
+        with self._transaction():
             self._db.execute(
                 "UPDATE run_part SET ended_at = ?, outcome = ? WHERE id = ?",
                 (now.isoformat(), outcome, part_id),
             )
 
     def record_usage(self, run_id: int, photo_id: int, answer_id: str, usage: Usage) -> None:
-        with self._db:
+        with self._transaction():
             self._db.execute(
                 "INSERT OR IGNORE INTO usage (answer_id, run_id, photo_id, input_tokens, output_tokens)"
                 " VALUES (?, ?, ?, ?, ?)",
@@ -299,18 +361,18 @@ class SqliteRepository:
             )
 
     def usage(self, run_id: int) -> Usage:
-        row = self._db.execute(
+        (row,) = self._rows(
             "SELECT COALESCE(SUM(input_tokens), 0), COALESCE(SUM(output_tokens), 0) FROM usage"
             " WHERE run_id = ?",
             (run_id,),
-        ).fetchone()
+        )
         return Usage(*row)
 
     def runs(self) -> Sequence[int]:
-        return [row["id"] for row in self._db.execute("SELECT id FROM run ORDER BY id")]
+        return [row["id"] for row in self._rows("SELECT id FROM run ORDER BY id")]
 
     def run_parts(self, run_id: int) -> Sequence[RunPart]:
-        rows = self._db.execute("SELECT * FROM run_part WHERE run_id = ? ORDER BY id", (run_id,))
+        rows = self._rows("SELECT * FROM run_part WHERE run_id = ? ORDER BY id", (run_id,))
         return [
             RunPart(
                 started_at=datetime.fromisoformat(row["started_at"]),
@@ -323,6 +385,16 @@ class SqliteRepository:
 
     def _set_status(self, photo_id: int, status: PhotoStatus, reason: str | None) -> None:
         self._db.execute("UPDATE photo SET status = ?, reason = ? WHERE id = ?", (status, reason, photo_id))
+
+
+def _storage_error(error: sqlite3.Error) -> StorageError:
+    log.error("database: %s", error)
+    return StorageError("Der Datenbestand ist nicht lesbar oder nicht beschreibbar.")
+
+
+def _expect_change(changed: int) -> None:
+    if not changed:
+        raise RecordChangedError("Die Erfassung wurde inzwischen an anderer Stelle bearbeitet.")
 
 
 def _new_id(cursor: sqlite3.Cursor) -> int:
@@ -370,6 +442,8 @@ def _record(row: sqlite3.Row) -> Record:
         queue=Queue(row["queue"]),
         path=Path(row["path"]) if row["path"] else None,
         book=Book(**{column.name: row[column.name] for column in fields(Book)}) if done else None,
+        text_entered=bool(row["text_entered"]),
+        completed_at=_time(row["completed_at"]),
     )
 
 

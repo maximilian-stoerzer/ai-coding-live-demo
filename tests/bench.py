@@ -1,10 +1,12 @@
 """A data directory with a recognition service and catalogues that answer as the test wants."""
 
 import threading
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
+from dataclasses import replace
 from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
+from typing import Any
 
 import httpx2
 import pytest
@@ -14,11 +16,16 @@ from buecherkatalog.adapter.answer_files import AnswerDirectory
 from buecherkatalog.adapter.run_lock import FileRunLock
 from buecherkatalog.adapter.sqlite_repository import SqliteRepository
 from buecherkatalog.anwendung.execute_run import Progress, RunResult, RunServices, execute_run
+from buecherkatalog.anwendung.match_spines import save_match
+from buecherkatalog.kern.catalog import CatalogEntry, SearchResult
 from buecherkatalog.kern.cost import Prices
 from buecherkatalog.kern.matching import MatchRules
-from buecherkatalog.kern.model import Photo, PhotoStatus
+from buecherkatalog.kern.model import Photo, PhotoStatus, Record
+from buecherkatalog.kern.recognition import Box, Reading
 
 ISBN = "9783831026371"
+NOW = datetime(2028, 12, 18, 9, 0, tzinfo=UTC)
+READING = Reading("Digitale Fotografie", "Müller", "", 0.95, Box(0.1, 0.1, 0.3, 0.9))
 
 
 class Stop(BaseException):
@@ -85,3 +92,34 @@ class Bench(FakeCatalogs):
 
     def statuses(self) -> list[PhotoStatus]:
         return [photo.status for photo in self.photos]
+
+    def add_records(self, *entries: Sequence[CatalogEntry], reading: Reading = READING) -> list[Record]:
+        """An evaluated photo with one spine for each list of catalogue entries."""
+        self.add(1, f"R{len(self.repo.shelves()) + 1:03}")
+        photo = max(self.photos, key=lambda photo: photo.id)
+        self.repo.save_readings(photo.id, [reading] * len(entries))
+        for spine, found in zip(self.repo.spines(photo.id), entries, strict=True):
+            save_match(spine, SearchResult(found, True), self.repo, self.services.rules, NOW)
+        return list(self.repo.records(photo.id))
+
+
+def edition(number: int, **changes: Any) -> CatalogEntry:
+    """Editions of the same work; none of their publishers is the one read."""
+    entry = CatalogEntry(
+        source="DNB",
+        title="Digitale Fotografie",
+        author="Anna Müller",
+        publisher=f"Verlag {number}",
+        year=str(2000 + number),
+        edition=f"{number}. Aufl.",
+        isbn=isbn(number),
+        all_authors="Müller, Anna",
+        all_publishers=f"Haus{number}",
+    )
+    return replace(entry, **changes)
+
+
+def isbn(number: int) -> str:
+    """A valid ISBN-13."""
+    digits = f"978{number:09}"
+    return digits + str(-sum(int(d) * (3 if i % 2 else 1) for i, d in enumerate(digits)) % 10)

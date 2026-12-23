@@ -179,5 +179,6 @@ class _Execution:
         except Exception:
             log.exception("match of spine %d failed", spine.id)
             result = SearchResult((), complete=False)
-        save_match(spine, result, self._repo, self._services.rules)
-        self._repo.save_progress(self._part_id, self._services.now())
+        now = self._services.now()
+        save_match(spine, result, self._repo, self._services.rules, now)
+        self._repo.save_progress(self._part_id, now)

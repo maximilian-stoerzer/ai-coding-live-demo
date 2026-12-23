@@ -7,4 +7,9 @@ import streamlit as st
 PAGES = Path(__file__).parent / "seiten"
 
 st.set_page_config(page_title="Bücherregal-Katalog", layout="wide")
-st.navigation([st.Page(PAGES / "lauf.py", title="Lauf")]).run()
+st.navigation(
+    [
+        st.Page(PAGES / "lauf.py", title="Fotos und Lauf"),
+        st.Page(PAGES / "erfassen.py", title="Erfassen"),
+    ]
+).run()

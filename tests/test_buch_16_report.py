@@ -1,12 +1,12 @@
 """BUCH-16: report on a run."""
 
+from collections.abc import Callable
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
 
 import httpx2
 import pytest
-import streamlit as st
 from bench import Bench
 from streamlit.testing.v1 import AppTest
 from support import message, spine_item
@@ -20,7 +20,11 @@ from buecherkatalog.ui import background, cli
 from buecherkatalog.ui.texts import failure_lines, part_lines, report_rows
 
 BEGIN = datetime(2028, 12, 18, 8, 0, tzinfo=UTC)
-PAGE = Path(cli.__file__).parent / "seiten" / "lauf.py"
+
+
+@pytest.fixture
+def lauf(page: Callable[[str], AppTest]) -> AppTest:
+    return page("lauf.py")
 
 
 @pytest.fixture
@@ -140,49 +144,40 @@ def test_interface_is_served_to_this_computer_only(tmp_path: Path, monkeypatch: 
     assert "--browser.gatherUsageStats=false" in commands[0]
 
 
-@pytest.fixture
-def page(bench: Bench, monkeypatch: pytest.MonkeyPatch) -> AppTest:
-    monkeypatch.setenv("BUCH_DATA_DIR", str(bench.root))
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
-    monkeypatch.setattr(background, "run_services", lambda _: bench.services)
-    st.cache_resource.clear()
-    return AppTest.from_file(str(PAGE), default_timeout=20)
-
-
-def test_page_reads_in_photos_only_after_confirmation(bench: Bench, page: AppTest) -> None:
+def test_page_reads_in_photos_only_after_confirmation(bench: Bench, lauf: AppTest) -> None:
     folder = bench.root / "fotos" / f"R012_{date.today()}"
     folder.mkdir(parents=True)
     (folder / "a.jpg").write_bytes(b"x")
-    page.run().button[0].click().run()
-    assert "Personen oder Unterlagen" in page.error[0].value
-    page.checkbox[0].check()
-    page.button[0].click().run()
-    assert page.success[0].value == "1 neue Fotos eingelesen."
+    lauf.run().button[0].click().run()
+    assert "Personen oder Unterlagen" in lauf.error[0].value
+    lauf.checkbox[0].check()
+    lauf.button[0].click().run()
+    assert lauf.success[0].value == "1 neue Fotos eingelesen."
 
 
-def test_page_starts_a_run_and_shows_its_report(bench: Bench, page: AppTest) -> None:
+def test_page_starts_a_run_and_shows_its_report(bench: Bench, lauf: AppTest) -> None:
     bench.add(2)
-    page.run().button[1].click().run()
-    page.session_state["run"].thread.join(20)
-    page.run()
-    assert not page.exception
-    assert page.info[0].value == "Lauf beendet."
+    lauf.run().button[1].click().run()
+    lauf.session_state["run"].thread.join(20)
+    lauf.run()
+    assert not lauf.exception
+    assert lauf.info[0].value == "Lauf beendet."
     assert bench.sent == 2
-    assert "Laufprotokoll" in [header.value for header in page.header]
+    assert "Laufprotokoll" in [header.value for header in lauf.header]
 
 
-def test_page_points_to_the_active_run(bench: Bench, page: AppTest) -> None:
+def test_page_points_to_the_active_run(bench: Bench, lauf: AppTest) -> None:
     lock = FileRunLock(bench.root / "lauf.sperre")
     with lock.hold():
         assert lock.active
-        page.run()
-        assert page.info[0].value == "Ein Lauf ist aktiv."
-        assert page.button[1].disabled
+        lauf.run()
+        assert lauf.info[0].value == "Ein Lauf ist aktiv."
+        assert lauf.button[1].disabled
     assert not lock.active
 
 
 def test_background_run_reports_an_active_run_and_a_failure(
-    bench: Bench, page: AppTest, monkeypatch: pytest.MonkeyPatch
+    bench: Bench, lauf: AppTest, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     settings = cli.load_settings({"BUCH_DATA_DIR": str(bench.root)})
     bench.add(1)

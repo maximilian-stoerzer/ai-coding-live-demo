@@ -2,7 +2,7 @@
 
 from collections.abc import Iterator
 from dataclasses import replace
-from datetime import date
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path as FilePath
@@ -19,6 +19,7 @@ from buecherkatalog.kern.recognition import Box, Reading
 from buecherkatalog.ui.cli import main
 
 RULES = MatchRules()
+NOW = datetime(2028, 12, 18, 9, 0, tzinfo=UTC)
 READING = Reading("Digitale Fotografie", "Müller", "Galileo Design", 0.95, Box(0, 0, 1, 1))
 ENTRY = CatalogEntry(
     source="DNB",
@@ -122,7 +123,7 @@ class Desk:
     def match(self, *entries: CatalogEntry, complete: bool = True, reading: Reading = READING) -> Record:
         if not self.repo.spines(self.photo.id):
             self.repo.save_readings(self.photo.id, [reading])
-        save_match(self.spine, SearchResult(entries, complete), self.repo, RULES)
+        save_match(self.spine, SearchResult(entries, complete), self.repo, RULES, NOW)
         return self.record
 
     @property

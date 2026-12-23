@@ -5,7 +5,7 @@ from pathlib import Path
 
 from PIL import Image, ImageOps, UnidentifiedImageError
 
-from buecherkatalog.kern.recognition import UnusablePhotoError
+from buecherkatalog.kern.recognition import Box, UnusablePhotoError
 
 MAX_SIDE = 2048
 # MPO is how several phones store a JPEG with additional image data.
@@ -31,6 +31,18 @@ def upright_image(path: Path, max_bytes: int) -> Image.Image:
         raise UnusablePhotoError("Datei beschädigt") from None
     except (OSError, SyntaxError, ValueError):
         raise UnusablePhotoError("Datei beschädigt") from None
+
+
+def spine_image(path: Path, box: Box, max_bytes: int) -> Image.Image:
+    """The part of the photo that shows one spine, with a little of its surroundings."""
+    image = upright_image(path, max_bytes)
+    margin_x, margin_y = (0.15 * (box.right - box.left), 0.03 * (box.bottom - box.top))
+    left, right = (box.left - margin_x) * image.width, (box.right + margin_x) * image.width
+    top, bottom = (box.top - margin_y) * image.height, (box.bottom + margin_y) * image.height
+    x, y = max(0, int(left)), max(0, int(top))
+    return image.crop(
+        (x, y, max(x + 1, min(int(right), image.width)), max(y + 1, min(int(bottom), image.height)))
+    )
 
 
 def scaled_jpeg(path: Path, max_bytes: int) -> bytes:

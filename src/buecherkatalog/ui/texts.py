@@ -7,7 +7,9 @@ from decimal import Decimal
 from buecherkatalog.adapter.settings import API_KEY, Settings
 from buecherkatalog.anwendung.execute_run import RunResult
 from buecherkatalog.anwendung.run_report import RunReport
-from buecherkatalog.kern.model import Photo, RunOutcome
+from buecherkatalog.kern.catalog import Candidate
+from buecherkatalog.kern.model import NO_AUTHOR, NO_ISBN, Photo, RunOutcome
+from buecherkatalog.kern.recognition import Reading
 
 
 def euros(amount: Decimal) -> str:
@@ -66,3 +68,22 @@ def startup_notice(settings: Settings) -> str:
     if settings.api_key:
         return "Bereit."
     return f"Der Schlüssel {API_KEY} ist nicht gesetzt. Die Auswertung von Fotos ist gesperrt."
+
+
+def reading_text(reading: Reading) -> str:
+    if not reading.legible:
+        return "Gelesen: nichts, der Rücken ist nicht lesbar."
+    parts = (("Titel", reading.title), ("Autor", reading.author), ("Verlag", reading.publisher))
+    return "\n".join(["Gelesen:"] + [f"{name}: {value or '–'}" for name, value in parts])
+
+
+def candidate_text(candidate: Candidate) -> str:
+    entry = candidate.entry
+    details = [entry.publisher, entry.year, entry.edition, f"ISBN {entry.isbn}" if entry.isbn else NO_ISBN]
+    return "\n".join(
+        [
+            f"{candidate.rank}. {entry.title}",
+            entry.author or NO_AUTHOR,
+            ", ".join(detail for detail in details if detail),
+        ]
+    )

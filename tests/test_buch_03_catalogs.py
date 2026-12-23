@@ -1,7 +1,7 @@
 """BUCH-3: look up books in the catalogues."""
 
 from collections.abc import Iterator
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import httpx2
@@ -11,7 +11,7 @@ from support import FakeCatalogs, dnb_answer, marc_record, open_library_answer, 
 from buecherkatalog.adapter import catalog_client
 from buecherkatalog.adapter.catalog_client import CatalogClient, user_agent
 from buecherkatalog.adapter.sqlite_repository import SqliteRepository
-from buecherkatalog.anwendung.match_spines import match_unfinished
+from buecherkatalog.anwendung.match_spines import save_match, search_catalogs
 from buecherkatalog.kern.catalog import Candidate, CatalogUnavailableError
 from buecherkatalog.kern.isbn import find_isbn
 from buecherkatalog.kern.matching import MatchRules
@@ -38,7 +38,9 @@ class Desk(FakeCatalogs):
     def match(self, *readings: Reading) -> None:
         if readings:
             self.repo.save_readings(self.photo.id, readings)
-        match_unfinished(self.catalogs, self.repo, MatchRules())
+        for spine in self.repo.unmatched_spines():
+            result = search_catalogs(spine.reading, self.catalogs)
+            save_match(spine, result, self.repo, MatchRules(), datetime.now(UTC))
 
     @property
     def spines(self) -> list[Spine]:

@@ -143,3 +143,6 @@ class Record:
     queue: Queue
     path: Path | None = None
     book: Book | None = None
+    text_entered: bool = False
+    """False for a completed record: it counts as recorded without text entry (Z4)."""
+    completed_at: datetime | None = None

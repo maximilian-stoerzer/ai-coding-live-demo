@@ -1,6 +1,7 @@
 """Look up the books in the catalogues and decide how they are recorded (BUCH-3, BUCH-4)."""
 
 from collections.abc import Sequence
+from datetime import datetime
 
 from buecherkatalog.kern.catalog import CatalogEntry, CatalogUnavailableError, SearchResult
 from buecherkatalog.kern.matching import MatchRules, decide, rank_candidates
@@ -22,7 +23,9 @@ def search_catalogs(reading: Reading, catalogs: Sequence[Catalog]) -> SearchResu
     return SearchResult(entries, complete)
 
 
-def save_match(spine: Spine, result: SearchResult, repo: Repository, rules: MatchRules) -> None:
+def save_match(
+    spine: Spine, result: SearchResult, repo: Repository, rules: MatchRules, now: datetime
+) -> None:
     entries = list(result.entries)
     if not result.complete:
         # Another catalogue may have failed last time; keep what it could tell then.
@@ -30,9 +33,4 @@ def save_match(spine: Spine, result: SearchResult, repo: Repository, rules: Matc
     status = MatchStatus.DONE if result.complete else MatchStatus.OPEN
     candidates = rank_candidates(spine.reading, entries, rules)
     decision = decide(spine.reading, candidates, result.complete, rules)
-    repo.save_match(spine.id, candidates, status, decision)
-
-
-def match_unfinished(catalogs: Sequence[Catalog], repo: Repository, rules: MatchRules) -> None:
-    for spine in repo.unmatched_spines():
-        save_match(spine, search_catalogs(spine.reading, catalogs), repo, rules)
+    repo.save_match(spine.id, candidates, status, decision, now)

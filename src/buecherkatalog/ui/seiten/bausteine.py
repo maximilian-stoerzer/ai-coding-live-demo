@@ -1,17 +1,17 @@
 """Parts shared by the pages. Text from photos and catalogues is only shown with ``st.text`` (TM-13)."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import asdict
 
 import streamlit as st
 from PIL import Image
 
-from buecherkatalog.adapter.images import spine_image
+from buecherkatalog.adapter.images import numbered_image, spine_image
 from buecherkatalog.adapter.photo_files import PhotoDirectory
 from buecherkatalog.kern.book_input import BookInput, InvalidBookError
 from buecherkatalog.kern.catalog import Candidate
 from buecherkatalog.kern.model import NO_AUTHOR, NO_ISBN, Photo, Spine
-from buecherkatalog.kern.ports import RecordChangedError, StorageError
+from buecherkatalog.kern.ports import RefusedError, StorageError
 from buecherkatalog.kern.recognition import Box, UnusablePhotoError
 from buecherkatalog.ui.session import current_settings
 from buecherkatalog.ui.texts import candidate_text, reading_text
@@ -27,7 +27,7 @@ def save(action: Callable[[], None], success: str) -> None:
             st.text(f"Nicht gespeichert. {problem}")
     except StorageError as error:
         st.error(f"Nicht gespeichert. {error}")
-    except RecordChangedError as error:
+    except RefusedError as error:
         st.warning(f"Nicht gespeichert. {error}")
     else:
         st.session_state["message"] = success
@@ -51,8 +51,25 @@ def show_spine(photo: Photo, spine: Spine) -> None:
     try:
         st.image(_spine_image(photo.file, spine.reading.box))
     except (OSError, UnusablePhotoError):
-        st.text(f"Die Bilddatei fehlt oder ist nicht lesbar: {photo.file}")
+        show_missing_file(photo)
     st.text(reading_text(spine.reading))
+
+
+@st.cache_data(max_entries=20, show_spinner=False)
+def _numbered_image(file: str, boxes: Mapping[int, Box]) -> Image.Image:
+    settings = current_settings()
+    return numbered_image(PhotoDirectory(settings.photo_dir).path(file), boxes, settings.max_photo_bytes)
+
+
+def show_photo(photo: Photo, spines: Sequence[Spine]) -> None:
+    try:
+        st.image(_numbered_image(photo.file, {spine.number: spine.reading.box for spine in spines}))
+    except (OSError, UnusablePhotoError):
+        show_missing_file(photo)
+
+
+def show_missing_file(photo: Photo) -> None:
+    st.text(f"Die Bilddatei fehlt oder ist nicht lesbar: {photo.file}")
 
 
 def show_candidate(candidate: Candidate, label: str) -> bool:

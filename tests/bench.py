@@ -10,6 +10,7 @@ from typing import Any
 
 import httpx2
 import pytest
+from streamlit.testing.v1 import AppTest
 from support import FakeCatalogs, claude, dnb_answer, marc_record, message, spine_item, write_photo
 
 from buecherkatalog.adapter.answer_files import AnswerDirectory
@@ -129,3 +130,8 @@ def isbn(number: int) -> str:
 
 def reload(bench: Bench, record: Record) -> Record:
     return next(r for r in bench.repo.records(record.photo_id) if r.id == record.id)
+
+
+def press(page: AppTest, label: str) -> None:
+    next(button for button in page.button if button.label == label).click().run()
+    assert not page.exception

@@ -2,7 +2,7 @@
 
 import logging
 import sqlite3
-from collections.abc import Iterator, Sequence
+from collections.abc import Iterator, Mapping, Sequence
 from contextlib import contextmanager
 from dataclasses import astuple, fields
 from datetime import date, datetime
@@ -219,6 +219,29 @@ class SqliteRepository:
             (RecordStatus.OPEN, queue),
         )
         return [_record(row) for row in rows]
+
+    def open_counts(self) -> Mapping[int, int]:
+        rows = self._rows(
+            "SELECT photo_id, COUNT(*) FROM record WHERE status = ? GROUP BY photo_id", (RecordStatus.OPEN,)
+        )
+        return {photo_id: count for photo_id, count in rows}
+
+    def mark_reviewed(self, photo_id: int, now: datetime) -> bool:
+        with self._transaction():
+            changed = self._db.execute(
+                "UPDATE photo SET reviewed_at = ? WHERE id = ? AND status = ?"
+                " AND NOT EXISTS (SELECT 1 FROM record WHERE photo_id = photo.id AND status = ?)",
+                (now.isoformat(), photo_id, PhotoStatus.EVALUATED, RecordStatus.OPEN),
+            ).rowcount
+        return changed > 0
+
+    def mark_replaced(self, photo_id: int) -> bool:
+        with self._transaction():
+            changed = self._db.execute(
+                "UPDATE photo SET status = ? WHERE id = ? AND status = ?",
+                (PhotoStatus.REPLACED, photo_id, PhotoStatus.UNUSABLE),
+            ).rowcount
+        return changed > 0
 
     def record_candidates(self, record: Record) -> Sequence[Candidate]:
         return self.candidates(record.spine_id) if record.spine_id else []

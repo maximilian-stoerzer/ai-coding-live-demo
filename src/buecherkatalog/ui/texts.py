@@ -8,7 +8,7 @@ from buecherkatalog.adapter.settings import API_KEY, Settings
 from buecherkatalog.anwendung.execute_run import RunResult
 from buecherkatalog.anwendung.run_report import RunReport
 from buecherkatalog.kern.catalog import Candidate
-from buecherkatalog.kern.model import NO_AUTHOR, NO_ISBN, Photo, RunOutcome
+from buecherkatalog.kern.model import NO_AUTHOR, NO_ISBN, Photo, Record, RunOutcome, Spine
 from buecherkatalog.kern.recognition import Reading
 
 
@@ -87,3 +87,18 @@ def candidate_text(candidate: Candidate) -> str:
             ", ".join(detail for detail in details if detail),
         ]
     )
+
+
+def record_row(record: Record, spine: Spine | None) -> dict[str, str]:
+    """For a table, which shows text as it is."""
+    book = record.book
+    reading = spine.reading if spine else None
+    return {
+        "Buchrücken": str(spine.number) if spine else "–",
+        "Stand": record.status,
+        "Weg": record.path or record.queue,
+        "Titel": book.title if book else "",
+        "Autor": book.author if book else "",
+        "ISBN": book.isbn if book else "",
+        "Gelesen": ", ".join(filter(None, (reading.title, reading.author))) if reading else "",
+    }

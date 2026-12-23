@@ -11,5 +11,6 @@ st.navigation(
     [
         st.Page(PAGES / "lauf.py", title="Fotos und Lauf"),
         st.Page(PAGES / "erfassen.py", title="Erfassen"),
+        st.Page(PAGES / "kontrolle.py", title="Fotos prüfen"),
     ]
 ).run()

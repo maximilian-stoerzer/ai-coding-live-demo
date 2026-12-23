@@ -75,7 +75,11 @@ class StorageError(Exception):
     """The database cannot be read or written; nothing was changed."""
 
 
-class RecordChangedError(Exception):
+class RefusedError(Exception):
+    """The change does not fit the present state; the message is fit for display."""
+
+
+class RecordChangedError(RefusedError):
     """Somebody else has completed or struck the record in the meantime."""
 
 
@@ -113,6 +117,18 @@ class Repository(Protocol):
     def record_candidates(self, record: Record) -> Sequence[Candidate]: ...
 
     def photo(self, photo_id: int) -> Photo: ...
+
+    def open_counts(self) -> Mapping[int, int]:
+        """Number of open records of each photo that has any."""
+        ...
+
+    def mark_reviewed(self, photo_id: int, now: datetime) -> bool:
+        """False, and nothing is changed, unless the photo is evaluated and has no open record."""
+        ...
+
+    def mark_replaced(self, photo_id: int) -> bool:
+        """False, and nothing is changed, unless the photo is unusable."""
+        ...
 
     def spine(self, spine_id: int) -> Spine: ...
 

@@ -40,3 +40,10 @@
   der erneute Entscheid über das Go steht aus.
 - Phase 05 abgenommen (22:57), ADRs 0001 bis 0007 `accepted`. Z4 und K1 bei 70 %, Nenner ohne unbeschriftete
   Rücken; Go auf Grundlage der Neurechnung bestätigt. Nächster Schritt: Phase 06 Spezifikation.
+
+## 2026-12-23 — Vorbereitung der Messung ab Phase 06
+- Klassische Schätzung für Phase 06 vor dem Phasenstart festgehalten: 35 Stunden, hergeleitet über Function
+  Points (Commit `20a43d2`). Der Autor bestätigt die Ablage der Fotos im Datenverzeichnis; ein Upload in der
+  Oberfläche ist nicht nötig.
+- In den Phasen 00 bis 05 wurde kein Zeitlog nach Kategorien geführt. Die Hypothesen in EXP-08 gelten deshalb
+  ab Phase 06; `messung/PROTOKOLL.md` ordnet die Kategorien den Schritten einer Phase zu.

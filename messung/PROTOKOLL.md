@@ -7,7 +7,7 @@ vor der ersten Phase committet (Präregistrierung). Diese Datei nennt nur, was i
 
 1. Klassische Schätzung eintragen: Wie viele Stunden hätte dieser Liefergegenstand ohne KI gekostet?
    Eine Zeile in `schaetzungen.csv`, bevor der Prompt gestartet wird.
-2. `python3 messung/zl.py start EXP-08 P01 prompt "…"` — Kategorien siehe unten.
+2. `python3 messung/zl.py start EXP-08 P06 prompt "…"` — Kategorien siehe unten.
 
 ## Kategorien
 
@@ -15,6 +15,25 @@ vor der ersten Phase committet (Präregistrierung). Diese Datei nennt nur, was i
 `nacharbeit` (Korrekturen nach der Prüfung veranlassen und erneut prüfen) · `kontext` (Vorlagen, Regeln,
 Kontextdateien anlegen oder ändern) · `gate` (Freigabe eintragen) · `warten_agent` · `orga` ·
 `unterbrechung` (zählt nicht).
+
+## Zuordnung zu den Schritten einer Phase (ab Phase 06)
+
+Der Autor schaltet bei jedem Wechsel der Tätigkeit um; ein neues `start` beendet die laufende Tätigkeit. Ohne
+diese Zeiten sind H1 und H3 nicht prüfbar.
+
+| Tätigkeit des Autors | Kategorie |
+|---|---|
+| Phase starten, Auftrag formulieren, Fragen der KI beantworten | `prompt` |
+| auf die KI oder die zweite Sitzung warten | `warten_agent` |
+| Entwurf und Befunde lesen, prüfen, je Befund entscheiden | `review` |
+| Korrekturen veranlassen und erneut prüfen | `nacharbeit` |
+| Vorlagen, Regeln, Kontextdateien oder die Arbeitsanweisung ändern | `kontext` |
+| Freigabe eintragen | `gate` |
+| Zeitlog, Protokoll, Planung | `orga` |
+| Pause, anderes Thema | `unterbrechung` |
+
+Arbeitszeit des Autors ist die Summe aller Kategorien ohne `unterbrechung` und ohne `warten_agent`. Ein
+vergessener Eintrag wird nachgetragen und in der Notiz mit `nachtrag` markiert.
 
 ## Nach jeder Phase
 

@@ -1,12 +1,14 @@
 """Entities of the domain model (04_Grobkonzept/Domaenenmodell.md).
 
-German terms: Shelf = Regal, Photo = Regalfoto. Values of the enums are the terms of the glossary; they are
-stored and shown as they are.
+German terms: Shelf = Regal, Photo = Regalfoto, Spine = Buchrücken. Values of the enums are
+the terms of the glossary; they are stored and shown as they are.
 """
 
 from dataclasses import dataclass
 from datetime import date, datetime
 from enum import StrEnum
+
+from buecherkatalog.kern.recognition import Reading
 
 
 class PhotoStatus(StrEnum):
@@ -33,3 +35,12 @@ class Photo:
     reason: str | None = None
     """Why the photo is unusable or why its last evaluation failed."""
     reviewed_at: datetime | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class Spine:
+    id: int
+    photo_id: int
+    number: int
+    """Position in the answer, starting at 1; shown on the photo."""
+    reading: Reading

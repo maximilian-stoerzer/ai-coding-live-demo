@@ -7,7 +7,8 @@ from pathlib import Path
 from types import TracebackType
 from typing import Self
 
-from buecherkatalog.kern.model import Photo, PhotoStatus, Shelf
+from buecherkatalog.kern.model import Photo, PhotoStatus, Shelf, Spine
+from buecherkatalog.kern.recognition import Box, Reading
 
 SCHEMA_VERSION = 1
 SCHEMA = """
@@ -23,6 +24,20 @@ CREATE TABLE photo (
     status TEXT NOT NULL,
     reason TEXT,
     reviewed_at TEXT
+);
+CREATE TABLE spine (
+    id INTEGER PRIMARY KEY,
+    photo_id INTEGER NOT NULL REFERENCES photo(id),
+    number INTEGER NOT NULL,
+    title TEXT NOT NULL,
+    author TEXT NOT NULL,
+    publisher TEXT NOT NULL,
+    confidence REAL NOT NULL,
+    box_left REAL NOT NULL,
+    box_top REAL NOT NULL,
+    box_right REAL NOT NULL,
+    box_bottom REAL NOT NULL,
+    UNIQUE (photo_id, number)
 );
 """
 
@@ -79,6 +94,34 @@ class SqliteRepository:
             )
             return self._db.total_changes - before
 
+    def spines(self, photo_id: int) -> Sequence[Spine]:
+        rows = self._db.execute("SELECT * FROM spine WHERE photo_id = ? ORDER BY number", (photo_id,))
+        return [_spine(row) for row in rows]
+
+    def save_readings(self, photo_id: int, readings: Sequence[Reading]) -> None:
+        with self._db:
+            self._set_status(photo_id, PhotoStatus.EVALUATED, None)
+            self._db.executemany(
+                "INSERT INTO spine (photo_id, number, title, author, publisher, confidence,"
+                " box_left, box_top, box_right, box_bottom) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    (photo_id, number, r.title, r.author, r.publisher, r.confidence)
+                    + (r.box.left, r.box.top, r.box.right, r.box.bottom)
+                    for number, r in enumerate(readings, start=1)
+                ],
+            )
+
+    def mark_unusable(self, photo_id: int, reason: str) -> None:
+        with self._db:
+            self._set_status(photo_id, PhotoStatus.UNUSABLE, reason)
+
+    def mark_failed(self, photo_id: int, reason: str) -> None:
+        with self._db:
+            self._set_status(photo_id, PhotoStatus.PENDING, reason)
+
+    def _set_status(self, photo_id: int, status: PhotoStatus, reason: str | None) -> None:
+        self._db.execute("UPDATE photo SET status = ?, reason = ? WHERE id = ?", (status, reason, photo_id))
+
 
 def _shelf(row: sqlite3.Row, shelf_id: int) -> Shelf:
     return Shelf(shelf_id, row["label"], date.fromisoformat(row["photo_date"]))
@@ -93,6 +136,12 @@ def _photo(row: sqlite3.Row) -> Photo:
         reason=row["reason"],
         reviewed_at=_time(row["reviewed_at"]),
     )
+
+
+def _spine(row: sqlite3.Row) -> Spine:
+    box = Box(row["box_left"], row["box_top"], row["box_right"], row["box_bottom"])
+    reading = Reading(row["title"], row["author"], row["publisher"], row["confidence"], box)
+    return Spine(row["id"], row["photo_id"], row["number"], reading)
 
 
 def _time(value: str | None) -> datetime | None:

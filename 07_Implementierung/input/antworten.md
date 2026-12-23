@@ -10,3 +10,8 @@
 | A6 | vorgelegt 23.12.2026, nach der zweiten Vorprüfung | 19 Befunde des zweiten Blocks (Z1 bis Z19), Vorschlag: beheben wie in der Tabelle, Z11 und Z12 mit BUCH-10 | wie A5 | entschieden wie A5; Z11 und Z12 folgen mit BUCH-10 |
 
 Die Vormerkung „hier die nacherfassung ergänzen“ (`vormerkung.md`) ist mit BUCH-8 und BUCH-9 umgesetzt.
+
+| Nr. | Zeitpunkt | Frage oder Vorschlag der KI | Antwort des Autors (Wortlaut) | Status |
+|---|---|---|---|---|
+| A7 | 23.12.2026, 20:43:29 | Push der lokalen Commits auf `phasenbeispiel` | „ich teste morgen, commite die heutige arbeit + push“ | entschieden: gepusht am 23.12.2026 |
+| A8 | vorgelegt 23.12.2026, 19:46 | ADR 0006, Schritt 4: auch bei mehr als zehn passenden Ausgaben automatisch übernehmen, wenn genau eine zum Verlag passt? Vorschlag der KI: nein, in die Nacherfassung | noch keine | `OFFEN` |

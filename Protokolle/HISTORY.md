@@ -86,3 +86,10 @@
   bei sehr vielen Ausgaben (Beispiel „Arthur Gordon Pym“).
 - Schema der Datenbank 2; ältere Probedaten sind nicht mehr lesbar und liegen unter `daten/_to_del/`.
 - Nächster Schritt: HTTPS-Test, dann BUCH-7.
+
+### Stand für die Wiederaufnahme (23.12.2026, 20:43)
+- Der Autor testet am 24.12.2026 mit der Anleitung (`07_Implementierung/Anleitung.md`) und den Probedaten `daten/probe`.
+- Offen beim Autor: A8 (ADR 0006, Schritt 4) und der HTTPS-Test mit dem Barcode-Scan, der vor BUCH-7 liegt.
+- Danach BUCH-7 und die weiteren Stories nach Backlog; Z11 und Z12 mit BUCH-10.
+- Noch zu ergänzen: technische Dokumentation unter `05_Architektur/` (Modulübersicht, Zuordnung zum Glossar) und die Messung je Story.
+  Das Zeitlog ist angehalten und wird erst am Ende der Phase nach `messung/zeitlog.csv` übernommen.

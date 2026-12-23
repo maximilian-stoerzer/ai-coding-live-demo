@@ -109,3 +109,4 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2026-12-23 | 19:24 | M | 07 | Entscheidung des Autors (Nachricht 19:24:03): alle Befunde wie vorgeschlagen beheben, Z11 und Z12 mit BUCH-10. Nach eigener Angabe (19:24:50) seit 18:41 nicht am Platz und nichts gelesen; diese Zeit zählt als Unterbrechung, nicht als Review |
 | 2026-12-23 | 19:37 | M | 07 | Autor nicht am Platz (Nachricht 19:37:20); Zeitlog ab dann `unterbrechung`, die KI arbeitet weiter |
 | 2026-12-23 | 19:46 | M | 07 | 38 von 40 Befunden behoben (`90fbf05` und Folgecommit), 372 Tests grün, ADR 0006 und AN-16 ergänzt. Probelauf mit vollständigen Trefferlisten: 30 automatisch, 80 bestätigen, 139 Nacherfassung. Halt vor BUCH-7; Push nicht freigegeben |
+| 2026-12-23 | 20:43 | M | 07 | Push freigegeben (Nachricht 20:43:29), der Autor testet am nächsten Tag. Zeitlog angehalten, der gemessene Lauf der Phase 07 ist unterbrochen und nicht beendet |

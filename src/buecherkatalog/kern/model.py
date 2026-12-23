@@ -36,6 +36,17 @@ class RunOutcome(StrEnum):
     NOTHING_TO_DO = "nichts zu tun"
 
 
+@dataclass(frozen=True, slots=True)
+class RunPart:
+    """A run from its start or continuation to its end or interruption."""
+
+    started_at: datetime
+    last_progress_at: datetime
+    ended_at: datetime | None
+    """None while it is active and after an interruption."""
+    outcome: RunOutcome | None
+
+
 class Queue(StrEnum):
     """Where an open record waits for a person."""
 

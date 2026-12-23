@@ -7,7 +7,7 @@ from typing import Protocol
 
 from buecherkatalog.kern.catalog import Candidate, CatalogEntry
 from buecherkatalog.kern.matching import Decision
-from buecherkatalog.kern.model import MatchStatus, Photo, Record, RunOutcome, Shelf, Spine
+from buecherkatalog.kern.model import MatchStatus, Photo, Record, RunOutcome, RunPart, Shelf, Spine
 from buecherkatalog.kern.recognition import Answer, Reading, Usage
 
 
@@ -118,3 +118,11 @@ class Repository(Protocol):
         ...
 
     def usage(self, run_id: int) -> Usage: ...
+
+    def runs(self) -> Sequence[int]:
+        """Oldest first."""
+        ...
+
+    def run_parts(self, run_id: int) -> Sequence[RunPart]:
+        """The start and all continuations in their order."""
+        ...

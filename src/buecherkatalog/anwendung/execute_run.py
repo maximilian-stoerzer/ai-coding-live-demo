@@ -91,6 +91,8 @@ class _Execution:
         self._photo_pool = ThreadPoolExecutor(services.photo_threads)
         self._catalog_pool = ThreadPoolExecutor(services.catalog_threads)
         self._evaluating = 0
+        self._unmatched: deque[Spine] = deque()
+        self._matching = 0
         self._waiting: dict[Future[Any], Callable[[], None]] = {}
         """What to do with each result."""
 
@@ -100,12 +102,15 @@ class _Execution:
         self._photo_pool.shutdown(cancel_futures=True)
 
     def work_off(self, spines: Sequence[Spine], photos: Sequence[Photo]) -> RunOutcome:
-        self._match(spines)
+        self._unmatched += spines
         # Photos whose answer is stored cost nothing, so nothing can stop them.
         queue = deque(sorted(photos, key=lambda photo: not self._answered(photo)))
         outcome = RunOutcome.FINISHED
         self._on_progress(self.progress())
-        while queue or self._waiting:
+        while queue or self._unmatched or self._waiting:
+            # Only as many as can be worked on, so that an interruption need not wait for the rest.
+            while self._unmatched and self._matching < self._services.catalog_threads:
+                self._match(self._unmatched.popleft())
             while queue and self._evaluating < self._services.photo_threads:
                 if obstacle := self._obstacle(queue[0]):
                     outcome = obstacle
@@ -158,16 +163,17 @@ class _Execution:
         else:
             self._repo.record_usage(self._run_id, photo.id, answer.id, answer.usage)
             save_result(photo, answer, self._repo)
-            self._match(self._repo.spines(photo.id))
+            self._unmatched += self._repo.spines(photo.id)
         self._repo.save_progress(self._part_id, self._services.now())
         self._on_progress(self.progress())
 
-    def _match(self, spines: Sequence[Spine]) -> None:
-        for spine in spines:
-            future = self._catalog_pool.submit(search_catalogs, spine.reading, self._services.catalogs)
-            self._waiting[future] = partial(self._finish_match, spine, future)
+    def _match(self, spine: Spine) -> None:
+        future = self._catalog_pool.submit(search_catalogs, spine.reading, self._services.catalogs)
+        self._waiting[future] = partial(self._finish_match, spine, future)
+        self._matching += 1
 
     def _finish_match(self, spine: Spine, future: Future[SearchResult]) -> None:
+        self._matching -= 1
         try:
             result = future.result()
         except Exception:

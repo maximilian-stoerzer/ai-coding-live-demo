@@ -3,37 +3,33 @@
 import argparse
 import logging
 import os
+import subprocess
 import sys
 from collections.abc import Mapping, Sequence
 from datetime import date
-from decimal import Decimal
+from pathlib import Path
 
 from buecherkatalog.adapter.photo_files import PhotoDirectory
-from buecherkatalog.adapter.redaction import RedactingFormatter
 from buecherkatalog.adapter.run_lock import FileRunLock
-from buecherkatalog.adapter.settings import API_KEY, Settings, SettingsError, load_settings
+from buecherkatalog.adapter.settings import Settings, SettingsError, load_settings
 from buecherkatalog.adapter.sqlite_repository import SqliteRepository
 from buecherkatalog.anwendung.execute_run import Progress, execute_run
 from buecherkatalog.anwendung.import_photos import ConfirmationMissingError, import_photos
+from buecherkatalog.anwendung.run_report import report_run
 from buecherkatalog.kern.model import RunOutcome
 from buecherkatalog.kern.ports import RunActiveError
+from buecherkatalog.ui.logs import configure_logging
 from buecherkatalog.ui.services import run_services
+from buecherkatalog.ui.texts import (
+    euros,
+    failure_lines,
+    part_lines,
+    report_rows,
+    run_message,
+    startup_notice,
+)
 
-LOG_FILE = "protokoll.log"
-
-
-def configure_logging(settings: Settings) -> None:
-    """Log to a file in the data directory; the only handler masks all secrets."""
-    settings.data_dir.mkdir(parents=True, exist_ok=True)
-    handler = logging.FileHandler(settings.data_dir / LOG_FILE, encoding="utf-8")
-    handler.setFormatter(RedactingFormatter(settings.redact))
-    logging.basicConfig(level=logging.INFO, handlers=[handler], force=True)
-
-
-def startup_notice(settings: Settings) -> str:
-    if settings.api_key:
-        return "Bereit."
-    return f"Der Schlüssel {API_KEY} ist nicht gesetzt. Die Auswertung von Fotos ist gesperrt."
+APP = Path(__file__).parent / "app.py"
 
 
 def read_in(settings: Settings, confirmed: bool) -> tuple[int, list[str]]:
@@ -49,6 +45,30 @@ def read_in(settings: Settings, confirmed: bool) -> tuple[int, list[str]]:
     ]
 
 
+def report(settings: Settings) -> list[str]:
+    with SqliteRepository(settings.database) as repo:
+        runs = repo.runs()
+        if not runs:
+            return ["Es gab noch keinen Lauf."]
+        latest = report_run(repo, runs[-1], settings.prices)
+    lines = [f"{name}: {value}" for name, value in report_rows(latest)] + part_lines(latest)
+    return lines + [f"Nicht verarbeitet, {line}" for line in failure_lines(latest.failures)]
+
+
+def start(settings: Settings) -> int:
+    """Serve the pages to this computer only; access from the network comes with BUCH-7."""
+    options = {
+        "server.address": "127.0.0.1",
+        "browser.gatherUsageStats": "false",
+        "client.showErrorDetails": "none",
+        "client.toolbarMode": "viewer",
+    }
+    command = [sys.executable, "-m", "streamlit", "run", str(APP)]
+    command += [f"--{name}={value}" for name, value in options.items()]
+    print(startup_notice(settings), flush=True)
+    return subprocess.run(command, check=False).returncode
+
+
 def run(settings: Settings) -> tuple[int, list[str]]:
     def show(progress: Progress) -> None:
         print(f"{progress.finished} von {progress.total} Fotos fertig, bisher {euros(progress.cost)}")
@@ -58,17 +78,10 @@ def run(settings: Settings) -> tuple[int, list[str]]:
             result = execute_run(repo, run_services(settings), FileRunLock(settings.run_lock), show)
         except RunActiveError as error:
             return 1, [str(error)]
-    if result.outcome is RunOutcome.NOTHING_TO_DO:
-        return 0, ["Es ist nichts zu tun: kein neues Foto und kein offener Abgleich."]
-    finished = result.outcome is RunOutcome.FINISHED
-    lines = ["Lauf beendet." if finished else f"Lauf angehalten: {result.outcome}."]
-    lines.append(f"Kosten: {euros(result.progress.cost)}")
-    lines += [f"Nicht ausgewertet, {photo.file}: {photo.reason}" for photo in result.failures]
-    return 0, lines
-
-
-def euros(amount: Decimal) -> str:
-    return f"{amount:.2f} EUR".replace(".", ",")
+    lines = [run_message(result)]
+    if result.outcome is not RunOutcome.NOTHING_TO_DO:
+        lines.append(f"Kosten: {euros(result.progress.cost)}")
+    return 0, lines + [f"Nicht verarbeitet, {line}" for line in failure_lines(result.failures)]
 
 
 def main(argv: Sequence[str] | None = None, env: Mapping[str, str] | None = None) -> int:
@@ -82,6 +95,8 @@ def main(argv: Sequence[str] | None = None, env: Mapping[str, str] | None = None
         help="bestätigt, dass kein Foto Personen oder Unterlagen zeigt",
     )
     commands.add_parser("lauf", help="wertet neue Fotos aus oder setzt den offenen Lauf fort")
+    commands.add_parser("protokoll", help="zeigt das Protokoll des letzten Laufs")
+    commands.add_parser("start", help="startet die Oberfläche im Browser")
     args = parser.parse_args(argv)
 
     try:
@@ -96,6 +111,10 @@ def main(argv: Sequence[str] | None = None, env: Mapping[str, str] | None = None
             code, lines = read_in(settings, args.ohne_personen)
         case "lauf":
             code, lines = run(settings)
+        case "protokoll":
+            code, lines = 0, report(settings)
+        case "start":
+            return start(settings)
         case _:
             code, lines = 0, [startup_notice(settings)]
     print(settings.redact("\n".join(lines)))

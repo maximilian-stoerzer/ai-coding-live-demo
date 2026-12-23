@@ -1,0 +1,10 @@
+"""Browser interface (ADR 0005); started with ``buecherkatalog start``."""
+
+from pathlib import Path
+
+import streamlit as st
+
+PAGES = Path(__file__).parent / "seiten"
+
+st.set_page_config(page_title="Bücherregal-Katalog", layout="wide")
+st.navigation([st.Page(PAGES / "lauf.py", title="Lauf")]).run()

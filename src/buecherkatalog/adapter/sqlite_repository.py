@@ -20,6 +20,7 @@ from buecherkatalog.kern.model import (
     Record,
     RecordStatus,
     RunOutcome,
+    RunPart,
     Shelf,
     Spine,
 )
@@ -304,6 +305,21 @@ class SqliteRepository:
             (run_id,),
         ).fetchone()
         return Usage(*row)
+
+    def runs(self) -> Sequence[int]:
+        return [row["id"] for row in self._db.execute("SELECT id FROM run ORDER BY id")]
+
+    def run_parts(self, run_id: int) -> Sequence[RunPart]:
+        rows = self._db.execute("SELECT * FROM run_part WHERE run_id = ? ORDER BY id", (run_id,))
+        return [
+            RunPart(
+                started_at=datetime.fromisoformat(row["started_at"]),
+                last_progress_at=datetime.fromisoformat(row["last_progress_at"]),
+                ended_at=_time(row["ended_at"]),
+                outcome=RunOutcome(row["outcome"]) if row["outcome"] else None,
+            )
+            for row in rows
+        ]
 
     def _set_status(self, photo_id: int, status: PhotoStatus, reason: str | None) -> None:
         self._db.execute("UPDATE photo SET status = ?, reason = ? WHERE id = ?", (status, reason, photo_id))

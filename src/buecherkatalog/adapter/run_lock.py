@@ -14,9 +14,21 @@ class FileRunLock:
     def __init__(self, path: Path) -> None:
         self._path = path
 
+    @property
+    def active(self) -> bool:
+        with closing(sqlite3.connect(self._path, timeout=0)) as db:
+            try:
+                db.execute("SELECT * FROM sqlite_master").fetchall()
+            except sqlite3.OperationalError as error:
+                if error.sqlite_errorcode != sqlite3.SQLITE_BUSY:
+                    raise
+                return True
+        return False
+
     @contextmanager
     def hold(self) -> Iterator[None]:
-        with closing(sqlite3.connect(self._path, timeout=0, isolation_level=None)) as db:
+        # Wait a moment: a glance at ``active`` holds the file for an instant, too.
+        with closing(sqlite3.connect(self._path, timeout=0.5, isolation_level=None)) as db:
             try:
                 db.execute("BEGIN EXCLUSIVE")
             except sqlite3.OperationalError as error:

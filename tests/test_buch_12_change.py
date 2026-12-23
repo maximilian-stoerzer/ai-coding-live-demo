@@ -76,15 +76,15 @@ def test_ak2_ak3_on_the_page(bench: Bench, kontrolle: AppTest) -> None:
     row = kontrolle.dataframe[1].value.iloc[0]
     assert (row["ISBN"], row["Weg"]) == (isbn(2), "automatisch")
     assert row["Korrigiert"]
-    assert reload(bench, record).text_entered
+    assert not reload(bench, record).without_text_entry
 
 
 @pytest.mark.parametrize("change", [{"title": "Neu"}, {"author": "Neu"}, {"isbn": isbn(2)}])
 def test_ak3_correction_counts_as_text_entry(bench: Bench, change: dict[str, str]) -> None:
     (record,) = bench.add_records([edition(1)])
-    assert not record.text_entered
+    assert record.without_text_entry
     correct_record(bench.repo, record, corrected(record, **change), LATER)
-    assert reload(bench, record).text_entered
+    assert not reload(bench, record).without_text_entry
 
 
 def test_unchanged_data_are_no_correction(bench: Bench) -> None:

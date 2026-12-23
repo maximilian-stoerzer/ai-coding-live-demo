@@ -126,7 +126,7 @@ COMPLETE = (
     " title = ?, author = ?, isbn = ?, publisher = ?, year = ?, edition = ?"
 )
 CORRECT = """
-    UPDATE record SET corrected_at = ?, text_entered = 1,
+    UPDATE record SET corrected_at = ?,
         original_book = COALESCE(original_book, json_object('title', title, 'author', author, 'isbn', isbn,
             'publisher', publisher, 'year', year, 'edition', edition)),
         title = ?, author = ?, isbn = ?, publisher = ?, year = ?, edition = ?"""

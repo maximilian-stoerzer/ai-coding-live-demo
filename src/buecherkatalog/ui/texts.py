@@ -1,6 +1,6 @@
 """Wording shared by the command line and the pages."""
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from datetime import datetime
 from decimal import Decimal
 
@@ -8,7 +8,8 @@ from buecherkatalog.adapter.settings import API_KEY, Settings
 from buecherkatalog.anwendung.execute_run import RunResult
 from buecherkatalog.anwendung.run_report import RunReport
 from buecherkatalog.kern.catalog import Candidate
-from buecherkatalog.kern.model import NO_AUTHOR, NO_ISBN, Book, Photo, Record, RunOutcome, Spine
+from buecherkatalog.kern.evaluation import Evaluation, Share
+from buecherkatalog.kern.model import NO_AUTHOR, NO_ISBN, Book, Path, Photo, Record, RunOutcome, Spine
 from buecherkatalog.kern.recognition import Reading
 
 
@@ -117,3 +118,41 @@ def record_row(record: Record, spine: Spine | None) -> dict[str, str]:
 
 def book_label(book: Book) -> str:
     return f"{book.author}: {book.title} ({book.isbn})"
+
+
+def share_text(share: Share) -> str:
+    if not share.total:
+        return "keine Bücher"
+    # Rounded only for display; the goal is checked with the exact ratio (AN-17).
+    percent = f"{Decimal(100 * share.count) / share.total:.2f} %".replace(".", ",")
+    text = f"{share.count} von {share.total}, {percent}"
+    if share.goal is None:
+        return text
+    return f"{text}, Ziel {float(100 * share.goal):.0f} % {'erreicht' if share.reached else 'nicht erreicht'}"
+
+
+def evaluation_lines(result: Evaluation, photos: Mapping[int, Photo]) -> list[str]:
+    def place(photo_id: int, number: int | None) -> str:
+        return f"{photos[photo_id].file}, Nummer {number or '–'}"
+
+    lines = [f"Ohne Texteingabe mit richtiger ISBN: {share_text(result.without_text)}"]
+    names = {Path.RECORDED: "nacherfasst per Kandidat"}
+    for path in dict.fromkeys((Path.AUTOMATIC, Path.CONFIRMED, Path.RECORDED, *result.by_path)):
+        lines.append(f"  {names.get(path, path)}: {result.by_path.get(path, 0)}")
+    lines.append(f"Richtige Angaben: {share_text(result.accuracy)}")
+    lines.append(f"Bücher ohne ISBN: {share_text(result.without_isbn)}")
+    lines.append(f"Falsche automatische Übernahmen: {len(result.wrong_takeovers)}")
+    for wrong in result.wrong_takeovers:
+        where = place(wrong.book.photo_id, wrong.book.number)
+        lines.append(f"  {where}: erfasst {wrong.recorded_isbn}, richtig {wrong.book.isbn}")
+    lines.append("Abweichung je Foto (erkannte Buchrücken minus Bücher der Referenz):")
+    lines += [
+        f"  {photos[photo_id].file}: {signed(number)}" for photo_id, number in result.deviations.items()
+    ]
+    lines.append(f"Bücher der Referenz ohne Erfassung: {len(result.missing)}")
+    lines += [f"  {place(book.photo_id, book.number)}: {book.title}" for book in result.missing]
+    lines.append(f"Erfassungen ohne Buch in der Referenz: {len(result.additional)}")
+    for number, record in result.additional:
+        title = record.book.title if record.book else record.status
+        lines.append(f"  {place(record.photo_id, number)}: {title}")
+    return lines

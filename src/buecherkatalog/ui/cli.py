@@ -10,9 +10,11 @@ from datetime import date
 from pathlib import Path
 
 from buecherkatalog.adapter.photo_files import PhotoDirectory
+from buecherkatalog.adapter.reference_file import COLUMNS, InvalidReferenceError, read_reference
 from buecherkatalog.adapter.run_lock import FileRunLock
 from buecherkatalog.adapter.settings import Settings, SettingsError, load_settings
 from buecherkatalog.adapter.sqlite_repository import SqliteRepository
+from buecherkatalog.anwendung.evaluate_reference import evaluate_reference
 from buecherkatalog.anwendung.execute_run import Progress, execute_run
 from buecherkatalog.anwendung.import_photos import ConfirmationMissingError, import_photos
 from buecherkatalog.anwendung.run_report import report_run
@@ -22,6 +24,7 @@ from buecherkatalog.ui.logs import configure_logging
 from buecherkatalog.ui.services import run_services
 from buecherkatalog.ui.texts import (
     euros,
+    evaluation_lines,
     failure_lines,
     part_lines,
     report_rows,
@@ -84,6 +87,16 @@ def run(settings: Settings) -> tuple[int, list[str]]:
     return 0, lines + [f"Nicht verarbeitet, {line}" for line in failure_lines(result.failures)]
 
 
+def evaluate(settings: Settings, file: Path) -> tuple[int, list[str]]:
+    with SqliteRepository(settings.database) as repo:
+        photos = {photo.id: photo for photo in repo.photos()}
+        try:
+            reference = read_reference(file, {photo.file: photo.id for photo in photos.values()})
+        except InvalidReferenceError as error:
+            return 1, [str(error)]
+        return 0, evaluation_lines(evaluate_reference(repo, reference, settings.match_rules), photos)
+
+
 def main(argv: Sequence[str] | None = None, env: Mapping[str, str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="buecherkatalog", description="Bücherregal-Katalog")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -96,6 +109,10 @@ def main(argv: Sequence[str] | None = None, env: Mapping[str, str] | None = None
     )
     commands.add_parser("lauf", help="wertet neue Fotos aus oder setzt den offenen Lauf fort")
     commands.add_parser("protokoll", help="zeigt das Protokoll des letzten Laufs")
+    evaluate_parser = commands.add_parser(
+        "auswerten", help="vergleicht die Erfassungen mit einer Handerfassung (CSV)"
+    )
+    evaluate_parser.add_argument("referenz", type=Path, help="Spalten: " + ", ".join(COLUMNS))
     commands.add_parser("start", help="startet die Oberfläche im Browser")
     args = parser.parse_args(argv)
 
@@ -113,6 +130,8 @@ def main(argv: Sequence[str] | None = None, env: Mapping[str, str] | None = None
             code, lines = run(settings)
         case "protokoll":
             code, lines = 0, report(settings)
+        case "auswerten":
+            code, lines = evaluate(settings, args.referenz)
         case "start":
             return start(settings)
         case _:

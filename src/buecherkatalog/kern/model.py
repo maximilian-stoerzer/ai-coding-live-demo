@@ -144,8 +144,13 @@ class Record:
     path: Path | None = None
     book: Book | None = None
     text_entered: bool = False
-    """False for a completed record: it counts as recorded without text entry (Z4)."""
+    """Whether text was entered to complete the record."""
     completed_at: datetime | None = None
     corrected_at: datetime | None = None
     original_book: Book | None = None
     """The data before the first correction; the path stays as it was."""
+
+    @property
+    def without_text_entry(self) -> bool:
+        """Whether a completed record counts as recorded without text entry (Z4, E2)."""
+        return not self.text_entered and self.corrected_at is None

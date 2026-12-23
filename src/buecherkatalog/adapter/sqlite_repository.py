@@ -1,5 +1,6 @@
 """Storage in one SQLite file (ADR 0004)."""
 
+import json
 import logging
 import sqlite3
 from collections.abc import Iterator, Mapping, Sequence
@@ -113,6 +114,8 @@ CREATE TABLE record (
     edition TEXT,
     text_entered INTEGER NOT NULL DEFAULT 0,
     completed_at TEXT,
+    corrected_at TEXT,
+    original_book TEXT,
     CHECK (status <> 'erledigt' OR (path <> '' AND title <> '' AND author <> '' AND isbn <> ''))
 );
 CREATE INDEX record_by_photo ON record (photo_id);
@@ -121,6 +124,11 @@ COMPLETE = (
     "UPDATE record SET status = ?, path = ?, text_entered = ?, completed_at = ?,"
     " title = ?, author = ?, isbn = ?, publisher = ?, year = ?, edition = ?"
 )
+CORRECT = """
+    UPDATE record SET corrected_at = ?, text_entered = 1,
+        original_book = COALESCE(original_book, json_object('title', title, 'author', author, 'isbn', isbn,
+            'publisher', publisher, 'year', year, 'edition', edition)),
+        title = ?, author = ?, isbn = ?, publisher = ?, year = ?, edition = ?"""
 PHOTOS = "SELECT photo.*, label, photo_date FROM photo JOIN shelf ON shelf.id = shelf_id"
 
 
@@ -242,6 +250,49 @@ class SqliteRepository:
                 (PhotoStatus.REPLACED, photo_id, PhotoStatus.UNUSABLE),
             ).rowcount
         return changed > 0
+
+    def add_record(self, photo_id: int, book: Book, now: datetime) -> None:
+        with self._transaction():
+            self._db.execute(
+                "INSERT INTO record (photo_id, status, queue, path, text_entered, completed_at,"
+                " title, author, isbn, publisher, year, edition) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (
+                    photo_id,
+                    RecordStatus.DONE,
+                    Queue.RECORD,
+                    Path.ADDED,
+                    True,
+                    now.isoformat(),
+                    *astuple(book),
+                ),
+            )
+            self._db.execute("UPDATE photo SET reviewed_at = NULL WHERE id = ?", (photo_id,))
+
+    def correct(self, record_id: int, book: Book, now: datetime) -> None:
+        self._change(CORRECT, (now.isoformat(), *astuple(book)), record_id, RecordStatus.DONE)
+
+    def strike(self, record_id: int) -> None:
+        update = "UPDATE record SET status = ?"
+        self._change(update, (RecordStatus.STRUCK,), record_id, RecordStatus.OPEN, RecordStatus.DONE)
+
+    def restore(self, record_id: int) -> None:
+        # Only a completed record has a path.
+        update = "UPDATE record SET status = CASE WHEN path IS NULL THEN ? ELSE ? END"
+        self._change(update, (RecordStatus.OPEN, RecordStatus.DONE), record_id, RecordStatus.STRUCK)
+
+    def _change(self, update: str, values: Sequence[object], record_id: int, *expected: RecordStatus) -> None:
+        """Change a record that has one of the expected statuses; its photo has to be checked again."""
+        marks = ", ".join("?" * len(expected))
+        with self._transaction():
+            changed = self._db.execute(
+                f"{update} WHERE id = ? AND status IN ({marks})", (*values, record_id, *expected)
+            ).rowcount
+            self._db.execute(
+                "UPDATE photo SET reviewed_at = NULL"
+                " WHERE ? AND id = (SELECT photo_id FROM record WHERE id = ?)",
+                (changed, record_id),
+            )
+        _expect_change(changed)
 
     def record_candidates(self, record: Record) -> Sequence[Candidate]:
         return self.candidates(record.spine_id) if record.spine_id else []
@@ -464,6 +515,8 @@ def _record(row: sqlite3.Row) -> Record:
         book=Book(**{column.name: row[column.name] for column in fields(Book)}) if done else None,
         text_entered=bool(row["text_entered"]),
         completed_at=_time(row["completed_at"]),
+        corrected_at=_time(row["corrected_at"]),
+        original_book=Book(**json.loads(row["original_book"])) if row["original_book"] else None,
     )
 
 

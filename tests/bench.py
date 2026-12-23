@@ -135,3 +135,10 @@ def reload(bench: Bench, record: Record) -> Record:
 def press(page: AppTest, label: str) -> None:
     next(button for button in page.button if button.label == label).click().run()
     assert not page.exception
+
+
+def fill(page: AppTest, form: str = "", **values: str) -> None:
+    """Fill in the fields of the first form whose key starts like this."""
+    for name, value in values.items():
+        fields = (field for field in page.text_input if field.key and field.key.startswith(form))
+        next(field for field in fields if str(field.key).endswith(f"_{name}")).input(value)

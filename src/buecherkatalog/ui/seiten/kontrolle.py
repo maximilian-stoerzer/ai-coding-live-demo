@@ -1,11 +1,13 @@
-"""All photos, and one photo with its records (BUCH-11)."""
+"""All photos, and one photo with its records (BUCH-11, BUCH-12)."""
 
 from collections.abc import Mapping, Sequence
+from dataclasses import asdict
 from datetime import datetime
 
 import streamlit as st
 
 from buecherkatalog.adapter.sqlite_repository import SqliteRepository
+from buecherkatalog.anwendung.change_record import add_book, correct_record, restore_record, strike_record
 from buecherkatalog.anwendung.check_photo import (
     PhotoOverview,
     is_open,
@@ -13,10 +15,11 @@ from buecherkatalog.anwendung.check_photo import (
     mark_reviewed,
     overview,
 )
-from buecherkatalog.kern.model import Photo, PhotoStatus
-from buecherkatalog.ui.seiten.bausteine import save, show_message, show_photo
+from buecherkatalog.kern.book_input import BookInput
+from buecherkatalog.kern.model import Photo, PhotoStatus, RecordStatus, Spine
+from buecherkatalog.ui.seiten.bausteine import book_form, save, show_message, show_photo
 from buecherkatalog.ui.session import open_repository
-from buecherkatalog.ui.texts import moment, record_row
+from buecherkatalog.ui.texts import moment, record_label, record_row, signed
 
 
 def show_list(photos: Sequence[Photo], open_counts: Mapping[int, int]) -> None:
@@ -51,6 +54,8 @@ def show_overview(repo: SqliteRepository, view: PhotoOverview) -> None:
         show_photo(photo, view.spines)
     with numbers:
         st.metric("Buchrücken", len(view.spines))
+        st.metric("Gültige Erfassungen", view.valid_records)
+        st.metric("Abweichung", signed(view.deviation))
         for name, count in sorted(view.counts.items()):
             st.text(f"{name}: {count}")
         if photo.reviewed_at:
@@ -59,9 +64,40 @@ def show_overview(repo: SqliteRepository, view: PhotoOverview) -> None:
             now = datetime.now().astimezone()
             save(lambda: mark_reviewed(repo, photo.id, now), "Das Foto ist als geprüft vermerkt.")
     by_id = {spine.id: spine for spine in view.spines}
-    st.dataframe(
-        [record_row(record, by_id.get(record.spine_id or 0)) for record in view.records], hide_index=True
+    rows = [record_row(record, by_id.get(record.spine_id or 0)) for record in view.records]
+    st.dataframe(rows, hide_index=True)
+    if view.records:
+        change(repo, view, by_id)
+    with st.expander("Übersehenes Buch anlegen"):
+        # A new key empties the form after a book was added.
+        entered = book_form(f"add_{photo.id}_{len(view.records)}", BookInput())
+        if st.button("Anlegen"):
+            now = datetime.now().astimezone()
+            save(lambda: add_book(repo, photo.id, entered, now), "Buch angelegt.")
+
+
+def change(repo: SqliteRepository, view: PhotoOverview, spines: Mapping[int, Spine]) -> None:
+    st.subheader("Erfassung ändern")
+    records = {record.id: record for record in view.records}
+    chosen = st.selectbox(
+        "Erfassung",
+        list(records),
+        format_func=lambda key: record_label(records[key], spines.get(records[key].spine_id or 0)),
     )
+    record = records[chosen]
+    if record.status is RecordStatus.STRUCK:
+        if st.button("Streichung zurücknehmen"):
+            save(lambda: restore_record(repo, record), "Die Erfassung gilt wieder.")
+        return
+    if st.button("Streichen"):
+        save(lambda: strike_record(repo, record), "Erfassung gestrichen.")
+    if record.book:
+        entered = book_form(f"correct_{record.id}_{record.corrected_at}", BookInput(**asdict(record.book)))
+        if st.button("Korrektur speichern"):
+            now = datetime.now().astimezone()
+            save(lambda: correct_record(repo, record, entered, now), "Erfassung korrigiert.")
+    else:
+        st.text("Diese Erfassung ist offen. Angaben ergänzen Sie auf der Seite „Erfassen“.")
 
 
 st.title("Fotos prüfen")

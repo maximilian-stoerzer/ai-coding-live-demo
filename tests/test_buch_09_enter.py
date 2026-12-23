@@ -4,7 +4,7 @@ from collections.abc import Callable
 from dataclasses import replace
 
 import pytest
-from bench import NOW, READING, Bench, edition, isbn, press, reload
+from bench import NOW, READING, Bench, edition, fill, isbn, press, reload
 from streamlit.testing.v1 import AppTest
 
 from buecherkatalog.anwendung.complete_record import record_book
@@ -25,11 +25,6 @@ def open_page(erfassen: AppTest) -> AppTest:
     erfassen.radio[0].set_value(Queue.RECORD).run()
     assert not erfassen.exception
     return erfassen
-
-
-def fill(page: AppTest, **values: str) -> None:
-    for name, value in values.items():
-        next(e for e in page.text_input if e.key and e.key.endswith(f"_{name}")).input(value)
 
 
 def done(bench: Bench, record: Record) -> tuple[RecordStatus, Path | None, bool]:

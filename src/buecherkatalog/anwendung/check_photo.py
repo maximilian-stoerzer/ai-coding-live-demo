@@ -23,6 +23,15 @@ class PhotoOverview:
             for record in self.records
         )
 
+    @property
+    def valid_records(self) -> int:
+        return sum(record.status is not RecordStatus.STRUCK for record in self.records)
+
+    @property
+    def deviation(self) -> int:
+        """How many more books are recorded than spines were recognised."""
+        return self.valid_records - len(self.spines)
+
 
 def overview(repo: Repository, photo_id: int) -> PhotoOverview:
     return PhotoOverview(repo.photo(photo_id), repo.spines(photo_id), repo.records(photo_id))

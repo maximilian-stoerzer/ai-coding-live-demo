@@ -70,6 +70,16 @@ def startup_notice(settings: Settings) -> str:
     return f"Der Schlüssel {API_KEY} ist nicht gesetzt. Die Auswertung von Fotos ist gesperrt."
 
 
+def signed(number: int) -> str:
+    return f"{number:+d}".replace("-", "−") if number else "0"
+
+
+def record_label(record: Record, spine: Spine | None) -> str:
+    place = f"Buchrücken {spine.number}" if spine else "von Hand angelegt"
+    title = record.book.title if record.book else spine.reading.title if spine else ""
+    return f"{place}: {title or 'ohne Text'} ({record.status})"
+
+
 def reading_text(reading: Reading) -> str:
     if not reading.legible:
         return "Gelesen: nichts, der Rücken ist nicht lesbar."
@@ -97,6 +107,7 @@ def record_row(record: Record, spine: Spine | None) -> dict[str, str]:
         "Buchrücken": str(spine.number) if spine else "–",
         "Stand": record.status,
         "Weg": record.path or record.queue,
+        "Korrigiert": moment(record.corrected_at) if record.corrected_at else "",
         "Titel": book.title if book else "",
         "Autor": book.author if book else "",
         "ISBN": book.isbn if book else "",

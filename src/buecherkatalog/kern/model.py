@@ -146,3 +146,6 @@ class Record:
     text_entered: bool = False
     """False for a completed record: it counts as recorded without text entry (Z4)."""
     completed_at: datetime | None = None
+    corrected_at: datetime | None = None
+    original_book: Book | None = None
+    """The data before the first correction; the path stays as it was."""

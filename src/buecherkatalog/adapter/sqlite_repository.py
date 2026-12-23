@@ -19,10 +19,11 @@ from buecherkatalog.kern.model import (
     Queue,
     Record,
     RecordStatus,
+    RunOutcome,
     Shelf,
     Spine,
 )
-from buecherkatalog.kern.recognition import Box, Reading
+from buecherkatalog.kern.recognition import Box, Reading, Usage
 
 SCHEMA_VERSION = 1
 SCHEMA = """
@@ -37,7 +38,26 @@ CREATE TABLE photo (
     file TEXT NOT NULL UNIQUE,
     status TEXT NOT NULL,
     reason TEXT,
-    reviewed_at TEXT
+    reviewed_at TEXT,
+    run_id INTEGER REFERENCES run(id)
+);
+CREATE TABLE run (
+    id INTEGER PRIMARY KEY
+);
+CREATE TABLE run_part (
+    id INTEGER PRIMARY KEY,
+    run_id INTEGER NOT NULL REFERENCES run(id),
+    started_at TEXT NOT NULL,
+    last_progress_at TEXT NOT NULL,
+    ended_at TEXT,
+    outcome TEXT
+);
+CREATE TABLE usage (
+    answer_id TEXT PRIMARY KEY,
+    run_id INTEGER NOT NULL REFERENCES run(id),
+    photo_id INTEGER NOT NULL REFERENCES photo(id),
+    input_tokens INTEGER NOT NULL,
+    output_tokens INTEGER NOT NULL
 );
 CREATE TABLE spine (
     id INTEGER PRIMARY KEY,
@@ -229,8 +249,70 @@ class SqliteRepository:
         with self._db:
             self._set_status(photo_id, PhotoStatus.PENDING, reason)
 
+    def open_run(self) -> int | None:
+        row = self._db.execute(
+            "SELECT MAX(run_id) FROM photo WHERE status = ? OR id IN"
+            " (SELECT spine.photo_id FROM spine JOIN record ON record.spine_id = spine.id"
+            " WHERE match_status <> ? AND record.status = ?)",
+            (PhotoStatus.PENDING, MatchStatus.DONE, RecordStatus.OPEN),
+        ).fetchone()
+        run_id: int | None = row[0]
+        return run_id
+
+    def add_run(self) -> int:
+        with self._db:
+            return _new_id(self._db.execute("INSERT INTO run DEFAULT VALUES"))
+
+    def begin_part(self, run_id: int, now: datetime) -> int:
+        with self._db:
+            self._db.execute(
+                "UPDATE photo SET run_id = ? WHERE run_id IS NULL AND status = ?",
+                (run_id, PhotoStatus.PENDING),
+            )
+            return _new_id(
+                self._db.execute(
+                    "INSERT INTO run_part (run_id, started_at, last_progress_at) VALUES (?, ?, ?)",
+                    (run_id, now.isoformat(), now.isoformat()),
+                )
+            )
+
+    def save_progress(self, part_id: int, now: datetime) -> None:
+        with self._db:
+            self._db.execute(
+                "UPDATE run_part SET last_progress_at = ? WHERE id = ?", (now.isoformat(), part_id)
+            )
+
+    def end_part(self, part_id: int, now: datetime, outcome: RunOutcome) -> None:
+        with self._db:
+            self._db.execute(
+                "UPDATE run_part SET ended_at = ?, outcome = ? WHERE id = ?",
+                (now.isoformat(), outcome, part_id),
+            )
+
+    def record_usage(self, run_id: int, photo_id: int, answer_id: str, usage: Usage) -> None:
+        with self._db:
+            self._db.execute(
+                "INSERT OR IGNORE INTO usage (answer_id, run_id, photo_id, input_tokens, output_tokens)"
+                " VALUES (?, ?, ?, ?, ?)",
+                (answer_id, run_id, photo_id, usage.input_tokens, usage.output_tokens),
+            )
+
+    def usage(self, run_id: int) -> Usage:
+        row = self._db.execute(
+            "SELECT COALESCE(SUM(input_tokens), 0), COALESCE(SUM(output_tokens), 0) FROM usage"
+            " WHERE run_id = ?",
+            (run_id,),
+        ).fetchone()
+        return Usage(*row)
+
     def _set_status(self, photo_id: int, status: PhotoStatus, reason: str | None) -> None:
         self._db.execute("UPDATE photo SET status = ?, reason = ? WHERE id = ?", (status, reason, photo_id))
+
+
+def _new_id(cursor: sqlite3.Cursor) -> int:
+    if cursor.lastrowid is None:
+        raise RuntimeError("no row was inserted")
+    return cursor.lastrowid
 
 
 def _shelf(row: sqlite3.Row, shelf_id: int) -> Shelf:
@@ -245,6 +327,7 @@ def _photo(row: sqlite3.Row) -> Photo:
         status=PhotoStatus(row["status"]),
         reason=row["reason"],
         reviewed_at=_time(row["reviewed_at"]),
+        run_id=row["run_id"],
     )
 
 

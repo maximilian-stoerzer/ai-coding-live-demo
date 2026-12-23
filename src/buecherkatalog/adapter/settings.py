@@ -7,9 +7,12 @@ from fractions import Fraction
 from pathlib import Path
 
 from buecherkatalog.adapter.redaction import Redactor
+from buecherkatalog.kern.cost import Prices
 from buecherkatalog.kern.matching import MatchRules, all_words
 
 API_KEY = "ANTHROPIC_API_KEY"
+DEFAULT_MODEL = "claude-sonnet-5-5"
+MAX_THREADS = 32
 # Every secret the tool may receive; all of them are masked, whether used yet or not.
 SECRET_NAMES = (API_KEY, "GOOGLE_BOOKS_API_KEY", "BUCH_STAFF_PASSWORD", "BUCH_OWNER_PASSWORD")
 
@@ -22,7 +25,16 @@ class SettingsError(Exception):
 class Settings:
     data_dir: Path
     secrets: Mapping[str, str] = field(repr=False)
-    match_rules: MatchRules = field(default_factory=MatchRules)
+    match_rules: MatchRules
+    model: str
+    prices: Prices
+    cost_limit: Decimal
+    """EUR for one run."""
+    contact: str
+    """Mail address or web page the catalogues may turn to (ADR 0003)."""
+    max_photo_bytes: int
+    photo_threads: int
+    catalog_threads: int
 
     @property
     def photo_dir(self) -> Path:
@@ -31,6 +43,10 @@ class Settings:
     @property
     def database(self) -> Path:
         return self.data_dir / "katalog.sqlite"
+
+    @property
+    def run_lock(self) -> Path:
+        return self.data_dir / "lauf.sperre"
 
     @property
     def api_key(self) -> str | None:
@@ -44,8 +60,26 @@ class Settings:
 def load_settings(env: Mapping[str, str]) -> Settings:
     secrets = {name: value for name in SECRET_NAMES if (value := env.get(name, "").strip())}
     return Settings(
-        data_dir=Path(env.get("BUCH_DATA_DIR", "daten")), secrets=secrets, match_rules=_match_rules(env)
+        data_dir=Path(env.get("BUCH_DATA_DIR", "daten")),
+        secrets=secrets,
+        match_rules=_match_rules(env),
+        model=env.get("BUCH_MODEL", "").strip() or DEFAULT_MODEL,
+        prices=Prices(
+            input_usd=_number(env, "BUCH_PRICE_INPUT_USD", "2"),
+            output_usd=_number(env, "BUCH_PRICE_OUTPUT_USD", "10"),
+            eur_per_usd=_number(env, "BUCH_EUR_PER_USD", "1"),
+        ),
+        cost_limit=_number(env, "BUCH_COST_LIMIT_EUR", "100"),
+        contact=_header_text(env.get("BUCH_CONTACT", "")),
+        max_photo_bytes=int(_number(env, "BUCH_MAX_PHOTO_MB", "50") * 1_000_000),
+        photo_threads=_count(env, "BUCH_PHOTO_THREADS", "4"),
+        catalog_threads=_count(env, "BUCH_CATALOG_THREADS", "8"),
     )
+
+
+def _header_text(text: str) -> str:
+    """Only what an HTTP header may contain."""
+    return "".join(char for char in text if char.isascii() and char.isprintable()).strip()
 
 
 def _match_rules(env: Mapping[str, str]) -> MatchRules:
@@ -66,7 +100,14 @@ def _groups(text: str) -> tuple[tuple[str, ...], ...]:
     return tuple(names for names in groups if names)
 
 
-def _number(env: Mapping[str, str], name: str, default: str, *, maximum: int) -> Decimal:
+def _count(env: Mapping[str, str], name: str, default: str) -> int:
+    value = _number(env, name, default, maximum=MAX_THREADS)
+    if value < 1 or value != int(value):
+        raise SettingsError(f"{name}: „{value}“ ist keine ganze Zahl von 1 bis {MAX_THREADS}")
+    return int(value)
+
+
+def _number(env: Mapping[str, str], name: str, default: str, *, maximum: int = 1_000_000) -> Decimal:
     text = env.get(name, "").strip() or default
     try:
         value = Decimal(text.replace(",", "."))

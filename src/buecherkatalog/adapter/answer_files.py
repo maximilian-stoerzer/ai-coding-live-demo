@@ -11,6 +11,9 @@ class AnswerDirectory:
     def _path(self, photo_id: int) -> Path:
         return self._root / f"{photo_id}.json"
 
+    def has(self, photo_id: int) -> bool:
+        return self._path(photo_id).exists()
+
     def load(self, photo_id: int) -> str | None:
         path = self._path(photo_id)
         return path.read_text(encoding="utf-8") if path.exists() else None

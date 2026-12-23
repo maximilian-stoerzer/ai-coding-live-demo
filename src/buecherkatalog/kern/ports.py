@@ -1,13 +1,14 @@
 """Interfaces the application needs; the adapters implement them."""
 
 from collections.abc import Mapping, Sequence
-from datetime import date
+from contextlib import AbstractContextManager
+from datetime import date, datetime
 from typing import Protocol
 
 from buecherkatalog.kern.catalog import Candidate, CatalogEntry
 from buecherkatalog.kern.matching import Decision
-from buecherkatalog.kern.model import MatchStatus, Photo, Record, Shelf, Spine
-from buecherkatalog.kern.recognition import Answer, Reading
+from buecherkatalog.kern.model import MatchStatus, Photo, Record, RunOutcome, Shelf, Spine
+from buecherkatalog.kern.recognition import Answer, Reading, Usage
 
 
 class PhotoSource(Protocol):
@@ -34,6 +35,8 @@ class Recognizer(Protocol):
 
 
 class AnswerStore(Protocol):
+    def has(self, photo_id: int) -> bool: ...
+
     def load(self, photo_id: int) -> str | None: ...
 
     def save(self, photo_id: int, payload: str) -> None: ...
@@ -44,6 +47,16 @@ class AnswerStore(Protocol):
 class Catalog(Protocol):
     def search(self, title: str, author: str) -> Sequence[CatalogEntry]:
         """Entries for the text read on a spine; raises CatalogUnavailableError."""
+        ...
+
+
+class RunActiveError(Exception):
+    """Another run is active; the message is fit for display."""
+
+
+class RunLock(Protocol):
+    def hold(self) -> AbstractContextManager[None]:
+        """Held while a run is active; raises RunActiveError if it is held already."""
         ...
 
 
@@ -83,3 +96,25 @@ class Repository(Protocol):
     def mark_failed(self, photo_id: int, reason: str) -> None:
         """The photo stays pending; the reason of the failed attempt is kept."""
         ...
+
+    def open_run(self) -> int | None:
+        """The latest run that has a pending photo or an open match (AN-8)."""
+        ...
+
+    def add_run(self) -> int: ...
+
+    def begin_part(self, run_id: int, now: datetime) -> int:
+        """Note the start or continuation of the run; photos without a run join it."""
+        ...
+
+    def save_progress(self, part_id: int, now: datetime) -> None:
+        """Note a sign of life; the last one is the time of an interruption."""
+        ...
+
+    def end_part(self, part_id: int, now: datetime, outcome: RunOutcome) -> None: ...
+
+    def record_usage(self, run_id: int, photo_id: int, answer_id: str, usage: Usage) -> None:
+        """Each answer counts once, however often it is interpreted."""
+        ...
+
+    def usage(self, run_id: int) -> Usage: ...

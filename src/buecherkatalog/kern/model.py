@@ -27,6 +27,15 @@ class MatchStatus(StrEnum):
     DONE = "abgeglichen"
 
 
+class RunOutcome(StrEnum):
+    """How a run, or the latest part of it, ended."""
+
+    FINISHED = "beendet"
+    LIMIT_REACHED = "Kostengrenze erreicht"
+    KEY_MISSING = "Schlüssel des Erkennungsdienstes fehlt"
+    NOTHING_TO_DO = "nichts zu tun"
+
+
 class Queue(StrEnum):
     """Where an open record waits for a person."""
 
@@ -71,6 +80,8 @@ class Photo:
     reason: str | None = None
     """Why the photo is unusable or why its last evaluation failed."""
     reviewed_at: datetime | None = None
+    run_id: int | None = None
+    """The run the photo belongs to; none before its first run."""
 
 
 @dataclass(frozen=True, slots=True)

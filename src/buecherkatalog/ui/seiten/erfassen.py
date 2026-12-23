@@ -23,6 +23,7 @@ from buecherkatalog.ui.seiten.bausteine import (
     show_spine,
 )
 from buecherkatalog.ui.session import current_settings, open_repository
+from buecherkatalog.ui.texts import candidate_text
 
 settings = current_settings()
 
@@ -66,10 +67,15 @@ def enter(repo: SqliteRepository, record: Record) -> None:
         st.subheader("Ist es eines dieser Bücher?")
         with st.container(height=360):
             for candidate in candidates:
-                if show_candidate(candidate, "Übernehmen"):
+                st.text(candidate_text(candidate))
+                with st.container(horizontal=True):
+                    chosen = st.button("Übernehmen", key=f"candidate_{candidate.rank}")
+                    st.button(
+                        "Bearbeiten", key=f"edit_{candidate.rank}", on_click=edit, args=(key, candidate)
+                    )
+                if chosen:
                     take = partial(record_book, repo, record, as_input(candidate), candidate, now)
                     save(take, "Buch erfasst.")
-                st.button("Bearbeiten", key=f"edit_{candidate.rank}", on_click=edit, args=(key, candidate))
     st.subheader("Oder geben Sie die Angaben ein")
     read = repo.spine(record.spine_id).reading if record.spine_id else None
     entered = book_form(key, BookInput(read.title, read.author, "", read.publisher) if read else BookInput())

@@ -4,12 +4,24 @@ import sqlite3
 from collections.abc import Sequence
 from dataclasses import astuple, fields
 from datetime import date, datetime
-from pathlib import Path
+from pathlib import Path as FilePath
 from types import TracebackType
 from typing import Self
 
 from buecherkatalog.kern.catalog import Candidate, CatalogEntry
-from buecherkatalog.kern.model import MatchStatus, Photo, PhotoStatus, Shelf, Spine
+from buecherkatalog.kern.matching import Decision
+from buecherkatalog.kern.model import (
+    Book,
+    MatchStatus,
+    Path,
+    Photo,
+    PhotoStatus,
+    Queue,
+    Record,
+    RecordStatus,
+    Shelf,
+    Spine,
+)
 from buecherkatalog.kern.recognition import Box, Reading
 
 SCHEMA_VERSION = 1
@@ -40,6 +52,8 @@ CREATE TABLE spine (
     box_right REAL NOT NULL,
     box_bottom REAL NOT NULL,
     match_status TEXT NOT NULL,
+    similarity REAL,
+    ties INTEGER NOT NULL DEFAULT 0,
     UNIQUE (photo_id, number)
 );
 CREATE TABLE candidate (
@@ -58,13 +72,29 @@ CREATE TABLE candidate (
     all_publishers TEXT NOT NULL,
     UNIQUE (spine_id, rank)
 );
+CREATE TABLE record (
+    id INTEGER PRIMARY KEY,
+    photo_id INTEGER NOT NULL REFERENCES photo(id),
+    spine_id INTEGER UNIQUE REFERENCES spine(id),
+    status TEXT NOT NULL,
+    queue TEXT NOT NULL,
+    path TEXT,
+    title TEXT,
+    author TEXT,
+    isbn TEXT,
+    publisher TEXT,
+    year TEXT,
+    edition TEXT,
+    CHECK (status <> 'erledigt' OR (path <> '' AND title <> '' AND author <> '' AND isbn <> ''))
+);
+CREATE INDEX record_by_photo ON record (photo_id);
 """
 
 
 class SqliteRepository:
     """One connection; use one instance per thread and close it, best with ``with``."""
 
-    def __init__(self, path: Path) -> None:
+    def __init__(self, path: FilePath) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         self._db = sqlite3.connect(path, timeout=10)
         self._db.row_factory = sqlite3.Row
@@ -119,9 +149,15 @@ class SqliteRepository:
 
     def unmatched_spines(self) -> Sequence[Spine]:
         rows = self._db.execute(
-            "SELECT * FROM spine WHERE match_status <> ? ORDER BY photo_id, number", (MatchStatus.DONE,)
+            "SELECT spine.* FROM spine JOIN record ON record.spine_id = spine.id"
+            " WHERE match_status <> ? AND status = ? ORDER BY spine.photo_id, number",
+            (MatchStatus.DONE, RecordStatus.OPEN),
         )
         return [_spine(row) for row in rows]
+
+    def records(self, photo_id: int) -> Sequence[Record]:
+        rows = self._db.execute("SELECT * FROM record WHERE photo_id = ? ORDER BY id", (photo_id,))
+        return [_record(row) for row in rows]
 
     def candidates(self, spine_id: int) -> Sequence[Candidate]:
         rows = self._db.execute("SELECT * FROM candidate WHERE spine_id = ? ORDER BY rank", (spine_id,))
@@ -134,7 +170,9 @@ class SqliteRepository:
             for row in rows
         ]
 
-    def save_candidates(self, spine_id: int, candidates: Sequence[Candidate], status: MatchStatus) -> None:
+    def save_match(
+        self, spine_id: int, candidates: Sequence[Candidate], status: MatchStatus, decision: Decision
+    ) -> None:
         with self._db:
             self._db.execute("DELETE FROM candidate WHERE spine_id = ?", (spine_id,))
             self._db.executemany(
@@ -142,7 +180,27 @@ class SqliteRepository:
                 " edition, isbn, all_authors, all_publishers) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 [(spine_id, c.rank, c.similarity, *astuple(c.entry)) for c in candidates],
             )
-            self._db.execute("UPDATE spine SET match_status = ? WHERE id = ?", (status, spine_id))
+            self._db.execute(
+                "UPDATE spine SET match_status = ?, similarity = ?, ties = ? WHERE id = ?",
+                (status, decision.similarity, decision.ties, spine_id),
+            )
+            open_record = (spine_id, RecordStatus.OPEN)
+            if decision.chosen:
+                self._db.execute(
+                    "UPDATE record SET status = ?, path = ?, title = ?, author = ?, isbn = ?, publisher = ?,"
+                    " year = ?, edition = ? WHERE spine_id = ? AND status = ?",
+                    (
+                        RecordStatus.DONE,
+                        Path.AUTOMATIC,
+                        *astuple(Book.from_entry(decision.chosen)),
+                        *open_record,
+                    ),
+                )
+            else:
+                self._db.execute(
+                    "UPDATE record SET queue = ? WHERE spine_id = ? AND status = ?",
+                    (decision.queue, *open_record),
+                )
 
     def save_readings(self, photo_id: int, readings: Sequence[Reading]) -> None:
         with self._db:
@@ -156,6 +214,11 @@ class SqliteRepository:
                     + (r.box.left, r.box.top, r.box.right, r.box.bottom, MatchStatus.PENDING)
                     for number, r in enumerate(readings, start=1)
                 ],
+            )
+            self._db.execute(
+                "INSERT INTO record (photo_id, spine_id, status, queue)"
+                " SELECT photo_id, id, ?, ? FROM spine WHERE photo_id = ? ORDER BY number",
+                (RecordStatus.OPEN, Queue.RECORD, photo_id),
             )
 
     def mark_unusable(self, photo_id: int, reason: str) -> None:
@@ -187,8 +250,28 @@ def _photo(row: sqlite3.Row) -> Photo:
 
 def _spine(row: sqlite3.Row) -> Spine:
     box = Box(row["box_left"], row["box_top"], row["box_right"], row["box_bottom"])
-    reading = Reading(row["title"], row["author"], row["publisher"], row["confidence"], box)
-    return Spine(row["id"], row["photo_id"], row["number"], reading, MatchStatus(row["match_status"]))
+    return Spine(
+        id=row["id"],
+        photo_id=row["photo_id"],
+        number=row["number"],
+        reading=Reading(row["title"], row["author"], row["publisher"], row["confidence"], box),
+        match_status=MatchStatus(row["match_status"]),
+        similarity=row["similarity"],
+        ties=row["ties"],
+    )
+
+
+def _record(row: sqlite3.Row) -> Record:
+    done = row["title"] is not None
+    return Record(
+        id=row["id"],
+        photo_id=row["photo_id"],
+        spine_id=row["spine_id"],
+        status=RecordStatus(row["status"]),
+        queue=Queue(row["queue"]),
+        path=Path(row["path"]) if row["path"] else None,
+        book=Book(**{column.name: row[column.name] for column in fields(Book)}) if done else None,
+    )
 
 
 def _time(value: str | None) -> datetime | None:

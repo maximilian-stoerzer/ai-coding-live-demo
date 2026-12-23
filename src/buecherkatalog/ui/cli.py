@@ -9,7 +9,7 @@ from datetime import date
 
 from buecherkatalog.adapter.photo_files import PhotoDirectory
 from buecherkatalog.adapter.redaction import RedactingFormatter
-from buecherkatalog.adapter.settings import API_KEY, Settings, load_settings
+from buecherkatalog.adapter.settings import API_KEY, Settings, SettingsError, load_settings
 from buecherkatalog.adapter.sqlite_repository import SqliteRepository
 from buecherkatalog.anwendung.import_photos import ConfirmationMissingError, import_photos
 
@@ -55,7 +55,11 @@ def main(argv: Sequence[str] | None = None, env: Mapping[str, str] | None = None
     )
     args = parser.parse_args(argv)
 
-    settings = load_settings(os.environ if env is None else env)
+    try:
+        settings = load_settings(os.environ if env is None else env)
+    except SettingsError as error:
+        print(f"Konfiguration: {error}")
+        return 2
     configure_logging(settings)
     logging.getLogger(__name__).info("command %s, data directory %s", args.command, settings.data_dir)
     match args.command:

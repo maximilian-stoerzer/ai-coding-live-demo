@@ -1,9 +1,9 @@
-"""Look up the books read on the spines in the catalogues (BUCH-3)."""
+"""Look up the books in the catalogues and decide how they are recorded (BUCH-3, BUCH-4)."""
 
 from collections.abc import Sequence
 
 from buecherkatalog.kern.catalog import CatalogEntry, CatalogUnavailableError, SearchResult
-from buecherkatalog.kern.matching import MatchRules, rank_candidates
+from buecherkatalog.kern.matching import MatchRules, decide, rank_candidates
 from buecherkatalog.kern.model import MatchStatus, Spine
 from buecherkatalog.kern.ports import Catalog, Repository
 from buecherkatalog.kern.recognition import Reading
@@ -28,7 +28,9 @@ def save_match(spine: Spine, result: SearchResult, repo: Repository, rules: Matc
         # Another catalogue may have failed last time; keep what it could tell then.
         entries += [candidate.entry for candidate in repo.candidates(spine.id)]
     status = MatchStatus.DONE if result.complete else MatchStatus.OPEN
-    repo.save_candidates(spine.id, rank_candidates(spine.reading, entries, rules), status)
+    candidates = rank_candidates(spine.reading, entries, rules)
+    decision = decide(spine.reading, candidates, result.complete, rules)
+    repo.save_match(spine.id, candidates, status, decision)
 
 
 def match_unfinished(catalogs: Sequence[Catalog], repo: Repository, rules: MatchRules) -> None:

@@ -5,7 +5,8 @@ from datetime import date
 from typing import Protocol
 
 from buecherkatalog.kern.catalog import Candidate, CatalogEntry
-from buecherkatalog.kern.model import MatchStatus, Photo, Shelf, Spine
+from buecherkatalog.kern.matching import Decision
+from buecherkatalog.kern.model import MatchStatus, Photo, Record, Shelf, Spine
 from buecherkatalog.kern.recognition import Answer, Reading
 
 
@@ -58,19 +59,23 @@ class Repository(Protocol):
     def spines(self, photo_id: int) -> Sequence[Spine]: ...
 
     def unmatched_spines(self) -> Sequence[Spine]:
-        """Spines whose match is still to be done or was left open, photo by photo."""
+        """Spines with an open record whose match is still to be done or was left open, photo by photo."""
         ...
+
+    def records(self, photo_id: int) -> Sequence[Record]: ...
 
     def candidates(self, spine_id: int) -> Sequence[Candidate]:
         """Best candidate first."""
         ...
 
-    def save_candidates(self, spine_id: int, candidates: Sequence[Candidate], status: MatchStatus) -> None:
-        """Replace the candidates of the spine."""
+    def save_match(
+        self, spine_id: int, candidates: Sequence[Candidate], status: MatchStatus, decision: Decision
+    ) -> None:
+        """Replace the candidates of the spine; its record follows the decision as long as it is open."""
         ...
 
     def save_readings(self, photo_id: int, readings: Sequence[Reading]) -> None:
-        """Store the spines and mark the photo as evaluated."""
+        """Store the spines with an open record each and mark the photo as evaluated."""
         ...
 
     def mark_unusable(self, photo_id: int, reason: str) -> None: ...

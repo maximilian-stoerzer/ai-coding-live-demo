@@ -1,13 +1,16 @@
 """Entities of the domain model (04_Grobkonzept/Domaenenmodell.md).
 
-German terms: Shelf = Regal, Photo = Regalfoto, Spine = Buchrücken. Values of the enums are
+German terms: Shelf = Regal, Photo = Regalfoto, Spine = Buchrücken, Record = Erfassung,
+Path = Weg. Values of the enums are
 the terms of the glossary; they are stored and shown as they are.
 """
 
 from dataclasses import dataclass
 from datetime import date, datetime
 from enum import StrEnum
+from typing import Self
 
+from buecherkatalog.kern.catalog import CatalogEntry
 from buecherkatalog.kern.recognition import Reading
 
 
@@ -22,6 +25,33 @@ class MatchStatus(StrEnum):
     PENDING = "noch nicht abgeglichen"
     OPEN = "Abgleich offen"
     DONE = "abgeglichen"
+
+
+class Queue(StrEnum):
+    """Where an open record waits for a person."""
+
+    CONFIRM = "Ausgabe bestätigen"
+    RECORD = "Nacherfassung"
+
+
+class RecordStatus(StrEnum):
+    OPEN = "offen"
+    DONE = "erledigt"
+    STRUCK = "gestrichen"
+
+
+class Path(StrEnum):
+    """How a record was completed."""
+
+    AUTOMATIC = "automatisch"
+    CONFIRMED = "Ausgabe bestätigt"
+    RECORDED = "nacherfasst"
+    SCANNED = "gescannt"
+    ADDED = "von Hand angelegt"
+
+
+NO_ISBN = "ohne ISBN"
+NO_AUTHOR = "ohne Autor"
 
 
 @dataclass(frozen=True, slots=True)
@@ -51,3 +81,43 @@ class Spine:
     """Position in the answer, starting at 1; shown on the photo."""
     reading: Reading
     match_status: MatchStatus = MatchStatus.PENDING
+    similarity: float | None = None
+    """Similarity of the best edition in the catalogues."""
+    ties: int = 0
+    """Editions as good as the best one."""
+
+
+@dataclass(frozen=True, slots=True)
+class Book:
+    """The data of a completed record; title, author and ISBN are never empty (GR5)."""
+
+    title: str
+    author: str
+    isbn: str
+    publisher: str = ""
+    year: str = ""
+    edition: str = ""
+
+    @classmethod
+    def from_entry(cls, entry: CatalogEntry) -> Self:
+        return cls(
+            entry.title,
+            entry.author or NO_AUTHOR,
+            entry.isbn or NO_ISBN,
+            entry.publisher,
+            entry.year,
+            entry.edition,
+        )
+
+
+@dataclass(frozen=True, slots=True)
+class Record:
+    """One book on a photo; every spine has exactly one."""
+
+    id: int
+    photo_id: int
+    spine_id: int | None
+    status: RecordStatus
+    queue: Queue
+    path: Path | None = None
+    book: Book | None = None

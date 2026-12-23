@@ -7,5 +7,6 @@
 | A3 | 23.12.2026, 17:37:59 | Start der Phase 07 | „los“ | entschieden |
 | A4 | 23.12.2026, 17:43:38 | Ein Commit je Story mit grünen Gates; Vorprüfung durch eine zweite KI-Sitzung nach Rang 7 und nach Rang 14; Push je Block erst nach Ja des Autors und nur auf `phasenbeispiel` | „ok“ | entschieden |
 | A5 | vorgelegt 23.12.2026, 18:21 | 21 Befunde der ersten Vorprüfung (`vorpruefung.md`), Vorschlag: alle beheben, ADR 0006 ergänzen | | offen |
+| A6 | vorgelegt 23.12.2026, nach der zweiten Vorprüfung | 19 Befunde des zweiten Blocks (Z1 bis Z19), Vorschlag: beheben wie in der Tabelle, Z11 und Z12 mit BUCH-10 | | offen |
 
 Die Vormerkung „hier die nacherfassung ergänzen“ (`vormerkung.md`) ist mit BUCH-8 und BUCH-9 umgesetzt.

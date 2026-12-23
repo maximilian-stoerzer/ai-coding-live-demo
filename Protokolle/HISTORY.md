@@ -71,3 +71,9 @@
   Kostenvoranschlag. Beide Stellen sind nach Bestätigung des Autors als datierte Korrektur berichtigt; Anforderungen,
   Kriterien und Festpreis sind unverändert.
 - HTTPS, Domain und Zertifikat: keine Function Points, kein Stundenwert, im Zeitlog mit `https` markiert.
+
+## 2026-12-23 — Phase 07, Backlog Rang 1 bis 14
+- Umgesetzt: BUCH-6, 1, 2, 3, 4, 5, 16, 8, 9, 11, 12, 13, 17, 18; ein Commit je Story, lokal, nicht gepusht. 292 Tests grün.
+- Zwei Vorprüfungen durch getrennte KI-Sitzungen: 21 und 19 Befunde (`07_Implementierung/vorpruefung.md`), Entscheidung offen.
+- Probelauf mit den gespeicherten Antworten des Vorversuchs, ohne API-Kosten; Anleitung unter `07_Implementierung/Anleitung.md`.
+- Nächster Schritt: Befunde beheben, dann HTTPS-Test und BUCH-7.

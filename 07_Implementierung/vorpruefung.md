@@ -68,3 +68,50 @@ nicht geprüft; dafür fehlt die Handerfassung (BUCH-17).
 
 Suche nach Geheimnissen mit gitleaks und die Pipeline unter Linux (laufen erst nach dem Push), echte Aufrufe des Erkennungsdienstes,
 die Oberfläche im Browser, Docker, hartes Beenden des Prozesses, ungültiges Zertifikat am echten Server.
+
+---
+
+# Vorprüfung Phase 07 — zweiter Block (BUCH-8, 9, 11, 12, 13, 17, 18)
+
+> Geprüft am 23.12.2026 von einer weiteren KI-Sitzung ohne Kenntnis der Umsetzung, Stand `e14dff6`, in einem eigenen Klon.
+
+## Ergebnis
+
+Die lokalen Gates sind grün: 292 Tests bestanden, Abdeckung 99,24 %, Zweige 98,0 %. Alle 49 Kriterien sind im Normalablauf
+umgesetzt, zwei davon mit Lücken (BUCH-11-AK6, BUCH-13-AK1). 19 Befunde, davon drei hoch. Deren gemeinsamer Kern: Ein Klick kann ein
+anderes Buch treffen als das angezeigte.
+
+## Befunde
+
+| Nr. | Schwere | Kriterium | Befund | Nachweis | Vorschlag | Entscheidung |
+|---|---|---|---|---|---|---|
+| Z1 | hoch | BUCH-8, BUCH-9 | Die Knöpfe gelten für das erste offene Buch zum Zeitpunkt des Klicks. Doppelklick, zweites Fenster oder laufender Abgleich erledigen so ein Buch, das niemand angesehen hat. | im Browser und im Test | Knöpfe fest an Buch und Ausgabe binden; passt der Klick nicht mehr, melden statt speichern | |
+| Z2 | hoch | BUCH-12, BUCH-13-AK1 | Bei gleich lautenden Einträgen einer Auswahlliste gilt immer der letzte. Gestrichen wird das falsche Buch. | im Test | Beschriftungen eindeutig machen | |
+| Z3 | hoch | BUCH-12 | Kommen Fotos hinzu, springt die Fotoauswahl auf das erste Foto; „Streichen“ trifft dann dort. | im Test | Auswahl und Knöpfe fest an Foto und Erfassung binden | |
+| Z4 | mittel bis hoch | BUCH-17 | Die Auswertung bricht unter Windows ab, wenn sie in eine Datei umgeleitet wird und eine Abweichung negativ ist. | nachgewiesen | Ausgabe auf UTF-8 stellen | |
+| Z5 | mittel | ADR 0004 | Eine Datenbank eines älteren Zwischenstands wird geöffnet und erst später als unlesbar gemeldet. | nachgewiesen | Versionsnummer erhöhen, Grund nennen | |
+| Z6 | mittel | BUCH-9 | Eingetippte Angaben gehen bei „Später“ oder Seitenwechsel verloren. | im Test | Entwurf je Buch behalten | |
+| Z7 | mittel | BUCH-11, BUCH-12 | Von „Fotos prüfen“ führt kein Weg zu einer bestimmten offenen Erfassung. | aus dem Code | in „Erfassen“ ein Foto wählbar machen | |
+| Z8 | mittel | BUCH-11-AK4 | „Ersetzt“ geht auch ohne Neuaufnahme und lässt sich nicht zurücknehmen. | im Test | Rücknahme anbieten; warnen, wenn das Regal kein weiteres Foto hat | |
+| Z9 | mittel bis gering | BUCH-17, AN-16 | (a) Eine Nummer, die es auf dem Foto nicht gibt, wird nicht gemeldet. (b) Ein gestrichenes und neu angelegtes Buch gilt als fehlend und zugleich als zusätzlich. | nachgewiesen | (a) Zeile melden. (b) Nach gestrichener Erfassung über Foto und ISBN zuordnen; AN-16 ergänzen | |
+| Z10 | gering bis mittel | GR10, Threat-Model Nr. 10 | Jede Tabelle hat einen eingebauten CSV-Download; das Verzeichnis ließe sich vor der Freigabe ausgeben. | Knopf im Browser gesehen | Download abschalten | |
+| Z11 | gering | BUCH-12 | Ändert ein anderes Fenster dasselbe Buch, wird das eigene Formular ersetzt, mit irreführender Meldung. | im Test | mit BUCH-10 (Reservierung) lösen | |
+| Z12 | gering | BUCH-11-AK3 | „Auf Sicht geprüft“ gilt auch für ein Buch, das seit der Anzeige hinzukam. | im Test | mit BUCH-10 lösen | |
+| Z13 | gering | BUCH-11-AK6 | Ein schon angezeigtes Foto erscheint nach dem Löschen der Datei weiter. | im Test | Änderung der Datei berücksichtigen | |
+| Z14 | gering | BUCH-8, BUCH-9 | Gelesener Text und „Später“ stehen unter dem hohen Bildausschnitt. | im Browser | über das Bild setzen, Höhe begrenzen | |
+| Z15 | gering | BUCH-18-AK2 | Lesen vor einer langen Pause wird nicht gemessen, weil der Browser nur Klicks meldet. | aus dem Code | auf der Seite nennen | |
+| Z16 | gering | BUCH-12-AK3 | Auch die Berichtigung nur des Verlags zählt als Texteingabe; das Kriterium nennt nur Titel, Autor und ISBN. | nachgewiesen | nur Titel, Autor und ISBN zählen, wie im Kriterium | |
+| Z17 | gering | – | „Erfassen“ und „Fotos prüfen“ melden eine unlesbare Datenbank nur allgemein. | im Test | gemeinsame Meldung | |
+| Z18 | gering | AGENTS Abschnitt 6 | Eine Hilfsfunktion wird nicht benutzt. | nachgewiesen | verwenden oder entfernen | |
+| Z19 | gering | – | Ein Kommentar nennt GR6 statt GR4. | aus dem Code | berichtigen | |
+
+## Kriterien mit Testlücke
+
+29 absichtliche Fehler wurden eingebaut, 23 erkannt. Tests fehlen für: „ohne Autor“ in der Kandidatenliste (BUCH-8-AK5), die Nummern
+im Bild (BUCH-11-AK1), falsch bestätigte Ausgaben neben falschen Übernahmen (BUCH-17-AK2), den Vorrang der Nummer und gestrichene
+Erfassungen bei der Zuordnung (BUCH-17-AK7). Dazu Tests für Z1 bis Z3.
+
+## Nicht geprüft
+
+Suche nach Geheimnissen und Pipeline unter Linux, Handy, Docker, echtes gleichzeitiges Schreiben aus zwei Prozessen, Inhalt der
+heruntergeladenen CSV-Datei.

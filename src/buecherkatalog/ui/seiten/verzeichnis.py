@@ -35,6 +35,7 @@ try:
             "Fotos zu einem Eintrag",
             range(len(entries)),
             index=None,
+            placeholder="Eintrag wählen",
             format_func=lambda i: (
                 f"{entries[i].book.author}: {entries[i].book.title} ({entries[i].book.isbn})"
             ),

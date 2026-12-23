@@ -5,6 +5,7 @@ Betrieb. Es ist Begleitmaterial zum Buch *Methodologie der KI-gestützten Softwa
 des Projekt-Starter-Kits, dessen Beschreibung unten folgt. Der fachliche Rahmen ist konstruiert: ein
 Antiquariat, das seinen Bestand erfassen will.
 
+- `src/buecherkatalog/` — das Werkzeug; [Anleitung](07_Implementierung/Anleitung.md) zum Installieren, Starten und Einstellen.
 - `live-demo/` — die 20-Minuten-Live-Demo (Prompt, Ablauf, Fallback), aus der das Beispiel hervorgegangen ist.
 - `PLAN_PHASENBEISPIEL.md` — Ziel, Liefergegenstände und Akzeptanzkriterien des Beispiels.
 - `kontext/` — Regeln, Prüfperspektiven und Vorlagen für Vorprüfung und Gate, die jede Phase nutzt.

@@ -1,0 +1,11 @@
+# Antworten des Autors im Dialog — Phase 07
+
+| Nr. | Zeitpunkt | Frage oder Vorschlag der KI | Antwort des Autors (Wortlaut) | Status |
+|---|---|---|---|---|
+| A1 | 23.12.2026, 17:37:15 | Test des Barcode-Scans über HTTPS vor dem Start | „1 skip den https test vorerst - das funktioniert schon / 2 später, mit https test“ | entschieden: Test vor BUCH-7 nachholen; dort hält die Umsetzung an |
+| A2 | 23.12.2026, 17:37:15 | Geräte für die Handyseite | „3 bitte für android handys bauen, ich habe kein iphone; wenn das trotzdem nötig ist gerne laden“ | entschieden: nur Android; ADR 0008, BUCH-7 und BUCH-21 angepasst (Commit `f504342`) |
+| A3 | 23.12.2026, 17:37:59 | Start der Phase 07 | „los“ | entschieden |
+| A4 | 23.12.2026, 17:43:38 | Ein Commit je Story mit grünen Gates; Vorprüfung durch eine zweite KI-Sitzung nach Rang 7 und nach Rang 14; Push je Block erst nach Ja des Autors und nur auf `phasenbeispiel` | „ok“ | entschieden |
+| A5 | vorgelegt 23.12.2026, 18:21 | 21 Befunde der ersten Vorprüfung (`vorpruefung.md`), Vorschlag: alle beheben, ADR 0006 ergänzen | | offen |
+
+Die Vormerkung „hier die nacherfassung ergänzen“ (`vormerkung.md`) ist mit BUCH-8 und BUCH-9 umgesetzt.

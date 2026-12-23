@@ -25,6 +25,6 @@ ausgeschrieben. Die Arbeitsanweisung der Phase nennt nur, was von diesem Ablauf 
 
 **Messung.** Vor jedem Eintrag in `messung/LOG.md` wird die Uhrzeit abgerufen, nie geschätzt. Start und
 Ende des gemessenen Laufs, jede Übergabe an den Menschen und jede eingegangene Antwort bekommen einen
-Eintrag. Die Vorbereitung der Phase (Arbeitsanweisung, Review) zählt nicht. Ab Phase 06 führt der Autor
-zusätzlich das Zeitlog nach Kategorien (`messung/PROTOKOLL.md`). Die KI fragt vor dem Start, ob es läuft, und
-nennt bei jeder Übergabe die passende Kategorie; sie trägt keine Zeiten des Autors ein.
+Eintrag. Die Vorbereitung der Phase (Arbeitsanweisung, Review) zählt nicht. Ab Phase 06 führt die KI
+zusätzlich das Zeitlog des Autors nach Kategorien, anhand der Zeitstempel der Nachrichten
+(`messung/PROTOKOLL.md`). Sie schätzt keine Zeiten und fragt bei auffällig langen Lücken nach.

@@ -49,3 +49,14 @@
   ab Phase 06; `messung/PROTOKOLL.md` ordnet die Kategorien den Schritten einer Phase zu.
 - Klassische Schätzungen für die Phasen 07 und 09 (gemeinsam 140 Stunden), 08 (51) und 10 (28) festgehalten,
   hergeleitet aus demselben Raster. Für Phase 11 und die Optimierung der Erkennungsrate fehlt eine Schätzung.
+
+## 2026-12-23 — Phase 06 Spezifikation
+- Freigegeben um 17:17: 21 Stories (18 Muss, drei Soll) mit 137 Kriterien; Vorprüfung mit 26 Befunden, alle
+  eingearbeitet. Prüftiefe des Autors: Stories gelesen, Kriterien überflogen.
+- ADR 0008 angenommen: Zugang im lokalen Netz über HTTPS mit eigener Domain, Kennwörter, Barcode-Scan im Livebild der
+  Handykamera. Der Weg ist nur recherchiert; vor BUCH-7 an iPhone und Android ausprobieren.
+- Barcode-Scan, Netzzugang und HTTPS gehören zum Gewerk; der Mehraufwand ist nicht beziffert.
+- Das Beispiel ist auf die Inventur 2028 verschoben (Terminplan 0.5 mit Zuordnung alt zu neu).
+- Das Zeitlog führt seit 16:55 die KI anhand der Zeitstempel. Die Reviewdauer von 2 Stunden ist eine Angabe des Autors
+  und steht getrennt vom Messwert (`messung/PROTOKOLL.md`, `messung/auswertung.py`).
+- Nächster Schritt: Phase 07 Implementierung.

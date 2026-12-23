@@ -1,1 +1,4 @@
 gefunden_in_phase,entstanden_in_phase,beschreibung,minuten_behebung
+06,05,"ADR 0007 Nr. 4: Beim Ausfall eines einzelnen Katalogs wären Bücher fälschlich als eindeutig übernommen worden (Befund 1 der Vorprüfung)",nicht einzeln gemessen
+06,05,"ADR 0006: Rundung beim Abstand für gleichauf liegende Ausgaben nicht festgelegt (Befund 7)",nicht einzeln gemessen
+06,05,"ADR 0002 und Domänenmodell nannten nach der Senkung des Ziels weiter 80 % statt 70 %",nicht einzeln gemessen

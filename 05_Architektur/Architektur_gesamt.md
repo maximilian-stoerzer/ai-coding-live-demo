@@ -1,22 +1,22 @@
 # Architektur — Bücherregal-Katalog (Sammeldatei)
 
-> Leseexemplar, erzeugt von `skripte/sammeldatei.py` aus `Architekturdokument.md`, `NFR-Spezifikation.md`, `entscheidungen/0001-stack-python-container.md`, `entscheidungen/0002-erkennung-claude-vision.md`, `entscheidungen/0003-kataloge.md`, `entscheidungen/0004-datenhaltung-sqlite.md`, `entscheidungen/0005-oberflaeche-streamlit.md`, `entscheidungen/0006-gesamtzuversicht.md`, `entscheidungen/0007-betrieb-lokal.md`, `Threat-Model.md`, `vorversuch/Bericht.md`.
+> Leseexemplar, erzeugt von `skripte/sammeldatei.py` aus `Architekturdokument.md`, `NFR-Spezifikation.md`, `entscheidungen/0001-stack-python-container.md`, `entscheidungen/0002-erkennung-claude-vision.md`, `entscheidungen/0003-kataloge.md`, `entscheidungen/0004-datenhaltung-sqlite.md`, `entscheidungen/0005-oberflaeche-streamlit.md`, `entscheidungen/0006-gesamtzuversicht.md`, `entscheidungen/0007-betrieb-lokal.md`, `entscheidungen/0008-zugriff-lokales-netz.md`, `Threat-Model.md`, `vorversuch/Bericht.md`.
 > Nicht bearbeiten; maßgeblich sind die Einzeldokumente.
 
 ---
 
 ## Architektur — Bücherregal-Katalog (arc42)
 
-> Phase 05 · Version 0.2 vom 06.12.2026 (nach Vorprüfung und Vorversuch; **V**, **C** = Entscheidungen zur Vorprüfung in `input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` · **HD** =
+> Phase 05 · Version 0.3 vom 23.12.2026 (Nachzug der ADR 0008 aus Phase 06; Fassung 0.2 vom 06.12.2026 nach Vorprüfung und Vorversuch; **V**, **C** = Entscheidungen zur Vorprüfung in `input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` · **HD** =
 > `00_Auftrag/Hypothesen-Dokument.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **KV** =
 > `02_Projektsetup/Kostenvoranschlag.md` · **TP** = `02_Projektsetup/Terminplan.md` · **GK** = Grobkonzept
-> (`04_Grobkonzept/`: Anforderungen A1–A19, Geschäftsregeln GR1–GR11) · **E1–E10** = `input/antworten.md` ·
+> (`04_Grobkonzept/`: Anforderungen A1–A21, Geschäftsregeln GR1–GR11) · **E1–E10** = `input/antworten.md` ·
 > **ADR** = `entscheidungen/` · **Annahme**. Das Vorhaben ist ein Beispiel; das Antiquariat ist `konstruiert`.
 
 ### Summary
 Das Werkzeug ist eine Python-Anwendung in einem Container, die lokal beim Antiquariat läuft. Ein Kern ohne
 Oberfläche und ohne Dienste trägt die Geschäftsregeln; Adapter binden den Erkennungsdienst, die Kataloge,
-die Datenbank und die Ausgabe an; eine Streamlit-Oberfläche dient der Nacherfassung. Sieben ADRs begründen
+die Datenbank und die Ausgabe an; eine Streamlit-Oberfläche dient der Nacherfassung, auch von mehreren Geräten im lokalen Netz. Acht ADRs begründen
 die Entscheidungen. Der Vorversuch hat den Katalogabgleich bestätigt und die Übernahmeregel verändert: Die Ausgabe wird nur bei
 Eindeutigkeit automatisch übernommen und sonst vom Mitarbeiter ausgewählt.
 
@@ -37,7 +37,7 @@ Entwickler (baut das Gewerk), Autor als Product Owner und Architekt (PA).
 
 ### 2. Randbedingungen
 - Budget 5.000 EUR einschließlich Tokenkosten des ersten Laufs; Aufwand 2 bis 3 Tage (PA, KV).
-- Abnahme am 15.12.2026, Lauf am 18.12.2026 (TP).
+- Abnahme am 14.12.2028, Lauf am 19.12.2028 (TP 0.5; bis 23.12.2026: 15. und 18.12.2026, verschoben mit E7 der Phase 06).
 - Fotos dürfen an die Claude API übermittelt werden (PA). Verwendet werden nur Fotos ohne Personen (GK GR8).
 - Kein IT-Personal beim Antiquariat (Annahme der Phase 05, E7). Auslieferung als Container (KV K5).
 - Methode: Spec-first, TDD, Gate-Profil Standard (`AGENTS.md`, `09_CICD/Gate-Katalog.md`).
@@ -50,7 +50,7 @@ flowchart LR
   W -- Verzeichnis als CSV oder Excel --> EI
   W -- verkleinertes Foto --> CL[Claude API]
   CL -- Buchrücken: Titel, Autor, Verlag, Lesesicherheit, Lage im Foto --> W
-  W -- Titel, Autor, Verlag --> KAT[Kataloge: DNB, Open Library, Google Books, Verbundkataloge]
+  W -- Titel, Autor, Verlag, ISBN --> KAT[Kataloge: DNB, Open Library, Google Books, Verbundkataloge]
   KAT -- Katalogeinträge mit ISBN --> W
 ```
 Außerhalb des Systems: laufende Bestandsführung, Bewertung, Standort, Online-Verkauf (PA, Nicht-Ziele).
@@ -65,6 +65,7 @@ Außerhalb des Systems: laufende Bestandsführung, Bewertung, Standort, Online-V
 | Oberfläche | Streamlit auf einem Kern ohne Oberfläche | 0005 |
 | Übernahmeregel | Werk sicher erkannt bei U ≥ 0,90 und L ≥ 0,50; Eindeutigkeit der Ausgabe; drei Wege; höchstens zehn Kandidaten in der Auswahl | 0006 |
 | Betrieb | lokal, Schlüssel der Eigentümerin, wiederaufnehmbarer Lauf | 0007 |
+| Zugang | im lokalen Netz über HTTPS mit Kennwort; Barcode-Scan im Browser des Handys | 0008 |
 
 ### 5. Bausteinsicht
 Ports und Adapter in vier Schichten. Das Paket heißt `buecherkatalog` und liegt unter `src/`.
@@ -115,19 +116,18 @@ flowchart TB
 | `kern`: Übernahmeregel | A3, A4 | GR1, GR2, GR3, GR11 |
 | `kern`: Vollständigkeit, Erfassungen | A9, A11, A12, A14 | GR5, GR7, GR9, GR10 |
 | `anwendung`: Lauf ausführen und fortsetzen | A1, A2, A13 | GR1, GR8 |
-| `anwendung`: Ausgabe bestätigen, nacherfassen, anlegen, streichen | A6, A7, A8, A12 | GR3, GR5, GR9 |
+| `anwendung`: Ausgabe bestätigen, nacherfassen, scannen, reservieren, anlegen, streichen | A6, A7, A8, A12, A20, A21 | GR3, GR5, GR9 |
 | `anwendung`: Einträge bilden, Verzeichnis ausgeben | A10, A17 | GR4, GR10 |
 | `adapter`: Erkennung | A1, A13, A14 | GR7, GR8 |
 | `adapter`: Kataloge | A2 | GR11 |
 | `adapter`: Speicher | A16, A18 | GR6 |
 | `adapter`: Ausgabe | A17 | GR10 |
-| `ui` | A6, A7, A11, A12 | GR9 |
+| `ui` | A6, A7, A11, A12, A20, A21 | GR9 |
 | organisatorisch (Mitarbeiter, kein Baustein) | A15 | GR8 |
 | Betrieb (Phase 10) | A19 | – |
 
-Noch nicht entworfen: woran der Adapter der Erkennung ein Foto als „nicht auswertbar“ erkennt (A13) und wie
-er angeschnittene Buchrücken ausschließt (A14); woher Regal und Fototag kommen (A16). `OFFEN:` Phase 06,
-zuständig: Autor. In der Probe über die API lieferte der Dienst ein Feld „auswertbar“ und ließ angeschnittene
+Geklärt in Phase 06: woran der Adapter der Erkennung ein Foto als „nicht auswertbar“ erkennt (A13, BUCH-2), wie
+angeschnittene Buchrücken ausgeschlossen werden (A14, BUCH-2 und BUCH-12) und woher Regal und Fototag kommen (A16, BUCH-1). In der Probe über die API lieferte der Dienst ein Feld „auswertbar“ und ließ angeschnittene
 Bücher nach Anweisung weg; geprüft ist das nur an einer Stichprobe der zweiten Sitzung.
 
 ### 6. Laufzeitsicht
@@ -157,14 +157,16 @@ sequenceDiagram
 **Szenario 2, Wiederaufnahme:** Beim Start fragt der Lauf den Speicher nach Fotos ohne Status „fertig“.
 Liegt für ein Foto schon eine Rohantwort vor, wird sie verwendet und der Erkennungsdienst nicht erneut
 aufgerufen (NFR-03).
-**Szenario 3, Katalogausfall:** Antwortet ein Katalog nicht, fragt der Adapter den nächsten; antwortet
-keiner, erhält der Buchrücken „Abgleich offen“ und wird beim nächsten Start erneut abgeglichen (NFR-10).
+**Szenario 3, Katalogausfall:** Antwortet ein Katalog nicht, werden die übrigen gefragt. Fehlt die
+Antwort von DNB oder Open Library, erhält der Buchrücken „Abgleich offen“, wird nicht automatisch übernommen und beim
+nächsten Start erneut abgeglichen (NFR-10, ADR 0008 Nr. 5).
 
 ### 7. Verteilungssicht
 Ein Windows-Rechner beim Antiquariat mit Docker Desktop (ADR 0007). Ein Container enthält Anwendung und
-Oberfläche; die Oberfläche ist nur auf dem Rechner selbst erreichbar. Ein Verzeichnis des Rechners ist als
+Oberfläche, ein zweiter nimmt die verschlüsselten Verbindungen aus dem lokalen Netz an und erneuert das Zertifikat (ADR 0008). Aus
+dem Internet ist nichts erreichbar. Ein Verzeichnis des Rechners ist als
 Datenverzeichnis eingebunden und enthält Fotos, Rohantworten, Datenbank und Ausgabedateien. Der API-Schlüssel
-kommt beim Start als Umgebungsvariable. Ausgehende Verbindungen: Claude API und die Kataloge über HTTPS.
+kommt beim Start als Umgebungsvariable. Ausgehende Verbindungen: Claude API und die Kataloge über HTTPS, dazu Let's Encrypt und der DNS-Anbieter der Domain.
 
 ### 8. Querschnittskonzepte
 - **Persistenz:** eine SQLite-Datei; Rohantworten unverändert als JSON je Foto (ADR 0004).
@@ -175,14 +177,14 @@ kommt beim Start als Umgebungsvariable. Ausgehende Verbindungen: Claude API und 
   zehn Kandidaten sind fest (ADR 0006).
 - **Protokollierung und Kennzahlen:** je Lauf Zahl der Fotos, Buchrücken, Übernahmen, offenen Erfassungen,
   Kosten; je Buchrücken Lesesicherheit, Übereinstimmung und Zahl der gleichauf liegenden Ausgaben. Grundlage für Phase 11.
-- **Sicherheit:** kein Schlüssel in Repository, Image oder Protokoll; Oberfläche nur lokal; siehe
+- **Sicherheit:** kein Schlüssel und kein Kennwort in Repository, Image oder Protokoll; Oberfläche nur im lokalen Netz, über HTTPS und mit Kennwort; siehe
   `Threat-Model.md`.
 - **Anfragegrenzen:** je Katalog eine Drossel; Kennung der Anwendung mit Kontaktangabe als Konfiguration (ADR 0003).
 - **Eingaben von außen:** Texte aus Erkennung und Katalogen sind Daten. Sie werden beim Anzeigen maskiert, beim Export gegen Formeln gesichert und nie als Pfad oder Befehl verwendet (`Threat-Model.md`).
 - **Abhängigkeiten:** Versionen in `requirements-dev.lock` festgehalten; Laufzeitabhängigkeiten kommen mit den Stories der Phase 07 hinzu.
 
 ### 9. Architekturentscheidungen
-ADR 0001 bis 0007 in `entscheidungen/` (Index dort in `README.md`). Status `accepted` seit der Abnahme am 06.12.2026, 22:57.
+ADR 0001 bis 0008 in `entscheidungen/` (Index dort in `README.md`). ADR 0001 bis 0007 sind `accepted` seit der Abnahme am 06.12.2026, 22:57, ADR 0008 seit dem 23.12.2026, 17:17.
 
 ### 10. Qualitätsanforderungen
 Siehe `NFR-Spezifikation.md` (NFR-01 bis NFR-11) und Abschnitt 1.
@@ -196,10 +198,11 @@ Siehe `NFR-Spezifikation.md` (NFR-01 bis NFR-11) und Abschnitt 1.
 | 2b | Lauf über 25.000 Bücher dauert nacheinander rund 11 Stunden (Probe) | NFR-05 (8 Stunden) verfehlt | Bildauswertung und Katalogabfragen nebeneinander ausführen |
 | 2c | Richtigkeit der Lage im Foto ungeprüft | Bildausschnitt zeigt das falsche Buch | Sichtprüfung in Phase 08 |
 | 3 | bis zu sechs Katalog-Adapter im Budget von 2 bis 3 Tagen (ADR 0003) | Gewerk wird nicht fertig | Rückfall-Kataloge als nachrangige Stories |
-| 4 | Kosten nur hochgerechnet: rund 32 bis 37 US-Dollar für den ersten Lauf (`vorversuch/Bericht.md`); bei 125 Büchern je Foto liegt die Antwort nahe der Obergrenze der Ausgabe | abgeschnittene Antwort ohne Ergebnis | Obergrenze der Bücher je Foto oder Teilung des Fotos (`OFFEN:` Phase 06); Kostenanzeige je Lauf |
+| 4 | Kosten nur hochgerechnet: rund 32 bis 37 US-Dollar für den ersten Lauf (`vorversuch/Bericht.md`); bei 125 Büchern je Foto liegt die Antwort nahe der Obergrenze der Ausgabe | abgeschnittene Antwort ohne Ergebnis | Vorgabe von höchstens etwa 80 Büchern je Foto; abgeschnittene Antworten gelten als „nicht auswertbar“ (BUCH-2); Kostenanzeige und Kostengrenze je Lauf (BUCH-5) |
 | 5 | Anfragegrenzen der Kataloge (ADR 0003) | Lauf dauert länger als einen Tag | Drossel, mehrere Quellen, Messung der Sekunden je Buch |
 | 6 | Vorversuch und Probe an Fotos eines privaten Regals, ohne Handerfassung als Referenz (`vorversuch/Bericht.md`) | Richtigkeit der Titel und ISBN und die Quote im Antiquariat unbekannt | Nachmessung mit Handerfassung zur Abnahme; Fotos aus dem Antiquariat |
 | 7 | Oberfläche ohne Unit-Tests (ADR 0005) | Fehler in der Bedienung fallen erst im UAT auf | Fachlogik im Kern; UAT-Drehbuch |
+| 8 | Weg über Domain, Zertifikat und Livebild der Handykamera nur recherchiert (ADR 0008) | kein Zugang vom Handy, keine gleichzeitige Nacherfassung | Versuch an iPhone und Android vor BUCH-7; ohne ihn bleibt ein Arbeitsplatz |
 
 ### 12. Glossar
 `04_Grobkonzept/Glossar.md`. Zusätzlich hier verwendet: **Port** (Schnittstelle des Kerns zu einem Dienst),
@@ -216,10 +219,10 @@ an allen sieben Testfotos mit Referenz. Abnehmen muss der Architekt.
 
 ## Nicht-funktionale Anforderungen (NFR) — Bücherregal-Katalog
 
-> Phase 05 · Version 0.4 vom 06.12.2026 (nach Vorprüfung, Vorversuch und den Entscheidungen T3, T4 von 22:39 und U1, U2 von 22:57; **V**, **C** = Entscheidungen zur Vorprüfung in `input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` · **HD** =
+> Phase 05 · Version 0.5 vom 23.12.2026 (Nachzug aus Phase 06: NFR-05 Termine, NFR-06, NFR-10; Fassung 0.4 vom 06.12.2026 nach Vorprüfung, Vorversuch und den Entscheidungen T3, T4 von 22:39 und U1, U2 von 22:57; **V**, **C** = Entscheidungen zur Vorprüfung in `input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` · **HD** =
 > `00_Auftrag/Hypothesen-Dokument.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **KV** =
 > `02_Projektsetup/Kostenvoranschlag.md` · **TP** = `02_Projektsetup/Terminplan.md` · **GK** = Grobkonzept
-> (`04_Grobkonzept/`: Anforderungen A1–A19, Geschäftsregeln GR1–GR11) · **E1–E10** = `input/antworten.md` ·
+> (`04_Grobkonzept/`: Anforderungen A1–A21, Geschäftsregeln GR1–GR11) · **E1–E10** = `input/antworten.md` ·
 > **ADR** = `entscheidungen/` · **Annahme**. Das Vorhaben ist ein Beispiel; das Antiquariat ist `konstruiert`.
 > NFR als messbare Szenarien. Raster: ISO/IEC 25010.
 
@@ -234,12 +237,12 @@ Architekturentscheidungen. Zwei Zielwerte sind Vorschläge der KI und so gekennz
 | NFR-02 | Funktionale Eignung | Stichprobe aus dem Verzeichnis wird gegen die Bücher geprüft → Einträge stimmen | ≥ 95 % der Einträge in Autor, Titel, ISBN korrekt | Messbericht Phase 08 | PA Z3, GK A5 |
 | NFR-03 | Zuverlässigkeit | Der Lauf bricht nach n von m Fotos ab (Rechner aus, Dienst nicht erreichbar) → Neustart setzt fort | 0 erneut ausgewertete fertige Fotos; 0 verlorene Erfassungen | automatisierter Test mit simuliertem Abbruch | E10, ADR 0007 |
 | NFR-04 | Wirtschaftlichkeit | Erster Lauf über alle Fotos → Tokenkosten bleiben im Rahmen | ≤ 500 EUR; Hochrechnung in zwei Teilen: Eingabe je Foto × Zahl der Fotos, Ausgabe je Buch × 25.000 Bücher; Kosten je Lauf werden angezeigt | Messbericht Phase 08; Beleg des Anbieters | KV, E8, V5 |
-| NFR-05 | Zeitverhalten | Lauf über rund 25.000 Bücher → Auswertung und Katalogabgleich sind fertig | innerhalb eines Arbeitstags von 8 Stunden (**Vorschlag der KI**, abgeleitet aus TP: Lauf am 18.12., Nacherfassung ab 19.12.); gemessen in Sekunden je Buch an den Testfotos und hochgerechnet. Rechnerische Grenze: 8 Stunden sind 28.800 Sekunden, also höchstens 1,15 Sekunden je Buch; bei bis zu drei Katalogabfragen je Buch verlangt das mehrere Quellen nebeneinander | Messbericht Phase 08 | TP; Anfragegrenzen laut ADR 0003; V5 |
-| NFR-06 | Sicherheit, Vertraulichkeit | Ein Lauf überträgt Daten an Dienste → übertragen werden nur verkleinerte Fotos (Erkennung) und Titel, Autor, Verlag samt Kennung der Anwendung (Kataloge, V4); der API-Schlüssel steht weder im Repository noch im Image noch im Protokoll | 0 Funde im Secret-Scan; Test prüft Protokollausgaben und Anfrageinhalte der Adapter | CI-Gate `secrets`; Unit-Tests der Adapter | E8, E9, PA |
+| NFR-05 | Zeitverhalten | Lauf über rund 25.000 Bücher → Auswertung und Katalogabgleich sind fertig | innerhalb eines Arbeitstags von 8 Stunden (**Vorschlag der KI**, abgeleitet aus TP: Lauf am 19.12.2028, Nacherfassung ab 20.12.; verschoben mit E7 der Phase 06); gemessen in Sekunden je Buch an den Testfotos und hochgerechnet. Rechnerische Grenze: 8 Stunden sind 28.800 Sekunden, also höchstens 1,15 Sekunden je Buch; bei bis zu drei Katalogabfragen je Buch verlangt das mehrere Quellen nebeneinander | Messbericht Phase 08 | TP; Anfragegrenzen laut ADR 0003; V5 |
+| NFR-06 | Sicherheit, Vertraulichkeit | Ein Lauf überträgt Daten an Dienste → übertragen werden nur verkleinerte Fotos (Erkennung) und Titel, Autor, Verlag, beim Barcode-Scan die ISBN, samt Kennung der Anwendung (Kataloge, V4, ADR 0008); Schlüssel und Kennwörter stehen weder im Repository noch im Image noch im Protokoll; Geräte im lokalen Netz sind nur verschlüsselt verbunden | 0 Funde im Secret-Scan; Test prüft Protokollausgaben und Anfrageinhalte der Adapter | CI-Gate `secrets`; Unit-Tests der Adapter | E8, E9, PA |
 | NFR-07 | Wartbarkeit | Eine Änderung wird eingecheckt → Gates laufen | Abdeckung ≥ 80 % Zeilen und ≥ 70 % Zweige, beide von einem Gate geprüft; ausgenommen nur die Streamlit-Seiten (V9); Schichtregel eingehalten; `kern` und `anwendung` ohne Fremdbibliotheken für Dienste, Datenbank, Oberfläche; 0 Lint- und Typfehler | CI-Gates `test`, `conformance`, `lint`, `typecheck` | `09_CICD/Gate-Katalog.md` (Profil Standard), ADR 0005 |
 | NFR-08 | Benutzbarkeit | Eine Person ohne Entwicklerwissen startet das Werkzeug nach der Installationsanleitung | Start in höchstens 3 Schritten, ohne Hilfe (**Vorschlag der KI**) | UAT Phase 08; Probe Phase 10 | E7, KV (eine Stunde Einweisung) |
 | NFR-09 | Übertragbarkeit | Neue Fotos werden in das Datenverzeichnis gelegt → Lauf verarbeitet sie | ohne Änderung am Code | Abnahme K6 | PA Z7, GK A19 |
-| NFR-10 | Zuverlässigkeit | Ein Katalog antwortet nicht → der nächste wird gefragt; antwortet keiner → Buchrücken „Abgleich offen“ | kein Abbruch des Laufs; späterer Abgleich möglich | automatisierter Test mit simuliertem Ausfall | E10, ADR 0007 |
+| NFR-10 | Zuverlässigkeit | Ein Katalog antwortet nicht → die übrigen werden gefragt; fehlt DNB oder Open Library → Buchrücken „Abgleich offen“, keine automatische Übernahme (ADR 0008 Nr. 5) | kein Abbruch des Laufs; späterer Abgleich möglich | automatisierter Test mit simuliertem Ausfall | E10, ADR 0007 |
 | NFR-11 | Sicherheit | Der Code wird statisch geprüft | 0 Befunde der Stufen hoch und kritisch | CI-Gate `sast` | `09_CICD/Gate-Katalog.md` |
 
 ### Offene Punkte
@@ -311,7 +314,7 @@ Lesesicherheit als Zahl, die Lage des Buchrückens im Foto (für den Bildausschn
 Buchrücken (A1, A11). Die Probe über die API am 06.12.2026 (acht Fotos, Modell `claude-sonnet-5-5`) lieferte alle Felder für jeden Buchrücken (`vorversuch/Bericht.md`); die Richtigkeit der Lage ist nicht geprüft.
 
 ### Decision Drivers
-- Erkennungsquote: Ziel 80 % mit Katalogabgleich (Z4)
+- Erkennungsquote: Ziel 70 % mit Katalogabgleich (Z4; bis zur Entscheidung U1 vom 06.12.2026: 80 %)
 - Tokenkosten des ersten Laufs höchstens 500 EUR (Kostenvoranschlag)
 - Übermittlung der Fotos an die Claude API ist zugelassen (Projektauftrag)
 
@@ -345,7 +348,7 @@ wird mit der Kostenmessung an den Testfotos festgelegt (`OFFEN:`, Phase 08, zust
 
 ## ADR 0003 — Kataloge: Deutsche Nationalbibliothek, Open Library, Google Books; Verbundkataloge als Rückfall
 
-- **Status:** accepted (06.12.2026, 22:57, Autor als Architekt)
+- **Status:** accepted (06.12.2026, 22:57, Autor als Architekt); geändert durch ADR 0008 Nr. 7 (23.12.2026): Verbundkataloge einzeln einschaltbar, im Auslieferungszustand aus, keine Auswahl nach Verlagsort
 - **Datum:** 2026-12-06
 - **Entscheider:** Autor als Architekt (Entscheidung E3 in `05_Architektur/input/antworten.md`)
 - **Bezug:** arc42 §9 · Anforderung A2, GR1, GR11; Hypothesen-Dokument O3
@@ -373,7 +376,7 @@ bleibt ein Buch ohne Treffer, folgen die Verbundkataloge als Rückfall.
 die Recherche nicht gefunden. Erreichbar sind sie über die Verbundkataloge K10plus (GBV und SWB), B3Kat
 (Bayern, Berlin-Brandenburg) und lobid (hbz, Nordrhein-Westfalen). Die Reihenfolge im Rückfall richtet sich
 nach dem Verlagsort, soweit der Verlag auf dem Rücken lesbar ist; die Zuordnung Verlag → Ort → Verbund ist
-`OFFEN:` für Phase 06.
+in Phase 06 entfallen (ADR 0008 Nr. 7).
 
 #### Konsequenzen
 - **Gut:** DNB deckt deutsche Verlagsproduktion; Daten unter CC0. Mehrere Quellen fangen den Ausfall einer einzelnen ab (ADR 0007).
@@ -408,7 +411,7 @@ Quelle allein gut zwei Stunden (NFR-05).
 
 ## ADR 0004 — Datenhaltung in SQLite, Rohantworten als JSON, Ausgabe als CSV und Excel
 
-- **Status:** accepted (06.12.2026, 22:57, Autor als Architekt)
+- **Status:** accepted (06.12.2026, 22:57, Autor als Architekt); ergänzt durch ADR 0008 Nr. 6 (23.12.2026)
 - **Datum:** 2026-12-06
 - **Entscheider:** Autor als Architekt (Entscheidung E4 in `05_Architektur/input/antworten.md`)
 - **Bezug:** arc42 §9 · Domänenmodell; Anforderungen A10, A12, A17, A18
@@ -431,7 +434,7 @@ Gewählt: **Option 1**, weil sie Zustand und Abfragen ohne Server liefert; SQLit
 
 #### Konsequenzen
 - **Gut:** eine Datei zum Sichern; Stückzahl ist eine Abfrage; Rohantworten bleiben getrennt und unverändert (Reproduzierbarkeit).
-- **Schlecht / Trade-off:** Schema-Änderungen brauchen Migrationen; gleichzeitiges Arbeiten mehrerer Mitarbeiter an einer Datei ist begrenzt (`OFFEN:` ob mehrere Personen gleichzeitig nacherfassen — Phase 06, zuständig: Eigentümerin).
+- **Schlecht / Trade-off:** Schema-Änderungen brauchen Migrationen; gleichzeitiges Arbeiten mehrerer Mitarbeiter an einer Datei ist begrenzt. Geklärt in Phase 06: Mehrere Personen erfassen gleichzeitig nach, je Foto ein Gerät; in die Datei schreibt nur die Anwendung (ADR 0008 Nr. 6).
 - **Folge-Aktionen:** Port „Speicher“ im Kern; Excel-Ausgabe über eine Bibliothek (Abhängigkeit im Commit begründen).
 
 ### Pro/Contra der Optionen
@@ -444,7 +447,7 @@ Gewählt: **Option 1**, weil sie Zustand und Abfragen ohne Server liefert; SQLit
 
 ## ADR 0005 — Oberfläche: Streamlit auf einem Kern ohne Oberfläche
 
-- **Status:** accepted (06.12.2026, 22:57, Autor als Architekt)
+- **Status:** accepted (06.12.2026, 22:57, Autor als Architekt); ergänzt durch ADR 0008 Nr. 8 (23.12.2026): Bedienung auch auf dem Handy, Barcode-Scan im Browser
 - **Datum:** 2026-12-06
 - **Entscheider:** Autor als Architekt (Entscheidung E5 in `05_Architektur/input/antworten.md`)
 - **Bezug:** arc42 §9 · Anforderungen A6, A7, A11, A12
@@ -483,7 +486,7 @@ Gewählt: **Option 1**, weil der Durchstich Streamlit schon nutzt und der getren
 
 ## ADR 0006 — Zuversicht für das Werk, Eindeutigkeit der Ausgabe, drei Wege der Erfassung
 
-- **Status:** accepted (06.12.2026, 22:57, Autor als Architekt)
+- **Status:** accepted (06.12.2026, 22:57, Autor als Architekt); klargestellt 23.12.2026 (F1): Rundung beim Abstand, Liste der Verlagsnamen
 - **Datum:** 2026-12-06 (Fassung 3 nach Vorprüfung, Vorversuch und Probe über die API)
 - **Entscheider:** Autor als Architekt und in der Rolle der Eigentümerin (Entscheidungen E6, V1, V2, C, „Schwelle“ und S1 bis S3 in `05_Architektur/input/antworten.md`)
 - **Bezug:** arc42 §9 · GR1 bis GR3; Anforderungen A3, A4, A7; Hypothesen H1, H4; `vorversuch/Bericht.md`
@@ -523,8 +526,8 @@ entschieden; sie sind im Text mit (V) gekennzeichnet.
 | Werk sicher erkannt | U des besten Katalogeintrags ≥ 0,90 **und** L ≥ 0,50 (S1). Die Lesesicherheit ist damit Untergrenze gegen geratene Titel, die Übereinstimmung mit dem Katalog das tragende Signal. |
 | Ausgabe | Katalogeinträge werden nach ISBN-13 zusammengefasst; eine ISBN-10 wird in ISBN-13 umgerechnet. Einträge ohne ISBN bilden keine Ausgabe (GR11) und zählen bei keiner Prüfung mit (V): „bester Katalogeintrag“ meint immer den besten Eintrag mit ISBN. |
 | Vergleich an den Schwellen (V) | U und L werden vor dem Vergleich auf zwei Nachkommastellen gerundet; „mindestens“ schließt den Schwellenwert ein (0,90 und 0,50 erfüllen die Bedingung). |
-| Gleichauf (V) | Ausgaben, deren U höchstens 0,1 unter dem besten U liegt. |
-| Eindeutig | Genau eine Ausgabe ist gleichauf, oder genau eine der gleichauf liegenden Ausgaben passt zum gelesenen Verlag. Der Verlag passt, wenn mindestens ein normalisiertes Wort übereinstimmt, das kein Gattungswort ist (V: nicht gezählt werden „verlag“, „press“, „books“, „edition“, „editions“, „gmbh“, „publishing“); eine Liste gleichbedeutender Verlagsnamen ist `OFFEN:` für Phase 06. |
+| Gleichauf (V) | Ausgaben, deren U höchstens 0,1 unter dem besten U liegt. Auch hier werden die Werte vorher auf zwei Nachkommastellen gerundet (Klarstellung vom 23.12.2026; an den 249 Buchrücken der Probe ändert sie kein Ergebnis). |
+| Eindeutig | Genau eine Ausgabe ist gleichauf, oder genau eine der gleichauf liegenden Ausgaben passt zum gelesenen Verlag. Der Verlag passt, wenn mindestens ein normalisiertes Wort übereinstimmt, das kein Gattungswort ist (V: nicht gezählt werden „verlag“, „press“, „books“, „edition“, „editions“, „gmbh“, „publishing“); eine Liste gleichbedeutender Verlagsnamen ist einstellbar und beginnt mit „DK“ und „Dorling Kindersley“ (BUCH-4, 23.12.2026). |
 
 #### Die drei Wege
 | Weg | Bedingung | Geschäftsregel |
@@ -598,7 +601,7 @@ nein mit Abstand 0,1 (V).
 
 ## ADR 0007 — Betrieb: lokal beim Antiquariat, eigenes Konto, wiederaufnehmbarer Lauf
 
-- **Status:** accepted (06.12.2026, 22:57, Autor als Architekt)
+- **Status:** accepted (06.12.2026, 22:57, Autor als Architekt); Nr. 1, 3 und 4 geändert durch ADR 0008 (23.12.2026): Zugang im lokalen Netz über HTTPS mit Kennwort, ISBN an die Kataloge, keine automatische Übernahme bei Ausfall von DNB oder Open Library
 - **Datum:** 2026-12-06
 - **Entscheider:** Autor als Architekt (Entscheidung E7 bis E10 in `05_Architektur/input/antworten.md`)
 - **Bezug:** arc42 §9 · NFR-03 bis NFR-06, NFR-10; Kostenvoranschlag (offene Betriebsfragen)
@@ -608,7 +611,7 @@ Das Antiquariat hat kein IT-Personal. Offen waren Laufzeitumgebung, Konto des KI
 der Fotos und das Verhalten bei Ausfall eines Dienstes.
 
 ### Decision Drivers
-- Termin: Lauf am 18.12., kein Neustart von vorn
+- Termin: Lauf am 18.12. (verschoben auf 19.12.2028, Terminplan 0.5), kein Neustart von vorn
 - Tokenkosten des ersten Laufs höchstens 500 EUR
 - Datenabfluss so gering wie möglich
 
@@ -636,17 +639,81 @@ Gewählt: **Option 1** in allen vier Punkten (E7 bis E10):
 
 ---
 
+## ADR 0008 — Zugriff im lokalen Netz über HTTPS, Kennwörter, Barcode-Scan; Änderungen an 0003, 0004, 0005 und 0007
+
+- **Status:** accepted (23.12.2026, 17:17, Autor als Architekt; F2). Vorbehalt: Der Weg ist recherchiert, aber noch an keinem Gerät ausprobiert
+- **Datum:** 2026-12-23
+- **Entscheider:** Autor als Architekt
+- **Bezug:** `06_Spezifikation/input/antworten.md` (Q1, Q5, Q6, Q7, E1, E8, F2, F3) · BUCH-3, BUCH-7, BUCH-10, BUCH-14, BUCH-20, BUCH-21 · Threat-Model Nr. 4, 8, 15, 16
+
+### Kontext und Problemstellung
+Mehrere Personen erfassen gleichzeitig nach (Q1), ADR 0007 bindet die Oberfläche aber an einen Rechner. Die
+Eigentümerin gibt mit eigenem Kennwort frei (Q7). Barcodes werden mit der Handykamera gescannt (Q6). Browser geben das
+Livebild der Kamera nur über HTTPS frei, und nur mit HTTPS gehen Kennwörter verschlüsselt durch das Netz. Gesucht ist
+ein Zertifikat, dem iPhone und Android ohne Warnung vertrauen, in einem Betrieb ohne IT-Personal.
+
+### Decision Drivers
+- Nacherfassung von 153 bis 370 Stunden (Terminplan) auf mehrere Personen verteilen
+- keine Einrichtung an den Handys, auch nicht an privaten Geräten der Mitarbeiter
+- Fotos und Buchdaten bleiben im Haus; das Werkzeug ist aus dem Internet nicht erreichbar
+
+### Betrachtete Optionen
+Zugang:
+- Option 1 — HTTPS mit eigener Domain und öffentlich anerkanntem Zertifikat
+- Option 2 — HTTPS mit eigener Zertifizierungsstelle, die auf jedem Handy installiert wird
+- Option 3 — ein Arbeitsplatz ohne Netzzugang (Stand der ADR 0007)
+- Option 4 — Netzzugang ohne HTTPS, Barcode als Einzelfoto (Fassung 1; durch E8 abgelehnt)
+
+### Entscheidung
+Gewählt: **Option 1**. An den Handys ist nichts einzurichten, weil sie der ausstellenden Stelle schon vertrauen.
+
+1. **Domain:** Die Eigentümerin besitzt eine Domain. Ein Name darunter zeigt auf die feste Adresse des Rechners im lokalen Netz. Erreichbar ist er nur dort.
+2. **Zertifikat:** Let's Encrypt stellt es aus und prüft dabei nur einen Eintrag im DNS der Domain (Verfahren DNS-01). Der Rechner muss dafür nicht aus dem Internet erreichbar sein. Ein vorgeschalteter Dienst im Container (Vorschlag: Caddy) holt und erneuert das Zertifikat selbsttätig und nimmt die verschlüsselten Verbindungen an.
+3. **Zu ADR 0007 Nr. 1:** Die Oberfläche ist im lokalen Netz erreichbar. Der Zugang verlangt ein Kennwort: ein gemeinsames für die Mitarbeiter, ein eigenes für die Eigentümerin. Beide kommen wie der API-Schlüssel aus der Umgebung.
+4. **Zu ADR 0007 Nr. 3:** An die Kataloge geht beim Barcode-Scan zusätzlich die ISBN.
+5. **Zu ADR 0007 Nr. 4 (E1):** Fällt DNB oder Open Library aus, bleibt der Abgleich offen und wird im nächsten Lauf nachgeholt. Bis dahin wird das Buch nicht automatisch übernommen.
+6. **Zu ADR 0004:** Es bleibt bei einer SQLite-Datei. Nur die Anwendung auf dem einen Rechner schreibt hinein; je Foto arbeitet ein Gerät (Reservierung). Damit ist die offene Frage der ADR beantwortet.
+7. **Zu ADR 0003:** K10plus, B3Kat und lobid sind einzeln einschaltbar und im Auslieferungszustand aus. Eingeschaltet werden sie nur gefragt, wenn die übrigen Kataloge keinen Eintrag mit ISBN liefern. Die Auswahl nach Verlagsort entfällt.
+8. **Zu ADR 0005:** Den Barcode liest eine Komponente im Browser des Handys. Übertragen wird nur die gelesene Nummer, kein Bild. Die Programmbibliothek liefert das Werkzeug selbst aus, nicht ein fremder Server.
+
+#### Konsequenzen
+- **Gut:** Kennwörter und Daten gehen verschlüsselt durch das Netz. Ein eigenes WLAN nur für das Werkzeug ist nicht mehr nötig; die Handys müssen im selben Netz sein wie der Rechner, Gäste gehören ins Gästenetz.
+- **Schlecht / Trade-off:** Domain mit laufenden Kosten (`OFFEN:` Höhe) und ein weiterer geheimer Zugangsschlüssel für das DNS. Der Name der Domain erscheint in öffentlichen Zertifikatsverzeichnissen. Der Rechner braucht zum Erneuern Internet; ab Februar 2028 gelten Zertifikate von Let's Encrypt höchstens 45 Tage, nach längerer Pause wird also beim ersten Start erneuert. Manche Router verwerfen Namen, die auf Adressen im lokalen Netz zeigen; dann ist dort eine Ausnahme einzutragen (bei der FRITZ!Box: DNS-Rebind-Schutz).
+- **Folge-Aktionen:** Vor BUCH-7 den ganzen Weg an einem iPhone und einem Android-Gerät ausprobieren, einschließlich Livebild in Streamlit. Einrichtung in die Installationsanleitung (Phase 10), Erneuerung und Schlüssel ins Betriebshandbuch (Phase 11). Bibliothek für Barcodes in Phase 07 auswählen.
+
+### Pro/Contra der Optionen
+#### Option 1
+- Gut: nichts am Handy einzurichten, Erneuerung selbsttätig · Schlecht: Domain, DNS-Schlüssel, einmalige Einrichtung durch den Entwickler
+#### Option 2
+- Gut: keine Domain, kein Internet nötig · Schlecht: auf jedem Handy ein Profil installieren, auf dem iPhone zusätzlich von Hand das volle Vertrauen einschalten; Entwickler berichteten unter iOS 18 von Fehlern dabei; wer den Schlüssel der eigenen Stelle erbeutet, kann sich gegenüber diesen Handys als beliebige Webseite ausgeben
+#### Option 3
+- Gut: keine neue Angriffsfläche · Schlecht: keine gleichzeitige Nacherfassung, kein Scan am Regal
+#### Option 4
+- Gut: geringster Aufwand · Schlecht: Kennwörter unverschlüsselt im WLAN; ein Foto je Buch
+
+### Weitere Informationen (Recherche vom 23.12.2026, Suchergebnisse; nichts davon am Gerät geprüft)
+- Livebild nur in sicherem Kontext: https://developer.mozilla.org/docs/Web/API/MediaDevices/getUserMedia
+- Zertifikat für interne Rechner über DNS-01: https://community.letsencrypt.org/t/will-acme-dns-work-with-a-private-ip/131888 · https://helgeklein.com/blog/automatic-https-certificates-for-services-on-internal-home-network-without-opening-firewall-port/ (Caddy braucht dafür eine Erweiterung des DNS-Anbieters)
+- Laufzeit der Zertifikate: https://letsencrypt.org/ca/upcoming-features/
+- Vertrauen für eigene Zertifikate auf dem iPhone: https://support.apple.com/102390 · Fehler unter iOS 18: https://developer.apple.com/forums/thread/764673
+- DNS-Rebind-Schutz der FRITZ!Box: https://en.avm.de/service/knowledge-base/dok/FRITZ-Box-4020/663_No-DNS-resolution-of-private-IP-addresses
+- Barcodes im Browser: Die eingebaute Schnittstelle ist im Safari des iPhone abgeschaltet, nötig ist eine mitgelieferte Bibliothek: https://caniuse.com/mdn-api_barcodedetector
+- Kamera in Streamlit nur über HTTPS: https://pypi.org/project/streamlit-webrtc
+- Dass eine Bibliothek zum Lesen von Barcodes in einer Streamlit-Komponente auf beiden Gerätetypen flüssig läuft, ist Einschätzung der KI.
+
+---
+
 ## Threat-Model (STRIDE) — Bücherregal-Katalog
 
-> Phase 05 · Version 0.3 vom 06.12.2026 (nach zwei Prüfläufen; **V** = Entscheidungen zur Vorprüfung in `input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` · **HD** =
+> Phase 05 · Version 0.4 vom 23.12.2026 (Nachzug aus Phase 06: Zugang im lokalen Netz über HTTPS, Barcode-Scan; mit ADR 0008 angenommen 23.12.2026, 17:17. Version 0.3 vom 06.12.2026 nach zwei Prüfläufen; **V** = Entscheidungen zur Vorprüfung in `input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` · **HD** =
 > `00_Auftrag/Hypothesen-Dokument.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **KV** =
 > `02_Projektsetup/Kostenvoranschlag.md` · **TP** = `02_Projektsetup/Terminplan.md` · **GK** = Grobkonzept
-> (`04_Grobkonzept/`: Anforderungen A1–A19, Geschäftsregeln GR1–GR11) · **E1–E10** = `input/antworten.md` ·
+> (`04_Grobkonzept/`: Anforderungen A1–A21, Geschäftsregeln GR1–GR11) · **E1–E10** = `input/antworten.md` ·
 > **ADR** = `entscheidungen/` · **Annahme**. Das Vorhaben ist ein Beispiel; das Antiquariat ist `konstruiert`.
 
 ### Summary
-Das System hat drei Vertrauensgrenzen: zum Erkennungsdienst, zu den Katalogen und zwischen Rechner und
-Container. Vierzehn Bedrohungen sind bewertet. Blockierend ist eine: der API-Schlüssel darf weder in
+Das System hat vier Vertrauensgrenzen: zum Erkennungsdienst, zu den Katalogen, zwischen Rechner und
+Container und, mit ADR 0008, zu den Geräten im lokalen Netz. Sechzehn Bedrohungen sind bewertet. Blockierend ist eine: der API-Schlüssel darf weder in
 Repository, Image noch Protokoll gelangen. Personenbezogene Daten können in den Metadaten der Fotos stehen (Ort, Gerät, Zeit); sie werden beim
 Einlesen verworfen. Verwendet werden nur Fotos ohne Personen.
 
@@ -660,10 +727,12 @@ flowchart LR
     end
     B[Browser auf demselben Rechner]
   end
+  H[Handys und weitere Rechner im lokalen Netz]
+  H <-- B4: HTTPS, Kennwort, Buchdaten, ISBN --> A
   B <--> A
   A <--> F
   A -- B1: verkleinertes Foto, API-Schlüssel --> CL[Claude API]
-  A -- B2: Titel, Autor, Verlag, Kennung der Anwendung --> K[Kataloge]
+  A -- B2: Titel, Autor, Verlag, ISBN, Kennung der Anwendung --> K[Kataloge]
   K -- Katalogeinträge als JSON oder XML --> A
   CL -- Text der Buchrücken --> A
   A -- Ausgabe als CSV und Excel --> F
@@ -674,7 +743,7 @@ Datenverzeichnis; die Ausgabedatei geht vom Datenverzeichnis an die Eigentümeri
 Entwickler nutzt in der Entwicklung einen eigenen API-Schlüssel.
 
 Grenzen: **B1** Rechner ↔ Erkennungsdienst · **B2** Rechner ↔ Kataloge · **B3** Container ↔ Rechner
-(Datenverzeichnis, Umgebungsvariable).
+(Datenverzeichnis, Umgebungsvariable) · **B4** Geräte im lokalen Netz ↔ Anwendung (ADR 0008).
 
 ### Bedrohungen (STRIDE)
 | # | Element/Boundary | Kategorie | Bedrohung | W × Auswirkung | Maßnahme | Status |
@@ -686,13 +755,15 @@ Grenzen: **B1** Rechner ↔ Erkennungsdienst · **B2** Rechner ↔ Kataloge · *
 | 5 | B1, B2 | D | Dienst nicht erreichbar oder Anfragegrenze erreicht | mittel × mittel | Drossel, nächster Katalog, „Abgleich offen“, wiederaufnehmbarer Lauf (NFR-03, NFR-10) | offen bis Phase 07 |
 | 6 | Kosten | D | Fehler in der Schleife wertet Fotos mehrfach aus und überschreitet die Kostenobergrenze | niedrig × hoch | Rohantworten werden wiederverwendet; Kostenanzeige je Lauf; Obergrenze je Lauf als Konfiguration (**Vorschlag der KI**) | offen bis Phase 07 |
 | 7 | Datenverzeichnis | T, R | Datenbank wird beschädigt oder überschrieben; nicht nachvollziehbar, wer eine Erfassung geändert hat | niedrig × hoch | Sicherung des Verzeichnisses (Betriebshandbuch); Weg und Zeitpunkt je Erfassung gespeichert | offen bis Phase 11 |
-| 8 | Oberfläche | S, E | Oberfläche ist im Netz des Antiquariats für Dritte erreichbar | niedrig × mittel | nur an die lokale Adresse des Rechners binden; keine Anmeldung nötig, solange lokal | offen bis Phase 10 |
+| 8 | B4, Oberfläche | S, E | Oberfläche ist im Netz des Antiquariats für Dritte erreichbar; jemand errät ein Kennwort oder nutzt eine offene Sitzung der Eigentümerin | mittel × mittel (Version 0.3: niedrig × mittel, nur lokaler Zugriff) | Kennwort für jeden Zugriff, eigenes der Eigentümerin; Sperre nach Fehlversuchen, Abmelden, Ende der Sitzung (BUCH-7); Gäste im Gästenetz; keine Freigabe ins Internet | offen bis Phase 07 |
 | 9 | Lieferkette | T | manipulierte Abhängigkeit oder Action | niedrig × hoch | Actions auf Commit-Hashes; Versionen der Entwicklungswerkzeuge in `requirements-dev.lock`, aus der `make setup` installiert; SBOM und Dependency-Review (Gate-Katalog) | Actions und Sperrdatei in dieser Phase |
 | 10 | Ausgabe CSV und Excel | T, E | Titel oder Autor aus Foto oder Katalog beginnt mit `=`, `+`, `-` oder `@` und wird beim Öffnen als Formel ausgeführt | niedrig × mittel | Zellen mit solchen Anfangszeichen beim Export als Text kennzeichnen; Test mit Grenzfall | offen bis Phase 07 |
 | 11 | B2, Antworten der Kataloge | T, D | manipulierte oder übergroße XML-Antwort (externe Entitäten, Entitäten-Expansion) trifft den Parser | niedrig × mittel | Parser ohne Auflösung externer Entitäten; Größen- und Zeitgrenze je Antwort; SAST prüft den Parser | offen bis Phase 07 |
 | 12 | Datenverzeichnis, Fotos | T, D | Dateiname mit Pfadanteilen oder beschädigte bzw. übergroße Bilddatei | niedrig × mittel | nur Dateien aus dem Datenverzeichnis, Namen nie als Pfad zusammensetzen; Bildgröße begrenzen; fehlerhafte Datei wird gemeldet (A13) | offen bis Phase 07 |
 | 14 | Fotos, Datenverzeichnis, Repository | I | Metadaten der Fotos (GPS-Ort, Gerät, Aufnahmezeit) gelangen an den Erkennungsdienst, in die Ausgabe oder in ein Repository | mittel × mittel | Metadaten beim Einlesen verwerfen; an den Dienst geht nur das neu kodierte, verkleinerte Bild. Befund des zweiten Prüflaufs: Die acht Testfotos im Repository trugen GPS-Koordinaten; in der Probe gingen sie nicht an die API | Testfotos bereinigt in dieser Phase; Umsetzung im Werkzeug offen bis Phase 07 |
 | 13 | Oberfläche | T | Text aus Erkennung oder Katalog enthält HTML oder Markdown und verändert die Anzeige | niedrig × niedrig | Fremdtexte nur maskiert anzeigen, nie als HTML rendern | offen bis Phase 07 |
+| 15 | B4 | I, T | Kennwörter und Buchdaten werden im WLAN mitgelesen oder verändert | niedrig × mittel | nur HTTPS mit öffentlich anerkanntem Zertifikat; unverschlüsselte Aufrufe werden umgeleitet; ohne gültiges Zertifikat kein Zugang aus dem Netz (ADR 0008, BUCH-7) | offen bis Phase 07 |
+| 16 | B3, DNS der Domain | I, S | DNS-Schlüssel oder Kennwörter gelangen in Repository, Image oder Protokoll; Dritte lassen sich Zertifikate auf den Namen ausstellen | niedrig × mittel | wie Nr. 1; Schlüssel nur für den einen DNS-Eintrag berechtigt, soweit der Anbieter das zulässt (BUCH-6, BUCH-7) | offen bis Phase 07 |
 
 **STRIDE:** Spoofing · Tampering · Repudiation · Information Disclosure · Denial of Service · Elevation of Privilege.
 
@@ -712,8 +783,8 @@ Schwachstellen-Scan nächtlich (`nightly.yml`).
   erstellt; zuständig: Autor.
 
 ### Fazit
-Die Angriffsfläche ist klein, weil das System lokal läuft und keine Anmeldung, keine Mandanten und keine
-personenbezogenen Daten kennt. Das eine blockierende Thema ist der API-Schlüssel. Verantwortlich für die
+Die Angriffsfläche ist klein, weil das System nur im lokalen Netz erreichbar ist und keine Mandanten und keine
+personenbezogenen Daten kennt. Mit ADR 0008 kommt der Zugang weiterer Geräte hinzu; ihn schützen HTTPS und Kennwörter. Das eine blockierende Thema ist der API-Schlüssel. Verantwortlich für die
 Umsetzung der Maßnahmen ist der Entwickler, für die Abnahme der Architekt.
 
 ---

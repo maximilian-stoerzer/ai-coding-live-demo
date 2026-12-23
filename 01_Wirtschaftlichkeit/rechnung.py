@@ -120,8 +120,8 @@ MIN_KLICK = (0.25, 0.5, 1.0)         # Annahme: Dauer einer Auswahl, nicht gemes
 MIN_TEXT = 1.0                       # W6
 MIN_FOTO = 10                        # W4
 ENTWICKLUNG = 4_500.0                # PA, Gewerk
-FENSTER_AT = 3                       # Arbeitstage 21.-23.12. (Terminplan)
-PUFFER_AT = 3                        # Arbeitstage 28.-30.12. (Terminplan)
+FENSTER_AT = 3                       # Arbeitstage 20.-22.12.2028 (Terminplan 0.5)
+PUFFER_AT = 3                        # Arbeitstage 27.-29.12.2028 (Terminplan 0.5)
 PERSONEN = 3                         # W6
 
 

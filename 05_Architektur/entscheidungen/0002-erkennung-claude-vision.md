@@ -11,7 +11,7 @@ Lesesicherheit als Zahl, die Lage des Buchrückens im Foto (für den Bildausschn
 Buchrücken (A1, A11). Die Probe über die API am 06.12.2026 (acht Fotos, Modell `claude-sonnet-5-5`) lieferte alle Felder für jeden Buchrücken (`vorversuch/Bericht.md`); die Richtigkeit der Lage ist nicht geprüft.
 
 ## Decision Drivers
-- Erkennungsquote: Ziel 80 % mit Katalogabgleich (Z4)
+- Erkennungsquote: Ziel 70 % mit Katalogabgleich (Z4; bis zur Entscheidung U1 vom 06.12.2026: 80 %)
 - Tokenkosten des ersten Laufs höchstens 500 EUR (Kostenvoranschlag)
 - Übermittlung der Fotos an die Claude API ist zugelassen (Projektauftrag)
 

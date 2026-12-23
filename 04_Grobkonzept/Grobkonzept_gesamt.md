@@ -7,7 +7,7 @@
 
 ## Glossar — Bücherregal-Katalog
 
-> Phase 04 · Version 0.4 vom 06.12.2026 (abgenommen 21:07 als 0.2; geändert 21:46 nach Entscheidung C, 22:16 nach S1 und S3 und 22:39 nach T3 und T4 und 22:57 nach U1 und U2 der Eigentümerin; **C**, **S1–S3**, **T3**, **T4**, **U1**, **U2** = `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
+> Phase 04 · Version 0.5 vom 23.12.2026 (Nachzug aus Phase 06: Reservierung, Auf Sicht geprüft, Gescannt, Abgleich offen; **Q**, **E** = `06_Spezifikation/input/antworten.md`). Fassung 0.4 vom 06.12.2026 (abgenommen 21:07 als 0.2; geändert 21:46 nach Entscheidung C, 22:16 nach S1 und S3 und 22:39 nach T3 und T4 und 22:57 nach U1 und U2 der Eigentümerin; **C**, **S1–S3**, **T3**, **T4**, **U1**, **U2** = `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
 > **HD** = `00_Auftrag/Hypothesen-Dokument.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **KV** =
 > `02_Projektsetup/Kostenvoranschlag.md` · **D1–D12**, **V1–V10** = `input/antworten.md` · **N** =
 > `input/vormerkung.md` (ungeprüft) · **Annahme**. Das Vorhaben ist ein Beispiel; das Antiquariat ist
@@ -22,7 +22,7 @@
 | Buchrücken | die im Regal sichtbare Schmalseite eines Buches; Grundlage der Erkennung | Rücken | PA |
 | Regal | Aufstellort der Bücher; rund 100 im Bestand. Jedes Regal hat einen Fototag. | Der Standort eines Buches wird nicht ausgegeben | PA, D4 |
 | Regalfoto | Foto, das Buchrücken von vorn zeigt; verwendet werden nur Fotos ohne Personen und Unterlagen | Foto | D5, V9 |
-| Auswertbar | Eigenschaft eines Regalfotos: Das Werkzeug kann Buchrücken darauf erkennen. Sonst „nicht auswertbar“. | Woran das Werkzeug das erkennt, entscheidet Phase 05 | D5 |
+| Auswertbar | Eigenschaft eines Regalfotos: Das Werkzeug kann Buchrücken darauf erkennen. Sonst „nicht auswertbar“. | „nicht auswertbar“ mit Grund: BUCH-2 | D5, Q3 |
 | Nicht lesbar | Eigenschaft eines Buchrückens: Titel und Autor lassen sich aus dem Foto nicht lesen | – | D7 |
 | Fototag | Tag, an dem ein Regal fotografiert wurde; Stand des Verzeichnisses für dieses Regal | – | D4 |
 | Werkzeug | die zu erstellende Lösung aus Erkennung, Katalogabgleich und Nacherfassung | Gewerk (KV) | PA, KV |
@@ -46,7 +46,11 @@
 | Automatische Übernahme | Erfassung ohne menschliche Eingabe; geschieht bei verifiziertem Treffer | – | V2, C |
 | Nicht-Treffer | Buch, das in die Nacherfassung geht: Werk nicht sicher erkannt, kein Katalogeintrag mit ISBN oder mehr als zehn Ausgaben gleichauf. Wird dort ein Kandidat per Auswahl übernommen, zählt das Buch als ohne Texteingabe erfasst (T4) | nicht erkanntes Buch | C, S3 |
 | Nacherfassung | Erfassung eines Buches mit Texteingabe oder Kandidatenwahl durch einen Mitarbeiter am Rechner anhand des Fotos, wenn das Werk nicht sicher erkannt ist, kein Katalogeintrag mit ISBN vorliegt oder mehr als zehn Ausgaben gleichauf liegen | Nicht: Neuerfassung von Hand | D7, PA Z5 |
-| „ohne ISBN“ | Wert des Feldes ISBN, wenn sich ein Buch in keinem Katalog findet | – | PA, D7 |
+| „ohne ISBN“ | Wert des Feldes ISBN, wenn sich ein Buch in keinem Katalog findet oder der Katalogeintrag keine ISBN nennt | – | PA, D7, E4 |
+| Gescannt | Weg der Erfassung: Der Mitarbeiter scannt den Barcode des Buches mit der Handykamera; Autor und Titel kommen aus den Katalogen | zählt nicht als ohne Texteingabe erfasst | Q5, Q6, E8 |
+| Reservierung | Kennzeichen, dass ein Gerät ein Regalfoto bearbeitet; andere Geräte können es in dieser Zeit nicht ändern | – | Q1 |
+| Auf Sicht geprüft | Vermerk je Regalfoto, dass der Mitarbeiter es auf Vollständigkeit geprüft hat; Bedingung der Freigabe | – | E6 |
+| Abgleich offen | Stand eines Buchrückens, zu dem DNB oder Open Library nicht geantwortet hat; der nächste Lauf holt den Abgleich nach | – | E1 |
 | Erfassung | das Ergebnis zu genau einem Buch: Autor, Titel, ISBN; entsteht durch automatische Übernahme, Nacherfassung oder Anlegen von Hand; offen, erledigt oder gestrichen | Nicht: Eintrag. Die Antworten D9 und D10 sprechen von „Einträgen“ und meinen dies | D7, D9, V1 |
 | Eintrag | eine Zeile des Verzeichnisses: Autor, Titel, ISBN, Stückzahl; optional Verlag, Jahr, Auflage; fasst Erfassungen gleicher ISBN zusammen | Verzeichniseintrag | PA Z2, D2 |
 | Stückzahl | Zahl der erledigten Erfassungen mit derselben ISBN; mindestens 1. Bücher „ohne ISBN“ werden nie zusammengefasst | – | D2, PA |
@@ -60,7 +64,7 @@
 
 ## Domänenmodell — Bücherregal-Katalog
 
-> Phase 04 · Version 0.3 vom 06.12.2026 (abgenommen 21:07 als 0.2; geändert 21:46 nach Entscheidung C und 22:16 nach S1 und S3 der Eigentümerin; **C**, **S1–S3** = `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
+> Phase 04 · Version 0.4 vom 23.12.2026 (Nachzug aus Phase 06: Reservierung, Sichtprüfung, Weg „gescannt“, GR5, GR10; **Q**, **E** = `06_Spezifikation/input/antworten.md`). Fassung 0.3 vom 06.12.2026 (abgenommen 21:07 als 0.2; geändert 21:46 nach Entscheidung C und 22:16 nach S1 und S3 der Eigentümerin; **C**, **S1–S3** = `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
 > **HD** = `00_Auftrag/Hypothesen-Dokument.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **KV** =
 > `02_Projektsetup/Kostenvoranschlag.md` · **D1–D12**, **V1–V10** = `input/antworten.md` · **N** =
 > `input/vormerkung.md` (ungeprüft) · **Annahme**. Das Vorhaben ist ein Beispiel; das Antiquariat ist
@@ -88,10 +92,10 @@ Geschäftsregeln legen fest, wann übernommen, zusammengefasst und abgeschlossen
 |---|---|---|---|
 | Lauf | Zeitpunkt, Status | umfasst 1..n Regalfotos | abgeschlossen erst, wenn jedes Foto ausgewertet ist (GR10) |
 | Regal | Bezeichnung, Fototag | hat 1..n Regalfotos | Stand des Verzeichnisses ist der Fototag (GR6) |
-| Regalfoto | Bezeichnung, Status (auswertbar, nicht auswertbar), Zahl der Buchrücken | gehört zu einem Regal und einem Lauf; zeigt 0..n Buchrücken | ohne Personen und Unterlagen; ohne Überlappung (GR7, GR8) |
+| Regalfoto | Bezeichnung, Status (noch nicht ausgewertet, auswertbar, nicht auswertbar, ersetzt), Zahl der Buchrücken, Vermerk „auf Sicht geprüft“, Reservierung | gehört zu einem Regal und einem Lauf; zeigt 0..n Buchrücken | ohne Personen und Unterlagen; ohne Überlappung (GR7, GR8); nur ein Gerät bearbeitet es zur selben Zeit (Q1) |
 | Buchrücken | Lage im Foto, gelesener Titel, gelesener Autor, gelesener Verlag, Lesesicherheit, Übereinstimmung, Zahl der gleichauf liegenden Ausgaben | gehört zu einem Regalfoto; hat 0..n Kandidaten; führt zu genau einer Erfassung | nur vollständig sichtbare Rücken zählen (GR7) |
 | Kandidat (Katalogtreffer) | Titel, Autor, ISBN; optional Verlag, Jahr, Auflage; Rang | gehört zu einem Buchrücken | gleiche ISBN aus mehreren Katalogen ist ein Kandidat (GR11) |
-| Erfassung | Autor, Titel, ISBN oder „ohne ISBN“; optional Verlag, Jahr, Auflage; Weg (automatisch, Ausgabe bestätigt, nacherfasst, von Hand angelegt); Status (offen, erledigt, gestrichen) | entsteht aus höchstens einem Buchrücken; gehört zu einem Regalfoto; geht erledigt in genau einen Eintrag ein | Pflichtfelder gefüllt, sobald erledigt (GR5) |
+| Erfassung | Autor, Titel, ISBN oder „ohne ISBN“; optional Verlag, Jahr, Auflage; Weg (automatisch, Ausgabe bestätigt, nacherfasst, gescannt, von Hand angelegt); Status (offen, erledigt, gestrichen) | entsteht aus höchstens einem Buchrücken; gehört zu einem Regalfoto; geht erledigt in genau einen Eintrag ein | Pflichtfelder gefüllt, sobald erledigt (GR5) |
 | Eintrag | Autor, Titel, ISBN, Stückzahl; optional Verlag, Jahr, Auflage | fasst 1..n erledigte Erfassungen zusammen; gehört zum Verzeichnis | Stückzahl = Zahl der erledigten Erfassungen mit dieser ISBN; „ohne ISBN“ immer Stückzahl 1 (GR4) |
 | Verzeichnis (Aggregat) | Status (in Arbeit, freigegeben) | enthält 0..n Einträge | freigegeben nur durch die Eigentümerin (GR10) |
 
@@ -100,7 +104,7 @@ Geschäftsregeln legen fest, wann übernommen, zusammengefasst und abgeschlossen
 classDiagram
   class Lauf { Zeitpunkt; Status }
   class Regal { Bezeichnung; Fototag }
-  class Regalfoto { Bezeichnung; Status; ZahlBuchruecken }
+  class Regalfoto { Bezeichnung; Status; ZahlBuchruecken; AufSichtGeprueft; Reservierung }
   class Buchruecken { LageImFoto; GelesenerTitel; GelesenerAutor; GelesenerVerlag; Lesesicherheit; Uebereinstimmung; AusgabenGleichauf }
   class Kandidat { Titel; Autor; ISBN; Verlag; Jahr; Auflage; Rang }
   class Erfassung { Autor; Titel; ISBN; Verlag; Jahr; Auflage; Weg; Status }
@@ -123,19 +127,17 @@ classDiagram
 | GR2 | Aus Bildauswertung und Katalogabgleich bildet das Werkzeug eine Zuversicht für das Werk und prüft, ob die Ausgabe eindeutig ist. Ist das Werk sicher erkannt (Übereinstimmung mit dem Katalog mindestens 90 %, Lesesicherheit mindestens 50 %), die Ausgabe eindeutig und eine ISBN vorhanden, gilt der Treffer als verifiziert und wird automatisch übernommen. | V2, V3, C, S1 |
 | GR3 | Ist das Werk sicher erkannt, die Ausgabe aber nicht eindeutig, bestätigt der Mitarbeiter die Ausgabe durch Auswahl aus höchstens zehn Kandidaten, ohne Text einzugeben. In allen übrigen Fällen, auch bei mehr als zehn gleichauf liegenden Ausgaben, geht das Buch in die Nacherfassung; die Katalogtreffer werden als Kandidaten in der Reihenfolge ihrer Wahrscheinlichkeit angeboten. | V2, D7, C, S3 |
 | GR4 | Bücher mit gleicher ISBN bilden einen Eintrag mit Stückzahl. Bücher „ohne ISBN“ werden nie zusammengefasst. Mehrbändige Werke zählen je Band als ein Buch. | D2, D8 |
-| GR5 | Jede erledigte Erfassung hat Autor, Titel und ISBN; findet sich das Buch in keinem Katalog, lautet die ISBN „ohne ISBN“. | PA Z2, D7 |
+| GR5 | Jede erledigte Erfassung hat Autor, Titel und ISBN; findet sich das Buch in keinem Katalog oder nennt der Eintrag keine ISBN, lautet sie „ohne ISBN“. Nennt das Buch keinen Autor, lautet er „ohne Autor“. | PA Z2, D7, Q8, E4 |
 | GR6 | Stand des Verzeichnisses ist der Fototag je Regal. Spätere Verkäufe und Zugänge führt das Antiquariat außerhalb des Werkzeugs nach. | D4 |
 | GR7 | Ein Buch zählt nur, wenn sein Rücken vollständig im Bild ist; angeschnittene Bücher gehören zum Nachbarfoto. Fotografiert wird ohne Überlappung; zeigt sich eine, streicht der Mitarbeiter die doppelte Erfassung. | D5, V5 |
 | GR8 | Verwendet werden nur Fotos ohne Personen und Unterlagen; der Mitarbeiter prüft das vor dem Lauf. Ein nicht auswertbares Foto wird gemeldet und neu aufgenommen. | D5, V9 |
 | GR9 | Das Werkzeug weist je Foto die Zahl der erkannten Buchrücken und die Zahl der Erfassungen nach Weg und Status aus. Der Mitarbeiter prüft das Foto auf Sicht, legt übersehene Bücher von Hand an und streicht falsche Erfassungen. Die Handzählung je Foto ist Testaufwand der Abnahmephase. | D9, V1 |
-| GR10 | Die Erfassung ist abgeschlossen, wenn jedes Foto ausgewertet, jede offene Erfassung erledigt oder gestrichen und das Verzeichnis von der Eigentümerin freigegeben ist. Bei Abweichungen entscheidet die Eigentümerin. Die Ausgabedatei enthält keinen Standort; intern bleibt jede Erfassung ihrem Foto zugeordnet. | D6, D10 |
+| GR10 | Die Erfassung ist abgeschlossen, wenn jedes Foto ausgewertet und auf Sicht geprüft oder als ersetzt markiert, jede offene Erfassung erledigt oder gestrichen und das Verzeichnis von der Eigentümerin freigegeben ist. Bei Abweichungen entscheidet die Eigentümerin. Die Ausgabedatei enthält keinen Standort; intern bleibt jede Erfassung ihrem Foto zugeordnet. | D6, D10, Q7, E6 |
 | GR11 | Katalogeinträge gleicher ISBN aus mehreren Katalogen gelten als ein Treffer. Ein Katalogeintrag ohne ISBN wird nicht automatisch übernommen. | V3 |
 
 ### Offene fachliche Fragen
 - Geklärt in Phase 05: Bildung der Zuversicht und der Eindeutigkeit (ADR 0006).
-- `OFFEN:` Welche Kataloge gelten und zu welchen Bedingungen ihre Daten übernommen werden dürfen (HD O3) —
-  Phase 05.
-- `OFFEN:` Wie lange Fotos aufbewahrt werden — Phase 05, zuständig: Eigentümerin (V9).
+- Geklärt in Phase 05: Kataloge (ADR 0003; offen bleiben dort einzelne Lizenzen) und Aufbewahrung der Fotos bis zur nächsten Inventur (ADR 0007).
 - **Mehrere Ausgaben (geklärt durch C):** Der Vorversuch zeigte, dass der Rücken die Ausgabe in der Regel
   nicht bestimmt. Die Ausgabe wird deshalb nur bei Eindeutigkeit automatisch übernommen und sonst vom
   Mitarbeiter bestätigt (GR3). Restrisiko: Der Mitarbeiter wählt am Foto die falsche Ausgabe; gemessen wird
@@ -143,8 +145,8 @@ classDiagram
 
 ### Fazit
 Das Modell kommt mit acht Entitäten und elf Geschäftsregeln aus. Die Erfassung hat drei Wege: automatische Übernahme bei eindeutiger Ausgabe,
-Bestätigen der Ausgabe ohne Texteingabe und Nacherfassung. Zählgröße des Ziels von 80 % sind die ersten
-beiden Wege zusammen (PA Z4, Version 1.1). Die Rechenregel steht in ADR 0006.
+Bestätigen der Ausgabe ohne Texteingabe und Nacherfassung. Hinzu kommt seit Phase 06 der Barcode-Scan. Zählgröße des Ziels
+von 70 % sind die Bücher, die ohne Texteingabe erfasst werden (PA Z4, T4, U1); gescannte zählen nicht dazu (Q6). Die Rechenregel steht in ADR 0006.
 Fachlich abnehmen muss die Eigentümerin.
 
 ---
@@ -266,7 +268,7 @@ Fachlich abnehmen muss die Eigentümerin.
 
 ## Fachliche Anforderungen — Bücherregal-Katalog
 
-> Phase 04 · Version 0.4 vom 06.12.2026 (abgenommen 21:07 als 0.2; geändert 21:46 nach Entscheidung C, 22:16 nach S1 und S3 und 22:39 nach T3 und T4 und 22:57 nach U1 und U2 der Eigentümerin; **C**, **S1–S3**, **T3**, **T4**, **U1**, **U2** = `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
+> Phase 04 · Version 0.5 vom 23.12.2026 (Nachzug aus Phase 06: A9, A20, A21; **Q**, **E**, **F** = `06_Spezifikation/input/antworten.md`). Fassung 0.4 vom 06.12.2026 (abgenommen 21:07 als 0.2; geändert 21:46 nach Entscheidung C, 22:16 nach S1 und S3 und 22:39 nach T3 und T4 und 22:57 nach U1 und U2 der Eigentümerin; **C**, **S1–S3**, **T3**, **T4**, **U1**, **U2** = `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` ·
 > **HD** = `00_Auftrag/Hypothesen-Dokument.md` · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **KV** =
 > `02_Projektsetup/Kostenvoranschlag.md` · **D1–D12**, **V1–V10** = `input/antworten.md` · **N** =
 > `input/vormerkung.md` (ungeprüft) · **Annahme**. Das Vorhaben ist ein Beispiel; das Antiquariat ist
@@ -275,7 +277,7 @@ Fachlich abnehmen muss die Eigentümerin.
 > Oberfläche legt diese Liste nicht fest.
 
 ### Summary
-Neunzehn fachliche Anforderungen decken die sieben Ziele des Projektauftrags. Kern sind die Erkennung aus
+Einundzwanzig fachliche Anforderungen decken die sieben Ziele des Projektauftrags. Kern sind die Erkennung aus
 Bildauswertung und Katalogabgleich, die automatische Übernahme bei sicher erkanntem Werk und eindeutiger Ausgabe,
 die Auswahl der Ausgabe ohne Texteingabe und die Nacherfassung am Foto. Die Anforderungen aus der Vormerkung des Autors sind aufgenommen, soweit die
 Auftraggeberin sie bestätigt hat.
@@ -291,7 +293,7 @@ Auftraggeberin sie bestätigt hat.
 | A6 | Jedes nicht übernommene Buch lässt sich am Rechner anhand des Fotos nacherfassen. | jede offene Erfassung lässt sich mit Autor, Titel, ISBN erledigen | Z5 | N, D7, KV K2 |
 | A7 | Zur Auswahl der Ausgabe und zur Nacherfassung werden der Buchrücken aus dem Foto und die Kandidaten nach Rang gezeigt; ein Kandidat lässt sich ohne Texteingabe übernehmen. Zur Auswahl der Ausgabe stehen höchstens zehn Kandidaten. | je offene Erfassung Bildausschnitt sichtbar; Kandidaten wählbar | Z4, Z5 | D7, V2, C, S3 |
 | A8 | Die Dauer je Buch wird für die Auswahl der Ausgabe und für die Nacherfassung getrennt gemessen. | Mittelwerte an den Testfotos; kein Zielwert vereinbart. Rechenannahme des Business Case: 1 Minute. Die Vormerkung nennt 3 Minuten (ungeprüft). | Z5 | V4, HD H6, BC |
-| A9 | Findet sich ein Buch in keinem Katalog, erhält es die ISBN „ohne ISBN“. | Wert im Feld ISBN | Z2 | PA, D7 |
+| A9 | Findet sich ein Buch in keinem Katalog oder nennt der Katalogeintrag keine ISBN, erhält es die ISBN „ohne ISBN“. | Wert im Feld ISBN | Z2 | PA, D7, E4 |
 | A10 | Bücher gleicher ISBN werden zu einem Eintrag mit Stückzahl zusammengefasst; „ohne ISBN“ nie; mehrbändige Werke zählen je Band. | Stückzahl je Eintrag = Zahl der erledigten Erfassungen mit dieser ISBN | Z2 | D2, D8 |
 | A11 | Je Foto werden die Zahl der erkannten Buchrücken und die Zahl der Erfassungen nach Weg und Status ausgewiesen. | Zahlen je Foto sichtbar; in der Abnahme Abweichung zur Handzählung ausgewiesen, keine Schwelle | Z6 | D9, V1, KV K3 |
 | A12 | Der Mitarbeiter kann eine Erfassung von Hand anlegen und eine Erfassung streichen. | übersehenes Buch lässt sich anlegen; falsche oder doppelte Erfassung lässt sich streichen | Z6, Z3 | V1, V5 |
@@ -302,20 +304,21 @@ Auftraggeberin sie bestätigt hat.
 | A17 | Das Verzeichnis wird als Excel- oder CSV-Datei mit Autor, Titel, ISBN, Stückzahl und optional Verlag, Jahr, Auflage ausgegeben, ohne Standort. | Datei mit diesen Spalten | Z1, Z2 | PA, D10 |
 | A18 | Jede Erfassung bleibt intern ihrem Foto zugeordnet. | zu jedem Eintrag sind die Fotos seiner Erfassungen auffindbar | Z3, Z6 | D10 |
 | A19 | Die Lösung ist mit neuen Fotos ohne Änderung am Code erneut nutzbar. | Lauf mit neuen Fotos ohne Codeänderung | Z7 | PA Z7, KV K6 |
+| A20 | Ein Mitarbeiter erfasst ein Buch, indem er seinen Barcode im Livebild der Handykamera scannt. Gescannte Bücher werden getrennt ausgewiesen und zählen nicht als ohne Texteingabe erfasst. | jedes Buch mit lesbarem ISBN-Barcode lässt sich so erfassen | Z5 | PA (optional), Q5, Q6, E8, F3 |
+| A21 | Mehrere Personen erfassen gleichzeitig nach, auf eigenen Geräten im lokalen Netz, verschlüsselt und mit Kennwort. Ein Foto bearbeitet immer nur eine Person. | keine überschriebene Erfassung | Z1, Z5 | Q1, E8, F3 |
 
 **Zusätzlich gemessen, ohne Zielwert:** Anteil der automatisch übernommenen Bücher, die sich als falsch
 erweisen (HD H4); Anteil der Bücher „ohne ISBN“ (HD A1).
-**Optionale Anforderung:** Nacherfassung per Barcode-Scan am Regal (PA); nicht Teil des Gewerks, keine Messgröße
-vereinbart.
+**Barcode-Scan:** bis Version 0.4 optional und nicht Teil des Gewerks; seit dem 23.12.2026 als A20 aufgenommen (F3), Priorität Soll.
 
 ### Rückverfolgung
 | Ziel des Projektauftrags | Anforderungen |
 |---|---|
-| Z1 Verzeichnis liegt zur Inventur vor | A13, A15, A16, A17 |
+| Z1 Verzeichnis liegt zur Inventur vor | A13, A15, A16, A17, A21 |
 | Z2 Einträge vollständig | A2, A9, A10, A17 |
 | Z3 Genauigkeit 95 % | A5, A12, A18 |
 | Z4 mindestens 70 % ohne Texteingabe | A1, A2, A3, A4, A7 |
-| Z5 Nacherfassung | A6, A7, A8 |
+| Z5 Nacherfassung | A6, A7, A8, A20, A21 |
 | Z6 Vollständigkeit | A11, A12, A13, A14, A18 |
 | Z7 Wiederverwendbar | A19 |
 
@@ -326,7 +329,7 @@ vereinbart.
 | Bestimmung der Ausgabe bei mehreren Ausgaben (HD O2) | geklärt: automatisch nur bei eindeutiger Ausgabe, sonst Auswahl durch den Mitarbeiter, bei mehr als zehn Ausgaben Nacherfassung (C, S3) |
 | verifizierter Treffer (KV) | geklärt: Werk sicher erkannt (Übereinstimmung mindestens 90 %, Lesesicherheit mindestens 50 %), Ausgabe eindeutig, ISBN vorhanden (C, S1; ADR 0006) |
 | Verkäufe und Zugänge (HD O5) | geklärt: Stand ist der Fototag (D4) |
-| Inhalt der Fotos, „analysierbar“ (HD O6) | geklärt: nur Fotos ohne Personen und Unterlagen (V9), Meldung nicht auswertbarer Fotos (D5); `OFFEN:` woran das Werkzeug „nicht auswertbar“ erkennt und wie lange Fotos aufbewahrt werden — Phase 05 |
+| Inhalt der Fotos, „analysierbar“ (HD O6) | geklärt: nur Fotos ohne Personen und Unterlagen (V9), Meldung nicht auswertbarer Fotos (D5); woran das Werkzeug „nicht auswertbar“ erkennt: BUCH-2; Aufbewahrung bis zur nächsten Inventur: ADR 0007 |
 | angeschnittene und doppelt fotografierte Bücher | geklärt: zählen nicht bzw. werden gestrichen (D5, V5) |
 | Vollständigkeitsnachweis (PA Z6) | geklärt: Sichtprüfung im Betrieb, Handzählung in der Abnahme (V1) |
 

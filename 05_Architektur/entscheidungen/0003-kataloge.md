@@ -1,6 +1,6 @@
 # ADR 0003 — Kataloge: Deutsche Nationalbibliothek, Open Library, Google Books; Verbundkataloge als Rückfall
 
-- **Status:** accepted (06.12.2026, 22:57, Autor als Architekt)
+- **Status:** accepted (06.12.2026, 22:57, Autor als Architekt); geändert durch ADR 0008 Nr. 7 (23.12.2026): Verbundkataloge einzeln einschaltbar, im Auslieferungszustand aus, keine Auswahl nach Verlagsort
 - **Datum:** 2026-12-06
 - **Entscheider:** Autor als Architekt (Entscheidung E3 in `05_Architektur/input/antworten.md`)
 - **Bezug:** arc42 §9 · Anforderung A2, GR1, GR11; Hypothesen-Dokument O3
@@ -28,7 +28,7 @@ bleibt ein Buch ohne Treffer, folgen die Verbundkataloge als Rückfall.
 die Recherche nicht gefunden. Erreichbar sind sie über die Verbundkataloge K10plus (GBV und SWB), B3Kat
 (Bayern, Berlin-Brandenburg) und lobid (hbz, Nordrhein-Westfalen). Die Reihenfolge im Rückfall richtet sich
 nach dem Verlagsort, soweit der Verlag auf dem Rücken lesbar ist; die Zuordnung Verlag → Ort → Verbund ist
-`OFFEN:` für Phase 06.
+in Phase 06 entfallen (ADR 0008 Nr. 7).
 
 ### Konsequenzen
 - **Gut:** DNB deckt deutsche Verlagsproduktion; Daten unter CC0. Mehrere Quellen fangen den Ausfall einer einzelnen ab (ADR 0007).

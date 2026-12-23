@@ -1,6 +1,6 @@
 # ADR 0004 — Datenhaltung in SQLite, Rohantworten als JSON, Ausgabe als CSV und Excel
 
-- **Status:** accepted (06.12.2026, 22:57, Autor als Architekt)
+- **Status:** accepted (06.12.2026, 22:57, Autor als Architekt); ergänzt durch ADR 0008 Nr. 6 (23.12.2026)
 - **Datum:** 2026-12-06
 - **Entscheider:** Autor als Architekt (Entscheidung E4 in `05_Architektur/input/antworten.md`)
 - **Bezug:** arc42 §9 · Domänenmodell; Anforderungen A10, A12, A17, A18
@@ -23,7 +23,7 @@ Gewählt: **Option 1**, weil sie Zustand und Abfragen ohne Server liefert; SQLit
 
 ### Konsequenzen
 - **Gut:** eine Datei zum Sichern; Stückzahl ist eine Abfrage; Rohantworten bleiben getrennt und unverändert (Reproduzierbarkeit).
-- **Schlecht / Trade-off:** Schema-Änderungen brauchen Migrationen; gleichzeitiges Arbeiten mehrerer Mitarbeiter an einer Datei ist begrenzt (`OFFEN:` ob mehrere Personen gleichzeitig nacherfassen — Phase 06, zuständig: Eigentümerin).
+- **Schlecht / Trade-off:** Schema-Änderungen brauchen Migrationen; gleichzeitiges Arbeiten mehrerer Mitarbeiter an einer Datei ist begrenzt. Geklärt in Phase 06: Mehrere Personen erfassen gleichzeitig nach, je Foto ein Gerät; in die Datei schreibt nur die Anwendung (ADR 0008 Nr. 6).
 - **Folge-Aktionen:** Port „Speicher“ im Kern; Excel-Ausgabe über eine Bibliothek (Abhängigkeit im Commit begründen).
 
 ## Pro/Contra der Optionen

@@ -41,7 +41,8 @@ Anforderung neben der Genauigkeit; ob die Metrik zielführend ist, wird geprüft
   Findet sich ein Buch nicht in gängigen Katalogen, wird es manuell nacherfasst und erhält den ISBN-Wert
   „ohne ISBN“ (F3, F6).
 - **Optionale Anforderung:** Nacherfassung per Barcode-Scan. Sie verlangt, zum Regal zu gehen, das Buch zu
-  finden und herauszuziehen, statt am Rechner zu arbeiten (B).
+  finden und herauszuziehen, statt am Rechner zu arbeiten (B). Seit dem 23.12.2026 Teil des Gewerks, ebenso der
+  verschlüsselte Zugang mehrerer Geräte im lokalen Netz (F3 in `06_Spezifikation/input/antworten.md`).
 - **Nicht-Ziele (explizit ausgeschlossen):** Standort, Zustand und Preis der Bücher (F5); die Bewertung des
   Bestands für die Inventur, die das Antiquariat später anhand der übergebenen Liste ergänzt (V2);
   Online-Verkauf und laufende Bestandsführung (Antwort vom 06.12.2026, 17:49).
@@ -90,6 +91,8 @@ Anforderung neben der Genauigkeit; ob die Metrik zielführend ist, wird geprüft
   Ausgabe aus den Kandidaten bestätigt.“ Das Abnahmekriterium K1 des Kostenvoranschlags sinkt auf 70 % (T3).
 - **1.3 (06.12.2026, 22:57):** Der Zielwert von Z4 sinkt von 80 % auf 70 % (U1). Unbeschriftete Rücken
   zählen im Nenner nicht mit (U2); bisher: „bezogen auf die Zahl der Bücher“.
+- **Hinweis (23.12.2026):** Gemeint ist seither die Inventur zum Jahreswechsel 2028/2029 (E7 in
+  `06_Spezifikation/input/antworten.md`, Termine in `02_Projektsetup/Terminplan.md`). Ziele und Budget sind unverändert.
 
 ## Freigabe
 - [x] Auftrag vollständig & widerspruchsfrei — **freigegeben durch die Eigentümerin (Autor in der Rolle) am 06.12.2026, 17:54; Version 1.1 mit geändertem Z4 durch Entscheidung der Eigentümerin am 06.12.2026, 21:46; Version 1.2 mit Fortführung und Zählweise durch Entscheidung der Eigentümerin am 06.12.2026, 22:39; Version 1.3 mit Zielwert 70 % und Nenner durch Entscheidung der Eigentümerin am 06.12.2026, 22:57**

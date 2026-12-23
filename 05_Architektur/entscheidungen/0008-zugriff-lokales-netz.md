@@ -1,0 +1,61 @@
+# ADR 0008 — Zugriff im lokalen Netz über HTTPS, Kennwörter, Barcode-Scan; Änderungen an 0003, 0004, 0005 und 0007
+
+- **Status:** accepted (23.12.2026, 17:17, Autor als Architekt; F2). Vorbehalt: Der Weg ist recherchiert, aber noch an keinem Gerät ausprobiert
+- **Datum:** 2026-12-23
+- **Entscheider:** Autor als Architekt
+- **Bezug:** `06_Spezifikation/input/antworten.md` (Q1, Q5, Q6, Q7, E1, E8, F2, F3) · BUCH-3, BUCH-7, BUCH-10, BUCH-14, BUCH-20, BUCH-21 · Threat-Model Nr. 4, 8, 15, 16
+
+## Kontext und Problemstellung
+Mehrere Personen erfassen gleichzeitig nach (Q1), ADR 0007 bindet die Oberfläche aber an einen Rechner. Die
+Eigentümerin gibt mit eigenem Kennwort frei (Q7). Barcodes werden mit der Handykamera gescannt (Q6). Browser geben das
+Livebild der Kamera nur über HTTPS frei, und nur mit HTTPS gehen Kennwörter verschlüsselt durch das Netz. Gesucht ist
+ein Zertifikat, dem iPhone und Android ohne Warnung vertrauen, in einem Betrieb ohne IT-Personal.
+
+## Decision Drivers
+- Nacherfassung von 153 bis 370 Stunden (Terminplan) auf mehrere Personen verteilen
+- keine Einrichtung an den Handys, auch nicht an privaten Geräten der Mitarbeiter
+- Fotos und Buchdaten bleiben im Haus; das Werkzeug ist aus dem Internet nicht erreichbar
+
+## Betrachtete Optionen
+Zugang:
+- Option 1 — HTTPS mit eigener Domain und öffentlich anerkanntem Zertifikat
+- Option 2 — HTTPS mit eigener Zertifizierungsstelle, die auf jedem Handy installiert wird
+- Option 3 — ein Arbeitsplatz ohne Netzzugang (Stand der ADR 0007)
+- Option 4 — Netzzugang ohne HTTPS, Barcode als Einzelfoto (Fassung 1; durch E8 abgelehnt)
+
+## Entscheidung
+Gewählt: **Option 1**. An den Handys ist nichts einzurichten, weil sie der ausstellenden Stelle schon vertrauen.
+
+1. **Domain:** Die Eigentümerin besitzt eine Domain. Ein Name darunter zeigt auf die feste Adresse des Rechners im lokalen Netz. Erreichbar ist er nur dort.
+2. **Zertifikat:** Let's Encrypt stellt es aus und prüft dabei nur einen Eintrag im DNS der Domain (Verfahren DNS-01). Der Rechner muss dafür nicht aus dem Internet erreichbar sein. Ein vorgeschalteter Dienst im Container (Vorschlag: Caddy) holt und erneuert das Zertifikat selbsttätig und nimmt die verschlüsselten Verbindungen an.
+3. **Zu ADR 0007 Nr. 1:** Die Oberfläche ist im lokalen Netz erreichbar. Der Zugang verlangt ein Kennwort: ein gemeinsames für die Mitarbeiter, ein eigenes für die Eigentümerin. Beide kommen wie der API-Schlüssel aus der Umgebung.
+4. **Zu ADR 0007 Nr. 3:** An die Kataloge geht beim Barcode-Scan zusätzlich die ISBN.
+5. **Zu ADR 0007 Nr. 4 (E1):** Fällt DNB oder Open Library aus, bleibt der Abgleich offen und wird im nächsten Lauf nachgeholt. Bis dahin wird das Buch nicht automatisch übernommen.
+6. **Zu ADR 0004:** Es bleibt bei einer SQLite-Datei. Nur die Anwendung auf dem einen Rechner schreibt hinein; je Foto arbeitet ein Gerät (Reservierung). Damit ist die offene Frage der ADR beantwortet.
+7. **Zu ADR 0003:** K10plus, B3Kat und lobid sind einzeln einschaltbar und im Auslieferungszustand aus. Eingeschaltet werden sie nur gefragt, wenn die übrigen Kataloge keinen Eintrag mit ISBN liefern. Die Auswahl nach Verlagsort entfällt.
+8. **Zu ADR 0005:** Den Barcode liest eine Komponente im Browser des Handys. Übertragen wird nur die gelesene Nummer, kein Bild. Die Programmbibliothek liefert das Werkzeug selbst aus, nicht ein fremder Server.
+
+### Konsequenzen
+- **Gut:** Kennwörter und Daten gehen verschlüsselt durch das Netz. Ein eigenes WLAN nur für das Werkzeug ist nicht mehr nötig; die Handys müssen im selben Netz sein wie der Rechner, Gäste gehören ins Gästenetz.
+- **Schlecht / Trade-off:** Domain mit laufenden Kosten (`OFFEN:` Höhe) und ein weiterer geheimer Zugangsschlüssel für das DNS. Der Name der Domain erscheint in öffentlichen Zertifikatsverzeichnissen. Der Rechner braucht zum Erneuern Internet; ab Februar 2028 gelten Zertifikate von Let's Encrypt höchstens 45 Tage, nach längerer Pause wird also beim ersten Start erneuert. Manche Router verwerfen Namen, die auf Adressen im lokalen Netz zeigen; dann ist dort eine Ausnahme einzutragen (bei der FRITZ!Box: DNS-Rebind-Schutz).
+- **Folge-Aktionen:** Vor BUCH-7 den ganzen Weg an einem iPhone und einem Android-Gerät ausprobieren, einschließlich Livebild in Streamlit. Einrichtung in die Installationsanleitung (Phase 10), Erneuerung und Schlüssel ins Betriebshandbuch (Phase 11). Bibliothek für Barcodes in Phase 07 auswählen.
+
+## Pro/Contra der Optionen
+### Option 1
+- Gut: nichts am Handy einzurichten, Erneuerung selbsttätig · Schlecht: Domain, DNS-Schlüssel, einmalige Einrichtung durch den Entwickler
+### Option 2
+- Gut: keine Domain, kein Internet nötig · Schlecht: auf jedem Handy ein Profil installieren, auf dem iPhone zusätzlich von Hand das volle Vertrauen einschalten; Entwickler berichteten unter iOS 18 von Fehlern dabei; wer den Schlüssel der eigenen Stelle erbeutet, kann sich gegenüber diesen Handys als beliebige Webseite ausgeben
+### Option 3
+- Gut: keine neue Angriffsfläche · Schlecht: keine gleichzeitige Nacherfassung, kein Scan am Regal
+### Option 4
+- Gut: geringster Aufwand · Schlecht: Kennwörter unverschlüsselt im WLAN; ein Foto je Buch
+
+## Weitere Informationen (Recherche vom 23.12.2026, Suchergebnisse; nichts davon am Gerät geprüft)
+- Livebild nur in sicherem Kontext: https://developer.mozilla.org/docs/Web/API/MediaDevices/getUserMedia
+- Zertifikat für interne Rechner über DNS-01: https://community.letsencrypt.org/t/will-acme-dns-work-with-a-private-ip/131888 · https://helgeklein.com/blog/automatic-https-certificates-for-services-on-internal-home-network-without-opening-firewall-port/ (Caddy braucht dafür eine Erweiterung des DNS-Anbieters)
+- Laufzeit der Zertifikate: https://letsencrypt.org/ca/upcoming-features/
+- Vertrauen für eigene Zertifikate auf dem iPhone: https://support.apple.com/102390 · Fehler unter iOS 18: https://developer.apple.com/forums/thread/764673
+- DNS-Rebind-Schutz der FRITZ!Box: https://en.avm.de/service/knowledge-base/dok/FRITZ-Box-4020/663_No-DNS-resolution-of-private-IP-addresses
+- Barcodes im Browser: Die eingebaute Schnittstelle ist im Safari des iPhone abgeschaltet, nötig ist eine mitgelieferte Bibliothek: https://caniuse.com/mdn-api_barcodedetector
+- Kamera in Streamlit nur über HTTPS: https://pypi.org/project/streamlit-webrtc
+- Dass eine Bibliothek zum Lesen von Barcodes in einer Streamlit-Komponente auf beiden Gerätetypen flüssig läuft, ist Einschätzung der KI.

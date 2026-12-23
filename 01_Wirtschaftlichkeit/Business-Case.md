@@ -1,12 +1,15 @@
 # Business Case — Bücherregal-Katalog
 
-> Phase 01 · Version 1.2 vom 06.12.2026 (1.0 freigegeben 19:28; neu gerechnet 22:48 nach Entscheidung T5; Go auf dieser Grundlage bestätigt 22:57, U3) · Abnahme: Eigentümerin
+> Phase 01 · Version 1.3 vom 23.12.2026 (nur Termine; Rechnung unverändert; 1.0 freigegeben 19:28; neu gerechnet 22:48 nach Entscheidung T5; Go auf dieser Grundlage bestätigt 22:57, U3) · Abnahme: Eigentümerin
 > (Go/No-Go). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md` · **HD** = `00_Auftrag/Hypothesen-Dokument.md`
 > · **W1–W7** = `input/antworten.md` · **R** = `rechnung_ausgabe.txt`, erzeugt von `rechnung.py` ·
 > **VP** = Befund in `vorpruefung.md` · **T2–T5**, **U1–U4** = `05_Architektur/input/antworten.md` · **Annahme**. Alle Beträge ohne Mehrwertsteuer (PA). Alle Werte des
 > Antiquariats sind `konstruiert`. Methode aller Rechenwerte: Menge × Zeit × Stundensatz, gerechnet im Skript.
 
 ## Änderungsvermerk
+- **1.3 (23.12.2026):** Das Beispiel ist auf die Inventur 2028 verschoben (E7 in `06_Spezifikation/input/antworten.md`). Die Zuordnung
+  der Termine steht im Änderungsvermerk von `02_Projektsetup/Terminplan.md`. Die Zahl der Arbeitstage ist gleich, die Rechnung ändert
+  sich nicht; Preise und Löhne sind nicht fortgeschrieben (Annahme). Vorschläge und Entscheide vom 06.12.2026 behalten ihren Wortlaut.
 - **1.2 (06.12.2026, 22:57):** Die Eigentümerin bestätigt das Go auf Grundlage der Neurechnung (U3) und
   schließt die Lücke im Zeitfenster durch Mehrarbeit und mehr Personen (U4). Ziel Z4 und K1 liegen bei 70 %,
   unbeschriftete Rücken zählen nicht im Nenner (U1, U2). Die Rechnung ändert sich dadurch nicht.
@@ -33,7 +36,7 @@ der bisherigen Inventur, die kein Verzeichnis liefert, kostet die Lösung im ers
 Die Nacherfassung braucht zu dritt 6,4 bis 15,4 Arbeitstage, verfügbar sind drei, mit Puffer sechs. Die
 Spanne hängt an der Dauer einer Auswahl, die noch niemand gemessen hat. Die Eigentümerin hat
 das Go auf dieser Grundlage bestätigt und will die Lücke durch Mehrarbeit und mehr Personen schließen (U3, U4);
-über den Lauf entscheidet sie am 15.12. nach der Messung in Phase 08.
+über den Lauf entscheidet sie am 14.12.2028 nach der Messung in Phase 08.
 
 ## Neurechnung mit drei Klassen (R, Fassung 3)
 Gerechnet sind drei Verteilungen der Bücher auf die Klassen automatisch / Auswahl / Texteingabe, jeweils mit
@@ -177,10 +180,10 @@ Bis zu diesem Punkt steht höchstens die Entwicklung von 4.500 EUR im Risiko.
 | Nr. | Auflage | Messung | Zeitpunkt | Verantwortlich | Folge bei Verfehlen |
 |---|---|---|---|---|---|
 | G1 | Entwicklung einschließlich Tokenkosten des ersten Laufs höchstens 5.000 EUR | Kostenvoranschlag | erfüllt (Phase 02) | Eigentümerin | keine Beauftragung |
-| G2 | Mindestens 70 % der Bücher der Referenz mit beschriftetem Rücken ohne Texteingabe erfasst (Z4, K1; T3, U1, Zählweise T4, Nenner U2). Fassung 1.0: „Erkennung mindestens 80 % mit verifiziertem Katalogtreffer“ | Messung an den sieben Testfotos gegen eine von Hand erfasste Referenz; Stand der Probe: 55 % gesichert, höchstens 81 %; ohne unbeschriftete Rücken 63 % und höchstens 93 % | Phase 08, Abnahme 15.12. | Autor | Eigentümerin entscheidet über Nachbesserung oder Abbruch |
+| G2 | Mindestens 70 % der Bücher der Referenz mit beschriftetem Rücken ohne Texteingabe erfasst (Z4, K1; T3, U1, Zählweise T4, Nenner U2). Fassung 1.0: „Erkennung mindestens 80 % mit verifiziertem Katalogtreffer“ | Messung an den sieben Testfotos gegen eine von Hand erfasste Referenz; Stand der Probe: 55 % gesichert, höchstens 81 %; ohne unbeschriftete Rücken 63 % und höchstens 93 % | Phase 08, Abnahme 14.12.2028 | Autor | Eigentümerin entscheidet über Nachbesserung oder Abbruch |
 | G3 | Terminplan mit Umkehrpunkt | Plan liegt vor (Version 0.3); das Zeitfenster der Nacherfassung reicht nicht | Umkehr am 2. Januar | Autor | Rückfall auf B |
 | G4 | Prüfaufwand je automatisch erfasstem Buch unter 1 Minute | Zeitnahme und Genauigkeit an den Testfotos | Phase 08 | Autor | Eigentümerin entscheidet über Fortführung |
-| G5 | Dauer einer Auswahl gemessen; Nacherfassung mit der geplanten Besetzung bis 30.12. leistbar (Vorschlag der KI, bestätigt mit U3) | Zeitnahme an den Testfotos, Hochrechnung auf 25.000 Bücher | Phase 08, vor dem Lauf | Autor, Eigentümerin | Eigentümerin legt Mehrarbeit und Zahl der Personen fest (U4) oder entscheidet über Rückfall auf B |
+| G5 | Dauer einer Auswahl gemessen; Nacherfassung mit der geplanten Besetzung bis 29.12.2028 leistbar (Vorschlag der KI, bestätigt mit U3) | Zeitnahme an den Testfotos, Hochrechnung auf 25.000 Bücher | Phase 08, vor dem Lauf | Autor, Eigentümerin | Eigentümerin legt Mehrarbeit und Zahl der Personen fest (U4) oder entscheidet über Rückfall auf B |
 
 - [x] **Go mit Auflagen: Entscheid durch die Eigentümerin (Autor in der Rolle) am 06.12.2026, 19:28** (Fassung 1.0)
 - [x] **Fortführung trotz erreichter Abbruchgrenze: Entscheid der Eigentümerin am 06.12.2026, 22:39** (T2)
@@ -190,7 +193,7 @@ Bis zu diesem Punkt steht höchstens die Entwicklung von 4.500 EUR im Risiko.
 Das Vorhaben rechnet sich weiter als Weg zu einem Verzeichnis: 16.355 bis 31.554 EUR statt 43.750 EUR für
 dasselbe Ergebnis. Gegenüber der bisherigen Inventur ist es nach der Neurechnung deutlich teurer, im ersten
 Jahr um 7.955 bis 26.514 EUR und auch in den Folgejahren. Der kritische Punkt ist die Zeit: Die
-Nacherfassung braucht zu dritt mindestens 6,4 Arbeitstage und passt nicht in das Fenster bis zum 30.12. Die
+Nacherfassung braucht zu dritt mindestens 6,4 Arbeitstage und passt nicht in das Fenster bis zum 29.12.2028. Die
 Spanne aller Werte hängt an der Dauer einer Auswahl; sie wird in Phase 08 gemessen. Die Eigentümerin hat das Go
 bestätigt und schließt die Lücke durch Mehrarbeit und mehr Personen; den Umfang legt sie nach der Messung fest.
 

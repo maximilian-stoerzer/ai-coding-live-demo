@@ -2,10 +2,10 @@
 import datetime as d
 
 TAGE = "Mo Di Mi Do Fr Sa So".split()
-TERMINE = ["2026-12-07", "2026-12-09", "2026-12-11", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17",
-           "2026-12-18", "2026-12-19", "2026-12-23", "2026-12-28", "2026-12-30", "2027-01-02"]
-FEIERTAGE = {"2026-12-25", "2026-12-26"}  # 24.12. ist kein gesetzlicher Feiertag, hier als arbeitsfrei gesetzt (Annahme)
-FREI = FEIERTAGE | {"2026-12-24"}
+TERMINE = ["2028-12-14", "2028-12-15", "2028-12-18", "2028-12-19", "2028-12-20", "2028-12-22", "2028-12-27",
+           "2028-12-29", "2029-01-02"]
+FEIERTAGE = {"2028-12-25", "2028-12-26"}  # 24.12. ist kein gesetzlicher Feiertag, hier als arbeitsfrei gesetzt (Annahme)
+FREI = FEIERTAGE | {"2028-12-24"}
 
 for t in TERMINE:
     print(t, TAGE[d.date.fromisoformat(t).weekday()])
@@ -20,6 +20,6 @@ def arbeitstage(von, bis):
     return n
 
 
-print("Arbeitstage Nacherfassung 19.-23.12. (Mo-Fr):", arbeitstage("2026-12-19", "2026-12-23"))
-print("Arbeitstage Puffer 24.-30.12. (Mo-Fr, ohne 24.-26.12.):", arbeitstage("2026-12-24", "2026-12-30"))
+print("Arbeitstage Nacherfassung 20.-22.12. (Mo-Fr):", arbeitstage("2028-12-20", "2028-12-22"))
+print("Arbeitstage Puffer 23.-29.12. (Mo-Fr, ohne 24.-26.12.):", arbeitstage("2028-12-23", "2028-12-29"))
 print("Nacherfassung 153 bis 370 h bei 3 Personen x 8 h (Business Case 1.1):", round(153 / 24, 1), "bis", round(370 / 24, 1), "Arbeitstage")

@@ -1,6 +1,6 @@
 # ADR 0007 — Betrieb: lokal beim Antiquariat, eigenes Konto, wiederaufnehmbarer Lauf
 
-- **Status:** accepted (06.12.2026, 22:57, Autor als Architekt)
+- **Status:** accepted (06.12.2026, 22:57, Autor als Architekt); Nr. 1, 3 und 4 geändert durch ADR 0008 (23.12.2026): Zugang im lokalen Netz über HTTPS mit Kennwort, ISBN an die Kataloge, keine automatische Übernahme bei Ausfall von DNB oder Open Library
 - **Datum:** 2026-12-06
 - **Entscheider:** Autor als Architekt (Entscheidung E7 bis E10 in `05_Architektur/input/antworten.md`)
 - **Bezug:** arc42 §9 · NFR-03 bis NFR-06, NFR-10; Kostenvoranschlag (offene Betriebsfragen)
@@ -10,7 +10,7 @@ Das Antiquariat hat kein IT-Personal. Offen waren Laufzeitumgebung, Konto des KI
 der Fotos und das Verhalten bei Ausfall eines Dienstes.
 
 ## Decision Drivers
-- Termin: Lauf am 18.12., kein Neustart von vorn
+- Termin: Lauf am 18.12. (verschoben auf 19.12.2028, Terminplan 0.5), kein Neustart von vorn
 - Tokenkosten des ersten Laufs höchstens 500 EUR
 - Datenabfluss so gering wie möglich
 

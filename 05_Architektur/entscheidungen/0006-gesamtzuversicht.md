@@ -1,6 +1,6 @@
 # ADR 0006 — Zuversicht für das Werk, Eindeutigkeit der Ausgabe, drei Wege der Erfassung
 
-- **Status:** accepted (06.12.2026, 22:57, Autor als Architekt)
+- **Status:** accepted (06.12.2026, 22:57, Autor als Architekt); klargestellt 23.12.2026 (F1): Rundung beim Abstand, Liste der Verlagsnamen
 - **Datum:** 2026-12-06 (Fassung 3 nach Vorprüfung, Vorversuch und Probe über die API)
 - **Entscheider:** Autor als Architekt und in der Rolle der Eigentümerin (Entscheidungen E6, V1, V2, C, „Schwelle“ und S1 bis S3 in `05_Architektur/input/antworten.md`)
 - **Bezug:** arc42 §9 · GR1 bis GR3; Anforderungen A3, A4, A7; Hypothesen H1, H4; `vorversuch/Bericht.md`
@@ -40,8 +40,8 @@ entschieden; sie sind im Text mit (V) gekennzeichnet.
 | Werk sicher erkannt | U des besten Katalogeintrags ≥ 0,90 **und** L ≥ 0,50 (S1). Die Lesesicherheit ist damit Untergrenze gegen geratene Titel, die Übereinstimmung mit dem Katalog das tragende Signal. |
 | Ausgabe | Katalogeinträge werden nach ISBN-13 zusammengefasst; eine ISBN-10 wird in ISBN-13 umgerechnet. Einträge ohne ISBN bilden keine Ausgabe (GR11) und zählen bei keiner Prüfung mit (V): „bester Katalogeintrag“ meint immer den besten Eintrag mit ISBN. |
 | Vergleich an den Schwellen (V) | U und L werden vor dem Vergleich auf zwei Nachkommastellen gerundet; „mindestens“ schließt den Schwellenwert ein (0,90 und 0,50 erfüllen die Bedingung). |
-| Gleichauf (V) | Ausgaben, deren U höchstens 0,1 unter dem besten U liegt. |
-| Eindeutig | Genau eine Ausgabe ist gleichauf, oder genau eine der gleichauf liegenden Ausgaben passt zum gelesenen Verlag. Der Verlag passt, wenn mindestens ein normalisiertes Wort übereinstimmt, das kein Gattungswort ist (V: nicht gezählt werden „verlag“, „press“, „books“, „edition“, „editions“, „gmbh“, „publishing“); eine Liste gleichbedeutender Verlagsnamen ist `OFFEN:` für Phase 06. |
+| Gleichauf (V) | Ausgaben, deren U höchstens 0,1 unter dem besten U liegt. Auch hier werden die Werte vorher auf zwei Nachkommastellen gerundet (Klarstellung vom 23.12.2026; an den 249 Buchrücken der Probe ändert sie kein Ergebnis). |
+| Eindeutig | Genau eine Ausgabe ist gleichauf, oder genau eine der gleichauf liegenden Ausgaben passt zum gelesenen Verlag. Der Verlag passt, wenn mindestens ein normalisiertes Wort übereinstimmt, das kein Gattungswort ist (V: nicht gezählt werden „verlag“, „press“, „books“, „edition“, „editions“, „gmbh“, „publishing“); eine Liste gleichbedeutender Verlagsnamen ist einstellbar und beginnt mit „DK“ und „Dorling Kindersley“ (BUCH-4, 23.12.2026). |
 
 ### Die drei Wege
 | Weg | Bedingung | Geschäftsregel |

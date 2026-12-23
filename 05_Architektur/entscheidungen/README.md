@@ -16,3 +16,4 @@ Format: **MADR 4.0**. Eine ADR je bedeutsamer, teurer oder schwer umkehrbarer En
 | [0005](0005-oberflaeche-streamlit.md) | Oberfläche: Streamlit auf einem Kern ohne Oberfläche | accepted |
 | [0006](0006-gesamtzuversicht.md) | Zuversicht für das Werk, Eindeutigkeit der Ausgabe, drei Wege der Erfassung | accepted |
 | [0007](0007-betrieb-lokal.md) | Betrieb: lokal, eigenes Konto, wiederaufnehmbarer Lauf | accepted |
+| [0008](0008-zugriff-lokales-netz.md) | Zugriff im lokalen Netz über HTTPS, Kennwörter, Barcode-Scan; Änderungen an 0003, 0004, 0005 und 0007 | accepted |

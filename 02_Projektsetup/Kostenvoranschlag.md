@@ -1,6 +1,6 @@
 # Kostenvoranschlag — Bücherregal-Katalog
 
-> Phase 02 · Version 0.5 vom 06.12.2026 (freigegeben 20:39 als 0.2; K1 und K2 geändert 21:46 nach Entscheidung C, K1 erneut geändert 22:39 nach T3 und T4, Nenner 22:57 nach U2 der Eigentümerin in `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md`
+> Phase 02 · Version 0.6 vom 23.12.2026. Leistung um Barcode-Scan, Netzzugang und HTTPS erweitert (F3 in `06_Spezifikation/input/antworten.md`). Termine auf die Inventur 2028 verschoben am 23.12.2026 (E7), Zuordnung alt zu neu im Änderungsvermerk von `02_Projektsetup/Terminplan.md`, Version 0.5. Fassung 0.5 vom 06.12.2026 (freigegeben 20:39 als 0.2; K1 und K2 geändert 21:46 nach Entscheidung C, K1 erneut geändert 22:39 nach T3 und T4, Nenner 22:57 nach U2 der Eigentümerin in `05_Architektur/input/antworten.md`). Herkunft: **PA** = `00_Auftrag/Projektauftrag.md`
 > · **BC** = `01_Wirtschaftlichkeit/Business-Case.md` · **P1–P5**, **V1–V10** = `input/antworten.md` · **N** =
 > `input/vormerkung.md` · **Annahme**. Alle Beträge ohne Mehrwertsteuer (PA). Das Vorhaben ist ein Beispiel;
 > Auftraggeberin und Entwickler sind `konstruiert`. Kein Vertrag; die Einigung treffen die Parteien.
@@ -8,8 +8,8 @@
 ## Summary
 Der Entwickler liefert Werkzeug, Erkennung und Nacherfassung als Gewerk zum Festpreis von 4.500 EUR.
 Hinzu kommen die Tokenkosten des ersten Laufs nach Beleg, höchstens 500 EUR. Die Obergrenze von 5.000 EUR
-aus dem Projektauftrag ist damit eingehalten. Abgenommen wird am 15.12.2026 an den sieben Testfotos nach
-sechs Kriterien; wird die Abnahme verfehlt, gibt es eine Nachbesserung bis 18.12.
+aus dem Projektauftrag ist damit eingehalten. Abgenommen wird am 14.12.2028 an den sieben Testfotos nach
+sechs Kriterien; wird die Abnahme verfehlt, gibt es eine Nachbesserung bis 19.12.
 
 ## Parteien und Form
 Auftraggeberin ist die Eigentümerin des Antiquariats „Old Books, new Life“ (PA). Auftragnehmer ist ein
@@ -19,6 +19,11 @@ befreundeter, KI-affiner Entwickler; es gibt keine Ausschreibung, sondern Abspra
 Gewerk aus Werkzeug, Erkennung und Funktion zur Nacherfassung (PA, Scope). Der Leistungsinhalt folgt den
 Zielen Z1 bis Z7 des Projektauftrags; die Einzelheiten legen die Phasen 04 bis 06 fest. Im Festpreis
 enthalten ist eine Stunde Einweisung der Mitarbeiter (P4).
+
+**Erweiterung vom 23.12.2026 (F3):** Zum Gewerk gehören auch der Barcode-Scan mit dem Handy (A20), die gleichzeitige
+Nacherfassung im lokalen Netz (A21) und der verschlüsselte Zugang (ADR 0008). Der Festpreis entstand ohne diese Leistungen.
+Der Mehrumfang liegt bei etwa sieben Function Points für Scan und Kennwort (Einschätzung der KI, keine Zählung); der Aufwand für
+HTTPS ist nicht beziffert. `OFFEN:` laufende Kosten der Domain, nicht im Festpreis — zuständig: Eigentümerin, vor Phase 10.
 
 ## Vergütung
 | Position | Betrag | Grundlage · Konfidenz |
@@ -32,7 +37,7 @@ Bei Abbruch wird nach geleistetem Aufwand zu 130 EUR je Stunde vergütet, höchs
 `OFFEN:` Zahlungsbedingungen (Fälligkeit, Abschlag) — nicht erfragt; zuständig: Eigentümerin und Entwickler.
 
 ## Abnahme
-Abgenommen wird am 15.12.2026 an den sieben Testfotos (P2, P3; Festlegung der Fotos in
+Abgenommen wird am 14.12.2028 an den sieben Testfotos (P2, P3; Festlegung der Fotos in
 `08_Test/input/testfotos.md`). Referenz ist eine Handzählung und Handerfassung der Bücher auf diesen Fotos
 (V3). `OFFEN:` wer die Referenz erstellt — zuständig: Autor, Phase 08.
 
@@ -54,7 +59,7 @@ an den Testfotos wird er je Foto geprüft.
 Nicht Abnahmekriterium des Gewerks ist die Genauigkeit von 95 % (PA Z3); sie wird in Phase 08 gemessen
 (BC Auflage G4). `OFFEN:` ob Z3 Abnahmekriterium werden soll — zuständig: Eigentümerin.
 
-**Verfehlte Abnahme (V4):** Der Entwickler bessert einmal nach, bis 18.12.2026. Ist die Abnahme danach
+**Verfehlte Abnahme (V4):** Der Entwickler bessert einmal nach, bis 19.12.2028. Ist die Abnahme danach
 nicht erreicht, entscheidet die Eigentümerin über den Abbruch; es gilt die Abbruchregel der Vergütung.
 
 ## Mitwirkung der Auftraggeberin
@@ -68,7 +73,7 @@ startet den Lauf und erfasst nach (P4, PA).
 - `OFFEN:` Rechte am Quelltext — zuständig: Eigentümerin und Entwickler.
 
 ## Termine
-Siehe `Terminplan.md`. Abnahme am 15.12.2026, Nachbesserung bis 18.12.2026, Umkehrpunkt 2.1.2027 (P3, V4).
+Siehe `Terminplan.md`. Abnahme am 14.12.2028, Nachbesserung bis 19.12.2028, Umkehrpunkt 2.1.2029 (P3, V4).
 
 ## Fazit
 Der Kostenvoranschlag erfüllt die Auflage G1 des Business Case: Entwicklung und Tokenkosten des ersten

@@ -1,0 +1,1039 @@
+{
+ "modell": "claude-sonnet-5-5",
+ "bild_px": [
+  1542,
+  2048
+ ],
+ "bild_bytes": 529381,
+ "sekunden": 48.7,
+ "usage": {
+  "input_tokens": 5091,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 8713,
+  "output_tokens_details": {
+   "thinking_tokens": 2653
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "stop_reason": "tool_use",
+ "ergebnis": {
+  "auswertbar": true,
+  "buchruecken": [
+   {
+    "titel": "Harry Potter",
+    "autor": "J.K. Rowling",
+    "verlag": null,
+    "lesesicherheit": 0.6,
+    "lage": [
+     0.24,
+     0.097,
+     0.287,
+     0.224
+    ]
+   },
+   {
+    "titel": "Harry Potter and the Order of the Phoenix",
+    "autor": "J.K. Rowling",
+    "verlag": null,
+    "lesesicherheit": 0.6,
+    "lage": [
+     0.287,
+     0.094,
+     0.344,
+     0.224
+    ]
+   },
+   {
+    "titel": "Harry Potter and the Half-Blood Prince",
+    "autor": "J.K. Rowling",
+    "verlag": null,
+    "lesesicherheit": 0.5,
+    "lage": [
+     0.347,
+     0.091,
+     0.394,
+     0.224
+    ]
+   },
+   {
+    "titel": "Harry Potter",
+    "autor": "J.K. Rowling",
+    "verlag": null,
+    "lesesicherheit": 0.4,
+    "lage": [
+     0.394,
+     0.108,
+     0.429,
+     0.224
+    ]
+   },
+   {
+    "titel": "Harry Potter",
+    "autor": "J.K. Rowling",
+    "verlag": null,
+    "lesesicherheit": 0.4,
+    "lage": [
+     0.431,
+     0.111,
+     0.461,
+     0.224
+    ]
+   },
+   {
+    "titel": "Harry Potter",
+    "autor": "J.K. Rowling",
+    "verlag": null,
+    "lesesicherheit": 0.4,
+    "lage": [
+     0.463,
+     0.114,
+     0.488,
+     0.224
+    ]
+   },
+   {
+    "titel": "Das Leben, das Universum und der ganze Rest",
+    "autor": "Douglas Adams",
+    "verlag": null,
+    "lesesicherheit": 0.6,
+    "lage": [
+     0.49,
+     0.125,
+     0.516,
+     0.224
+    ]
+   },
+   {
+    "titel": "Das Restaurant am Ende des Universums",
+    "autor": "Douglas Adams",
+    "verlag": null,
+    "lesesicherheit": 0.6,
+    "lage": [
+     0.517,
+     0.125,
+     0.54,
+     0.224
+    ]
+   },
+   {
+    "titel": "Per Anhalter durch die Galaxis",
+    "autor": "Douglas Adams",
+    "verlag": null,
+    "lesesicherheit": 0.6,
+    "lage": [
+     0.541,
+     0.122,
+     0.553,
+     0.224
+    ]
+   },
+   {
+    "titel": "Und der ganze Rest",
+    "autor": "Douglas Adams",
+    "verlag": null,
+    "lesesicherheit": 0.4,
+    "lage": [
+     0.555,
+     0.122,
+     0.572,
+     0.224
+    ]
+   },
+   {
+    "titel": "",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0,
+    "lage": [
+     0.571,
+     0.086,
+     0.592,
+     0.224
+    ]
+   },
+   {
+    "titel": "Tatort WWW",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0.5,
+    "lage": [
+     0.594,
+     0.085,
+     0.612,
+     0.224
+    ]
+   },
+   {
+    "titel": "Holes",
+    "autor": "Louis Sachar",
+    "verlag": null,
+    "lesesicherheit": 0.7,
+    "lage": [
+     0.613,
+     0.102,
+     0.63,
+     0.224
+    ]
+   },
+   {
+    "titel": "Die kurze Weltgeschichte für junge Leser",
+    "autor": "Ernst H. Gombrich",
+    "verlag": null,
+    "lesesicherheit": 0.5,
+    "lage": [
+     0.646,
+     0.12,
+     0.678,
+     0.224
+    ]
+   },
+   {
+    "titel": "Regeln für einen Ritter",
+    "autor": "Ethan Hawke",
+    "verlag": null,
+    "lesesicherheit": 0.5,
+    "lage": [
+     0.678,
+     0.13,
+     0.698,
+     0.224
+    ]
+   },
+   {
+    "titel": "",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0,
+    "lage": [
+     0.698,
+     0.114,
+     0.715,
+     0.221
+    ]
+   },
+   {
+    "titel": "",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0,
+    "lage": [
+     0.715,
+     0.114,
+     0.732,
+     0.221
+    ]
+   },
+   {
+    "titel": "",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0,
+    "lage": [
+     0.732,
+     0.114,
+     0.75,
+     0.221
+    ]
+   },
+   {
+    "titel": "",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0,
+    "lage": [
+     0.75,
+     0.114,
+     0.767,
+     0.221
+    ]
+   },
+   {
+    "titel": "",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0,
+    "lage": [
+     0.767,
+     0.114,
+     0.785,
+     0.221
+    ]
+   },
+   {
+    "titel": "",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0,
+    "lage": [
+     0.785,
+     0.114,
+     0.803,
+     0.221
+    ]
+   },
+   {
+    "titel": "",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0,
+    "lage": [
+     0.803,
+     0.114,
+     0.82,
+     0.221
+    ]
+   },
+   {
+    "titel": "",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0,
+    "lage": [
+     0.82,
+     0.114,
+     0.838,
+     0.221
+    ]
+   },
+   {
+    "titel": "",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0,
+    "lage": [
+     0.838,
+     0.114,
+     0.856,
+     0.221
+    ]
+   },
+   {
+    "titel": "",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0,
+    "lage": [
+     0.856,
+     0.114,
+     0.873,
+     0.221
+    ]
+   },
+   {
+    "titel": "",
+    "autor": "Arnaldur Indridason",
+    "verlag": "Bastei Lübbe",
+    "lesesicherheit": 0.2,
+    "lage": [
+     0.15,
+     0.263,
+     0.183,
+     0.377
+    ]
+   },
+   {
+    "titel": "Nebelmord",
+    "autor": "Yrsa Sigurðardóttir",
+    "verlag": "Bastei Lübbe",
+    "lesesicherheit": 0.6,
+    "lage": [
+     0.184,
+     0.263,
+     0.212,
+     0.377
+    ]
+   },
+   {
+    "titel": "",
+    "autor": "Arnaldur Indridason",
+    "verlag": "Bastei Lübbe",
+    "lesesicherheit": 0.3,
+    "lage": [
+     0.214,
+     0.265,
+     0.241,
+     0.377
+    ]
+   },
+   {
+    "titel": "Duell",
+    "autor": "Arnaldur Indridason",
+    "verlag": "Bastei Lübbe",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.243,
+     0.265,
+     0.276,
+     0.377
+    ]
+   },
+   {
+    "titel": "Kälteschlaf",
+    "autor": "Arnaldur Indridason",
+    "verlag": null,
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.277,
+     0.265,
+     0.303,
+     0.377
+    ]
+   },
+   {
+    "titel": "Das gefrorene Licht",
+    "autor": "Yrsa Sigurðardóttir",
+    "verlag": "Bastei Lübbe",
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.304,
+     0.265,
+     0.331,
+     0.377
+    ]
+   },
+   {
+    "titel": "Seelen im Eis",
+    "autor": "Yrsa Sigurðardóttir",
+    "verlag": "Bastei Lübbe",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.332,
+     0.265,
+     0.358,
+     0.377
+    ]
+   },
+   {
+    "titel": "Revanche",
+    "autor": "Martin Walker",
+    "verlag": "diogenes",
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.359,
+     0.265,
+     0.381,
+     0.377
+    ]
+   },
+   {
+    "titel": "Tage der Lüge",
+    "autor": "Arnaldur Indridason",
+    "verlag": "Bastei Lübbe",
+    "lesesicherheit": 0.4,
+    "lage": [
+     0.381,
+     0.265,
+     0.412,
+     0.377
+    ]
+   },
+   {
+    "titel": "Schattenwege",
+    "autor": "Arnaldur Indridason",
+    "verlag": "Bastei Lübbe",
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.413,
+     0.265,
+     0.443,
+     0.377
+    ]
+   },
+   {
+    "titel": "Trainspotting",
+    "autor": "Irvine Welsh",
+    "verlag": null,
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.444,
+     0.265,
+     0.473,
+     0.377
+    ]
+   },
+   {
+    "titel": "Unbestechlich",
+    "autor": "Dick Francis",
+    "verlag": "diogenes",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.474,
+     0.267,
+     0.498,
+     0.377
+    ]
+   },
+   {
+    "titel": "Der Wüstenplanet",
+    "autor": "Frank Herbert",
+    "verlag": null,
+    "lesesicherheit": 0.75,
+    "lage": [
+     0.499,
+     0.272,
+     0.535,
+     0.377
+    ]
+   },
+   {
+    "titel": "Die Ketzer des Wüstenplaneten",
+    "autor": "Frank Herbert",
+    "verlag": null,
+    "lesesicherheit": 0.7,
+    "lage": [
+     0.536,
+     0.272,
+     0.567,
+     0.377
+    ]
+   },
+   {
+    "titel": "Der Herr des Wüstenplaneten",
+    "autor": "Frank Herbert",
+    "verlag": null,
+    "lesesicherheit": 0.7,
+    "lage": [
+     0.568,
+     0.272,
+     0.588,
+     0.377
+    ]
+   },
+   {
+    "titel": "Die Ordensburg des Wüstenplaneten",
+    "autor": "Frank Herbert",
+    "verlag": null,
+    "lesesicherheit": 0.7,
+    "lage": [
+     0.588,
+     0.272,
+     0.617,
+     0.377
+    ]
+   },
+   {
+    "titel": "Der Gottkaiser des Wüstenplaneten",
+    "autor": "Frank Herbert",
+    "verlag": null,
+    "lesesicherheit": 0.7,
+    "lage": [
+     0.619,
+     0.272,
+     0.647,
+     0.377
+    ]
+   },
+   {
+    "titel": "Die Kinder des Wüstenplaneten",
+    "autor": "Frank Herbert",
+    "verlag": null,
+    "lesesicherheit": 0.7,
+    "lage": [
+     0.649,
+     0.272,
+     0.68,
+     0.377
+    ]
+   },
+   {
+    "titel": "König Pest",
+    "autor": "E. A. Poe",
+    "verlag": "Zweitausendeins",
+    "lesesicherheit": 0.7,
+    "lage": [
+     0.68,
+     0.265,
+     0.704,
+     0.377
+    ]
+   },
+   {
+    "titel": "Der Fall des Hauses Asher",
+    "autor": "E. A. Poe",
+    "verlag": "Zweitausendeins",
+    "lesesicherheit": 0.7,
+    "lage": [
+     0.704,
+     0.265,
+     0.729,
+     0.377
+    ]
+   },
+   {
+    "titel": "Der schwarze Kater",
+    "autor": "E. A. Poe",
+    "verlag": "Zweitausendeins",
+    "lesesicherheit": 0.7,
+    "lage": [
+     0.731,
+     0.265,
+     0.767,
+     0.377
+    ]
+   },
+   {
+    "titel": "Der Rabe",
+    "autor": "E. A. Poe",
+    "verlag": "Zweitausendeins",
+    "lesesicherheit": 0.6,
+    "lage": [
+     0.768,
+     0.265,
+     0.802,
+     0.377
+    ]
+   },
+   {
+    "titel": "Arthur Gordon Pym",
+    "autor": "E. A. Poe",
+    "verlag": "Zweitausendeins",
+    "lesesicherheit": 0.6,
+    "lage": [
+     0.803,
+     0.265,
+     0.817,
+     0.377
+    ]
+   },
+   {
+    "titel": "",
+    "autor": null,
+    "verlag": "Zweitausendeins",
+    "lesesicherheit": 0,
+    "lage": [
+     0.818,
+     0.262,
+     0.835,
+     0.377
+    ]
+   },
+   {
+    "titel": "",
+    "autor": null,
+    "verlag": "Zweitausendeins",
+    "lesesicherheit": 0,
+    "lage": [
+     0.836,
+     0.262,
+     0.866,
+     0.377
+    ]
+   },
+   {
+    "titel": "Frankenstein",
+    "autor": "Mary Shelley",
+    "verlag": null,
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.146,
+     0.518,
+     0.169,
+     0.661
+    ]
+   },
+   {
+    "titel": "Dracula",
+    "autor": "Bram Stoker",
+    "verlag": null,
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.169,
+     0.518,
+     0.196,
+     0.661
+    ]
+   },
+   {
+    "titel": "Robin Hood",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0.5,
+    "lage": [
+     0.198,
+     0.52,
+     0.211,
+     0.661
+    ]
+   },
+   {
+    "titel": "Alice's Adventures in Wonderland and Through the Looking-Glass",
+    "autor": "Lewis Carroll",
+    "verlag": null,
+    "lesesicherheit": 0.7,
+    "lage": [
+     0.211,
+     0.52,
+     0.232,
+     0.661
+    ]
+   },
+   {
+    "titel": "The Wonderful Wizard of Oz",
+    "autor": "L. Frank Baum",
+    "verlag": null,
+    "lesesicherheit": 0.7,
+    "lage": [
+     0.233,
+     0.52,
+     0.251,
+     0.661
+    ]
+   },
+   {
+    "titel": "Treasure Island",
+    "autor": "Robert Louis Stevenson",
+    "verlag": null,
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.253,
+     0.52,
+     0.277,
+     0.661
+    ]
+   },
+   {
+    "titel": "Weltmacht USA",
+    "autor": "Emmanuel Todd",
+    "verlag": "Piper",
+    "lesesicherheit": 0.6,
+    "lage": [
+     0.277,
+     0.52,
+     0.288,
+     0.661
+    ]
+   },
+   {
+    "titel": "Abgründe",
+    "autor": "Arnaldur Indridason",
+    "verlag": "Lübbe",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.288,
+     0.516,
+     0.326,
+     0.661
+    ]
+   },
+   {
+    "titel": "",
+    "autor": "Elizabeth Haydon",
+    "verlag": "Heyne",
+    "lesesicherheit": 0.4,
+    "lage": [
+     0.326,
+     0.512,
+     0.372,
+     0.661
+    ]
+   },
+   {
+    "titel": "Tochter der Zeit",
+    "autor": "Elizabeth Haydon",
+    "verlag": "Heyne",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.374,
+     0.512,
+     0.417,
+     0.661
+    ]
+   },
+   {
+    "titel": "Tochter der Erde",
+    "autor": "Elizabeth Haydon",
+    "verlag": "Heyne",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.418,
+     0.512,
+     0.461,
+     0.661
+    ]
+   },
+   {
+    "titel": "Destiny",
+    "autor": "Elizabeth Haydon",
+    "verlag": "Tor",
+    "lesesicherheit": 0.7,
+    "lage": [
+     0.461,
+     0.532,
+     0.5,
+     0.644
+    ]
+   },
+   {
+    "titel": "",
+    "autor": "Elizabeth Haydon",
+    "verlag": "Tor",
+    "lesesicherheit": 0.3,
+    "lage": [
+     0.5,
+     0.532,
+     0.526,
+     0.643
+    ]
+   },
+   {
+    "titel": "Der Hobbit",
+    "autor": "J.R.R. Tolkien",
+    "verlag": null,
+    "lesesicherheit": 0.6,
+    "lage": [
+     0.526,
+     0.537,
+     0.547,
+     0.661
+    ]
+   },
+   {
+    "titel": "Der Herr der Ringe",
+    "autor": "J.R.R. Tolkien",
+    "verlag": "Klett-Cotta",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.548,
+     0.505,
+     0.604,
+     0.648
+    ]
+   },
+   {
+    "titel": "Das Buch der verschollenen Geschichten 1",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.606,
+     0.52,
+     0.642,
+     0.648
+    ]
+   },
+   {
+    "titel": "Das Buch der verschollenen Geschichten 2",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.642,
+     0.52,
+     0.684,
+     0.648
+    ]
+   },
+   {
+    "titel": "Das Silmarillion",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.684,
+     0.52,
+     0.727,
+     0.648
+    ]
+   },
+   {
+    "titel": "Handbuch der Weisen von Mittelerde",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.727,
+     0.52,
+     0.768,
+     0.648
+    ]
+   },
+   {
+    "titel": "Der Herr der Ringe",
+    "autor": "J.R.R. Tolkien",
+    "verlag": null,
+    "lesesicherheit": 0.6,
+    "lage": [
+     0.256,
+     0.775,
+     0.276,
+     0.915
+    ]
+   },
+   {
+    "titel": "Der Herr der Ringe",
+    "autor": "J.R.R. Tolkien",
+    "verlag": null,
+    "lesesicherheit": 0.6,
+    "lage": [
+     0.276,
+     0.775,
+     0.318,
+     0.915
+    ]
+   },
+   {
+    "titel": "Paths of Darkness",
+    "autor": "R.A. Salvatore",
+    "verlag": null,
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.316,
+     0.739,
+     0.36,
+     0.907
+    ]
+   },
+   {
+    "titel": "The Icewind Dale Trilogy",
+    "autor": "R.A. Salvatore",
+    "verlag": null,
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.358,
+     0.746,
+     0.401,
+     0.917
+    ]
+   },
+   {
+    "titel": "Legacy of the Drow",
+    "autor": "R.A. Salvatore",
+    "verlag": null,
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.401,
+     0.742,
+     0.444,
+     0.925
+    ]
+   },
+   {
+    "titel": "The Dark Elf Trilogy",
+    "autor": "R.A. Salvatore",
+    "verlag": null,
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.447,
+     0.75,
+     0.48,
+     0.927
+    ]
+   },
+   {
+    "titel": "The Heritage of Shannara",
+    "autor": "Terry Brooks",
+    "verlag": "Ballantine Books",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.478,
+     0.73,
+     0.54,
+     0.928
+    ]
+   },
+   {
+    "titel": "Die Fälschung der Welt",
+    "autor": "William Gaddis",
+    "verlag": "Zweitausendeins",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.538,
+     0.743,
+     0.594,
+     0.947
+    ]
+   },
+   {
+    "titel": "The Cleric Quintet",
+    "autor": "R.A. Salvatore",
+    "verlag": null,
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.594,
+     0.752,
+     0.641,
+     0.949
+    ]
+   },
+   {
+    "titel": "Fool on the Hill",
+    "autor": "Matt Ruff",
+    "verlag": "Zweitausendeins",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.64,
+     0.752,
+     0.685,
+     0.94
+    ]
+   },
+   {
+    "titel": "Set This House in Order",
+    "autor": "Matt Ruff",
+    "verlag": "Harper Perennial",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.686,
+     0.77,
+     0.72,
+     0.945
+    ]
+   },
+   {
+    "titel": "G.A.S. Die Trilogie der Stadtwerke",
+    "autor": "Matt Ruff",
+    "verlag": "dtv",
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.721,
+     0.78,
+     0.756,
+     0.948
+    ]
+   },
+   {
+    "titel": "The Return of the King",
+    "autor": "J.R.R. Tolkien",
+    "verlag": "Houghton Mifflin",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.763,
+     0.775,
+     0.801,
+     0.948
+    ]
+   },
+   {
+    "titel": "The Two Towers",
+    "autor": "J.R.R. Tolkien",
+    "verlag": "Houghton Mifflin",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.803,
+     0.775,
+     0.834,
+     0.948
+    ]
+   },
+   {
+    "titel": "The Fellowship of the Ring",
+    "autor": "J.R.R. Tolkien",
+    "verlag": "Houghton Mifflin",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.836,
+     0.775,
+     0.874,
+     0.948
+    ]
+   }
+  ]
+ }
+}

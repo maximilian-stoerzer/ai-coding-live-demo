@@ -1,0 +1,163 @@
+{
+ "modell": "claude-sonnet-5-5",
+ "bild_px": [
+  2048,
+  1542
+ ],
+ "bild_bytes": 473116,
+ "sekunden": 11.5,
+ "usage": {
+  "input_tokens": 5091,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1735,
+  "output_tokens_details": {
+   "thinking_tokens": 842
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "stop_reason": "tool_use",
+ "ergebnis": {
+  "auswertbar": true,
+  "buchruecken": [
+   {
+    "titel": "Camera Work – The Complete Photographs",
+    "autor": "Alfred Stieglitz",
+    "verlag": "Taschen",
+    "lesesicherheit": 0.95,
+    "lage": [
+     0.035,
+     0.256,
+     0.177,
+     0.963
+    ]
+   },
+   {
+    "titel": "Geschichte der Photographie – Von 1839 bis heute",
+    "autor": null,
+    "verlag": "Taschen",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.176,
+     0.261,
+     0.337,
+     0.97
+    ]
+   },
+   {
+    "titel": "Photographie des 20. Jahrhunderts",
+    "autor": "Museum Ludwig Köln",
+    "verlag": "Taschen",
+    "lesesicherheit": 0.92,
+    "lage": [
+     0.329,
+     0.274,
+     0.445,
+     0.924
+    ]
+   },
+   {
+    "titel": "Robert Doisneau",
+    "autor": null,
+    "verlag": "Taschen",
+    "lesesicherheit": 0.88,
+    "lage": [
+     0.44,
+     0.246,
+     0.479,
+     0.929
+    ]
+   },
+   {
+    "titel": "Edward Weston",
+    "autor": null,
+    "verlag": "Taschen",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.478,
+     0.25,
+     0.52,
+     0.921
+    ]
+   },
+   {
+    "titel": "Geschichte der Fotografie – Ein Schnellkurs",
+    "autor": null,
+    "verlag": "DuMont",
+    "lesesicherheit": 0.88,
+    "lage": [
+     0.519,
+     0.287,
+     0.548,
+     0.924
+    ]
+   },
+   {
+    "titel": "The Photo Book",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.548,
+     0.373,
+     0.62,
+     0.927
+    ]
+   },
+   {
+    "titel": "Große Fotolehre",
+    "autor": "Andreas Feininger",
+    "verlag": "Heyne",
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.614,
+     0.311,
+     0.707,
+     0.94
+    ]
+   },
+   {
+    "titel": "400 Photographs",
+    "autor": "Ansel Adams",
+    "verlag": "Little, Brown",
+    "lesesicherheit": 0.95,
+    "lage": [
+     0.703,
+     0.175,
+     0.837,
+     0.979
+    ]
+   },
+   {
+    "titel": "On Fashion Photography",
+    "autor": "Peter Lindbergh",
+    "verlag": "Taschen",
+    "lesesicherheit": 0.95,
+    "lage": [
+     0.837,
+     0.137,
+     0.952,
+     0.966
+    ]
+   },
+   {
+    "titel": "",
+    "autor": "Henri Cartier-Bresson",
+    "verlag": "Schirmer/Mosel",
+    "lesesicherheit": 0.4,
+    "lage": [
+     0.933,
+     0.206,
+     0.991,
+     0.966
+    ]
+   }
+  ]
+ }
+}

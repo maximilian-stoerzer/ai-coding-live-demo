@@ -1,0 +1,119 @@
+"""Parts shared by the pages. Text from photos and catalogues is only shown with ``st.text`` (TM-13)."""
+
+from collections.abc import Callable, Iterator, Mapping, Sequence
+from contextlib import contextmanager
+from dataclasses import asdict
+
+import streamlit as st
+from PIL import Image
+
+from buecherkatalog.adapter.images import numbered_image, spine_image
+from buecherkatalog.adapter.photo_files import PhotoDirectory
+from buecherkatalog.kern.book_input import BookInput, InvalidBookError
+from buecherkatalog.kern.model import NO_AUTHOR, NO_ISBN, Photo, Spine
+from buecherkatalog.kern.ports import RefusedError, StorageError
+from buecherkatalog.kern.recognition import Box, PhotoAccessError, UnusablePhotoError
+from buecherkatalog.ui.session import current_settings
+
+
+def save(action: Callable[[], None], success: str) -> None:
+    """Carry out a change and show the page anew; if it fails, say so and leave everything as it is."""
+    try:
+        action()
+    except InvalidBookError as error:
+        for problem in error.problems.values():
+            # Contains what was entered, so no Markdown.
+            st.text(f"Nicht gespeichert. {problem}")
+    except StorageError as error:
+        st.error(f"Nicht gespeichert. {error}")
+    except RefusedError as error:
+        st.warning(f"Nicht gespeichert. {error}")
+    else:
+        st.session_state["message"] = success
+        st.rerun()
+
+
+def show_message() -> None:
+    """The success of the previous action."""
+    if message := st.session_state.pop("message", None):
+        st.success(message)
+
+
+@contextmanager
+def storage_errors_shown() -> Iterator[None]:
+    """Around a page: says what is wrong if the database cannot be read."""
+    try:
+        yield
+    except StorageError as error:
+        st.error(f"Die Seite kann nicht angezeigt werden. {error}")
+
+
+def _photos() -> PhotoDirectory:
+    return PhotoDirectory(current_settings().photo_dir)
+
+
+def _changed_at(photo: Photo) -> int:
+    """Part of the cache keys, so that a file that is gone or was exchanged is noticed."""
+    return _photos().path(photo.file).stat().st_mtime_ns
+
+
+@st.cache_data(max_entries=100, show_spinner=False)
+def _spine_image(file: str, changed_at: int, box: Box) -> Image.Image:
+    return spine_image(_photos(), file, box, current_settings().max_photo_bytes)
+
+
+def show_spine(photo: Photo, spine: Spine) -> None:
+    try:
+        image = _spine_image(photo.file, _changed_at(photo), spine.reading.box)
+    except (OSError, UnusablePhotoError, PhotoAccessError):
+        show_missing_file(photo)
+    else:
+        # A spine is narrow and very high; scaled down it could not be read.
+        with st.container(height=640):
+            st.image(image)
+
+
+@st.cache_data(max_entries=20, show_spinner=False)
+def _numbered_image(file: str, changed_at: int, boxes: Mapping[int, Box]) -> Image.Image:
+    return numbered_image(_photos(), file, boxes, current_settings().max_photo_bytes)
+
+
+def show_photo(photo: Photo, spines: Sequence[Spine]) -> None:
+    try:
+        boxes = {spine.number: spine.reading.box for spine in spines}
+        st.image(_numbered_image(photo.file, _changed_at(photo), boxes))
+    except (OSError, UnusablePhotoError, PhotoAccessError):
+        show_missing_file(photo)
+
+
+def show_missing_file(photo: Photo) -> None:
+    st.text(f"Die Bilddatei fehlt oder ist nicht lesbar: {photo.file}")
+
+
+def fill_form(key: str, book: BookInput) -> None:
+    """Put values into a form; only before the form is shown, so best as a callback."""
+    for field, value in asdict(book).items():
+        st.session_state[f"{key}_{field}"] = "" if value in (NO_AUTHOR, NO_ISBN) else value
+    st.session_state[f"{key}_no_author"] = book.author == NO_AUTHOR
+    st.session_state[f"{key}_no_isbn"] = book.isbn == NO_ISBN
+
+
+def book_form(key: str, initial: BookInput) -> BookInput:
+    """What was entered is kept until it is saved, even if another book or page is shown meanwhile."""
+    if f"{key}_title" not in st.session_state:
+        fill_form(key, st.session_state.get(f"{key}_draft", initial))
+    title = st.text_input("Titel", key=f"{key}_title")
+    no_author = st.checkbox(NO_AUTHOR, key=f"{key}_no_author")
+    author = st.text_input("Autor", key=f"{key}_author", disabled=no_author)
+    no_isbn = st.checkbox(NO_ISBN, key=f"{key}_no_isbn")
+    isbn = st.text_input("ISBN", key=f"{key}_isbn", disabled=no_isbn)
+    entered = BookInput(
+        title=title,
+        author=NO_AUTHOR if no_author else author,
+        isbn=NO_ISBN if no_isbn else isbn,
+        publisher=st.text_input("Verlag (freiwillig)", key=f"{key}_publisher"),
+        year=st.text_input("Jahr (freiwillig)", key=f"{key}_year"),
+        edition=st.text_input("Auflage (freiwillig)", key=f"{key}_edition"),
+    )
+    st.session_state[f"{key}_draft"] = entered
+    return entered

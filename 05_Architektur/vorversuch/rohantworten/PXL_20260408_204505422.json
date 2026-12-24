@@ -1,0 +1,259 @@
+{
+ "modell": "claude-sonnet-5-5",
+ "bild_px": [
+  2048,
+  1542
+ ],
+ "bild_bytes": 537495,
+ "sekunden": 9.1,
+ "usage": {
+  "input_tokens": 5091,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1474,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "stop_reason": "tool_use",
+ "ergebnis": {
+  "auswertbar": true,
+  "buchruecken": [
+   {
+    "titel": "Fotografen A-Z",
+    "autor": "Hans-Michael Koetzle",
+    "verlag": "Taschen",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.06,
+     0.02,
+     0.2,
+     0.72
+    ]
+   },
+   {
+    "titel": "",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0,
+    "lage": [
+     0.168,
+     0.25,
+     0.21,
+     0.93
+    ]
+   },
+   {
+    "titel": "",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0,
+    "lage": [
+     0.19,
+     0.25,
+     0.25,
+     0.93
+    ]
+   },
+   {
+    "titel": "",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0,
+    "lage": [
+     0.218,
+     0.35,
+     0.26,
+     0.93
+    ]
+   },
+   {
+    "titel": "Leben und Werk M. C. Escher",
+    "autor": null,
+    "verlag": "RVG Inter Book",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.215,
+     0.1,
+     0.31,
+     0.94
+    ]
+   },
+   {
+    "titel": "Eve Arnold",
+    "autor": "Brigitte Lardinois (Hrsg.)",
+    "verlag": "CRH",
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.27,
+     0.13,
+     0.365,
+     0.92
+    ]
+   },
+   {
+    "titel": "Matisse",
+    "autor": "Gilles Néret",
+    "verlag": "Taschen",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.315,
+     0.08,
+     0.41,
+     0.92
+    ]
+   },
+   {
+    "titel": "Expressionismus",
+    "autor": "Dietmar Elger",
+    "verlag": "Taschen",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.368,
+     0.08,
+     0.447,
+     0.92
+    ]
+   },
+   {
+    "titel": "Paris",
+    "autor": "Eugène Atget / Hans Christian Adam",
+    "verlag": "Taschen",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.418,
+     0.09,
+     0.5,
+     0.92
+    ]
+   },
+   {
+    "titel": "Man Ray",
+    "autor": "Katherine Ware",
+    "verlag": "Taschen",
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.478,
+     0.09,
+     0.55,
+     0.92
+    ]
+   },
+   {
+    "titel": "Jeanloup Sieff",
+    "autor": null,
+    "verlag": "Taschen",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.522,
+     0.09,
+     0.585,
+     0.92
+    ]
+   },
+   {
+    "titel": "Brassaï Paris",
+    "autor": "Jean-Claude Gautrand",
+    "verlag": "Taschen",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.562,
+     0.09,
+     0.625,
+     0.92
+    ]
+   },
+   {
+    "titel": "Kunst des 20. Jahrhunderts II",
+    "autor": "Karl Ruhrberg, Manfred Schneckenburger, Christiane Fricke, Klaus Honnef",
+    "verlag": "Taschen",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.61,
+     0.22,
+     0.66,
+     0.92
+    ]
+   },
+   {
+    "titel": "Kunst des 20. Jahrhunderts I",
+    "autor": "Karl Ruhrberg, Manfred Schneckenburger, Christiane Fricke, Klaus Honnef",
+    "verlag": "Taschen",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.66,
+     0.22,
+     0.715,
+     0.92
+    ]
+   },
+   {
+    "titel": "Roučka",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0.4,
+    "lage": [
+     0.718,
+     0.11,
+     0.74,
+     0.91
+    ]
+   },
+   {
+    "titel": "Ägypten: Das Land der Pharaonen",
+    "autor": null,
+    "verlag": "Time Life",
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.727,
+     0.165,
+     0.77,
+     0.92
+    ]
+   },
+   {
+    "titel": "2000 Jahre Passau",
+    "autor": "H. P. Heller",
+    "verlag": null,
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.768,
+     0.11,
+     0.815,
+     0.91
+    ]
+   },
+   {
+    "titel": "Die Kunst des Scheibenwelt",
+    "autor": "Terry Pratchett, Paul Kidby",
+    "verlag": "Manhattan",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.805,
+     0.165,
+     0.85,
+     0.92
+    ]
+   },
+   {
+    "titel": "Kunst verstehen",
+    "autor": null,
+    "verlag": "NGV",
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.85,
+     0.19,
+     0.91,
+     0.92
+    ]
+   }
+  ]
+ }
+}

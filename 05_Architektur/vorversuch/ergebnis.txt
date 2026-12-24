@@ -1,0 +1,36 @@
+Vorversuch Katalogabgleich und Gesamtzuversicht — Bildauswertung in der Sitzung durch Claude (nicht über die API) am 06.12.2026; L ist eine Selbsteinschätzung. Zwei der sieben Messfotos.
+Titel (gelesen)                               L    U    E  min Prod Ausg. gleichauf Quelle ISBN
+Digitale Fotografie Die Profitechniken     0.95 1.00 0.50 0.50 0.47     2         2 DNB    9783831026371
+Digitale Dunkelkammer                      0.90 1.00 0.50 0.50 0.45     7         5 DNB    9783864915970
+Kreativer fotografieren                    0.90 1.00 0.50 0.50 0.45     2         2 DNB    9783869101903
+Der perfekte Moment                        0.60    –    –    –    – kein Treffer mit ISBN
+Digitale Fotopraxis Rezepte für bessere Fo 0.95 1.00 0.50 0.50 0.47     2         2 DNB    9783836224932
+Digitale Fotografie und Bildbearbeitung    0.95 1.00 0.50 0.50 0.47     4         4 DNB    9783831023264
+Fotografieren lernen 2                     0.90 1.00 0.50 0.50 0.45     3         2 DNB    9783864911453
+Perfekt fotografieren                      0.90 1.00 0.50 0.50 0.45     2         2 DNB    9783645201322
+Praxiskurs Digitale Fotografie             0.95 1.00 1.00 0.95 0.95     2         2 DNB    9783831033614
+Photo Finish! Perfekte Bilder mit Photosho 0.95    –    –    –    – kein Treffer mit ISBN
+Naturfotografie Die große Fotoschule       0.95 1.00 1.00 0.95 0.95     8         8 DNB    9783836219365
+Bildgestaltung Die Fotoschule in Bildern   0.95 1.00 1.00 0.95 0.95     4         4 DNB    9783836218740
+Kreative Blitzpraxis Rezepte für das entfe 0.95 1.00 1.00 0.95 0.95     3         2 DNB    9783836218498
+The Metropolitan Museum of Art Guide       0.95 1.00 0.50 0.50 0.47    10        10 OL     9780810917118
+Kreative Fotopraxis                        0.95 1.00 1.00 0.95 0.95     3         3 DNB    9783836216760
+Camera Work The Complete Photographs       0.95 1.00 0.50 0.50 0.47     2         2 DNB    9783836544078
+Geschichte der Photographie Von 1839 bis h 0.95 1.00 0.50 0.50 0.47     6         4 DNB    9783836540988
+Photographie des 20. Jahrhunderts          0.95 0.30 1.00 0.30 0.28     1         1 DNB    9783836548410
+Robert Doisneau                            0.90 1.00 0.50 0.50 0.45    34        34 DNB    9783754404188
+Edward Weston                              0.90 1.00 0.50 0.50 0.45    33        33 DNB    9783836564519
+Geschichte der Fotografie Ein Schnellkurs  0.90 0.67 0.50 0.50 0.30     3         3 DNB    9783832190743
+The Photo Book                             0.80 1.00 0.50 0.50 0.40    36        36 DNB    9783961718009
+Große Fotolehre                            0.90 1.00 1.00 0.90 0.90     3         1 DNB    9783453179752
+400 Photographs                            0.95 1.00 0.50 0.50 0.47     3         3 OL     9780316117722
+On Fashion Photography                     0.95 1.00 0.50 0.50 0.47     3         3 DNB    9783836584425
+Henri Cartier-Bresson                      0.90 1.00 0.50 0.50 0.45    39        39 DNB    9783777443478
+
+Bücher: 26 | mit Katalogtreffer und ISBN: 24 (92%)
+  davon ISBN nur aus DNB: 10, nur aus Open Library: 2, aus beiden: 12
+  Abfragefehler: DNB 0, Open Library 0
+Eindeutige Ausgabe (E = 1): 7 (27%)
+Verifiziert, G = min(L, U, E) > 0,90: 5 (19%)
+Verifiziert, G = L x U x E > 0,90:    5 (19%)
+Verifiziert ohne Eindeutigkeit, min(L, U) > 0,90: 13 (50%)

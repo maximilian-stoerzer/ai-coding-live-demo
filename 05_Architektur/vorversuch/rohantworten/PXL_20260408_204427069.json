@@ -1,0 +1,163 @@
+{
+ "modell": "claude-sonnet-5-5",
+ "bild_px": [
+  1542,
+  2048
+ ],
+ "bild_bytes": 447986,
+ "sekunden": 11.4,
+ "usage": {
+  "input_tokens": 5091,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1691,
+  "output_tokens_details": {
+   "thinking_tokens": 779
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "stop_reason": "tool_use",
+ "ergebnis": {
+  "auswertbar": true,
+  "buchruecken": [
+   {
+    "titel": "Ein Kind entsteht",
+    "autor": "Lennart Nilsson, Lars Hamberger",
+    "verlag": "Mosaik bei Goldmann",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.01,
+     0.312,
+     0.072,
+     0.893
+    ]
+   },
+   {
+    "titel": "Universe in Focus",
+    "autor": "Stuart Clark",
+    "verlag": null,
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.067,
+     0.212,
+     0.146,
+     0.888
+    ]
+   },
+   {
+    "titel": "Astronomie heute",
+    "autor": "Ronan/Dunlop",
+    "verlag": "Franckh",
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.112,
+     0.22,
+     0.195,
+     0.889
+    ]
+   },
+   {
+    "titel": "The Illustrated Hitchhikers Guide to the Galaxy",
+    "autor": "Douglas Adams",
+    "verlag": null,
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.16,
+     0.059,
+     0.253,
+     0.925
+    ]
+   },
+   {
+    "titel": "Der Heimatplanet",
+    "autor": "Kelley/ASE",
+    "verlag": "Zweitausendeins",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.232,
+     0.066,
+     0.331,
+     0.903
+    ]
+   },
+   {
+    "titel": "New York",
+    "autor": "Ric Burns, James Sanders, Lisa Ades",
+    "verlag": "GEO",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.311,
+     0.22,
+     0.47,
+     0.925
+    ]
+   },
+   {
+    "titel": "Genesis",
+    "autor": "Sebastião Salgado",
+    "verlag": "Taschen",
+    "lesesicherheit": 0.95,
+    "lage": [
+     0.46,
+     0.051,
+     0.623,
+     0.92
+    ]
+   },
+   {
+    "titel": "Willkommen!",
+    "autor": "Anne Geddes",
+    "verlag": "Heyne",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.621,
+     0.127,
+     0.727,
+     0.928
+    ]
+   },
+   {
+    "titel": "5²",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0.5,
+    "lage": [
+     0.73,
+     0.544,
+     0.811,
+     0.945
+    ]
+   },
+   {
+    "titel": "2013 Hochwasser – in Passau und Deggendorf",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.795,
+     0.181,
+     0.879,
+     0.935
+    ]
+   },
+   {
+    "titel": "Impact Analysis for AspectJ",
+    "autor": "Dr. Maximilian Störzer",
+    "verlag": null,
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.855,
+     0.212,
+     0.921,
+     0.918
+    ]
+   }
+  ]
+ }
+}

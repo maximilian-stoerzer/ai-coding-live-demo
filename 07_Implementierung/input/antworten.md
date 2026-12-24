@@ -1,0 +1,17 @@
+# Antworten des Autors im Dialog — Phase 07
+
+| Nr. | Zeitpunkt | Frage oder Vorschlag der KI | Antwort des Autors (Wortlaut) | Status |
+|---|---|---|---|---|
+| A1 | 23.12.2026, 17:37:15 | Test des Barcode-Scans über HTTPS vor dem Start | „1 skip den https test vorerst - das funktioniert schon / 2 später, mit https test“ | entschieden: Test vor BUCH-7 nachholen; dort hält die Umsetzung an |
+| A2 | 23.12.2026, 17:37:15 | Geräte für die Handyseite | „3 bitte für android handys bauen, ich habe kein iphone; wenn das trotzdem nötig ist gerne laden“ | entschieden: nur Android; ADR 0008, BUCH-7 und BUCH-21 angepasst (Commit `f504342`) |
+| A3 | 23.12.2026, 17:37:59 | Start der Phase 07 | „los“ | entschieden |
+| A4 | 23.12.2026, 17:43:38 | Ein Commit je Story mit grünen Gates; Vorprüfung durch eine zweite KI-Sitzung nach Rang 7 und nach Rang 14; Push je Block erst nach Ja des Autors und nur auf `phasenbeispiel` | „ok“ | entschieden |
+| A5 | vorgelegt 23.12.2026, 18:21 | 21 Befunde der ersten Vorprüfung (`vorpruefung.md`), Vorschlag: alle beheben, ADR 0006 ergänzen | 19:24:03: „reviews einarbeiten, fehler beheben“; 19:24:50 auf die Frage nach der Lesezeit: „kein minute gelesen, ich war afk“ | entschieden: alle wie vorgeschlagen beheben. Freigegeben auf Grundlage der Zusammenfassung im Projekt-Chat, ohne die Tabellen gelesen zu haben |
+| A6 | vorgelegt 23.12.2026, nach der zweiten Vorprüfung | 19 Befunde des zweiten Blocks (Z1 bis Z19), Vorschlag: beheben wie in der Tabelle, Z11 und Z12 mit BUCH-10 | wie A5 | entschieden wie A5; Z11 und Z12 folgen mit BUCH-10 |
+
+Die Vormerkung „hier die nacherfassung ergänzen“ (`vormerkung.md`) ist mit BUCH-8 und BUCH-9 umgesetzt.
+
+| Nr. | Zeitpunkt | Frage oder Vorschlag der KI | Antwort des Autors (Wortlaut) | Status |
+|---|---|---|---|---|
+| A7 | 23.12.2026, 20:43:29 | Push der lokalen Commits auf `phasenbeispiel` | „ich teste morgen, commite die heutige arbeit + push“ | entschieden: gepusht am 23.12.2026 |
+| A8 | vorgelegt 23.12.2026, 19:46 | ADR 0006, Schritt 4: auch bei mehr als zehn passenden Ausgaben automatisch übernehmen, wenn genau eine zum Verlag passt? Vorschlag der KI: nein, in die Nacherfassung | noch keine | `OFFEN` |

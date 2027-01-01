@@ -126,3 +126,8 @@
   Änderung an Erfassungen und bei neuen Fotos auf; ohne vorherigen Hinweis wird keine solche Änderung angenommen.
 - Schema der Datenbank 5 (Tabelle `directory_release`, vier Trigger).
 - Nächster Schritt: BUCH-15.
+
+## 2027-01-01 — BUCH-15: Inventarliste
+- CSV und Excel aus dem freigegebenen Verzeichnis, Ablage im Ordner `ausgabe`, ohne Regal und Foto. Schutz vor Formeln.
+- Neue Abhängigkeit `openpyxl` (ADR 0004, Folge-Aktion); in `requirements-dev.lock` nur Zugänge.
+- Nächster Schritt: zweiter Teil von BUCH-7 (Verschlüsselung, Zertifikat, Test am Android-Handy), danach BUCH-21.

@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import Protocol
 
 from buecherkatalog.kern.catalog import Candidate, Hits
+from buecherkatalog.kern.directory import DirectoryEntry
 from buecherkatalog.kern.durations import Activity
 from buecherkatalog.kern.matching import Decision
 from buecherkatalog.kern.model import (
@@ -83,6 +84,16 @@ class RefusedError(Exception):
 
 class RecordChangedError(RefusedError):
     """Somebody else has completed or struck the record in the meantime."""
+
+
+class OutputError(Exception):
+    """The inventory list was not written, and nothing incomplete is left; the message is fit for display."""
+
+
+class InventoryOutput(Protocol):
+    def write(self, released: datetime, entries: Sequence[DirectoryEntry]) -> str:
+        """Write the list and return where it is."""
+        ...
 
 
 class Repository(Protocol):

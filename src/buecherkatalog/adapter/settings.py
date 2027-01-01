@@ -47,6 +47,10 @@ class Settings:
         return self.data_dir / "katalog.sqlite"
 
     @property
+    def export_dir(self) -> Path:
+        return self.data_dir / "ausgabe"
+
+    @property
     def run_lock(self) -> Path:
         return self.data_dir / "lauf.sperre"
 

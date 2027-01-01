@@ -54,6 +54,8 @@ defusedxml==0.7.1
     #   py-serializable
 docstring-parser==0.18.0
     # via anthropic
+et-xmlfile==2.0.0
+    # via openpyxl
 fqdn==1.6.0
     # via jsonschema
 grimp==3.20
@@ -138,6 +140,8 @@ numpy==2.5.5
     #   pandas
     #   pydeck
     #   streamlit
+openpyxl==3.1.5
+    # via buecherkatalog (pyproject.toml)
 opentelemetry-api==1.46.2
     # via anthropic
 packageurl-python==0.17.6
@@ -253,6 +257,8 @@ truststore==0.10.5 ; sys_platform != 'emscripten'
     #   httpcore2
     #   httpx2
 types-defusedxml==0.7.0.20260504
+    # via buecherkatalog (pyproject.toml)
+types-openpyxl==3.1.5.20270101
     # via buecherkatalog (pyproject.toml)
 typing-extensions==4.16.0
     # via

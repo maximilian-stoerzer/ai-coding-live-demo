@@ -4,7 +4,7 @@ from collections.abc import Callable
 from datetime import date, timedelta
 
 import pytest
-from bench import BOOK, NOW, Bench, edition, fill, press, warnings
+from bench import BOOK, NOW, Bench, edition, fill, finished, press, released, warnings
 from streamlit.testing.v1 import AppTest
 from support import write_photo
 
@@ -15,19 +15,6 @@ from buecherkatalog.kern.model import Role
 from buecherkatalog.kern.ports import RefusedError
 from buecherkatalog.ui import login
 from buecherkatalog.ui.cli import main
-
-
-def finished(bench: Bench) -> int:
-    """A directory with nothing left to do; returns the photo."""
-    (record,) = bench.add_records([edition(1)])
-    mark_reviewed(bench.repo, record.photo_id, NOW)
-    return record.photo_id
-
-
-def released(bench: Bench) -> int:
-    photo_id = finished(bench)
-    release_directory(bench.repo, NOW, Role.OWNER)
-    return photo_id
 
 
 @pytest.fixture
@@ -56,7 +43,7 @@ def test_ak1_on_the_page(bench: Bench, page: Callable[[str], AppTest], owner: No
     at = bench.repo.released_at()
     assert at is not None
     assert f"Stand: freigegeben am {at:%d.%m.%Y, %H:%M:%S}" in [e.value for e in verzeichnis.success]
-    assert not verzeichnis.button
+    assert "Verzeichnis freigeben" not in [button.label for button in verzeichnis.button]
 
 
 def add(bench: Bench, photo_id: int) -> None:

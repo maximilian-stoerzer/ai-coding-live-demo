@@ -1,8 +1,8 @@
 # Bücherregal-Katalog — Anleitung
 
 Das Werkzeug liest Buchrücken auf Regalfotos, sucht die Bücher in Katalogen und führt den Rest zur Erfassung durch Menschen.
-Stand: Stories Rang 1 bis 14, die Anmeldung (erster Teil von BUCH-7) die Reservierung (BUCH-10) und die Freigabe (BUCH-14). Ausgabedatei und der Zugriff von anderen Geräten
-folgen; bis dahin ist die Oberfläche nur auf dem eigenen Rechner erreichbar.
+Stand: Stories Rang 1 bis 14, die Anmeldung (erster Teil von BUCH-7), die Reservierung (BUCH-10), die Freigabe (BUCH-14) und die Inventarliste (BUCH-15). Der Zugriff von anderen Geräten
+folgt; bis dahin ist die Oberfläche nur auf dem eigenen Rechner erreichbar.
 
 ## Installieren
 
@@ -90,6 +90,12 @@ was dort eingetippt und noch nicht gespeichert war. Gespeicherte Erfassungen ble
 Die Eigentümerin gibt das Verzeichnis auf der Seite „Verzeichnis“ frei. Das geht erst, wenn jedes Foto ausgewertet und auf Sicht
 geprüft oder als ersetzt markiert ist und keine Erfassung und kein Abgleich mehr offen ist; sonst nennt das Werkzeug, was fehlt. Jede spätere
 Änderung an einer Erfassung und jedes neue Foto hebt die Freigabe auf. Die Seiten weisen vorher darauf hin.
+
+## Inventarliste ausgeben
+
+Ist das Verzeichnis freigegeben, erzeugen Sie auf derselben Seite die Inventarliste als CSV- oder als Excel-Datei. Sie liegt danach im
+Ordner `ausgabe` des Datenverzeichnisses; die Seite zeigt den vollständigen Pfad. Für die Weiterarbeit in Excel nehmen Sie die Excel-Datei,
+weil dort die ISBN als Text steht. Beginnt ein Wert mit `=`, `+`, `-` oder `@`, steht in der CSV-Datei ein Apostroph davor.
 
 ## Befehle ohne Oberfläche
 

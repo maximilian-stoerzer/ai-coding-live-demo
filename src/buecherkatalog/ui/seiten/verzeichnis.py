@@ -4,12 +4,14 @@ from datetime import datetime
 
 import streamlit as st
 
+from buecherkatalog.adapter.inventory_file import FileFormat, InventoryFile
+from buecherkatalog.anwendung.export_directory import export_directory
 from buecherkatalog.anwendung.release_directory import release_directory
 from buecherkatalog.kern.directory import build_directory
-from buecherkatalog.kern.ports import Repository
+from buecherkatalog.kern.ports import OutputError, RefusedError, Repository
 from buecherkatalog.ui.login import current_role
 from buecherkatalog.ui.seiten.bausteine import save, show_message, show_photo, storage_errors_shown
-from buecherkatalog.ui.session import open_repository
+from buecherkatalog.ui.session import current_settings, open_repository
 from buecherkatalog.ui.texts import book_label, moment
 
 
@@ -25,6 +27,22 @@ def show_release(repo: Repository) -> None:
         save(lambda: release_directory(repo, now, role), "Das Verzeichnis ist freigegeben.")
 
 
+def show_export(repo: Repository) -> None:
+    buttons = st.container(horizontal=True)
+    as_csv = buttons.button("CSV-Datei erzeugen")
+    as_excel = buttons.button("Excel-Datei erzeugen")
+    if not (as_csv or as_excel):
+        return
+    try:
+        file_format = FileFormat.CSV if as_csv else FileFormat.EXCEL
+        export = export_directory(repo, InventoryFile(current_settings().export_dir, file_format))
+    except (RefusedError, OutputError) as error:
+        st.error(str(error))
+    else:
+        st.success(f"{export.entries} Einträge geschrieben.")
+        st.code(export.location, language=None)
+
+
 st.title("Verzeichnis")
 show_message()
 with storage_errors_shown(), open_repository() as repo:
@@ -35,6 +53,7 @@ with storage_errors_shown(), open_repository() as repo:
         st.info("Es ist noch kein Buch erfasst.")
         st.stop()
     st.text(f"{len(entries)} Einträge, {sum(entry.copies for entry in entries)} Bücher")
+    show_export(repo)
     st.dataframe(
         [
             {

@@ -17,14 +17,16 @@ from buecherkatalog.adapter.answer_files import AnswerDirectory
 from buecherkatalog.adapter.photo_files import PhotoDirectory
 from buecherkatalog.adapter.run_lock import FileRunLock
 from buecherkatalog.adapter.sqlite_repository import SqliteRepository
+from buecherkatalog.anwendung.check_photo import mark_reviewed
 from buecherkatalog.anwendung.complete_record import confirm_edition
 from buecherkatalog.anwendung.execute_run import Progress, RunResult, RunServices, execute_run
 from buecherkatalog.anwendung.match_spines import save_match
+from buecherkatalog.anwendung.release_directory import release_directory
 from buecherkatalog.kern.book_input import BookInput
 from buecherkatalog.kern.catalog import CatalogEntry, SearchResult
 from buecherkatalog.kern.cost import Prices
 from buecherkatalog.kern.matching import MatchRules
-from buecherkatalog.kern.model import Photo, PhotoStatus, Record
+from buecherkatalog.kern.model import Photo, PhotoStatus, Record, Role
 from buecherkatalog.kern.recognition import Box, Reading
 
 ISBN = "9783831026371"
@@ -148,6 +150,19 @@ def key(page: AppTest, start: str) -> str:
     """The full key of the button; it goes on with the record and the edition."""
     (found,) = [str(button.key) for button in page.button if str(button.key).startswith(f"{start}_")]
     return found
+
+
+def finished(bench: Bench) -> int:
+    """A directory with nothing left to do; returns the photo."""
+    (record,) = bench.add_records([edition(1)])
+    mark_reviewed(bench.repo, record.photo_id, NOW)
+    return record.photo_id
+
+
+def released(bench: Bench) -> int:
+    photo_id = finished(bench)
+    release_directory(bench.repo, NOW, Role.OWNER)
+    return photo_id
 
 
 def warnings(page: AppTest) -> str:

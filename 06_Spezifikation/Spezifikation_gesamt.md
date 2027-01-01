@@ -1816,6 +1816,11 @@ Then  nennt das Werkzeug den Grund, und es bleibt keine unvollständige Datei zu
 ## Hinweise
 Der Vergleich „Zeichen für Zeichen“ gilt für Werte ohne führendes `=`, `+`, `-` oder `@`. Wie Excel eine CSV-Datei mit 13-stelligen ISBN öffnet, prüft der Abnahmetest in Phase 08; für die Weiterarbeit in Excel ist die Excel-Datei gedacht.
 
+Umsetzung (Phase 07, 01.01.2027): Die Datei entsteht im Ordner `ausgabe` des Datenverzeichnisses und trägt Datum und Uhrzeit der
+Freigabe im Namen. In der CSV-Datei steht vor einem Wert, der wie eine Formel beginnt, ein Apostroph. Steuerzeichen, die eine
+Excel-Datei nicht enthalten darf, entfallen dort. Ist das Verzeichnis freigegeben, können auch Mitarbeiter die Datei erzeugen.
+`OFFEN:` Herunterladen auf ein anderes Gerät, zusammen mit dem zweiten Teil von BUCH-7.
+
 ## INVEST und Definition of Ready
 - [x] Independent: baut auf BUCH-14 auf, danach für sich lieferbar
 - [x] Negotiable: Bedienung und Umsetzung bleiben offen

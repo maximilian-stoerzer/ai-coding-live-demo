@@ -44,12 +44,18 @@ jobs:
   secrets-scan:
     name: Secret scan
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read # the action lists the commits of the pull request
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
       - name: gitleaks
         uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: "false" # commenting would need write access
 
   sbom:
     name: SBOM (CycloneDX)
@@ -91,7 +97,7 @@ jobs:
           head="${{ github.sha }}"
           fail=0
           for c in $(git rev-list "$base..$head"); do
-            if git show --name-only --format= "$c" | grep -q '^src/'; then
+            if git show --name-only --format= "$c" | grep '^src/' | grep -qv '/\.gitkeep$'; then
               if ! git show -s --format='%b' "$c" | grep -q '^Simplified-by: /simplify'; then
                 echo "::error::commit $c touches src/ but lacks 'Simplified-by: /simplify' trailer"
                 fail=1

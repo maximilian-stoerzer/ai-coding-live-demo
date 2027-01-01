@@ -20,7 +20,7 @@ steht im `Makefile` (Stack-Profil); die Gate-*Definition* hier ist stack-unabhä
 | **Secrets** | Geheimnisse im Diff/History | 0 Funde | ja | PR | `make secrets` / gitleaks-action |
 | **Dependency-Review** | neue verwundbare/Lizenz-Deps im PR | fail ≥ high | ja | PR | `dependency-review-action` |
 | **SBOM** | CycloneDX-Stückliste erzeugt | Artefakt vorhanden | ja | PR | `make sbom` |
-| **/simplify-Marker** | Trailer auf code-berührenden Commits | vorhanden | ja | PR | CI-Step |
+| **/simplify-Marker** | Trailer auf code-berührenden Commits (`src/`, ohne die leere Platzhalterdatei `.gitkeep`) | vorhanden | ja | PR | CI-Step |
 | **Property-based** | invariantenbasierte Tests | grün | ja | Nightly | `make property` |
 | **Mutation** | Testgüte (überlebende Mutanten) | Mutation-Score-Schwelle | weich→hart | Nightly | `make mutation` |
 | **Vuln-Scan** | bekannte CVEs (Deps/Image) | 0 high/critical | ja | Nightly | grype (`anchore/scan-action`) |

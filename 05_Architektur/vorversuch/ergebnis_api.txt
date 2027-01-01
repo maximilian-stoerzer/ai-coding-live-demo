@@ -1,0 +1,310 @@
+
+== PXL_20260408_204322942: 15 Buchrücken, 8.2 s, Eingabe 5091 / Ausgabe 1282 Tokens, Modell claude-sonnet-5-5
+  Digitale Fotografie. Die Profitechniken      | Tom Ang            | L 0.90 U 1.00 gleichauf  2 | Ausgabe bestätigen
+  Digitale Dunkelkammer                        | Steinmüller        | L 0.85 U 1.00 gleichauf  5 | Ausgabe bestätigen
+  Kreativer fotografieren                      | Almut Adler        | L 0.85 U 1.00 gleichauf  2 | Ausgabe bestätigen
+  Der perfekte Moment                          | Schnalzger         | L 0.85 U 1.00 gleichauf  3 | Ausgabe bestätigen
+  Digitale Fotopraxis. Rezepte für bessere Fot | Jacqueline Esen    | L 0.90 U 1.00 gleichauf  2 | Ausgabe bestätigen
+  Digitale Fotografie und Bildbearbeitung      | Tom Ang            | L 0.90 U 1.00 gleichauf  4 | Ausgabe bestätigen
+  Fotografieren lernen 2                       | Banek, Banek       | L 0.85 U 1.00 gleichauf  2 | Ausgabe bestätigen
+  Perfekt fotografieren                        | Kindermann, Wagner | L 0.85 U 1.00 gleichauf  2 | Ausgabe bestätigen
+  Praxiskurs Digitale Fotografie               | Tom Ang            | L 0.90 U 1.00 gleichauf  1 | automatisch 9783831033614
+  Photo Finish! Perfekte Bilder mit Photoshop, | Tilo Gockel        | L 0.90 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  Naturfotografie. Die große Fotoschule        | Hans-Peter Schaub  | L 0.90 U 1.00 gleichauf  1 | automatisch 9783836219365
+  Bildgestaltung. Die Fotoschule in Bildern    | Harald Franzen     | L 0.88 U 1.00 gleichauf  1 | automatisch 9783836218740
+  Kreative Blitzpraxis. Rezepte für das entfes | Tilo Gockel        | L 0.88 U 1.00 gleichauf  1 | automatisch 9783836218498
+  The Metropolitan Museum of Art Guide         |                    | L 0.80 U 1.00 gleichauf 10 | Ausgabe bestätigen
+  Kreative Fotopraxis                          | Robert Mertens     | L 0.90 U 1.00 gleichauf  1 | automatisch 9783836216760
+  -> ohne Texteingabe 14 von 15 (93%); automatisch 5, Ausgabe bestätigen 9, Nacherfassung 1; L mittel 0.87, L >= 0,90: 7
+
+== PXL_20260408_204427069 (nur Auflösungsvergleich, zählt nicht): 11 Buchrücken, 11.4 s, Eingabe 5091 / Ausgabe 1691 Tokens, Modell claude-sonnet-5-5
+  Ein Kind entsteht                            | Lennart Nilsson, L | L 0.85 U 1.00 gleichauf  7 | Ausgabe bestätigen
+  Universe in Focus                            | Stuart Clark       | L 0.90 U 1.00 gleichauf  3 | Ausgabe bestätigen
+  Astronomie heute                             | Ronan/Dunlop       | L 0.80 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  The Illustrated Hitchhikers Guide to the Gal | Douglas Adams      | L 0.80 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  Der Heimatplanet                             | Kelley/ASE         | L 0.85 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  New York                                     | Ric Burns, James S | L 0.90 U 1.00 gleichauf  3 | Ausgabe bestätigen
+  Genesis                                      | Sebastião Salgado  | L 0.95 U 1.00 gleichauf 12 | Nacherfassung
+  Willkommen!                                  | Anne Geddes        | L 0.90 U 1.00 gleichauf  4 | Ausgabe bestätigen
+  5²                                           |                    | L 0.50 U 1.00 gleichauf 28 | Nacherfassung
+  2013 Hochwasser – in Passau und Deggendorf   |                    | L 0.80 U 1.00 gleichauf  1 | automatisch 9783940782137
+  Impact Analysis for AspectJ                  | Dr. Maximilian Stö | L 0.80 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  -> ohne Texteingabe 5 von 11 (45%); automatisch 1, Ausgabe bestätigen 4, Nacherfassung 6; L mittel 0.82, L >= 0,90: 4
+
+== PXL_20260408_204457874: 11 Buchrücken, 11.5 s, Eingabe 5091 / Ausgabe 1735 Tokens, Modell claude-sonnet-5-5
+  Camera Work – The Complete Photographs       | Alfred Stieglitz   | L 0.95 U 1.00 gleichauf  2 | Ausgabe bestätigen
+  Geschichte der Photographie – Von 1839 bis h |                    | L 0.90 U 1.00 gleichauf  4 | Ausgabe bestätigen
+  Photographie des 20. Jahrhunderts            | Museum Ludwig Köln | L 0.92 U 0.30 gleichauf  1 | Nacherfassung
+  Robert Doisneau                              |                    | L 0.88 U 1.00 gleichauf 34 | Nacherfassung
+  Edward Weston                                |                    | L 0.90 U 1.00 gleichauf 33 | Nacherfassung
+  Geschichte der Fotografie – Ein Schnellkurs  |                    | L 0.88 U 0.67 gleichauf  3 | Nacherfassung
+  The Photo Book                               |                    | L 0.80 U 1.00 gleichauf 36 | Nacherfassung
+  Große Fotolehre                              | Andreas Feininger  | L 0.80 U 1.00 gleichauf  1 | automatisch 9783453179752
+  400 Photographs                              | Ansel Adams        | L 0.95 U 1.00 gleichauf  3 | Ausgabe bestätigen
+  On Fashion Photography                       | Peter Lindbergh    | L 0.95 U 1.00 gleichauf  3 | Ausgabe bestätigen
+                                               | Henri Cartier-Bres | L 0.40 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  -> ohne Texteingabe 5 von 11 (45%); automatisch 1, Ausgabe bestätigen 4, Nacherfassung 6; L mittel 0.85, L >= 0,90: 6
+
+== PXL_20260408_204505422: 19 Buchrücken, 9.1 s, Eingabe 5091 / Ausgabe 1474 Tokens, Modell claude-sonnet-5-5
+  Fotografen A-Z                               | Hans-Michael Koetz | L 0.90 U 1.00 gleichauf  3 | Ausgabe bestätigen
+                                               |                    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+                                               |                    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+                                               |                    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  Leben und Werk M. C. Escher                  |                    | L 0.85 U 1.00 gleichauf  1 | automatisch 9783881020640
+  Eve Arnold                                   | Brigitte Lardinois | L 0.80 U 0.80 gleichauf  2 | Nacherfassung
+  Matisse                                      | Gilles Néret       | L 0.90 U 1.00 gleichauf 25 | Nacherfassung
+  Expressionismus                              | Dietmar Elger      | L 0.90 U 1.00 gleichauf 10 | Ausgabe bestätigen
+  Paris                                        | Eugène Atget / Han | L 0.85 U 0.80 gleichauf 12 | Nacherfassung
+  Man Ray                                      | Katherine Ware     | L 0.80 U 1.00 gleichauf  8 | Ausgabe bestätigen
+  Jeanloup Sieff                               |                    | L 0.85 U 1.00 gleichauf 15 | Nacherfassung
+  Brassaï Paris                                | Jean-Claude Gautra | L 0.85 U 0.65 gleichauf  1 | Nacherfassung
+  Kunst des 20. Jahrhunderts II                | Karl Ruhrberg, Man | L 0.85 U 0.75 gleichauf  1 | Nacherfassung
+  Kunst des 20. Jahrhunderts I                 | Karl Ruhrberg, Man | L 0.85 U 0.92 gleichauf  1 | automatisch 9783836541114
+  Roučka                                       |                    | L 0.40 U 1.00 gleichauf  3 | Nacherfassung
+  Ägypten: Das Land der Pharaonen              |                    | L 0.80 U 1.00 gleichauf  5 | Ausgabe bestätigen
+  2000 Jahre Passau                            | H. P. Heller       | L 0.80 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  Die Kunst des Scheibenwelt                   | Terry Pratchett, P | L 0.85 U 1.00 gleichauf  1 | automatisch 9783442546121
+  Kunst verstehen                              |                    | L 0.80 U 1.00 gleichauf 16 | Nacherfassung
+  -> ohne Texteingabe 7 von 19 (37%); automatisch 3, Ausgabe bestätigen 4, Nacherfassung 12; L mittel 0.69, L >= 0,90: 3
+
+== PXL_20260424_170504310: 34 Buchrücken, 33.4 s, Eingabe 5091 / Ausgabe 5702 Tokens, Modell claude-sonnet-5-5
+  Predicting the Unpredictable                 |                    | L 0.35 U 1.00 gleichauf  9 | Nacherfassung
+  Reinventing Organizations                    | Laloux             | L 0.90 U 1.00 gleichauf 13 | Nacherfassung
+  Management                                   | Steinmann, Schreyö | L 0.85 U 0.80 gleichauf 17 | Nacherfassung
+  Stochastik Leistungskurs                     | Barth, Haller      | L 0.85 U 1.00 gleichauf  3 | Ausgabe bestätigen
+  Stochastik Leistungskurs Lösungen            | Barth, Haller      | L 0.85 U 1.00 gleichauf  1 | automatisch 9783486113945
+  The Lean Startup                             | Eric Ries          | L 0.95 U 1.00 gleichauf 16 | Nacherfassung
+  Komplexitätstheorie Band I: Grundlagen       | K. Rüdiger Reischu | L 0.85 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  boolesche algebra                            | franz jehle        | L 0.80 U 1.00 gleichauf  5 | Ausgabe bestätigen
+                                               |                    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  30 Minuten für erfolgreiche Business-Telefon | Helga Schröder     | L 0.60 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  Wirtschaftslehre des Kreditwesens            |                    | L 0.85 U 1.00 gleichauf 12 | Nacherfassung
+  Wertpapieranalyse                            | Uhlir, Steiner     | L 0.85 U 1.00 gleichauf  4 | Ausgabe bestätigen
+  Diskrete Mathematik                          | Aigner             | L 0.85 U 1.00 gleichauf 12 | Nacherfassung
+  Haskell: The Craft of Functional Programming | Thompson           | L 0.92 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  Algorithms and Programming                   | Shen               | L 0.70 U 1.00 gleichauf  9 | Ausgabe bestätigen
+  Neuronale Netze                              | Kinnebrock         | L 0.85 U 1.00 gleichauf  3 | Ausgabe bestätigen
+  Einführung in die Chemie                     | Hans Rudolf Christ | L 0.90 U 1.00 gleichauf  2 | Ausgabe bestätigen
+  Einführung in die Elektronik                 | Möschwitzer, Rumpf | L 0.75 U 1.00 gleichauf  1 | automatisch 9783341000861
+  Kybernetik                                   | Norbert Wiener     | L 0.92 U 1.00 gleichauf  1 | automatisch 9783430196529
+                                               |                    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  The Tipping Point                            | Malcolm Gladwell   | L 0.80 U 1.00 gleichauf 22 | Nacherfassung
+  Wir können auch anders                       | Fletcher           | L 0.75 U 1.00 gleichauf  2 | Ausgabe bestätigen
+  Vom Mut neu zu denken: 30 Denkanstöße für Fü |                    | L 0.80 U 0.89 gleichauf  2 | Nacherfassung
+  Französisch Grund- und Aufbauwortschatz A1-B |                    | L 0.90 U 0.60 gleichauf  6 | Nacherfassung
+  Französisch Grammatik kurz & bündig A1-B2    |                    | L 0.85 U 1.00 gleichauf  3 | Ausgabe bestätigen
+  Agile Organisationsentwicklung               | Oesterreich, Schrö | L 0.85 U 0.85 gleichauf  2 | Nacherfassung
+                                               |                    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  #Digitalleadership                           | Klimmer, Selontz   | L 0.50 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+                                               | Stefan Pastuszka   | L 0.20 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  The Invincible Company                       |                    | L 0.95 U 1.00 gleichauf  2 | Ausgabe bestätigen
+  High-Impact Tools for Teams                  |                    | L 0.95 U 1.00 gleichauf  2 | Ausgabe bestätigen
+  Testing Business Ideas                       |                    | L 0.95 U 1.00 gleichauf  9 | Ausgabe bestätigen
+  Business Model Generation                    |                    | L 0.95 U 1.00 gleichauf 21 | Nacherfassung
+  Value Proposition Design                     |                    | L 0.95 U 1.00 gleichauf 13 | Nacherfassung
+  -> ohne Texteingabe 14 von 34 (41%); automatisch 3, Ausgabe bestätigen 11, Nacherfassung 20; L mittel 0.73, L >= 0,90: 11
+
+== PXL_20260424_170510545: 9 Buchrücken, 9.8 s, Eingabe 5091 / Ausgabe 1328 Tokens, Modell claude-sonnet-5-5
+                                               |                    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  Mountainbike                                 | Brian Lopes, Lee M | L 0.93 U 1.00 gleichauf  5 | Ausgabe bestätigen
+  MTB Training                                 |                    | L 0.80 U 1.00 gleichauf  2 | Ausgabe bestätigen
+                                               |                    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+                                               |                    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  Digital filmen                               |                    | L 0.80 U 1.00 gleichauf  9 | Ausgabe bestätigen
+  Digital filmen – Das umfassende Handbuch     | Jörg Jovy          | L 0.93 U 1.00 gleichauf 10 | Ausgabe bestätigen
+  Photoshop Elements 10 – Das umfassende Handb | Jürgen Wolf        | L 0.93 U 0.86 gleichauf  9 | Nacherfassung
+  The Photographer's Eye – Definitive Edition  | Michael Freeman    | L 0.88 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  -> ohne Texteingabe 4 von 9 (44%); automatisch 0, Ausgabe bestätigen 4, Nacherfassung 5; L mittel 0.59, L >= 0,90: 3
+
+== PXL_20260424_170617621: 84 Buchrücken, 48.7 s, Eingabe 5091 / Ausgabe 8713 Tokens, Modell claude-sonnet-5-5
+  Harry Potter                                 | J.K. Rowling       | L 0.60 U 1.00 gleichauf 54 | Nacherfassung
+  Harry Potter and the Order of the Phoenix    | J.K. Rowling       | L 0.60 U 1.00 gleichauf 15 | Nacherfassung
+  Harry Potter and the Half-Blood Prince       | J.K. Rowling       | L 0.50 U 1.00 gleichauf 17 | Nacherfassung
+  Harry Potter                                 | J.K. Rowling       | L 0.40 U 1.00 gleichauf 54 | Nacherfassung
+  Harry Potter                                 | J.K. Rowling       | L 0.40 U 1.00 gleichauf 54 | Nacherfassung
+  Harry Potter                                 | J.K. Rowling       | L 0.40 U 1.00 gleichauf 54 | Nacherfassung
+  Das Leben, das Universum und der ganze Rest  | Douglas Adams      | L 0.60 U 1.00 gleichauf  6 | Ausgabe bestätigen
+  Das Restaurant am Ende des Universums        | Douglas Adams      | L 0.60 U 1.00 gleichauf  5 | Ausgabe bestätigen
+  Per Anhalter durch die Galaxis               | Douglas Adams      | L 0.60 U 1.00 gleichauf  4 | Ausgabe bestätigen
+  Und der ganze Rest                           | Douglas Adams      | L 0.40 U 1.00 gleichauf  6 | Nacherfassung
+                                               |                    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  Tatort WWW                                   |                    | L 0.50 U 1.00 gleichauf  2 | Ausgabe bestätigen
+  Holes                                        | Louis Sachar       | L 0.70 U 1.00 gleichauf 11 | Nacherfassung
+  Die kurze Weltgeschichte für junge Leser     | Ernst H. Gombrich  | L 0.50 U 1.00 gleichauf  1 | automatisch 9783965000322
+  Regeln für einen Ritter                      | Ethan Hawke        | L 0.50 U 1.00 gleichauf  4 | Ausgabe bestätigen
+                                               |                    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+                                               |                    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+                                               |                    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+                                               |                    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+                                               |                    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+                                               |                    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+                                               |                    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+                                               |                    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+                                               |                    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+                                               |                    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+                                               | Arnaldur Indridaso | L 0.20 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  Nebelmord                                    | Yrsa Sigurðardótti | L 0.60 U 1.00 gleichauf  5 | Ausgabe bestätigen
+                                               | Arnaldur Indridaso | L 0.30 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  Duell                                        | Arnaldur Indridaso | L 0.90 U 1.00 gleichauf  1 | automatisch 9783404172207
+  Kälteschlaf                                  | Arnaldur Indridaso | L 0.85 U 1.00 gleichauf  1 | automatisch 9783404165469
+  Das gefrorene Licht                          | Yrsa Sigurðardótti | L 0.80 U 1.00 gleichauf  6 | Ausgabe bestätigen
+  Seelen im Eis                                | Yrsa Sigurðardótti | L 0.85 U 1.00 gleichauf  4 | Ausgabe bestätigen
+  Revanche                                     | Martin Walker      | L 0.80 U 1.00 gleichauf  6 | Ausgabe bestätigen
+  Tage der Lüge                                | Arnaldur Indridaso | L 0.40 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  Schattenwege                                 | Arnaldur Indridaso | L 0.80 U 0.85 gleichauf  5 | Nacherfassung
+  Trainspotting                                | Irvine Welsh       | L 0.80 U 1.00 gleichauf 20 | Nacherfassung
+  Unbestechlich                                | Dick Francis       | L 0.85 U 1.00 gleichauf  3 | Ausgabe bestätigen
+  Der Wüstenplanet                             | Frank Herbert      | L 0.75 U 1.00 gleichauf  2 | Ausgabe bestätigen
+  Die Ketzer des Wüstenplaneten                | Frank Herbert      | L 0.70 U 1.00 gleichauf  5 | Ausgabe bestätigen
+  Der Herr des Wüstenplaneten                  | Frank Herbert      | L 0.70 U 1.00 gleichauf  7 | Ausgabe bestätigen
+  Die Ordensburg des Wüstenplaneten            | Frank Herbert      | L 0.70 U 1.00 gleichauf  4 | Ausgabe bestätigen
+  Der Gottkaiser des Wüstenplaneten            | Frank Herbert      | L 0.70 U 1.00 gleichauf  7 | Ausgabe bestätigen
+  Die Kinder des Wüstenplaneten                | Frank Herbert      | L 0.70 U 1.00 gleichauf  6 | Ausgabe bestätigen
+  König Pest                                   | E. A. Poe          | L 0.70 U 1.00 gleichauf  7 | Ausgabe bestätigen
+  Der Fall des Hauses Asher                    | E. A. Poe          | L 0.70 U 0.30 gleichauf  1 | Nacherfassung
+  Der schwarze Kater                           | E. A. Poe          | L 0.70 U 1.00 gleichauf  8 | Ausgabe bestätigen
+  Der Rabe                                     | E. A. Poe          | L 0.60 U 1.00 gleichauf  9 | Ausgabe bestätigen
+  Arthur Gordon Pym                            | E. A. Poe          | L 0.60 U 1.00 gleichauf 18 | Nacherfassung
+                                               |                    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+                                               |                    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  Frankenstein                                 | Mary Shelley       | L 0.80 U 1.00 gleichauf 54 | Nacherfassung
+  Dracula                                      | Bram Stoker        | L 0.85 U 1.00 gleichauf 52 | Nacherfassung
+  Robin Hood                                   |                    | L 0.50 U 1.00 gleichauf 47 | Nacherfassung
+  Alice's Adventures in Wonderland and Through | Lewis Carroll      | L 0.70 U 1.00 gleichauf 13 | Nacherfassung
+  The Wonderful Wizard of Oz                   | L. Frank Baum      | L 0.70 U 1.00 gleichauf 27 | Nacherfassung
+  Treasure Island                              | Robert Louis Steve | L 0.80 U 1.00 gleichauf 47 | Nacherfassung
+  Weltmacht USA                                | Emmanuel Todd      | L 0.60 U 1.00 gleichauf  3 | Ausgabe bestätigen
+  Abgründe                                     | Arnaldur Indridaso | L 0.85 U 0.85 gleichauf  7 | Nacherfassung
+                                               | Elizabeth Haydon   | L 0.40 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  Tochter der Zeit                             | Elizabeth Haydon   | L 0.85 U 0.30 gleichauf  2 | Nacherfassung
+  Tochter der Erde                             | Elizabeth Haydon   | L 0.85 U 1.00 gleichauf  1 | automatisch 9783453870697
+  Destiny                                      | Elizabeth Haydon   | L 0.70 U 1.00 gleichauf  9 | Ausgabe bestätigen
+                                               | Elizabeth Haydon   | L 0.30 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  Der Hobbit                                   | J.R.R. Tolkien     | L 0.60 U 1.00 gleichauf  6 | Ausgabe bestätigen
+  Der Herr der Ringe                           | J.R.R. Tolkien     | L 0.90 U 1.00 gleichauf 14 | Nacherfassung
+  Das Buch der verschollenen Geschichten 1     |                    | L 0.80 U 1.00 gleichauf  2 | Ausgabe bestätigen
+  Das Buch der verschollenen Geschichten 2     |                    | L 0.80 U 1.00 gleichauf  3 | Ausgabe bestätigen
+  Das Silmarillion                             |                    | L 0.80 U 1.00 gleichauf  4 | Ausgabe bestätigen
+  Handbuch der Weisen von Mittelerde           |                    | L 0.80 U 1.00 gleichauf  5 | Ausgabe bestätigen
+  Der Herr der Ringe                           | J.R.R. Tolkien     | L 0.60 U 1.00 gleichauf 14 | Nacherfassung
+  Der Herr der Ringe                           | J.R.R. Tolkien     | L 0.60 U 1.00 gleichauf 14 | Nacherfassung
+  Paths of Darkness                            | R.A. Salvatore     | L 0.80 U 1.00 gleichauf  3 | Ausgabe bestätigen
+  The Icewind Dale Trilogy                     | R.A. Salvatore     | L 0.80 U 1.00 gleichauf  6 | Ausgabe bestätigen
+  Legacy of the Drow                           | R.A. Salvatore     | L 0.85 U 1.00 gleichauf  5 | Ausgabe bestätigen
+  The Dark Elf Trilogy                         | R.A. Salvatore     | L 0.85 U 1.00 gleichauf  5 | Ausgabe bestätigen
+  The Heritage of Shannara                     | Terry Brooks       | L 0.90 U 1.00 gleichauf  6 | Ausgabe bestätigen
+  Die Fälschung der Welt                       | William Gaddis     | L 0.90 U 1.00 gleichauf  1 | automatisch 9783861502364
+  The Cleric Quintet                           | R.A. Salvatore     | L 0.80 U 1.00 gleichauf  3 | Ausgabe bestätigen
+  Fool on the Hill                             | Matt Ruff          | L 0.90 U 1.00 gleichauf  1 | automatisch 9783861504054
+  Set This House in Order                      | Matt Ruff          | L 0.85 U 1.00 gleichauf  6 | Ausgabe bestätigen
+  G.A.S. Die Trilogie der Stadtwerke           | Matt Ruff          | L 0.80 U 1.00 gleichauf  4 | Ausgabe bestätigen
+  The Return of the King                       | J.R.R. Tolkien     | L 0.85 U 1.00 gleichauf 12 | Nacherfassung
+  The Two Towers                               | J.R.R. Tolkien     | L 0.85 U 1.00 gleichauf 13 | Nacherfassung
+  The Fellowship of the Ring                   | J.R.R. Tolkien     | L 0.85 U 1.00 gleichauf 13 | Nacherfassung
+  -> ohne Texteingabe 40 von 84 (48%); automatisch 6, Ausgabe bestätigen 34, Nacherfassung 44; L mittel 0.58, L >= 0,90: 5
+
+== PXL_20260424_170636004: 77 Buchrücken, 55.1 s, Eingabe 5091 / Ausgabe 9806 Tokens, Modell claude-sonnet-5-5
+  Unseen Academicals                           | Terry Pratchett    | L 0.90 U 1.00 gleichauf  5 | Ausgabe bestätigen
+  Lords and Ladies                             | Terry Pratchett    | L 0.85 U 1.00 gleichauf  6 | Ausgabe bestätigen
+  The Last Continent                           | Terry Pratchett    | L 0.60 U 1.00 gleichauf  5 | Ausgabe bestätigen
+  Soul Music                                   | Terry Pratchett    | L 0.85 U 1.00 gleichauf  5 | Ausgabe bestätigen
+  Thud!                                        | Terry Pratchett    | L 0.85 U 1.00 gleichauf  5 | Ausgabe bestätigen
+  The Wee Free Men                             | Terry Pratchett    | L 0.85 U 1.00 gleichauf  5 | Ausgabe bestätigen
+  A Hat Full of Sky                            | Terry Pratchett    | L 0.85 U 1.00 gleichauf  5 | Ausgabe bestätigen
+  Going Postal                                 | Terry Pratchett    | L 0.85 U 1.00 gleichauf  5 | Ausgabe bestätigen
+  Night Watch                                  | Terry Pratchett    | L 0.90 U 1.00 gleichauf  6 | Ausgabe bestätigen
+  Wintersmith                                  | Terry Pratchett    | L 0.90 U 1.00 gleichauf  6 | Ausgabe bestätigen
+                                               |                    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  Der Zauberhut                                | Terry Pratchett    | L 0.60 U 1.00 gleichauf  6 | Ausgabe bestätigen
+  Darwin's Watch                               | Terry Pratchett    | L 0.80 U 1.00 gleichauf  5 | Ausgabe bestätigen
+  Eric                                         | Terry Pratchett    | L 0.85 U 1.00 gleichauf 14 | Nacherfassung
+  Monstrous Regiment                           | Terry Pratchett    | L 0.60 U 1.00 gleichauf  5 | Ausgabe bestätigen
+                                               | Terry Pratchett    | L 0.10 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  Voll im Bilde                                | Terry Pratchett    | L 0.70 U 1.00 gleichauf  8 | Ausgabe bestätigen
+  Die Schattenwelt                             | Terry Pratchett    | L 0.70 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  Total verhext                                | Terry Pratchett    | L 0.70 U 1.00 gleichauf  8 | Ausgabe bestätigen
+  MacBest                                      | Terry Pratchett    | L 0.90 U 1.00 gleichauf  7 | Ausgabe bestätigen
+  Rollende Steine                              | Terry Pratchett    | L 0.70 U 1.00 gleichauf  8 | Ausgabe bestätigen
+  Schweinsgalopp                               | Terry Pratchett    | L 0.45 U 1.00 gleichauf  6 | Nacherfassung
+  Schöne Scheine                               | Terry Pratchett    | L 0.85 U 1.00 gleichauf  6 | Ausgabe bestätigen
+                                               | Terry Pratchett    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  Der Zeitdieb                                 | Terry Pratchett    | L 0.75 U 1.00 gleichauf  5 | Ausgabe bestätigen
+  Toller Dampf voraus                          | Terry Pratchett    | L 0.85 U 1.00 gleichauf  5 | Ausgabe bestätigen
+  Midwinter                                    | Matthew Sturges    | L 0.85 U 1.00 gleichauf  3 | Ausgabe bestätigen
+  Erdsee                                       | Ursula K. Le Guin  | L 0.85 U 1.00 gleichauf  9 | Ausgabe bestätigen
+  Die erste Wahrheit                           | Dawn Cook          | L 0.85 U 1.00 gleichauf  1 | automatisch 9783442265763
+  Percy Jackson – Diebe im Olymp               | Rick Riordan       | L 0.85 U 1.00 gleichauf  3 | Ausgabe bestätigen
+  A Cavern of Black Ice                        | J. V. Jones        | L 0.90 U 1.00 gleichauf 10 | Ausgabe bestätigen
+  A Fortress of Grey Ice                       | J. V. Jones        | L 0.90 U 1.00 gleichauf  4 | Ausgabe bestätigen
+  Feuer im Herzen                              | Deepak Chopra      | L 0.60 U 1.00 gleichauf  7 | Ausgabe bestätigen
+  Blitzeis                                     | Peter Stamm        | L 0.80 U 1.00 gleichauf  1 | automatisch 9783716022603
+  Die zehn Geheimnisse des Glücks              | Adam Jackson       | L 0.70 U 1.00 gleichauf  1 | automatisch 9783937872896
+  Das Leben spüren                             |                    | L 0.55 U 1.00 gleichauf 10 | Ausgabe bestätigen
+  Der Biophilia Effekt                         | Clemens G. Arvay   | L 0.80 U 1.00 gleichauf  1 | automatisch 9783548376592
+                                               |                    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  Der Healing Code                             | Alex Loyd, Ben Joh | L 0.85 U 1.00 gleichauf  7 | Ausgabe bestätigen
+  Marionette des Teufels                       | Dagmar Isabell Sch | L 0.70 U 1.00 gleichauf  2 | Ausgabe bestätigen
+  Glennkill                                    | Leonie Swann       | L 0.90 U 1.00 gleichauf 13 | Nacherfassung
+                                               |                    | L 0.10 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  Der große Kosmos-Naturführer Tiere und Pflan | Stichmann          | L 0.85 U 1.00 gleichauf  4 | Ausgabe bestätigen
+  Der Tier- und Pflanzenführer                 |                    | L 0.60 U 1.00 gleichauf 10 | Ausgabe bestätigen
+  Elden Ring                                   |                    | L 0.50 U 1.00 gleichauf 27 | Nacherfassung
+  The National Park Service Photographs        | Ansel Adams        | L 0.60 U 1.00 gleichauf  1 | automatisch 9780789208224
+  Basiswissen Selbstversorgung aus Biogärten   | Andrea Heistinger, | L 0.80 U 1.00 gleichauf  2 | Ausgabe bestätigen
+  Der Bio-Garten – Das Original                | Kreuter            | L 0.85 U 1.00 gleichauf  1 | automatisch 9783835416932
+  Island Atlas                                 |                    | L 0.40 U 1.00 gleichauf 11 | Nacherfassung
+  Island                                       | Erik Van de Perre  | L 0.80 U 1.00 gleichauf 11 | Nacherfassung
+  Der Sauwetterführer                          |                    | L 0.40 U 1.00 gleichauf  1 | Nacherfassung
+  Skitouren für Langschläfer                   |                    | L 0.50 U 1.00 gleichauf  1 | automatisch 9783765842351
+  Unterwegs zu Specht, Fuchs & Co.             |                    | L 0.40 U 1.00 gleichauf  1 | Nacherfassung
+  Ab ins Wochenende                            |                    | L 0.40 U 1.00 gleichauf  7 | Nacherfassung
+  Segeln – Das neue Praxishandbuch             | Steve Sleight      | L 0.85 U 1.00 gleichauf  4 | Ausgabe bestätigen
+  Sportbootführerschein Binnen Segel Motor     | Overschmidt, Gliew | L 0.70 U 1.00 gleichauf  5 | Ausgabe bestätigen
+  Atlas für Himmelsbeobachter                  | Erich Karkoschka   | L 0.70 U 1.00 gleichauf 12 | Nacherfassung
+  Lexikon der Astronomie A–Mir                 |                    | L 0.90 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  Lexikon der Astronomie Mis–Z                 |                    | L 0.90 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  Astronomie für Einsteiger                    | Storm Dunlop       | L 0.60 U 1.00 gleichauf  1 | automatisch 9783440057155
+  Der große Kosmos Himmelsführer               | Ridpath, Tirion    | L 0.55 U 0.77 gleichauf  1 | Nacherfassung
+  Faszination Sternenhimmel                    | Sparrow            | L 0.80 U 1.00 gleichauf  1 | automatisch 9783440138762
+  Das große Buch der Bayerischen Hausberge     | Siegfried Garnweid | L 0.80 U 0.82 gleichauf  1 | Nacherfassung
+  Norwegen Süden                               |                    | L 0.50 U 1.00 gleichauf  9 | Ausgabe bestätigen
+  Familien-Wanderbuch Bayerische Hausberge     |                    | L 0.75 U 1.00 gleichauf  3 | Ausgabe bestätigen
+  Mathematik – Die faszinierende Welt der Zahl | Bertram Maurer     | L 0.80 U 1.00 gleichauf  3 | Ausgabe bestätigen
+  Einsteins Rätseluniversum                    | Tim Dedopulos      | L 0.75 U 1.00 gleichauf  2 | Ausgabe bestätigen
+  Ein Kind entsteht                            | Lennart Nilsson, L | L 0.80 U 1.00 gleichauf  7 | Ausgabe bestätigen
+  Universe in Focus                            | Stuart Clark       | L 0.80 U 1.00 gleichauf  3 | Ausgabe bestätigen
+  Astronomie heute                             | Ronan, Dunlop      | L 0.75 U 1.00 gleichauf  1 | automatisch 9783440055564
+  The Illustrated Hitchhiker's Guide to the Ga | Douglas Adams      | L 0.70 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  Der Heimatplanet                             | Kelley, ASE        | L 0.65 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  New York                                     | Ric Burns, James S | L 0.80 U 1.00 gleichauf  3 | Ausgabe bestätigen
+  Genesis                                      | Sebastião Salgado  | L 0.90 U 1.00 gleichauf 12 | Nacherfassung
+  Willkommen!                                  | Anne Geddes        | L 0.85 U 1.00 gleichauf  4 | Ausgabe bestätigen
+                                               |                    | L 0.00 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  Hochwasser in Passau und Deggendorf          | Dr. Maximilian Stö | L 0.45 U   –  gleichauf  0 | Nacherfassung (kein Treffer)
+  -> ohne Texteingabe 52 von 77 (68%); automatisch 10, Ausgabe bestätigen 42, Nacherfassung 25; L mittel 0.68, L >= 0,90: 10
+
+GESAMT über die Messfotos: 249 Buchrücken
+  ohne Texteingabe: 136 (55%) = automatisch 28 (11%) + Ausgabe bestätigen 108 (43%)
+  Nacherfassung: 65 mit Treffer unter der Schwelle, 48 ohne Treffer mit ISBN (davon 34 ohne gelesenen Titel)
+  Lage im Foto als gültiger Rahmen geliefert: 249 von 249
+  Tokens: Eingabe 35637, Ausgabe 30040; je Buch 143 / 121
+  Dauer Bildauswertung: 176 s gesamt, 0.71 s je Buch
+  Dauer Katalogabfragen (DNB und Open Library nacheinander, ohne Wartezeit): 220 s gesamt, 0.88 s je Buch
+  Hochrechnung auf 25.000 Bücher: Eingabe 3.6 Mio. Tokens, Ausgabe 3.0 Mio. Tokens; Bildauswertung 4.9 h, Katalogabfragen 6.1 h (nacheinander)
+
+VARIANTEN DER SCHWELLE (Anteil ohne Texteingabe = Werk gilt als sicher; ohne neue Abfragen)
+  ein Regalboden je Foto (5 Fotos): 88 Buchrücken; Titel gelesen 77, Katalogtreffer mit ISBN 70 (80%), L im Mittel 0.75
+    min(L, U) >= 0,90 (ADR 0006):  25 (28%)
+    U >= 0,90 und L >= 0,70:       57 (65%)
+    U >= 0,90 und L >= 0,50:       57 (65%)
+    U >= 0,90, L unbeachtet:       59 (67%)
+  ganzes Regal je Foto (2 Fotos): 161 Buchrücken; Titel gelesen 138, Katalogtreffer mit ISBN 131 (81%), L im Mittel 0.63
+    min(L, U) >= 0,90 (ADR 0006):  13 (8%)
+    U >= 0,90 und L >= 0,70:       88 (55%)
+    U >= 0,90 und L >= 0,50:      116 (72%)
+    U >= 0,90, L unbeachtet:      125 (78%)
+  alle sieben Messfotos: 249 Buchrücken; Titel gelesen 215, Katalogtreffer mit ISBN 201 (81%), L im Mittel 0.67
+    min(L, U) >= 0,90 (ADR 0006):  38 (15%)
+    U >= 0,90 und L >= 0,70:      145 (58%)
+    U >= 0,90 und L >= 0,50:      173 (69%)
+    U >= 0,90, L unbeachtet:      184 (74%)

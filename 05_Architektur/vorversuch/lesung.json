@@ -1,0 +1,35 @@
+{
+  "hinweis": "Bildauswertung in der Sitzung durch Claude (nicht über die API) am 06.12.2026; L ist eine Selbsteinschätzung. Zwei der sieben Messfotos.",
+  "fotos": [
+    {"foto": "PXL_20260408_204322942.jpg", "buecher": [
+      {"titel": "Digitale Fotografie Die Profitechniken", "autor": "Tom Ang", "verlag": "DK", "L": 0.95},
+      {"titel": "Digitale Dunkelkammer", "autor": "Steinmüller", "verlag": null, "L": 0.9},
+      {"titel": "Kreativer fotografieren", "autor": "Almut Adler", "verlag": "humboldt", "L": 0.9},
+      {"titel": "Der perfekte Moment", "autor": "Schmalzger", "verlag": "O'Reilly", "L": 0.6},
+      {"titel": "Digitale Fotopraxis Rezepte für bessere Fotos", "autor": "Jacqueline Esen", "verlag": "Galileo Design", "L": 0.95},
+      {"titel": "Digitale Fotografie und Bildbearbeitung", "autor": "Tom Ang", "verlag": "DK", "L": 0.95},
+      {"titel": "Fotografieren lernen 2", "autor": "Banek", "verlag": null, "L": 0.9},
+      {"titel": "Perfekt fotografieren", "autor": "Kindermann Wagner", "verlag": "Franzis", "L": 0.9},
+      {"titel": "Praxiskurs Digitale Fotografie", "autor": "Tom Ang", "verlag": "DK", "L": 0.95},
+      {"titel": "Photo Finish! Perfekte Bilder mit Photoshop, Elements & Co.", "autor": "Tilo Gockel", "verlag": "Galileo Design", "L": 0.95},
+      {"titel": "Naturfotografie Die große Fotoschule", "autor": "Hans-Peter Schaub", "verlag": "Galileo Design", "L": 0.95},
+      {"titel": "Bildgestaltung Die Fotoschule in Bildern", "autor": "Harald Franzen", "verlag": "Galileo Design", "L": 0.95},
+      {"titel": "Kreative Blitzpraxis Rezepte für das entfesselte Blitzen", "autor": "Tilo Gockel", "verlag": "Galileo Design", "L": 0.95},
+      {"titel": "The Metropolitan Museum of Art Guide", "autor": null, "verlag": null, "L": 0.95},
+      {"titel": "Kreative Fotopraxis", "autor": "Robert Mertens", "verlag": "Galileo Design", "L": 0.95}
+    ]},
+    {"foto": "PXL_20260408_204457874.jpg", "buecher": [
+      {"titel": "Camera Work The Complete Photographs", "autor": "Alfred Stieglitz", "verlag": "Taschen", "L": 0.95},
+      {"titel": "Geschichte der Photographie Von 1839 bis heute", "autor": null, "verlag": "Taschen", "L": 0.95},
+      {"titel": "Photographie des 20. Jahrhunderts", "autor": "Museum Ludwig Köln", "verlag": "Taschen", "L": 0.95},
+      {"titel": "Robert Doisneau", "autor": null, "verlag": "Taschen", "L": 0.9},
+      {"titel": "Edward Weston", "autor": null, "verlag": "Taschen", "L": 0.9},
+      {"titel": "Geschichte der Fotografie Ein Schnellkurs", "autor": null, "verlag": "DuMont", "L": 0.9},
+      {"titel": "The Photo Book", "autor": null, "verlag": null, "L": 0.8},
+      {"titel": "Große Fotolehre", "autor": "Andreas Feininger", "verlag": "Heyne", "L": 0.9},
+      {"titel": "400 Photographs", "autor": "Ansel Adams", "verlag": "Little, Brown", "L": 0.95},
+      {"titel": "On Fashion Photography", "autor": "Peter Lindbergh", "verlag": "Taschen", "L": 0.95},
+      {"titel": "Henri Cartier-Bresson", "autor": null, "verlag": "Schirmer/Mosel", "L": 0.9}
+    ]}
+  ]
+}

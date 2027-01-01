@@ -1,0 +1,139 @@
+{
+ "modell": "claude-sonnet-5-5",
+ "bild_px": [
+  2048,
+  1542
+ ],
+ "bild_bytes": 498636,
+ "sekunden": 9.8,
+ "usage": {
+  "input_tokens": 5091,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1328,
+  "output_tokens_details": {
+   "thinking_tokens": 623
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "stop_reason": "tool_use",
+ "ergebnis": {
+  "auswertbar": true,
+  "buchruecken": [
+   {
+    "titel": "",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0,
+    "lage": [
+     0.2,
+     0.193,
+     0.259,
+     0.803
+    ]
+   },
+   {
+    "titel": "Mountainbike",
+    "autor": "Brian Lopes, Lee McCormack",
+    "verlag": "riva",
+    "lesesicherheit": 0.93,
+    "lage": [
+     0.24,
+     0.144,
+     0.332,
+     0.793
+    ]
+   },
+   {
+    "titel": "MTB Training",
+    "autor": null,
+    "verlag": "Bruckmann",
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.305,
+     0.159,
+     0.39,
+     0.795
+    ]
+   },
+   {
+    "titel": "",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0,
+    "lage": [
+     0.347,
+     0.235,
+     0.408,
+     0.798
+    ]
+   },
+   {
+    "titel": "",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0,
+    "lage": [
+     0.381,
+     0.231,
+     0.494,
+     0.799
+    ]
+   },
+   {
+    "titel": "Digital filmen",
+    "autor": null,
+    "verlag": "Pearson",
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.476,
+     0.119,
+     0.564,
+     0.802
+    ]
+   },
+   {
+    "titel": "Digital filmen – Das umfassende Handbuch",
+    "autor": "Jörg Jovy",
+    "verlag": "Rheinwerk Design",
+    "lesesicherheit": 0.93,
+    "lage": [
+     0.565,
+     0.122,
+     0.656,
+     0.801
+    ]
+   },
+   {
+    "titel": "Photoshop Elements 10 – Das umfassende Handbuch",
+    "autor": "Jürgen Wolf",
+    "verlag": "Galileo Design",
+    "lesesicherheit": 0.93,
+    "lage": [
+     0.643,
+     0.117,
+     0.801,
+     0.819
+    ]
+   },
+   {
+    "titel": "The Photographer's Eye – Definitive Edition",
+    "autor": "Michael Freeman",
+    "verlag": null,
+    "lesesicherheit": 0.88,
+    "lage": [
+     0.767,
+     0.079,
+     0.862,
+     0.821
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+exp,aufgabe,arm,kategorie,start,ende,minuten,notiz
+EXP-08,P06,?,prompt,2026-12-23T16:34:33+01:00,2026-12-23T16:38:29+01:00,3.9,Phase 06
+EXP-08,P06,?,prompt,2026-12-23T16:38:29+01:00,2026-12-23T16:42:12+01:00,3.7,Fragenblock 1
+EXP-08,P06,?,warten_agent,2026-12-23T16:42:12+01:00,2026-12-23T16:43:52+01:00,1.7,
+EXP-08,P06,?,prompt,2026-12-23T16:43:52+01:00,2026-12-23T16:46:34+01:00,2.7,Fragenblock 2
+EXP-08,P06,?,warten_agent,2026-12-23T16:46:34+01:00,2026-12-23T16:58:27+01:00,11.9,
+EXP-08,P06,?,review,2026-12-23T16:58:27+01:00,2026-12-23T17:01:16+01:00,2.8,"Entwurf, Vorpruefung, E1-E8 zeitstempel"
+EXP-08,P06,?,warten_agent,2026-12-23T17:01:16+01:00,2026-12-23T17:09:57+01:00,8.7,Befunde einarbeiten zeitstempel
+EXP-08,P06,?,review,2026-12-23T17:09:57+01:00,2026-12-23T17:17:22+01:00,7.4,"Fassung 0.2, Freigabe zeitstempel"
+EXP-08,P06,?,review_angabe,,,120,"nachtrag: Angabe des Autors vom 23.12.2026 17:17 für ein vollständiges Review; keine Messung; ersetzt in der zweiten Variante review, nicht addieren"

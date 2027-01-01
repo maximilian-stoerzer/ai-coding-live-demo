@@ -1,0 +1,955 @@
+{
+ "modell": "claude-sonnet-5-5",
+ "bild_px": [
+  1542,
+  2048
+ ],
+ "bild_bytes": 590574,
+ "sekunden": 55.1,
+ "usage": {
+  "input_tokens": 5091,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 9806,
+  "output_tokens_details": {
+   "thinking_tokens": 4125
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "stop_reason": "tool_use",
+ "ergebnis": {
+  "auswertbar": true,
+  "buchruecken": [
+   {
+    "titel": "Unseen Academicals",
+    "autor": "Terry Pratchett",
+    "verlag": null,
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.088,
+     0.108,
+     0.136,
+     0.263
+    ]
+   },
+   {
+    "titel": "Lords and Ladies",
+    "autor": "Terry Pratchett",
+    "verlag": "Harper Torch",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.128,
+     0.118,
+     0.163,
+     0.263
+    ]
+   },
+   {
+    "titel": "The Last Continent",
+    "autor": "Terry Pratchett",
+    "verlag": "Harper Torch",
+    "lesesicherheit": 0.6,
+    "lage": [
+     0.163,
+     0.115,
+     0.2,
+     0.263
+    ]
+   },
+   {
+    "titel": "Soul Music",
+    "autor": "Terry Pratchett",
+    "verlag": "Harper Torch",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.2,
+     0.115,
+     0.238,
+     0.263
+    ]
+   },
+   {
+    "titel": "Thud!",
+    "autor": "Terry Pratchett",
+    "verlag": "Harper Torch",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.238,
+     0.117,
+     0.273,
+     0.263
+    ]
+   },
+   {
+    "titel": "The Wee Free Men",
+    "autor": "Terry Pratchett",
+    "verlag": null,
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.273,
+     0.12,
+     0.308,
+     0.263
+    ]
+   },
+   {
+    "titel": "A Hat Full of Sky",
+    "autor": "Terry Pratchett",
+    "verlag": null,
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.308,
+     0.12,
+     0.348,
+     0.263
+    ]
+   },
+   {
+    "titel": "Going Postal",
+    "autor": "Terry Pratchett",
+    "verlag": null,
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.348,
+     0.115,
+     0.381,
+     0.263
+    ]
+   },
+   {
+    "titel": "Night Watch",
+    "autor": "Terry Pratchett",
+    "verlag": null,
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.381,
+     0.107,
+     0.423,
+     0.263
+    ]
+   },
+   {
+    "titel": "Wintersmith",
+    "autor": "Terry Pratchett",
+    "verlag": null,
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.423,
+     0.107,
+     0.453,
+     0.263
+    ]
+   },
+   {
+    "titel": "",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0,
+    "lage": [
+     0.453,
+     0.105,
+     0.472,
+     0.263
+    ]
+   },
+   {
+    "titel": "Der Zauberhut",
+    "autor": "Terry Pratchett",
+    "verlag": null,
+    "lesesicherheit": 0.6,
+    "lage": [
+     0.472,
+     0.11,
+     0.502,
+     0.263
+    ]
+   },
+   {
+    "titel": "Darwin's Watch",
+    "autor": "Terry Pratchett",
+    "verlag": null,
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.502,
+     0.11,
+     0.529,
+     0.263
+    ]
+   },
+   {
+    "titel": "Eric",
+    "autor": "Terry Pratchett",
+    "verlag": null,
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.529,
+     0.115,
+     0.553,
+     0.263
+    ]
+   },
+   {
+    "titel": "Monstrous Regiment",
+    "autor": "Terry Pratchett",
+    "verlag": "Goldmann",
+    "lesesicherheit": 0.6,
+    "lage": [
+     0.553,
+     0.113,
+     0.588,
+     0.263
+    ]
+   },
+   {
+    "titel": "",
+    "autor": "Terry Pratchett",
+    "verlag": "Goldmann",
+    "lesesicherheit": 0.1,
+    "lage": [
+     0.588,
+     0.105,
+     0.626,
+     0.263
+    ]
+   },
+   {
+    "titel": "Voll im Bilde",
+    "autor": "Terry Pratchett",
+    "verlag": null,
+    "lesesicherheit": 0.7,
+    "lage": [
+     0.626,
+     0.107,
+     0.657,
+     0.263
+    ]
+   },
+   {
+    "titel": "Die Schattenwelt",
+    "autor": "Terry Pratchett",
+    "verlag": "Piper",
+    "lesesicherheit": 0.7,
+    "lage": [
+     0.657,
+     0.095,
+     0.699,
+     0.263
+    ]
+   },
+   {
+    "titel": "Total verhext",
+    "autor": "Terry Pratchett",
+    "verlag": null,
+    "lesesicherheit": 0.7,
+    "lage": [
+     0.699,
+     0.103,
+     0.729,
+     0.263
+    ]
+   },
+   {
+    "titel": "MacBest",
+    "autor": "Terry Pratchett",
+    "verlag": "Piper",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.729,
+     0.098,
+     0.764,
+     0.263
+    ]
+   },
+   {
+    "titel": "Rollende Steine",
+    "autor": "Terry Pratchett",
+    "verlag": null,
+    "lesesicherheit": 0.7,
+    "lage": [
+     0.764,
+     0.103,
+     0.794,
+     0.258
+    ]
+   },
+   {
+    "titel": "Schweinsgalopp",
+    "autor": "Terry Pratchett",
+    "verlag": null,
+    "lesesicherheit": 0.45,
+    "lage": [
+     0.794,
+     0.105,
+     0.829,
+     0.258
+    ]
+   },
+   {
+    "titel": "Schöne Scheine",
+    "autor": "Terry Pratchett",
+    "verlag": "Goldmann",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.829,
+     0.1,
+     0.862,
+     0.258
+    ]
+   },
+   {
+    "titel": "",
+    "autor": "Terry Pratchett",
+    "verlag": "Goldmann",
+    "lesesicherheit": 0,
+    "lage": [
+     0.862,
+     0.108,
+     0.901,
+     0.258
+    ]
+   },
+   {
+    "titel": "Der Zeitdieb",
+    "autor": "Terry Pratchett",
+    "verlag": "Goldmann",
+    "lesesicherheit": 0.75,
+    "lage": [
+     0.901,
+     0.102,
+     0.939,
+     0.258
+    ]
+   },
+   {
+    "titel": "Toller Dampf voraus",
+    "autor": "Terry Pratchett",
+    "verlag": "Manhattan",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.081,
+     0.415,
+     0.133,
+     0.598
+    ]
+   },
+   {
+    "titel": "Midwinter",
+    "autor": "Matthew Sturges",
+    "verlag": "Bastei Lübbe",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.13,
+     0.416,
+     0.178,
+     0.595
+    ]
+   },
+   {
+    "titel": "Erdsee",
+    "autor": "Ursula K. Le Guin",
+    "verlag": "Piper",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.175,
+     0.438,
+     0.233,
+     0.595
+    ]
+   },
+   {
+    "titel": "Die erste Wahrheit",
+    "autor": "Dawn Cook",
+    "verlag": "Blanvalet",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.233,
+     0.44,
+     0.279,
+     0.595
+    ]
+   },
+   {
+    "titel": "Percy Jackson – Diebe im Olymp",
+    "autor": "Rick Riordan",
+    "verlag": "Carlsen",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.279,
+     0.44,
+     0.318,
+     0.595
+    ]
+   },
+   {
+    "titel": "A Cavern of Black Ice",
+    "autor": "J. V. Jones",
+    "verlag": "Orbit",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.318,
+     0.447,
+     0.37,
+     0.595
+    ]
+   },
+   {
+    "titel": "A Fortress of Grey Ice",
+    "autor": "J. V. Jones",
+    "verlag": "Orbit",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.37,
+     0.447,
+     0.423,
+     0.595
+    ]
+   },
+   {
+    "titel": "Feuer im Herzen",
+    "autor": "Deepak Chopra",
+    "verlag": null,
+    "lesesicherheit": 0.6,
+    "lage": [
+     0.423,
+     0.471,
+     0.444,
+     0.593
+    ]
+   },
+   {
+    "titel": "Blitzeis",
+    "autor": "Peter Stamm",
+    "verlag": "Arche",
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.444,
+     0.431,
+     0.464,
+     0.593
+    ]
+   },
+   {
+    "titel": "Die zehn Geheimnisse des Glücks",
+    "autor": "Adam Jackson",
+    "verlag": "Nikol",
+    "lesesicherheit": 0.7,
+    "lage": [
+     0.464,
+     0.442,
+     0.488,
+     0.593
+    ]
+   },
+   {
+    "titel": "Das Leben spüren",
+    "autor": null,
+    "verlag": "Herder",
+    "lesesicherheit": 0.55,
+    "lage": [
+     0.488,
+     0.442,
+     0.504,
+     0.593
+    ]
+   },
+   {
+    "titel": "Der Biophilia Effekt",
+    "autor": "Clemens G. Arvay",
+    "verlag": "Ullstein",
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.504,
+     0.438,
+     0.529,
+     0.593
+    ]
+   },
+   {
+    "titel": "",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0,
+    "lage": [
+     0.529,
+     0.447,
+     0.542,
+     0.59
+    ]
+   },
+   {
+    "titel": "Der Healing Code",
+    "autor": "Alex Loyd, Ben Johnson",
+    "verlag": null,
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.542,
+     0.435,
+     0.571,
+     0.59
+    ]
+   },
+   {
+    "titel": "Marionette des Teufels",
+    "autor": "Dagmar Isabell Schmidbauer",
+    "verlag": null,
+    "lesesicherheit": 0.7,
+    "lage": [
+     0.571,
+     0.437,
+     0.611,
+     0.59
+    ]
+   },
+   {
+    "titel": "Glennkill",
+    "autor": "Leonie Swann",
+    "verlag": "Goldmann",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.611,
+     0.455,
+     0.639,
+     0.59
+    ]
+   },
+   {
+    "titel": "",
+    "autor": null,
+    "verlag": "dtv",
+    "lesesicherheit": 0.1,
+    "lage": [
+     0.639,
+     0.442,
+     0.657,
+     0.59
+    ]
+   },
+   {
+    "titel": "Der große Kosmos-Naturführer Tiere und Pflanzen",
+    "autor": "Stichmann",
+    "verlag": "Kosmos",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.655,
+     0.425,
+     0.717,
+     0.588
+    ]
+   },
+   {
+    "titel": "Der Tier- und Pflanzenführer",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0.6,
+    "lage": [
+     0.717,
+     0.446,
+     0.75,
+     0.588
+    ]
+   },
+   {
+    "titel": "Elden Ring",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0.5,
+    "lage": [
+     0.75,
+     0.415,
+     0.77,
+     0.585
+    ]
+   },
+   {
+    "titel": "The National Park Service Photographs",
+    "autor": "Ansel Adams",
+    "verlag": null,
+    "lesesicherheit": 0.6,
+    "lage": [
+     0.77,
+     0.49,
+     0.802,
+     0.585
+    ]
+   },
+   {
+    "titel": "Basiswissen Selbstversorgung aus Biogärten",
+    "autor": "Andrea Heistinger, Arche Noah",
+    "verlag": "Löwenzahn",
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.084,
+     0.686,
+     0.137,
+     0.915
+    ]
+   },
+   {
+    "titel": "Der Bio-Garten – Das Original",
+    "autor": "Kreuter",
+    "verlag": "blv",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.137,
+     0.696,
+     0.182,
+     0.915
+    ]
+   },
+   {
+    "titel": "Island Atlas",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0.4,
+    "lage": [
+     0.182,
+     0.715,
+     0.208,
+     0.913
+    ]
+   },
+   {
+    "titel": "Island",
+    "autor": "Erik Van de Perre",
+    "verlag": "DuMont",
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.208,
+     0.735,
+     0.233,
+     0.912
+    ]
+   },
+   {
+    "titel": "Der Sauwetterführer",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0.4,
+    "lage": [
+     0.233,
+     0.74,
+     0.246,
+     0.912
+    ]
+   },
+   {
+    "titel": "Skitouren für Langschläfer",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0.5,
+    "lage": [
+     0.246,
+     0.74,
+     0.258,
+     0.912
+    ]
+   },
+   {
+    "titel": "Unterwegs zu Specht, Fuchs & Co.",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0.4,
+    "lage": [
+     0.258,
+     0.74,
+     0.266,
+     0.912
+    ]
+   },
+   {
+    "titel": "Ab ins Wochenende",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0.4,
+    "lage": [
+     0.266,
+     0.74,
+     0.276,
+     0.912
+    ]
+   },
+   {
+    "titel": "Segeln – Das neue Praxishandbuch",
+    "autor": "Steve Sleight",
+    "verlag": "DK",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.276,
+     0.725,
+     0.311,
+     0.912
+    ]
+   },
+   {
+    "titel": "Sportbootführerschein Binnen Segel Motor",
+    "autor": "Overschmidt, Gliewe",
+    "verlag": null,
+    "lesesicherheit": 0.7,
+    "lage": [
+     0.311,
+     0.681,
+     0.335,
+     0.916
+    ]
+   },
+   {
+    "titel": "Atlas für Himmelsbeobachter",
+    "autor": "Erich Karkoschka",
+    "verlag": null,
+    "lesesicherheit": 0.7,
+    "lage": [
+     0.335,
+     0.669,
+     0.352,
+     0.916
+    ]
+   },
+   {
+    "titel": "Lexikon der Astronomie A–Mir",
+    "autor": null,
+    "verlag": "Spektrum",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.352,
+     0.676,
+     0.394,
+     0.916
+    ]
+   },
+   {
+    "titel": "Lexikon der Astronomie Mis–Z",
+    "autor": null,
+    "verlag": "Spektrum",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.394,
+     0.674,
+     0.444,
+     0.916
+    ]
+   },
+   {
+    "titel": "Astronomie für Einsteiger",
+    "autor": "Storm Dunlop",
+    "verlag": "Kosmos",
+    "lesesicherheit": 0.6,
+    "lage": [
+     0.443,
+     0.718,
+     0.457,
+     0.913
+    ]
+   },
+   {
+    "titel": "Der große Kosmos Himmelsführer",
+    "autor": "Ridpath, Tirion",
+    "verlag": "Kosmos",
+    "lesesicherheit": 0.55,
+    "lage": [
+     0.457,
+     0.762,
+     0.483,
+     0.913
+    ]
+   },
+   {
+    "titel": "Faszination Sternenhimmel",
+    "autor": "Sparrow",
+    "verlag": "Kosmos",
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.473,
+     0.696,
+     0.518,
+     0.913
+    ]
+   },
+   {
+    "titel": "Das große Buch der Bayerischen Hausberge",
+    "autor": "Siegfried Garnweidner",
+    "verlag": "Bruckmann",
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.497,
+     0.62,
+     0.541,
+     0.916
+    ]
+   },
+   {
+    "titel": "Norwegen Süden",
+    "autor": null,
+    "verlag": "Dumont",
+    "lesesicherheit": 0.5,
+    "lage": [
+     0.53,
+     0.69,
+     0.543,
+     0.912
+    ]
+   },
+   {
+    "titel": "Familien-Wanderbuch Bayerische Hausberge",
+    "autor": null,
+    "verlag": "Bruckmann",
+    "lesesicherheit": 0.75,
+    "lage": [
+     0.541,
+     0.696,
+     0.561,
+     0.912
+    ]
+   },
+   {
+    "titel": "Mathematik – Die faszinierende Welt der Zahlen",
+    "autor": "Bertram Maurer",
+    "verlag": "NGV",
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.561,
+     0.65,
+     0.59,
+     0.912
+    ]
+   },
+   {
+    "titel": "Einsteins Rätseluniversum",
+    "autor": "Tim Dedopulos",
+    "verlag": null,
+    "lesesicherheit": 0.75,
+    "lage": [
+     0.587,
+     0.675,
+     0.619,
+     0.912
+    ]
+   },
+   {
+    "titel": "Ein Kind entsteht",
+    "autor": "Lennart Nilsson, Lars Hamberger",
+    "verlag": null,
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.606,
+     0.69,
+     0.639,
+     0.912
+    ]
+   },
+   {
+    "titel": "Universe in Focus",
+    "autor": "Stuart Clark",
+    "verlag": null,
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.632,
+     0.64,
+     0.669,
+     0.912
+    ]
+   },
+   {
+    "titel": "Astronomie heute",
+    "autor": "Ronan, Dunlop",
+    "verlag": "Franckh-Kosmos",
+    "lesesicherheit": 0.75,
+    "lage": [
+     0.652,
+     0.652,
+     0.694,
+     0.913
+    ]
+   },
+   {
+    "titel": "The Illustrated Hitchhiker's Guide to the Galaxy",
+    "autor": "Douglas Adams",
+    "verlag": null,
+    "lesesicherheit": 0.7,
+    "lage": [
+     0.687,
+     0.61,
+     0.72,
+     0.918
+    ]
+   },
+   {
+    "titel": "Der Heimatplanet",
+    "autor": "Kelley, ASE",
+    "verlag": null,
+    "lesesicherheit": 0.65,
+    "lage": [
+     0.704,
+     0.61,
+     0.746,
+     0.906
+    ]
+   },
+   {
+    "titel": "New York",
+    "autor": "Ric Burns, James Sanders, Lisa Ades",
+    "verlag": "GEO",
+    "lesesicherheit": 0.8,
+    "lage": [
+     0.733,
+     0.649,
+     0.801,
+     0.913
+    ]
+   },
+   {
+    "titel": "Genesis",
+    "autor": "Sebastião Salgado",
+    "verlag": "Taschen",
+    "lesesicherheit": 0.9,
+    "lage": [
+     0.772,
+     0.608,
+     0.853,
+     0.913
+    ]
+   },
+   {
+    "titel": "Willkommen!",
+    "autor": "Anne Geddes",
+    "verlag": "Heyne",
+    "lesesicherheit": 0.85,
+    "lage": [
+     0.846,
+     0.635,
+     0.888,
+     0.913
+    ]
+   },
+   {
+    "titel": "",
+    "autor": null,
+    "verlag": null,
+    "lesesicherheit": 0,
+    "lage": [
+     0.888,
+     0.669,
+     0.921,
+     0.918
+    ]
+   },
+   {
+    "titel": "Hochwasser in Passau und Deggendorf",
+    "autor": "Dr. Maximilian Stözer",
+    "verlag": null,
+    "lesesicherheit": 0.45,
+    "lage": [
+     0.921,
+     0.665,
+     0.944,
+     0.912
+    ]
+   }
+  ]
+ }
+}

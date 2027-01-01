@@ -20,6 +20,7 @@ from buecherkatalog.adapter.sqlite_repository import SqliteRepository
 from buecherkatalog.anwendung.complete_record import confirm_edition
 from buecherkatalog.anwendung.execute_run import Progress, RunResult, RunServices, execute_run
 from buecherkatalog.anwendung.match_spines import save_match
+from buecherkatalog.kern.book_input import BookInput
 from buecherkatalog.kern.catalog import CatalogEntry, SearchResult
 from buecherkatalog.kern.cost import Prices
 from buecherkatalog.kern.matching import MatchRules
@@ -28,6 +29,7 @@ from buecherkatalog.kern.recognition import Box, Reading
 
 ISBN = "9783831026371"
 NOW = datetime(2028, 12, 18, 9, 0, tzinfo=UTC)
+BOOK = BookInput("Der Garten", "Eva Beet", "9780000000071")
 READING = Reading("Digitale Fotografie", "Müller", "", 0.95, Box(0.1, 0.1, 0.3, 0.9))
 
 

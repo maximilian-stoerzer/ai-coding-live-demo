@@ -3,6 +3,7 @@
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import asdict
 from datetime import datetime
+from functools import partial
 
 import streamlit as st
 
@@ -21,7 +22,8 @@ from buecherkatalog.kern.book_input import BookInput
 from buecherkatalog.kern.model import Photo, PhotoStatus, Queue, RecordStatus, Spine
 from buecherkatalog.ui.seiten.bausteine import (
     book_form,
-    save,
+    open_photo,
+    save_change,
     show_message,
     show_photo,
     storage_errors_shown,
@@ -57,22 +59,26 @@ def go_to_open_records(photo: Photo, queue: Queue) -> None:
 
 
 def show_replacement(repo: SqliteRepository, photo: Photo, photos: Iterable[Photo]) -> None:
+    save_here = partial(save_change, repo, photo.id)
     if photo.status is PhotoStatus.UNUSABLE:
         st.text(f"Nicht auswertbar: {photo.reason}")
         if not has_successor(photo, photos):
             st.warning("Für dieses Regal ist noch keine Neuaufnahme eingelesen.")
         if st.button("Durch Neuaufnahme ersetzt", key=f"replaced_{photo.id}"):
-            save(lambda: mark_replaced(repo, photo.id), "Das Foto ist als ersetzt markiert.")
+            save_here(lambda: mark_replaced(repo, photo.id), "Das Foto ist als ersetzt markiert.")
     elif photo.status is PhotoStatus.REPLACED:
         st.text("Dieses Foto ist als ersetzt markiert und zählt nicht mehr mit.")
         if st.button("Markierung zurücknehmen", key=f"not_replaced_{photo.id}"):
-            save(lambda: take_back_replacement(repo, photo.id), "Das Foto gilt wieder als nicht auswertbar.")
+            save_here(
+                lambda: take_back_replacement(repo, photo.id), "Das Foto gilt wieder als nicht auswertbar."
+            )
 
 
 def show_overview(repo: SqliteRepository, view: PhotoOverview) -> None:
     photo = view.photo
     if photo.status is not PhotoStatus.EVALUATED:
         return
+    save_here = partial(save_change, repo, photo.id)
     image, numbers = st.columns([3, 2])
     with image:
         show_photo(photo, view.spines)
@@ -86,7 +92,7 @@ def show_overview(repo: SqliteRepository, view: PhotoOverview) -> None:
             st.text(f"Auf Sicht geprüft am {moment(photo.reviewed_at)}")
         elif st.button("Auf Sicht geprüft", key=f"reviewed_{photo.id}"):
             now = datetime.now().astimezone()
-            save(lambda: mark_reviewed(repo, photo.id, now), "Das Foto ist als geprüft vermerkt.")
+            save_here(lambda: mark_reviewed(repo, photo.id, now), "Das Foto ist als geprüft vermerkt.")
         waiting = [record for record in view.records if record.status is RecordStatus.OPEN]
         if waiting and st.button("Offene Erfassungen ergänzen", key=f"open_{photo.id}"):
             go_to_open_records(photo, waiting[0].queue)
@@ -100,10 +106,11 @@ def show_overview(repo: SqliteRepository, view: PhotoOverview) -> None:
         entered = book_form(f"add_{photo.id}_{len(view.records)}", BookInput())
         if st.button("Anlegen", key=f"add_{photo.id}"):
             now = datetime.now().astimezone()
-            save(lambda: add_book(repo, photo.id, entered, now), "Buch angelegt.")
+            save_here(lambda: add_book(repo, photo.id, entered, now), "Buch angelegt.")
 
 
 def change(repo: SqliteRepository, view: PhotoOverview, spines: Mapping[int, Spine]) -> None:
+    save_here = partial(save_change, repo, view.photo.id)
     st.subheader("Erfassung ändern")
     records = {record.id: record for record in view.records}
     chosen = st.selectbox(
@@ -116,15 +123,15 @@ def change(repo: SqliteRepository, view: PhotoOverview, spines: Mapping[int, Spi
     st.text(f"Stand: {record.status}")
     if record.status is RecordStatus.STRUCK:
         if st.button("Streichung zurücknehmen", key=f"restore_{record.id}"):
-            save(lambda: restore_record(repo, record), "Die Erfassung gilt wieder.")
+            save_here(lambda: restore_record(repo, record), "Die Erfassung gilt wieder.")
         return
     if st.button("Streichen", key=f"strike_{record.id}"):
-        save(lambda: strike_record(repo, record), "Erfassung gestrichen.")
+        save_here(lambda: strike_record(repo, record), "Erfassung gestrichen.")
     if record.book:
         entered = book_form(f"correct_{record.id}_{record.corrected_at}", BookInput(**asdict(record.book)))
         if st.button("Korrektur speichern", key=f"save_{record.id}"):
             now = datetime.now().astimezone()
-            save(lambda: correct_record(repo, record, entered, now), "Erfassung korrigiert.")
+            save_here(lambda: correct_record(repo, record, entered, now), "Erfassung korrigiert.")
     else:
         st.text("Diese Erfassung ist offen. Angaben ergänzen Sie mit „Offene Erfassungen ergänzen“.")
 
@@ -140,5 +147,6 @@ with storage_errors_shown(), open_repository() as repo:
     chosen = st.selectbox(
         "Foto", list(photos), key="checked_photo", format_func=lambda photo_id: photos[photo_id].file
     )
-    show_replacement(repo, photos[chosen], photos.values())
-    show_overview(repo, overview(repo, chosen))
+    if open_photo(repo, chosen):
+        show_replacement(repo, photos[chosen], photos.values())
+        show_overview(repo, overview(repo, chosen))

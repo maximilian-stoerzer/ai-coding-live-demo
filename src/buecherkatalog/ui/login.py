@@ -8,6 +8,7 @@ import streamlit as st
 from buecherkatalog.anwendung.login import IDLE_LIMIT, LoginGuard
 from buecherkatalog.kern.model import Role
 from buecherkatalog.kern.ports import RefusedError
+from buecherkatalog.ui.reservation import leave_photo
 from buecherkatalog.ui.session import current_settings
 
 log = logging.getLogger(__name__)
@@ -64,6 +65,7 @@ def show_logout(role: Role) -> None:
     with st.sidebar:
         st.caption(f"Angemeldet: {role}")
         if st.button("Abmelden"):
+            leave_photo()
             st.session_state.clear()
             st.rerun()
 

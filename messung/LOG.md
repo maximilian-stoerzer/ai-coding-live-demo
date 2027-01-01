@@ -114,3 +114,4 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2027-01-01 | 16:44 | M | 07 | „Dependency graph“ vom Autor eingeschaltet, Suche nach Geheimnissen über alle Commits freigegeben (Nachricht 16:44:15). Alle fünf Prüfungen in Pull Request 1 grün |
 | 2027-01-01 | 16:56 | M | 07 | Entscheidungen des Autors (Nachricht 16:56:13): ADR 0006, mehr als zehn Ausgaben immer in die Nacherfassung; HTTPS-Test ans Ende |
 | 2027-01-01 | 17:02 | M | 07 | Push von `2307f49` und Teilung von BUCH-7 freigegeben (Nachricht 17:02:41); Beginn erster Teil |
+| 2027-01-01 | 17:17 | M | 07 | BUCH-7, erster Teil, gepusht; Push für BUCH-10, 14 und 15 bei grünen Prüfungen freigegeben (Nachricht 17:17:24) |

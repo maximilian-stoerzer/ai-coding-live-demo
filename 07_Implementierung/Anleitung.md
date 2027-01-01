@@ -1,7 +1,7 @@
 # Bücherregal-Katalog — Anleitung
 
 Das Werkzeug liest Buchrücken auf Regalfotos, sucht die Bücher in Katalogen und führt den Rest zur Erfassung durch Menschen.
-Stand: Stories Rang 1 bis 14 und die Anmeldung (erster Teil von BUCH-7). Freigabe, Ausgabedatei und der Zugriff von anderen Geräten
+Stand: Stories Rang 1 bis 14, die Anmeldung (erster Teil von BUCH-7) und die Reservierung (BUCH-10). Freigabe, Ausgabedatei und der Zugriff von anderen Geräten
 folgen; bis dahin ist die Oberfläche nur auf dem eigenen Rechner erreichbar.
 
 ## Installieren
@@ -75,6 +75,15 @@ Was dort erfasst wird, bleibt in den Probedaten. Für den normalen Betrieb ein n
    Büchern des Fotos. „Durch Neuaufnahme ersetzt“ lässt sich zurücknehmen.
 5. **Verzeichnis:** gleiche Bücher mit Stückzahl, zu jedem Eintrag die Fotos.
 6. **Dauer je Buch:** Mittelwert und Median der Bedienzeit.
+
+## Zu mehreren arbeiten
+
+Ein Foto bearbeitet immer nur ein Browserfenster. „Erfassen“ und „Fotos prüfen“ reservieren das angezeigte Foto, „Erfassen“ gibt jedem
+das nächste freie. Frei wird ein Foto, sobald Sie ein anderes öffnen, die Seite wechseln oder sich abmelden, sonst nach 15 Minuten ohne
+Eingabe. Nach dem Schließen oder Neuladen des Fensters bleibt es also bis zu 15 Minuten reserviert.
+
+Öffnen Sie ein reserviertes Foto, übernehmen Sie es mit „Hier weiterarbeiten“. Im anderen Fenster erscheint dann ein Hinweis mit dem,
+was dort eingetippt und noch nicht gespeichert war. Gespeicherte Erfassungen bleiben erhalten.
 
 ## Befehle ohne Oberfläche
 

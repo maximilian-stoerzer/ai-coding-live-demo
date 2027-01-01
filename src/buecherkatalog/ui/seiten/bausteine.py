@@ -2,8 +2,8 @@
 
 import base64
 from collections.abc import Callable, Iterator, Mapping, Sequence
-from contextlib import contextmanager
-from dataclasses import asdict
+from contextlib import contextmanager, suppress
+from dataclasses import asdict, fields, replace
 
 import streamlit as st
 from PIL import Image
@@ -12,9 +12,14 @@ from buecherkatalog.adapter.images import jpeg, numbered_image, spine_image
 from buecherkatalog.adapter.photo_files import PhotoDirectory
 from buecherkatalog.kern.book_input import BookInput, InvalidBookError
 from buecherkatalog.kern.model import NO_AUTHOR, NO_ISBN, Photo, Spine
-from buecherkatalog.kern.ports import RefusedError, StorageError
+from buecherkatalog.kern.ports import RefusedError, Repository, StorageError
 from buecherkatalog.kern.recognition import Box, PhotoAccessError, UnusablePhotoError
-from buecherkatalog.ui.session import current_settings
+from buecherkatalog.ui.reservation import Claim, claim, claim_anyway, holding, is_held
+from buecherkatalog.ui.session import current_settings, open_repository
+from buecherkatalog.ui.texts import input_text
+
+_FORMS = "forms"
+"""The forms on the screen with their initial values."""
 
 
 def save(action: Callable[[], None], success: str) -> None:
@@ -32,6 +37,45 @@ def save(action: Callable[[], None], success: str) -> None:
     else:
         st.session_state["message"] = success
         st.rerun()
+
+
+def save_change(repo: Repository, photo_id: int, action: Callable[[], None], success: str) -> None:
+    """Like ``save``, but only as long as the photo belongs to this window."""
+
+    def act() -> None:
+        with holding(repo, photo_id):
+            action()
+
+    save(act, success)
+
+
+def open_photo(repo: Repository, photo_id: int) -> bool:
+    """Reserve the photo before its forms are shown. If False, the page must not offer any change."""
+    match claim(repo, photo_id):
+        case Claim.HELD:
+            st.session_state[_FORMS] = {}
+            _watch(photo_id)
+            return True
+        case Claim.LOST:
+            st.warning(
+                "Dieses Foto wurde inzwischen an einem anderen Gerät bearbeitet. Offene Eingaben von hier"
+                " wurden nicht gespeichert."
+            )
+        case Claim.BUSY:
+            st.warning(
+                "Dieses Foto wird gerade bearbeitet, an einem anderen Gerät oder in einem anderen Fenster."
+            )
+    _show_unsaved()
+    st.button("Hier weiterarbeiten", key=f"take_over_{photo_id}", on_click=claim_anyway, args=(photo_id,))
+    return False
+
+
+@st.fragment(run_every=5)
+def _watch(photo_id: int) -> None:
+    """Show the notice soon after another device has taken over, without waiting for an input."""
+    with suppress(StorageError), open_repository() as repo:
+        if not is_held(repo, photo_id):
+            st.rerun()
 
 
 def show_message() -> None:
@@ -111,18 +155,35 @@ def book_form(key: str, initial: BookInput) -> BookInput:
     """What was entered is kept until it is saved, even if another book or page is shown meanwhile."""
     if f"{key}_title" not in st.session_state:
         fill_form(key, st.session_state.get(f"{key}_draft", initial))
-    title = st.text_input("Titel", key=f"{key}_title")
+    st.session_state.setdefault(_FORMS, {})[key] = initial
+    st.text_input("Titel", key=f"{key}_title")
     no_author = st.checkbox(NO_AUTHOR, key=f"{key}_no_author")
-    author = st.text_input("Autor", key=f"{key}_author", disabled=no_author)
+    st.text_input("Autor", key=f"{key}_author", disabled=no_author)
     no_isbn = st.checkbox(NO_ISBN, key=f"{key}_no_isbn")
-    isbn = st.text_input("ISBN", key=f"{key}_isbn", disabled=no_isbn)
+    st.text_input("ISBN", key=f"{key}_isbn", disabled=no_isbn)
+    st.text_input("Verlag (freiwillig)", key=f"{key}_publisher")
+    st.text_input("Jahr (freiwillig)", key=f"{key}_year")
+    st.text_input("Auflage (freiwillig)", key=f"{key}_edition")
+    return _keep_draft(key)
+
+
+def _keep_draft(key: str) -> BookInput:
     entered = BookInput(
-        title=title,
-        author=NO_AUTHOR if no_author else author,
-        isbn=NO_ISBN if no_isbn else isbn,
-        publisher=st.text_input("Verlag (freiwillig)", key=f"{key}_publisher"),
-        year=st.text_input("Jahr (freiwillig)", key=f"{key}_year"),
-        edition=st.text_input("Auflage (freiwillig)", key=f"{key}_edition"),
+        **{field.name: st.session_state[f"{key}_{field.name}"] for field in fields(BookInput)}
     )
+    if st.session_state[f"{key}_no_author"]:
+        entered = replace(entered, author=NO_AUTHOR)
+    if st.session_state[f"{key}_no_isbn"]:
+        entered = replace(entered, isbn=NO_ISBN)
     st.session_state[f"{key}_draft"] = entered
     return entered
+
+
+def _show_unsaved() -> None:
+    """What was entered into the forms last shown, which are not shown now."""
+    forms: dict[str, BookInput] = st.session_state.get(_FORMS, {})
+    for key, initial in forms.items():
+        # Streamlit drops the fields of a form that is not shown; the draft stays.
+        entered = _keep_draft(key) if f"{key}_title" in st.session_state else st.session_state[f"{key}_draft"]
+        if entered != initial:
+            st.text(input_text(entered))

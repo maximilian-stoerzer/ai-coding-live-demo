@@ -1,6 +1,6 @@
 """Interfaces the application needs; the adapters implement them."""
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Mapping, Sequence, Set
 from contextlib import AbstractContextManager
 from datetime import date, datetime
 from decimal import Decimal
@@ -132,6 +132,32 @@ class Repository(Protocol):
 
     def restore(self, record_id: int) -> None:
         """Raises RecordChangedError if the record is not struck."""
+        ...
+
+    def reserve(self, photo_id: int, device: str, now: datetime, *, free_before: datetime) -> bool:
+        """Of several requests one succeeds. A reservation without input since ``free_before`` has ended.
+
+        The device gives up every other photo.
+        """
+        ...
+
+    def holding(self, photo_id: int, device: str, now: datetime) -> AbstractContextManager[None]:
+        """Note an input. Everything in the block is stored, or nothing if the device lost the photo.
+
+        Raises RefusedError in that case.
+        """
+        ...
+
+    def release(self, device: str) -> None:
+        """Give up the photo of the device, if any."""
+        ...
+
+    def holder(self, photo_id: int) -> str | None:
+        """The device that had the photo last, unless it gave it up."""
+        ...
+
+    def reserved_elsewhere(self, device: str, since: datetime) -> Set[int]:
+        """Photos on which another device has made an input after ``since``."""
         ...
 
     def add_activity(self, record_id: int, at: datetime, *, opened: bool) -> None: ...

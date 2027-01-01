@@ -3,10 +3,10 @@
 import json
 import logging
 import sqlite3
-from collections.abc import Iterator, Mapping, Sequence
+from collections.abc import Iterator, Mapping, Sequence, Set
 from contextlib import contextmanager
 from dataclasses import astuple, fields
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path as FilePath
 from types import TracebackType
@@ -29,13 +29,13 @@ from buecherkatalog.kern.model import (
     Shelf,
     Spine,
 )
-from buecherkatalog.kern.ports import RecordChangedError, StorageError
+from buecherkatalog.kern.ports import RecordChangedError, RefusedError, StorageError
 from buecherkatalog.kern.recognition import Box, Reading, Usage
 
 log = logging.getLogger(__name__)
 
 UNREADABLE = "Der Datenbestand ist nicht lesbar oder nicht beschreibbar."
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 SCHEMA = """
 CREATE TABLE shelf (
     id INTEGER PRIMARY KEY,
@@ -130,6 +130,11 @@ CREATE TABLE activity (
     at TEXT NOT NULL,
     opened INTEGER NOT NULL
 );
+CREATE TABLE reservation (
+    photo_id INTEGER PRIMARY KEY REFERENCES photo(id),
+    device TEXT NOT NULL,
+    last_input_at TEXT NOT NULL
+);
 CREATE INDEX record_by_photo ON record (photo_id);
 """
 COMPLETE = (
@@ -178,7 +183,13 @@ class SqliteRepository:
 
     @contextmanager
     def _transaction(self) -> Iterator[None]:
-        """Everything in the block is stored, or nothing."""
+        """Everything in the block is stored, or nothing.
+
+        Within another one it is a part of that, which then must not catch an error and go on.
+        """
+        if self._db.in_transaction:
+            yield
+            return
         try:
             with self._db:
                 yield
@@ -334,6 +345,44 @@ class SqliteRepository:
                 (changed, record_id),
             )
         _expect_change(changed)
+
+    def reserve(self, photo_id: int, device: str, now: datetime, *, free_before: datetime) -> bool:
+        with self._transaction():
+            self._db.execute("DELETE FROM reservation WHERE device = ? AND photo_id <> ?", (device, photo_id))
+            changed = self._db.execute(
+                "INSERT INTO reservation (photo_id, device, last_input_at) VALUES (?, ?, ?)"
+                " ON CONFLICT (photo_id) DO UPDATE"
+                " SET device = excluded.device, last_input_at = excluded.last_input_at"
+                " WHERE device = excluded.device OR last_input_at <= ?",
+                (photo_id, device, _sortable(now), _sortable(free_before)),
+            ).rowcount
+        return changed > 0
+
+    @contextmanager
+    def holding(self, photo_id: int, device: str, now: datetime) -> Iterator[None]:
+        with self._transaction():
+            changed = self._db.execute(
+                "UPDATE reservation SET last_input_at = ? WHERE photo_id = ? AND device = ?",
+                (_sortable(now), photo_id, device),
+            ).rowcount
+            if not changed:
+                raise RefusedError("Das Foto wird inzwischen an einem anderen Gerät bearbeitet.")
+            yield
+
+    def release(self, device: str) -> None:
+        with self._transaction():
+            self._db.execute("DELETE FROM reservation WHERE device = ?", (device,))
+
+    def holder(self, photo_id: int) -> str | None:
+        rows = self._rows("SELECT device FROM reservation WHERE photo_id = ?", (photo_id,))
+        return rows[0]["device"] if rows else None
+
+    def reserved_elsewhere(self, device: str, since: datetime) -> Set[int]:
+        rows = self._rows(
+            "SELECT photo_id FROM reservation WHERE device <> ? AND last_input_at > ?",
+            (device, _sortable(since)),
+        )
+        return {row["photo_id"] for row in rows}
 
     def add_activity(self, record_id: int, at: datetime, *, opened: bool) -> None:
         with self._transaction():
@@ -588,6 +637,11 @@ def _record(row: sqlite3.Row) -> Record:
         # For example after a manual change of the file.
         log.error("record %s cannot be read: %s", row["id"], error)
         raise StorageError(UNREADABLE) from error
+
+
+def _sortable(time: datetime) -> str:
+    """Later times are greater as text too, also when the clocks go back."""
+    return time.astimezone(UTC).isoformat(timespec="microseconds")
 
 
 def _time(value: str | None) -> datetime | None:

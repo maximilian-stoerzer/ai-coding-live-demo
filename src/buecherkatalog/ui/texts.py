@@ -1,12 +1,14 @@
 """Wording shared by the command line and the pages."""
 
 from collections.abc import Mapping, Sequence
+from dataclasses import astuple
 from datetime import datetime
 from decimal import Decimal
 
 from buecherkatalog.adapter.settings import API_KEY, Settings
 from buecherkatalog.anwendung.execute_run import Progress, RunResult
 from buecherkatalog.anwendung.run_report import RunReport
+from buecherkatalog.kern.book_input import BookInput
 from buecherkatalog.kern.catalog import Candidate
 from buecherkatalog.kern.evaluation import Evaluation, Share
 from buecherkatalog.kern.model import NO_AUTHOR, NO_ISBN, Book, Path, Photo, Record, RunOutcome, Spine
@@ -109,6 +111,12 @@ def reading_text(reading: Reading) -> str:
         return "Gelesen: nichts, der Rücken ist nicht lesbar."
     parts = (("Titel", reading.title), ("Autor", reading.author), ("Verlag", reading.publisher))
     return "\n".join(["Gelesen:"] + [f"{name}: {value or '–'}" for name, value in parts])
+
+
+def input_text(entered: BookInput) -> str:
+    names = ("Titel", "Autor", "ISBN", "Verlag", "Jahr", "Auflage")
+    values = zip(names, astuple(entered), strict=True)
+    return "\n".join(["Nicht gespeichert:"] + [f"{name}: {value}" for name, value in values if value])
 
 
 def candidate_text(candidate: Candidate) -> str:

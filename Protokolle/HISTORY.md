@@ -114,3 +114,9 @@
 - Fotos haben keine eigene Adresse mehr, sie stecken in der Seite. Sonst wären sie ohne Anmeldung abrufbar.
 - Schema der Datenbank 3 (Kostengrenze je Lauf); ältere Datenverzeichnisse sind neu einzulesen.
 - Offen: Gerät hinter dem vorgeschalteten Dienst erkennen, sonst sperrt ein Gerät alle aus (ADR 0008).
+
+## 2027-01-01 — BUCH-10: Reservierung je Foto
+- Ein Foto gehört immer nur einem Browserfenster, 15 Minuten ab der letzten Eingabe. Jede Änderung prüft das in derselben
+  Transaktion. Z11 und Z12 sind damit behoben, alle 40 Befunde der beiden Vorprüfungen sind erledigt.
+- Schema der Datenbank 4 (Tabelle `reservation`).
+- Nächster Schritt: BUCH-14.

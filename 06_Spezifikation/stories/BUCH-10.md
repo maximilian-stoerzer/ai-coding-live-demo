@@ -75,6 +75,11 @@ Then  wird die Änderung nicht übernommen, und es erscheint ein Hinweis mit den
 ## Hinweise
 Das Werkzeug kennt Geräte, keine Personen, weil es keine Benutzerkonten gibt; deshalb lässt sich eine Reservierung bewusst übernehmen (AN-11). Ohne diese Story ist die Nacherfassung an einem Arbeitsplatz möglich.
 
+Umsetzung (Phase 07, 01.01.2027): Als Gerät zählt jedes Browserfenster. Wird es geschlossen oder neu geladen, ohne dass der
+Mitarbeiter das Foto verlässt, endet die Reservierung erst nach 15 Minuten; mit „Hier weiterarbeiten“ geht es sofort weiter.
+Auch „Fotos prüfen“ reserviert das angezeigte Foto. Hat ein anderes Gerät das Foto zwischendurch gehabt und wieder
+freigegeben, wird die erste Änderung danach ebenfalls nicht übernommen, damit niemand auf veraltetem Stand speichert.
+
 ## INVEST und Definition of Ready
 - [x] Independent: baut auf BUCH-7, BUCH-8, BUCH-9, BUCH-12 auf, danach für sich lieferbar
 - [x] Negotiable: Bedienung und Umsetzung bleiben offen

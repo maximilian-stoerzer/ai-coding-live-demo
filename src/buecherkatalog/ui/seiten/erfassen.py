@@ -4,10 +4,11 @@ What a button does belongs to the book on the screen: its key names the record a
 book was completed elsewhere or its editions have changed, the key is gone and the click does nothing.
 """
 
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Sequence, Set
 from dataclasses import asdict
 from datetime import datetime
 from functools import partial
+from typing import NoReturn
 from zlib import crc32
 
 import streamlit as st
@@ -19,10 +20,12 @@ from buecherkatalog.kern.catalog import Candidate
 from buecherkatalog.kern.matching import tied_editions
 from buecherkatalog.kern.model import Book, Queue, Record
 from buecherkatalog.ui.activity import note_activity
+from buecherkatalog.ui.reservation import leave_photo, reserved_by_others
 from buecherkatalog.ui.seiten.bausteine import (
     book_form,
     fill_form,
-    save,
+    open_photo,
+    save_change,
     show_message,
     show_spine,
     storage_errors_shown,
@@ -33,6 +36,22 @@ from buecherkatalog.ui.texts import candidate_text, reading_text
 settings = current_settings()
 SHOWN = "shown_record"
 CANDIDATES = "shown_candidates"
+
+
+def stop_idle(repo: SqliteRepository, message: str) -> NoReturn:
+    """There is no book to show."""
+    note_activity(repo, None)
+    leave_photo()
+    st.session_state.pop(SHOWN, None)
+    st.info(message)
+    st.stop()
+
+
+def another_photo() -> None:
+    """Callback: leave the photo that somebody else works on."""
+    leave_photo()
+    st.session_state.pop(SHOWN, None)
+    st.session_state["photo"] = None
 
 
 def choose_photo(repo: SqliteRepository, records: Sequence[Record]) -> Sequence[Record]:
@@ -62,30 +81,33 @@ def notice_lost_record(records: Sequence[Record]) -> None:
         )
 
 
-def next_record(records: Sequence[Record]) -> Record:
-    """The one on the screen as long as it is open, else the first one not skipped."""
+def next_record(records: Sequence[Record], elsewhere: Set[int]) -> Record | None:
+    """The one on the screen as long as it is open, else the first one not skipped on a free photo."""
     shown: Record | None = st.session_state.get(SHOWN)
     if shown and shown in records:
         return shown
+    records = [record for record in records if record.photo_id not in elsewhere]
+    if not records:
+        return None
     skipped: set[int] = st.session_state.setdefault("skipped", set())
     remaining = [record for record in records if record.id not in skipped]
     if not remaining:
         # After the last one it starts all over.
         skipped.difference_update(record.id for record in records)
-        remaining = list(records)
+        remaining = records
     st.session_state[SHOWN] = remaining[0]
     st.session_state.pop(CANDIDATES, None)
     return remaining[0]
 
 
-def finish(action: Callable[[], None], success: str) -> None:
+def finish(repo: SqliteRepository, record: Record, action: Callable[[], None], success: str) -> None:
     """Save and go on to the next book."""
 
     def act() -> None:
         action()
         st.session_state.pop(SHOWN)
 
-    save(act, success)
+    save_change(repo, record.photo_id, act, success)
 
 
 def notice_changes(candidates: Sequence[Candidate]) -> None:
@@ -108,9 +130,11 @@ def confirm(repo: SqliteRepository, record: Record) -> None:
         text.text(candidate_text(candidate))
         if button.button("Diese", key=button_key("candidate", record, candidate)):
             now = datetime.now().astimezone()
-            finish(partial(confirm_edition, repo, record, candidate, now), "Ausgabe bestätigt.")
+            finish(repo, record, partial(confirm_edition, repo, record, candidate, now), "Ausgabe bestätigt.")
     if st.button("Keine passt", key=f"none_{record.id}"):
-        finish(lambda: no_edition_fits(repo, record), "Das Buch steht jetzt in der Nacherfassung.")
+        finish(
+            repo, record, lambda: no_edition_fits(repo, record), "Das Buch steht jetzt in der Nacherfassung."
+        )
 
 
 def as_input(candidate: Candidate) -> BookInput:
@@ -143,13 +167,13 @@ def enter(repo: SqliteRepository, record: Record) -> None:
                     )
                 if chosen:
                     take = partial(record_book, repo, record, as_input(candidate), candidate, now)
-                    finish(take, "Buch erfasst.")
+                    finish(repo, record, take, "Buch erfasst.")
     st.subheader("Oder geben Sie die Angaben ein")
     read = repo.spine(record.spine_id).reading if record.spine_id else None
     entered = book_form(key, BookInput(read.title, read.author, "", read.publisher) if read else BookInput())
     if st.button("Speichern", type="primary", key=f"save_{record.id}"):
         template = st.session_state.get(f"{key}_template")
-        finish(partial(record_book, repo, record, entered, template, now), "Buch erfasst.")
+        finish(repo, record, partial(record_book, repo, record, entered, template, now), "Buch erfasst.")
 
 
 st.title("Erfassen")
@@ -163,11 +187,17 @@ with storage_errors_shown(), open_repository() as repo:
     st.text(", ".join(f"{queue}: {len(records[queue])} offen" for queue in Queue))
     notice_lost_record([record for queue in Queue for record in records[queue]])
     if not records[chosen]:
+        stop_idle(repo, "Hier ist nichts offen.")
+    of_photo = choose_photo(repo, records[chosen])
+    # A photo chosen on purpose is opened even if it is reserved, which offers to take it over.
+    elsewhere = reserved_by_others(repo) if st.session_state["photo"] is None else frozenset[int]()
+    record = next_record(of_photo, elsewhere)
+    if record is None:
+        stop_idle(repo, "Alle Fotos mit offenen Erfassungen werden gerade an anderen Geräten bearbeitet.")
+    if not open_photo(repo, record.photo_id):
         note_activity(repo, None)
-        st.session_state.pop(SHOWN, None)
-        st.info("Hier ist nichts offen.")
+        st.button("Anderes Foto", on_click=another_photo)
         st.stop()
-    record = next_record(choose_photo(repo, records[chosen]))
     note_activity(repo, record.id)
     left, right = st.columns([1, 2])
     with left:

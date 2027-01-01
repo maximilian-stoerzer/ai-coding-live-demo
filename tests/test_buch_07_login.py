@@ -116,11 +116,13 @@ def test_ak5_without_login_there_is_nothing_but_the_login(bench: Bench, app: Cal
     assert not window.sidebar.children
 
 
-def test_ak5_pictures_have_no_address_of_their_own(bench: Bench, page: Callable[[str], AppTest]) -> None:
+@pytest.mark.parametrize("name", ["erfassen.py", "kontrolle.py"])
+def test_ak5_pictures_have_no_address_of_their_own(
+    bench: Bench, page: Callable[[str], AppTest], name: str
+) -> None:
     bench.add_records([edition(1), edition(2)])
-    for name in ("erfassen.py", "kontrolle.py"):
-        (image,) = page(name).run().get("image")
-        assert image.proto.imgs[0].url.startswith("data:image/jpeg;base64,")
+    (image,) = page(name).run().get("image")
+    assert image.proto.imgs[0].url.startswith("data:image/jpeg;base64,")
 
 
 def test_ak6_logout_asks_for_the_password_again(app: Callable[[], AppTest]) -> None:

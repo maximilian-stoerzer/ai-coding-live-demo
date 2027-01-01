@@ -111,8 +111,8 @@ anderes Buch treffen als das angezeigte.
 | Z8 | mittel | BUCH-11-AK4 | „Ersetzt“ geht auch ohne Neuaufnahme und lässt sich nicht zurücknehmen. | im Test | Rücknahme anbieten; warnen, wenn das Regal kein weiteres Foto hat | behoben, `90fbf05` |
 | Z9 | mittel bis gering | BUCH-17, AN-16 | (a) Eine Nummer, die es auf dem Foto nicht gibt, wird nicht gemeldet. (b) Ein gestrichenes und neu angelegtes Buch gilt als fehlend und zugleich als zusätzlich. | nachgewiesen | (a) Zeile melden. (b) Nach gestrichener Erfassung über Foto und ISBN zuordnen; AN-16 ergänzen | behoben, `90fbf05` |
 | Z10 | gering bis mittel | GR10, Threat-Model Nr. 10 | Jede Tabelle hat einen eingebauten CSV-Download; das Verzeichnis ließe sich vor der Freigabe ausgeben. | Knopf im Browser gesehen | Download abschalten | behoben, `90fbf05` |
-| Z11 | gering | BUCH-12 | Ändert ein anderes Fenster dasselbe Buch, wird das eigene Formular ersetzt, mit irreführender Meldung. | im Test | mit BUCH-10 (Reservierung) lösen | mit BUCH-10 |
-| Z12 | gering | BUCH-11-AK3 | „Auf Sicht geprüft“ gilt auch für ein Buch, das seit der Anzeige hinzukam. | im Test | mit BUCH-10 lösen | mit BUCH-10 |
+| Z11 | gering | BUCH-12 | Ändert ein anderes Fenster dasselbe Buch, wird das eigene Formular ersetzt, mit irreführender Meldung. | im Test | mit BUCH-10 (Reservierung) lösen | behoben mit BUCH-10 |
+| Z12 | gering | BUCH-11-AK3 | „Auf Sicht geprüft“ gilt auch für ein Buch, das seit der Anzeige hinzukam. | im Test | mit BUCH-10 lösen | behoben mit BUCH-10 |
 | Z13 | gering | BUCH-11-AK6 | Ein schon angezeigtes Foto erscheint nach dem Löschen der Datei weiter. | im Test | Änderung der Datei berücksichtigen | behoben, `90fbf05` |
 | Z14 | gering | BUCH-8, BUCH-9 | Gelesener Text und „Später“ stehen unter dem hohen Bildausschnitt. | im Browser | über das Bild setzen, Höhe begrenzen | behoben, `90fbf05` |
 | Z15 | gering | BUCH-18-AK2 | Lesen vor einer langen Pause wird nicht gemessen, weil der Browser nur Klicks meldet. | aus dem Code | auf der Seite nennen | behoben, `90fbf05` |

@@ -131,3 +131,7 @@
 - CSV und Excel aus dem freigegebenen Verzeichnis, Ablage im Ordner `ausgabe`, ohne Regal und Foto. Schutz vor Formeln.
 - Neue Abhängigkeit `openpyxl` (ADR 0004, Folge-Aktion); in `requirements-dev.lock` nur Zugänge.
 - Nächster Schritt: zweiter Teil von BUCH-7 (Verschlüsselung, Zertifikat, Test am Android-Handy), danach BUCH-21.
+
+## 2027-01-01 — Versuch am Android-Handy (ADR 0008)
+- HTTPS, Livebild, Live-Scan und Bedienung des Werkzeugs mit einem selbst ausgestellten Zertifikat gelungen (Angabe des Autors).
+- Offen: Zertifikat ohne Einrichtung am Handy (BUCH-7-AK3) und Let's Encrypt.

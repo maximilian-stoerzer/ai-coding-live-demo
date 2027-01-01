@@ -55,6 +55,16 @@ Verschlüsselung und Zertifikat folgen am Ende. Die Oberfläche bleibt bis dahin
 Sperre zählt Fehlversuche je Netzadresse. Hinter einem vorgeschalteten Dienst (Nr. 2) sieht das Werkzeug nur dessen Adresse,
 ein einziges Gerät könnte also alle aussperren. Das ist mit dem zweiten Teil zu lösen.
 
+**Versuch am Android-Handy, 01.01.2027, 18:06 bis 18:21 (durchgeführt vom Autor):** Testweg ohne Domain und ohne Let's Encrypt. Caddy
+stellte ein Zertifikat einer eigenen Zertifizierungsstelle für die Adresse des Laptops aus, das Stammzertifikat wurde am Handy installiert.
+Der Autor meldet alle Schritte als gelungen: Aufruf über HTTPS, Livebild und Live-Scan auf einer Streamlit-Testseite, danach Anmelden, Nacherfassen und
+Abmelden im Werkzeug mit einer Kopie der Probedaten (Erfassung um 18:20:21 in der Datenbank).
+- **Belegt damit:** Livebild und Barcode-Leser laufen in einer Streamlit-Komponente auf diesem Handy. Alle gelesenen ISBN waren richtig (Angabe des Autors, 18:28:51; vorgesehen waren fünf Bücher). Gelesen hat der Leser von
+  Chrome (`BarcodeDetector`), denn die Testseite enthielt keinen anderen. Das Werkzeug ist hinter Caddy bedienbar.
+- **Nicht belegt:** Zertifikat ohne Einrichtung am Handy (BUCH-7-AK3), Ausstellung und Erneuerung durch Let's Encrypt, mehrere Geräte
+  zugleich. Lesedauer und angezeigter Leser wurden nicht erfasst, Modell und Android-Version nicht genannt.
+- **Unverändert:** Für den Betrieb gilt Option 1. Das selbst ausgestellte Zertifikat war nur der Testweg.
+
 ## Pro/Contra der Optionen
 ### Option 1
 - Gut: nichts am Handy einzurichten, Erneuerung selbsttätig · Schlecht: Domain, DNS-Schlüssel, einmalige Einrichtung durch den Entwickler

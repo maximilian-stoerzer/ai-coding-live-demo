@@ -202,7 +202,7 @@ Siehe `NFR-Spezifikation.md` (NFR-01 bis NFR-11) und Abschnitt 1.
 | 5 | Anfragegrenzen der Kataloge (ADR 0003) | Lauf dauert länger als einen Tag | Drossel, mehrere Quellen, Messung der Sekunden je Buch |
 | 6 | Vorversuch und Probe an Fotos eines privaten Regals, ohne Handerfassung als Referenz (`vorversuch/Bericht.md`) | Richtigkeit der Titel und ISBN und die Quote im Antiquariat unbekannt | Nachmessung mit Handerfassung zur Abnahme; Fotos aus dem Antiquariat |
 | 7 | Oberfläche ohne Unit-Tests (ADR 0005) | Fehler in der Bedienung fallen erst im UAT auf | Fachlogik im Kern; UAT-Drehbuch |
-| 8 | Weg über Domain, Zertifikat und Livebild der Handykamera nur recherchiert (ADR 0008) | kein Zugang vom Handy, keine gleichzeitige Nacherfassung | Versuch an einem Android-Gerät vor BUCH-7 (Zielgeräte seit 23.12.2026 nur Android); ohne ihn bleibt ein Arbeitsplatz |
+| 8 | Weg über Domain und Let's Encrypt nur recherchiert; Livebild und Scan am 01.01.2027 an einem Android-Handy mit Testzertifikat gelungen (ADR 0008) | kein Zugang vom Handy, keine gleichzeitige Nacherfassung | Domain und Zertifikat mit dem zweiten Teil von BUCH-7 an einem Android-Gerät prüfen; gelingt das nicht, bleibt ein Arbeitsplatz |
 
 ### 12. Glossar
 `04_Grobkonzept/Glossar.md`. Zusätzlich hier verwendet: **Port** (Schnittstelle des Kerns zu einem Dienst),
@@ -706,6 +706,16 @@ verschlüsselte Zugang und BUCH-21 zu ändern.
 Verschlüsselung und Zertifikat folgen am Ende. Die Oberfläche bleibt bis dahin an den eigenen Rechner gebunden. `OFFEN:` Die
 Sperre zählt Fehlversuche je Netzadresse. Hinter einem vorgeschalteten Dienst (Nr. 2) sieht das Werkzeug nur dessen Adresse,
 ein einziges Gerät könnte also alle aussperren. Das ist mit dem zweiten Teil zu lösen.
+
+**Versuch am Android-Handy, 01.01.2027, 18:06 bis 18:21 (durchgeführt vom Autor):** Testweg ohne Domain und ohne Let's Encrypt. Caddy
+stellte ein Zertifikat einer eigenen Zertifizierungsstelle für die Adresse des Laptops aus, das Stammzertifikat wurde am Handy installiert.
+Der Autor meldet alle Schritte als gelungen: Aufruf über HTTPS, Livebild und Live-Scan auf einer Streamlit-Testseite, danach Anmelden, Nacherfassen und
+Abmelden im Werkzeug mit einer Kopie der Probedaten (Erfassung um 18:20:21 in der Datenbank).
+- **Belegt damit:** Livebild und Barcode-Leser laufen in einer Streamlit-Komponente auf diesem Handy. Alle gelesenen ISBN waren richtig (Angabe des Autors, 18:28:51; vorgesehen waren fünf Bücher). Gelesen hat der Leser von
+  Chrome (`BarcodeDetector`), denn die Testseite enthielt keinen anderen. Das Werkzeug ist hinter Caddy bedienbar.
+- **Nicht belegt:** Zertifikat ohne Einrichtung am Handy (BUCH-7-AK3), Ausstellung und Erneuerung durch Let's Encrypt, mehrere Geräte
+  zugleich. Lesedauer und angezeigter Leser wurden nicht erfasst, Modell und Android-Version nicht genannt.
+- **Unverändert:** Für den Betrieb gilt Option 1. Das selbst ausgestellte Zertifikat war nur der Testweg.
 
 ### Pro/Contra der Optionen
 #### Option 1

@@ -14,6 +14,7 @@ Die Vormerkung „hier die nacherfassung ergänzen“ (`vormerkung.md`) ist mit 
 | Nr. | Zeitpunkt | Frage oder Vorschlag der KI | Antwort des Autors (Wortlaut) | Status |
 |---|---|---|---|---|
 | A7 | 23.12.2026, 20:43:29 | Push der lokalen Commits auf `phasenbeispiel` | „ich teste morgen, commite die heutige arbeit + push“ | entschieden: gepusht am 23.12.2026 |
-| A8 | vorgelegt 23.12.2026, 19:46 | ADR 0006, Schritt 4: auch bei mehr als zehn passenden Ausgaben automatisch übernehmen, wenn genau eine zum Verlag passt? Vorschlag der KI: nein, in die Nacherfassung | noch keine | `OFFEN` |
+| A8 | vorgelegt 23.12.2026, 19:46 | ADR 0006, Schritt 4: auch bei mehr als zehn passenden Ausgaben automatisch übernehmen, wenn genau eine zum Verlag passt? Vorschlag der KI: nein, in die Nacherfassung | 01.01.2027, 16:56:13: „ADR006 ok“ | entschieden: mehr als zehn gehen immer in die Nacherfassung |
 | A9 | vorgelegt 24.12.2026, 17:00:34 | Rote Prüfungen in Pull Request 1: Token in `ci.yml` nur mit Leserecht übergeben, `.gitkeep` vom Vermerk `/simplify` ausnehmen, „Dependency graph“ im Repository einschalten | 01.01.2027, 14:54:54: „ja“ | entschieden; Token und `.gitkeep` umgesetzt (Commit `cf45727`), „Dependency graph“ am 01.01.2027 vom Autor eingeschaltet |
 | A10 | vorgelegt 01.01.2027, 16:40:17 | Zusätzlicher Schritt in `ci.yml`, der alle Commits nach Geheimnissen durchsucht | 01.01.2027, 16:44:15: „ja“ | entschieden; umgesetzt (Commit `6b19c23`) |
+| A11 | 01.01.2027, 16:48 | Offen vor BUCH-7: HTTPS-Test am Android-Handy | 01.01.2027, 16:56:13: „https machen wir am ende / nicht so wichtig“ | entschieden: Test am Ende, nicht mehr vor BUCH-7 |

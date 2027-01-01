@@ -49,7 +49,8 @@ Was dort erfasst wird, bleibt in den Probedaten. Für den normalen Betrieb ein n
 2. **Fotos und Lauf:** Fotos einlesen, dann den Lauf starten. Er sendet jedes neue Foto an den Erkennungsdienst und **kostet Geld**.
    Er hält an der Kostengrenze an, bei abgelehntem Schlüssel und wenn der Dienst fünfmal hintereinander versagt. Der nächste Start setzt
    ihn fort; gespeicherte Antworten werden nicht erneut bezahlt. Nach einer Zeitüberschreitung kann der Dienst ein Foto trotzdem
-   berechnet haben; das steht dann als Grund beim Foto. Automatisch übernommen wird nur, wenn die Kataloge alle Treffer geliefert haben.
+   berechnet haben; das steht dann als Grund beim Foto. Automatisch übernommen wird nur, wenn die Kataloge alle
+   Treffer geliefert haben und höchstens zehn Ausgaben gleich gut passen.
 3. **Erfassen:** Unter „Ausgabe bestätigen“ die Ausgabe wählen, die im Regal steht. Unter „Nacherfassung“ einen Kandidaten übernehmen
    oder die Angaben eintippen. „Später“ überspringt ein Buch, Eingetipptes bleibt dabei erhalten, solange das Browserfenster offen ist.
    Unter „Foto“ lassen sich die Bücher eines Fotos auswählen.

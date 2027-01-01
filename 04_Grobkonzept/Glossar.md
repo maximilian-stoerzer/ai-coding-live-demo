@@ -29,7 +29,7 @@
 | Lesesicherheit | Zahl von 0 bis 1, mit der der Erkennungsdienst angibt, wie sicher er Titel und Autor eines Buchrückens gelesen hat | Zuversicht, Konfidenz (Sprachgebrauch der Auftraggeberin). Nicht: Genauigkeit | ADR 0006, HD H4 |
 | Übereinstimmung | Anteil der gelesenen Wörter von Titel und Autor, die im Katalogeintrag vorkommen | – | ADR 0006 |
 | Gesamtzuversicht | abgelöster Begriff der Fassungen bis 0.2; ersetzt durch „Werk sicher erkannt“ und „Ausgabe eindeutig“ | nicht mehr verwenden | V2, C |
-| Ausgabe eindeutig | genau eine Ausgabe passt am besten oder genau eine passt zum gelesenen Verlag | – | ADR 0006 |
+| Ausgabe eindeutig | genau eine Ausgabe passt am besten, oder von höchstens zehn gleich guten passt genau eine zum gelesenen Verlag (Obergrenze seit 01.01.2027) | – | ADR 0006 |
 | Werk | ein Titel eines Autors, unabhängig von der Ausgabe | Nicht: Ausgabe | C |
 | Werk sicher erkannt | Übereinstimmung mit dem Katalog mindestens 90 % und Lesesicherheit mindestens 50 % | – | C, S1 in `05_Architektur/input/antworten.md`, ADR 0006 |
 | Verifizierter Treffer | Werk sicher erkannt, Ausgabe eindeutig, ISBN vorhanden | – | V2, V3, C |

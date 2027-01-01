@@ -46,6 +46,10 @@ Versuch am Gerät ist zurückgestellt und steht weiterhin vor BUCH-7. Wo diese A
 - **Zu Nr. 8:** Chrome auf Android bringt einen eigenen Barcode-Leser mit (`BarcodeDetector`, Format `ean_13`, nur über HTTPS). Er wird zuerst versucht, eine mitgelieferte Bibliothek nur, wenn er am Gerät nicht genügt. Die Quellen widersprechen sich: Chrome nennt Android ab Version 83 mit Google Play Services (https://developer.chrome.com/docs/capabilities/shape-detection), caniuse erst ab Version 151 (https://caniuse.com/mdn-api_barcodedetector). Der Versuch am Gerät entscheidet.
 - **Unverändert:** HTTPS mit eigener Domain, Kennwörter, kein Kamerabild verlässt das Handy.
 
+**Reihenfolge, 01.01.2027 (Entscheidung des Autors):** Der Versuch am Gerät rückt ans Ende und steht nicht mehr vor BUCH-7.
+Folge: Bis er gelungen ist, bleibt das Werkzeug nur auf dem eigenen Rechner erreichbar. Scheitert er, sind der
+verschlüsselte Zugang und BUCH-21 zu ändern.
+
 ## Pro/Contra der Optionen
 ### Option 1
 - Gut: nichts am Handy einzurichten, Erneuerung selbsttätig · Schlecht: Domain, DNS-Schlüssel, einmalige Einrichtung durch den Entwickler

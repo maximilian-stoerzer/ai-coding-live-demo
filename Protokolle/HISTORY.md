@@ -103,3 +103,8 @@
   also nicht, dass die übrigen Commits frei von Geheimnissen sind.
 - Erledigt am selben Tag (A10): „Dependency graph“ ist eingeschaltet, ein eigener Schritt durchsucht alle Commits. Alle fünf
   Prüfungen sind grün, kein Geheimnis gefunden. Der Pull Request bleibt ein Entwurf.
+
+## 2027-01-01 — ADR 0006 geändert, HTTPS-Test ans Ende
+- Mehr als zehn gleichauf liegende Ausgaben gehen immer in die Nacherfassung (A8). Probedaten: 107 statt 110 von 249 Büchern
+  kommen ohne Nacherfassung aus (43 statt 44 %).
+- Der HTTPS-Test am Android-Handy steht nicht mehr vor BUCH-7, sondern am Ende (A11).

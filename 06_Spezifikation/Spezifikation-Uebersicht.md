@@ -146,8 +146,8 @@ Phase 08 und die Probe in Phase 10.
 
 ADR 0008 ist seit dem 23.12.2026, 17:17, angenommen (F2;
 `05_Architektur/entscheidungen/0008-zugriff-lokales-netz.md`). Auf ihr bauen auf: BUCH-7, BUCH-10, BUCH-14, BUCH-15, BUCH-20, BUCH-21. Die Liste folgt aus den
-Abhängigkeiten im Backlog und wird vom Prüfskript nachgerechnet. Vor BUCH-7 ist der Weg an einem
-Android-Gerät auszuprobieren; scheitert er, betrifft das diese sechs Stories und nicht die übrigen 15.
+Abhängigkeiten im Backlog und wird vom Prüfskript nachgerechnet. Der Weg ist an einem Android-Gerät
+auszuprobieren, seit dem 01.01.2027 erst am Ende; scheitert er, betrifft das diese sechs Stories und nicht die übrigen 15.
 
 ## Annahmen der KI
 
@@ -179,7 +179,7 @@ Die Spalte „Stand“ nennt die Annahmen V1 bis V14 der Fassung 0.1, die der Au
 
 ## Offene Punkte
 
-- `OFFEN:` Domain, Zertifikat und Scan im Livebild an einem Android-Gerät ausprobieren; vom Autor am 23.12.2026 zurückgestellt, vor der Umsetzung von BUCH-7 nachzuholen, zuständig: Autor.
+- `OFFEN:` Domain, Zertifikat und Scan im Livebild an einem Android-Gerät ausprobieren; vom Autor am 23.12.2026 zurückgestellt und am 01.01.2027 ans Ende gelegt, vor der Abnahme von BUCH-7-AK3, zuständig: Autor.
 - `OFFEN:` Kosten der Domain und ihr Inhaber; vor Phase 10, zuständig: Eigentümerin.
 - `OFFEN:` Nutzungsbedingungen von Google Books, Lizenzen von K10plus und lobid, Verschlüsselung bei B3Kat; vor dem Einschalten, zuständig: Autor.
 - `OFFEN:` Stichprobe der Eigentümerin vor der Freigabe (HD O1); Phase 08, zuständig: Autor.
@@ -199,6 +199,8 @@ Die Spalte „Stand“ nennt die Annahmen V1 bis V14 der Fassung 0.1, die der Au
 | Datum | Änderung | Betroffen | Entscheidung |
 |---|---|---|---|
 | 23.12.2026, 17:37 | Zielgeräte für den Zugang vom Handy sind nur Android-Handys, das iPhone entfällt. | BUCH-7-AK3, BUCH-21 (Hinweis), ADR 0008 | Autor |
+| 01.01.2027, 16:56 | Bei mehr als zehn gleichauf liegenden Ausgaben immer Nacherfassung, auch wenn genau eine zum Verlag passt. | BUCH-4, Tabelle 1, ADR 0006 | Autor |
+| 01.01.2027, 16:56 | Der Versuch mit HTTPS am Android-Gerät rückt ans Ende und ist keine Voraussetzung mehr für den Beginn von BUCH-7. | BUCH-7, ADR 0008 | Autor |
 
 ## Umfang gegenüber der klassischen Schätzung
 
@@ -225,4 +227,4 @@ alle Stories am 23.12.2026 abgenommen und dabei nach eigener Angabe die Stories 
 ## Fazit
 
 Jede Anforderung hat prüfbare Kriterien, und jedes Kriterium nennt, was es deckt. Die Spezifikation ist
-freigegeben und bereit für Phase 07. Vor BUCH-7 steht der Versuch mit HTTPS am Gerät.
+freigegeben und bereit für Phase 07. Der Versuch mit HTTPS am Gerät folgt am Ende.

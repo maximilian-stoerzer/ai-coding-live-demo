@@ -137,11 +137,12 @@ def decide(
         return Decision(Queue.RECORD, similarity, len(tied))
     if all_found and len(tied) == 1:
         return Decision(None, similarity, 1, tied[0])
+    if len(tied) > MAX_CHOICES:
+        return Decision(Queue.RECORD, similarity, len(tied))
     matching = [entry for entry in tied if rules.same_publisher(reading.publisher, entry.all_publishers)]
     if all_found and len(matching) == 1:
         return Decision(None, similarity, len(tied), matching[0])
-    queue = Queue.RECORD if len(tied) > MAX_CHOICES else Queue.CONFIRM
-    return Decision(queue, similarity, len(tied))
+    return Decision(Queue.CONFIRM, similarity, len(tied))
 
 
 def _rounded(value: float) -> Decimal:

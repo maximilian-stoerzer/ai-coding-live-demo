@@ -153,8 +153,8 @@ Phase 08 und die Probe in Phase 10.
 
 ADR 0008 ist seit dem 23.12.2026, 17:17, angenommen (F2;
 `05_Architektur/entscheidungen/0008-zugriff-lokales-netz.md`). Auf ihr bauen auf: BUCH-7, BUCH-10, BUCH-14, BUCH-15, BUCH-20, BUCH-21. Die Liste folgt aus den
-Abhängigkeiten im Backlog und wird vom Prüfskript nachgerechnet. Vor BUCH-7 ist der Weg an einem
-Android-Gerät auszuprobieren; scheitert er, betrifft das diese sechs Stories und nicht die übrigen 15.
+Abhängigkeiten im Backlog und wird vom Prüfskript nachgerechnet. Der Weg ist an einem Android-Gerät
+auszuprobieren, seit dem 01.01.2027 erst am Ende; scheitert er, betrifft das diese sechs Stories und nicht die übrigen 15.
 
 ## Annahmen der KI
 
@@ -186,7 +186,7 @@ Die Spalte „Stand“ nennt die Annahmen V1 bis V14 der Fassung 0.1, die der Au
 
 ## Offene Punkte
 
-- `OFFEN:` Domain, Zertifikat und Scan im Livebild an einem Android-Gerät ausprobieren; vom Autor am 23.12.2026 zurückgestellt, vor der Umsetzung von BUCH-7 nachzuholen, zuständig: Autor.
+- `OFFEN:` Domain, Zertifikat und Scan im Livebild an einem Android-Gerät ausprobieren; vom Autor am 23.12.2026 zurückgestellt und am 01.01.2027 ans Ende gelegt, vor der Abnahme von BUCH-7-AK3, zuständig: Autor.
 - `OFFEN:` Kosten der Domain und ihr Inhaber; vor Phase 10, zuständig: Eigentümerin.
 - `OFFEN:` Nutzungsbedingungen von Google Books, Lizenzen von K10plus und lobid, Verschlüsselung bei B3Kat; vor dem Einschalten, zuständig: Autor.
 - `OFFEN:` Stichprobe der Eigentümerin vor der Freigabe (HD O1); Phase 08, zuständig: Autor.
@@ -206,6 +206,8 @@ Die Spalte „Stand“ nennt die Annahmen V1 bis V14 der Fassung 0.1, die der Au
 | Datum | Änderung | Betroffen | Entscheidung |
 |---|---|---|---|
 | 23.12.2026, 17:37 | Zielgeräte für den Zugang vom Handy sind nur Android-Handys, das iPhone entfällt. | BUCH-7-AK3, BUCH-21 (Hinweis), ADR 0008 | Autor |
+| 01.01.2027, 16:56 | Bei mehr als zehn gleichauf liegenden Ausgaben immer Nacherfassung, auch wenn genau eine zum Verlag passt. | BUCH-4, Tabelle 1, ADR 0006 | Autor |
+| 01.01.2027, 16:56 | Der Versuch mit HTTPS am Android-Gerät rückt ans Ende und ist keine Voraussetzung mehr für den Beginn von BUCH-7. | BUCH-7, ADR 0008 | Autor |
 
 ## Umfang gegenüber der klassischen Schätzung
 
@@ -232,7 +234,7 @@ alle Stories am 23.12.2026 abgenommen und dabei nach eigener Angabe die Stories 
 ## Fazit
 
 Jede Anforderung hat prüfbare Kriterien, und jedes Kriterium nennt, was es deckt. Die Spezifikation ist
-freigegeben und bereit für Phase 07. Vor BUCH-7 steht der Versuch mit HTTPS am Gerät.
+freigegeben und bereit für Phase 07. Der Versuch mit HTTPS am Gerät folgt am Ende.
 
 ---
 
@@ -666,7 +668,8 @@ Then  entsteht keine automatische Übernahme, und das Buch steht offen in der Na
 | 0,95 | 1,00 | 2 | beiden | Ausgabe bestätigen |
 | 0,95 | 1,00 | 10 | keiner | Ausgabe bestätigen |
 | 0,95 | 1,00 | 11 | keiner | Nacherfassung |
-| 0,95 | 1,00 | 11 | genau einer | automatisch |
+| 0,95 | 1,00 | 10 | genau einer | automatisch |
+| 0,95 | 1,00 | 11 | genau einer | Nacherfassung |
 | 0,95 | kein Eintrag mit ISBN | 0 | – | Nacherfassung |
 
 ### Tabelle 2 — Übereinstimmung
@@ -694,7 +697,7 @@ Then  entsteht keine automatische Übernahme, und das Buch steht offen in der Na
 | DK | Dorling Kindersley | ja, über die Liste gleichbedeutender Namen |
 
 ## Hinweise
-Tabelle 1 folgt den Rechenbeispielen und der Prüfreihenfolge der ADR 0006. Die Liste gleichbedeutender Verlagsnamen ist einstellbar und beginnt mit „DK“ und „Dorling Kindersley“ (AN-6). Auch für den Abstand 0,1 werden die Werte vorher auf zwei Nachkommastellen gerundet (AN-7); an den 249 Buchrücken des Vorversuchs ändert das kein Ergebnis.
+Tabelle 1 folgt den Rechenbeispielen und der Prüfreihenfolge der ADR 0006. Geändert am 01.01.2027 (Entscheidung des Autors, Phase 07 A8): Bei elf gleichauf liegenden Ausgaben geht das Buch auch dann in die Nacherfassung, wenn genau eine zum Verlag passt; zuvor „automatisch“. Die Liste gleichbedeutender Verlagsnamen ist einstellbar und beginnt mit „DK“ und „Dorling Kindersley“ (AN-6). Auch für den Abstand 0,1 werden die Werte vorher auf zwei Nachkommastellen gerundet (AN-7); an den 249 Buchrücken des Vorversuchs ändert das kein Ergebnis.
 
 ## INVEST und Definition of Ready
 - [x] Independent: baut auf BUCH-3 auf, danach für sich lieferbar
@@ -2072,6 +2075,10 @@ Entscheidung des Autors (17:37): Die Handys sind Android-Geräte; für das iPhon
 Versuch am Gerät ist zurückgestellt und steht weiterhin vor BUCH-7. Wo diese ADR „iPhone und Android“ nennt, gilt Android.
 - **Zu Nr. 8:** Chrome auf Android bringt einen eigenen Barcode-Leser mit (`BarcodeDetector`, Format `ean_13`, nur über HTTPS). Er wird zuerst versucht, eine mitgelieferte Bibliothek nur, wenn er am Gerät nicht genügt. Die Quellen widersprechen sich: Chrome nennt Android ab Version 83 mit Google Play Services (https://developer.chrome.com/docs/capabilities/shape-detection), caniuse erst ab Version 151 (https://caniuse.com/mdn-api_barcodedetector). Der Versuch am Gerät entscheidet.
 - **Unverändert:** HTTPS mit eigener Domain, Kennwörter, kein Kamerabild verlässt das Handy.
+
+**Reihenfolge, 01.01.2027 (Entscheidung des Autors):** Der Versuch am Gerät rückt ans Ende und steht nicht mehr vor BUCH-7.
+Folge: Bis er gelungen ist, bleibt das Werkzeug nur auf dem eigenen Rechner erreichbar. Scheitert er, sind der
+verschlüsselte Zugang und BUCH-21 zu ändern.
 
 ## Pro/Contra der Optionen
 ### Option 1

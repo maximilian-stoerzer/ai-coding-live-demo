@@ -84,7 +84,8 @@ Then  entsteht keine automatische Übernahme, und das Buch steht offen in der Na
 | 0,95 | 1,00 | 2 | beiden | Ausgabe bestätigen |
 | 0,95 | 1,00 | 10 | keiner | Ausgabe bestätigen |
 | 0,95 | 1,00 | 11 | keiner | Nacherfassung |
-| 0,95 | 1,00 | 11 | genau einer | automatisch |
+| 0,95 | 1,00 | 10 | genau einer | automatisch |
+| 0,95 | 1,00 | 11 | genau einer | Nacherfassung |
 | 0,95 | kein Eintrag mit ISBN | 0 | – | Nacherfassung |
 
 ### Tabelle 2 — Übereinstimmung
@@ -112,7 +113,7 @@ Then  entsteht keine automatische Übernahme, und das Buch steht offen in der Na
 | DK | Dorling Kindersley | ja, über die Liste gleichbedeutender Namen |
 
 ## Hinweise
-Tabelle 1 folgt den Rechenbeispielen und der Prüfreihenfolge der ADR 0006. Die Liste gleichbedeutender Verlagsnamen ist einstellbar und beginnt mit „DK“ und „Dorling Kindersley“ (AN-6). Auch für den Abstand 0,1 werden die Werte vorher auf zwei Nachkommastellen gerundet (AN-7); an den 249 Buchrücken des Vorversuchs ändert das kein Ergebnis.
+Tabelle 1 folgt den Rechenbeispielen und der Prüfreihenfolge der ADR 0006. Geändert am 01.01.2027 (Entscheidung des Autors, Phase 07 A8): Bei elf gleichauf liegenden Ausgaben geht das Buch auch dann in die Nacherfassung, wenn genau eine zum Verlag passt; zuvor „automatisch“. Die Liste gleichbedeutender Verlagsnamen ist einstellbar und beginnt mit „DK“ und „Dorling Kindersley“ (AN-6). Auch für den Abstand 0,1 werden die Werte vorher auf zwei Nachkommastellen gerundet (AN-7); an den 249 Buchrücken des Vorversuchs ändert das kein Ergebnis.
 
 ## INVEST und Definition of Ready
 - [x] Independent: baut auf BUCH-3 auf, danach für sich lieferbar

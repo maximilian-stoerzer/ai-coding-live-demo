@@ -76,6 +76,10 @@ bisherigen automatischen Übernahmen blieben gleich, vier kamen hinzu. Eine davo
 wurde als „Das Werk“ übernommen, eine Sammelausgabe desselben Verlags; 371 Ausgaben liegen gleichauf. Das folgt Schritt 4 der ADR 0006
 (genau ein passender Verlag, auch bei mehr als zehn Ausgaben) und ist unverändert, bis der Autor anders entscheidet.
 
+**Nachtrag vom 01.01.2027 (A8):** Der Autor hat entschieden, mehr als zehn Ausgaben gehen immer in die Nacherfassung. In den
+Probedaten betrifft das drei Bücher: 27 automatisch, 80 Ausgabe bestätigen, 142 Nacherfassung. Ohne Nacherfassung kommen
+107 von 249 Büchern aus (43 %). Berechnet aus den gespeicherten Werten, die Kataloge wurden nicht neu abgefragt.
+
 ## Nicht geprüft
 
 Suche nach Geheimnissen mit gitleaks und die Pipeline unter Linux (laufen erst nach dem Push), echte Aufrufe des Erkennungsdienstes,

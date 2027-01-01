@@ -61,7 +61,8 @@ def candidates(similarities: list[float], matching_publishers: int = 0) -> list[
         (0.95, 1.00, 2, 2, Queue.CONFIRM),
         (0.95, 1.00, 10, 0, Queue.CONFIRM),
         (0.95, 1.00, 11, 0, Queue.RECORD),
-        (0.95, 1.00, 11, 1, None),
+        (0.95, 1.00, 10, 1, None),
+        (0.95, 1.00, 11, 1, Queue.RECORD),
         (0.95, 1.00, 0, 0, Queue.RECORD),
     ],
 )

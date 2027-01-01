@@ -2,8 +2,9 @@
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime
 
+from buecherkatalog.anwendung.release_directory import changing
 from buecherkatalog.kern.ports import PhotoSource, Repository
 from buecherkatalog.kern.shelf_folder import FolderNameError, ShelfFolder, name_key, parse_folder_name
 
@@ -22,7 +23,10 @@ class ImportResult:
     """Folder or file that was not read in, with the reason."""
 
 
-def import_photos(source: PhotoSource, repo: Repository, *, confirmed: bool, today: date) -> ImportResult:
+def import_photos(
+    source: PhotoSource, repo: Repository, *, confirmed: bool, today: date, seen: datetime | None = None
+) -> ImportResult:
+    """``seen``: the release of the directory that new photos may cancel; else they raise RefusedError."""
     if not confirmed:
         raise ConfirmationMissingError
 
@@ -66,7 +70,9 @@ def import_photos(source: PhotoSource, repo: Repository, *, confirmed: bool, tod
         files = [f"{name}/{file}" for file in folders[name]]
         new = [file for file in files if name_key(file) not in known_files]
         label = shelf.label if shelf else folder.label
-        result.added += repo.add_photos(label, folder.photo_date, new)
+        if new:
+            with changing(repo, seen):
+                result.added += repo.add_photos(label, folder.photo_date, new)
 
     for entry in source.stray_entries():
         result.problems[entry] = "liegt nicht direkt in einem Regalordner"

@@ -7,7 +7,7 @@ from datetime import datetime, timedelta
 from threading import Barrier
 
 import pytest
-from bench import BOOK, NOW, Bench, edition, fill, press, reload
+from bench import BOOK, NOW, Bench, edition, fill, press, reload, warnings
 from streamlit.testing.v1 import AppTest
 
 from buecherkatalog.adapter.sqlite_repository import SqliteRepository
@@ -57,10 +57,6 @@ def book(bench: Bench, record: Record) -> str | None:
 
 def reserved(bench: Bench) -> list[int]:
     return [photo.id for photo in bench.photos if bench.repo.holder(photo.id)]
-
-
-def warnings(page: AppTest) -> str:
-    return " ".join(element.value for element in page.warning)
 
 
 def shown_file(page: AppTest) -> str:

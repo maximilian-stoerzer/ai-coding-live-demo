@@ -1,14 +1,34 @@
 """The directory of books with the photos of every entry (BUCH-13)."""
 
+from datetime import datetime
+
 import streamlit as st
 
+from buecherkatalog.anwendung.release_directory import release_directory
 from buecherkatalog.kern.directory import build_directory
-from buecherkatalog.ui.seiten.bausteine import show_photo, storage_errors_shown
+from buecherkatalog.kern.ports import Repository
+from buecherkatalog.ui.login import current_role
+from buecherkatalog.ui.seiten.bausteine import save, show_message, show_photo, storage_errors_shown
 from buecherkatalog.ui.session import open_repository
-from buecherkatalog.ui.texts import book_label
+from buecherkatalog.ui.texts import book_label, moment
+
+
+def show_release(repo: Repository) -> None:
+    released = repo.released_at()
+    if released:
+        st.success(f"Stand: freigegeben am {moment(released)}")
+        return
+    st.text("Stand: in Arbeit")
+    role = current_role()
+    if role and st.button("Verzeichnis freigeben"):
+        now = datetime.now().astimezone()
+        save(lambda: release_directory(repo, now, role), "Das Verzeichnis ist freigegeben.")
+
 
 st.title("Verzeichnis")
+show_message()
 with storage_errors_shown(), open_repository() as repo:
+    show_release(repo)
     entries = build_directory(repo.all_records())
     photos = {photo.id: photo for photo in repo.photos()}
     if not entries:

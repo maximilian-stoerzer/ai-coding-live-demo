@@ -1,9 +1,9 @@
 """The directory of books: equal books become one entry with a number of copies (GR4)."""
 
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 
-from buecherkatalog.kern.model import NO_ISBN, Book, Record, RecordStatus
+from buecherkatalog.kern.model import NO_ISBN, Book, Photo, PhotoStatus, Record, RecordStatus
 
 
 @dataclass(frozen=True, slots=True)
@@ -28,3 +28,17 @@ def build_directory(records: Iterable[Record]) -> Sequence[DirectoryEntry]:
         groups.setdefault(key, (book, []))[1].append(record.photo_id)
     entries = [DirectoryEntry(book, photo_ids) for book, photo_ids in groups.values()]
     return sorted(entries, key=lambda e: (e.book.author.casefold(), e.book.title.casefold(), e.book.isbn))
+
+
+def left_to_do(photos: Sequence[Photo], open_records: int, open_matches: int) -> Mapping[str, int]:
+    """What keeps the directory from being released (GR10), with the numbers; without those that are 0."""
+    counts = {
+        "Offene Erfassungen": open_records,
+        "offene Abgleiche": open_matches,
+        "noch nicht ausgewertete Fotos": sum(photo.status is PhotoStatus.PENDING for photo in photos),
+        "nicht auswertbare Fotos": sum(photo.status is PhotoStatus.UNUSABLE for photo in photos),
+        "nicht auf Sicht geprüfte Fotos": sum(
+            photo.status is PhotoStatus.EVALUATED and photo.reviewed_at is None for photo in photos
+        ),
+    }
+    return {name: count for name, count in counts.items() if count}

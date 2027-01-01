@@ -42,7 +42,7 @@ def test_ak1_both_photos_can_be_opened(bench: Bench, verzeichnis: AppTest) -> No
     assert not verzeichnis.exception
     assert len(verzeichnis.get("image")) == 2
     shown = [element.value for element in verzeichnis.text]
-    assert shown[1:] == ["Regal R001, Foto R001/00.jpg", "Regal R002, Foto R002/00.jpg"]
+    assert shown[2:] == ["Regal R001, Foto R001/00.jpg", "Regal R002, Foto R002/00.jpg"]
 
 
 def test_ak2_open_and_struck_records_do_not_count(bench: Bench) -> None:
@@ -107,4 +107,4 @@ def test_ak1_books_that_look_alike_can_be_told_apart(bench: Bench, verzeichnis: 
     assert len(set(choice.options)) == 3
     assert list(verzeichnis.dataframe[0].value["Nr."]) == [1, 2, 3]
     choice.set_value(0).run()
-    assert [e.value for e in verzeichnis.text][1:] == ["Regal R001, Foto R001/00.jpg"]
+    assert [e.value for e in verzeichnis.text][2:] == ["Regal R001, Foto R001/00.jpg"]

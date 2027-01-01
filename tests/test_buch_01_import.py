@@ -189,7 +189,7 @@ def test_older_database_is_refused_with_the_reason(
         connection.execute("PRAGMA user_version = 1")
     connection.close()
     assert main(["protokoll"], {"BUCH_DATA_DIR": str(tmp_path)}) == 1
-    assert "anderen Fassung des Werkzeugs (Schema 1, erwartet 4)" in capsys.readouterr().out
+    assert "anderen Fassung des Werkzeugs (Schema 1, erwartet 5)" in capsys.readouterr().out
 
 
 def test_new_database_is_created_once(tmp_path: Path) -> None:

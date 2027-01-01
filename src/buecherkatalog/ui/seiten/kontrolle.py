@@ -26,6 +26,7 @@ from buecherkatalog.ui.seiten.bausteine import (
     save_change,
     show_message,
     show_photo,
+    show_release_notice,
     storage_errors_shown,
 )
 from buecherkatalog.ui.session import open_repository
@@ -147,6 +148,7 @@ with storage_errors_shown(), open_repository() as repo:
     chosen = st.selectbox(
         "Foto", list(photos), key="checked_photo", format_func=lambda photo_id: photos[photo_id].file
     )
+    show_release_notice(repo)
     if open_photo(repo, chosen):
         show_replacement(repo, photos[chosen], photos.values())
         show_overview(repo, overview(repo, chosen))

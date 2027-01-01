@@ -12,10 +12,15 @@ from buecherkatalog.anwendung.import_photos import ConfirmationMissingError, imp
 from buecherkatalog.anwendung.raise_cost_limit import raise_cost_limit
 from buecherkatalog.anwendung.run_report import RunReport, report_run
 from buecherkatalog.kern.model import PhotoStatus, Role
-from buecherkatalog.kern.ports import Repository
+from buecherkatalog.kern.ports import RefusedError, Repository
 from buecherkatalog.ui.background import BackgroundRun
 from buecherkatalog.ui.login import current_role, note_input
-from buecherkatalog.ui.seiten.bausteine import save, show_message, storage_errors_shown
+from buecherkatalog.ui.seiten.bausteine import (
+    save,
+    show_message,
+    show_release_notice,
+    storage_errors_shown,
+)
 from buecherkatalog.ui.session import current_settings, open_repository
 from buecherkatalog.ui.texts import euros, failure_lines, part_lines, report_rows, startup_notice
 
@@ -26,18 +31,22 @@ def read_in() -> None:
     st.header("Fotos einlesen")
     st.write("Je Regal ein Ordner im Fotoordner, benannt nach Regal und Aufnahmetag: R012_2028-12-15")
     confirmed = st.checkbox("Ich habe geprüft: Kein Foto zeigt Personen oder Unterlagen.")
-    if st.button("Fotos einlesen"):
-        with storage_errors_shown(), open_repository() as repo:
-            try:
-                result = import_photos(
-                    PhotoDirectory(settings.photo_dir), repo, confirmed=confirmed, today=date.today()
-                )
-            except ConfirmationMissingError as error:
-                st.error(str(error))
-                return
-            st.success(f"{result.added} neue Fotos eingelesen.")
-            for name, reason in result.problems.items():
-                st.text(f"Nicht eingelesen, {name}: {reason}")
+    clicked = st.button("Fotos einlesen")
+    with storage_errors_shown(), open_repository() as repo:
+        seen = show_release_notice(repo)
+        if not clicked:
+            return
+        try:
+            result = import_photos(
+                PhotoDirectory(settings.photo_dir), repo, confirmed=confirmed, today=date.today(), seen=seen
+            )
+        except (ConfirmationMissingError, RefusedError) as error:
+            st.error(str(error))
+            return
+        cancelled = " Die Freigabe ist aufgehoben." if seen and not repo.released_at() else ""
+        st.success(f"{result.added} neue Fotos eingelesen.{cancelled}")
+        for name, reason in result.problems.items():
+            st.text(f"Nicht eingelesen, {name}: {reason}")
 
 
 def show_report(report: RunReport) -> None:

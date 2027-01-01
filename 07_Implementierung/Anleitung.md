@@ -1,7 +1,7 @@
 # Bücherregal-Katalog — Anleitung
 
 Das Werkzeug liest Buchrücken auf Regalfotos, sucht die Bücher in Katalogen und führt den Rest zur Erfassung durch Menschen.
-Stand: Stories Rang 1 bis 14, die Anmeldung (erster Teil von BUCH-7) und die Reservierung (BUCH-10). Freigabe, Ausgabedatei und der Zugriff von anderen Geräten
+Stand: Stories Rang 1 bis 14, die Anmeldung (erster Teil von BUCH-7) die Reservierung (BUCH-10) und die Freigabe (BUCH-14). Ausgabedatei und der Zugriff von anderen Geräten
 folgen; bis dahin ist die Oberfläche nur auf dem eigenen Rechner erreichbar.
 
 ## Installieren
@@ -85,12 +85,18 @@ Eingabe. Nach dem Schließen oder Neuladen des Fensters bleibt es also bis zu 15
 Öffnen Sie ein reserviertes Foto, übernehmen Sie es mit „Hier weiterarbeiten“. Im anderen Fenster erscheint dann ein Hinweis mit dem,
 was dort eingetippt und noch nicht gespeichert war. Gespeicherte Erfassungen bleiben erhalten.
 
+## Verzeichnis freigeben
+
+Die Eigentümerin gibt das Verzeichnis auf der Seite „Verzeichnis“ frei. Das geht erst, wenn jedes Foto ausgewertet und auf Sicht
+geprüft oder als ersetzt markiert ist und keine Erfassung und kein Abgleich mehr offen ist; sonst nennt das Werkzeug, was fehlt. Jede spätere
+Änderung an einer Erfassung und jedes neue Foto hebt die Freigabe auf. Die Seiten weisen vorher darauf hin.
+
 ## Befehle ohne Oberfläche
 
 | Befehl | Wirkung |
 |---|---|
 | `buecherkatalog status` | prüft die Konfiguration |
-| `buecherkatalog einlesen --ohne-personen` | liest neue Fotos ein und bestätigt die Prüfung auf Personen und Unterlagen |
+| `buecherkatalog einlesen --ohne-personen` | liest neue Fotos ein und bestätigt die Prüfung auf Personen und Unterlagen; ist das Verzeichnis freigegeben, nur zusammen mit `--freigabe-aufheben` |
 | `buecherkatalog lauf` | wertet neue Fotos aus oder setzt den Lauf fort, **kostet Geld** |
 | `buecherkatalog protokoll` | zeigt das Protokoll des letzten Laufs |
 | `buecherkatalog auswerten <Datei>` | vergleicht mit einer Handerfassung |

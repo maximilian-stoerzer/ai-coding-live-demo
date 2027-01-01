@@ -4,20 +4,24 @@ import base64
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from contextlib import contextmanager, suppress
 from dataclasses import asdict, fields, replace
+from datetime import datetime
 
 import streamlit as st
 from PIL import Image
 
 from buecherkatalog.adapter.images import jpeg, numbered_image, spine_image
 from buecherkatalog.adapter.photo_files import PhotoDirectory
+from buecherkatalog.anwendung.release_directory import changing
 from buecherkatalog.kern.book_input import BookInput, InvalidBookError
 from buecherkatalog.kern.model import NO_AUTHOR, NO_ISBN, Photo, Spine
 from buecherkatalog.kern.ports import RefusedError, Repository, StorageError
 from buecherkatalog.kern.recognition import Box, PhotoAccessError, UnusablePhotoError
 from buecherkatalog.ui.reservation import Claim, claim, claim_anyway, holding, is_held
 from buecherkatalog.ui.session import current_settings, open_repository
-from buecherkatalog.ui.texts import input_text
+from buecherkatalog.ui.texts import input_text, moment
 
+_RELEASE = "release_shown"
+_RELEASE_SEEN = "release_seen"
 _FORMS = "forms"
 """The forms on the screen with their initial values."""
 
@@ -43,10 +47,25 @@ def save_change(repo: Repository, photo_id: int, action: Callable[[], None], suc
     """Like ``save``, but only as long as the photo belongs to this window."""
 
     def act() -> None:
-        with holding(repo, photo_id):
+        # Without a notice on the page, no release has been seen, and none is cancelled.
+        with changing(repo, st.session_state.get(_RELEASE_SEEN)), holding(repo, photo_id):
             action()
 
     save(act, success)
+
+
+def show_release_notice(repo: Repository) -> datetime | None:
+    """Before anything that cancels the release; returns the release that was on the screen at the click."""
+    seen: datetime | None = st.session_state.get(_RELEASE)
+    released = repo.released_at()
+    st.session_state[_RELEASE] = released
+    st.session_state[_RELEASE_SEEN] = seen
+    if released:
+        st.warning(
+            f"Das Verzeichnis ist seit {moment(released)} freigegeben. Jede Änderung und jedes neue Foto hebt"
+            " die Freigabe auf."
+        )
+    return seen
 
 
 def open_photo(repo: Repository, photo_id: int) -> bool:

@@ -1739,6 +1739,11 @@ Then  wird die Freigabe mit dem Hinweis auf das leere Verzeichnis abgelehnt
 ## Hinweise
 Wie die Eigentümerin Abweichungen an die Mitarbeiter meldet (T13, T14), bleibt außerhalb des Werkzeugs (AN-15). Die Stichprobe vor der Freigabe legt Phase 08 fest (`OFFEN:` HD O1).
 
+Umsetzung (Phase 07, 01.01.2027): Auch die Rücknahme einer Streichung oder der Markierung „ersetzt“ hebt die Freigabe auf; das
+Einlesen ohne neue Fotos lässt sie bestehen. Ohne den Hinweis wird nichts geändert: Wurde das Verzeichnis freigegeben, seit die Seite
+angezeigt wird, lehnt das Werkzeug die erste Änderung ab und zeigt den Hinweis. Der Befehl `einlesen` verlangt dafür den Zusatz
+`--freigabe-aufheben`.
+
 ## INVEST und Definition of Ready
 - [x] Independent: baut auf BUCH-7, BUCH-11, BUCH-12, BUCH-13 auf, danach für sich lieferbar
 - [x] Negotiable: Bedienung und Umsetzung bleiben offen

@@ -35,7 +35,7 @@ from buecherkatalog.kern.recognition import Box, Reading, Usage
 log = logging.getLogger(__name__)
 
 UNREADABLE = "Der Datenbestand ist nicht lesbar oder nicht beschreibbar."
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 SCHEMA = """
 CREATE TABLE shelf (
     id INTEGER PRIMARY KEY,
@@ -135,8 +135,19 @@ CREATE TABLE reservation (
     device TEXT NOT NULL,
     last_input_at TEXT NOT NULL
 );
+CREATE TABLE directory_release (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    released_at TEXT NOT NULL
+);
 CREATE INDEX record_by_photo ON record (photo_id);
 """
+# In the database, so that no way of changing the directory can forget it.
+CANCEL_RELEASE = (
+    "CREATE TRIGGER record_added AFTER INSERT ON record BEGIN DELETE FROM directory_release; END",
+    "CREATE TRIGGER record_changed AFTER UPDATE ON record BEGIN DELETE FROM directory_release; END",
+    "CREATE TRIGGER photo_added AFTER INSERT ON photo BEGIN DELETE FROM directory_release; END",
+    "CREATE TRIGGER photo_changed AFTER UPDATE OF status ON photo BEGIN DELETE FROM directory_release; END",
+)
 COMPLETE = (
     "UPDATE record SET status = ?, path = ?, text_entered = ?, completed_at = ?,"
     " title = ?, author = ?, isbn = ?, publisher = ?, year = ?, edition = ?"
@@ -204,7 +215,7 @@ class SqliteRepository:
                 self._db.execute("BEGIN IMMEDIATE")
                 version = self._version()
                 if version == 0:
-                    for statement in SCHEMA.split(";"):
+                    for statement in (*SCHEMA.split(";"), *CANCEL_RELEASE):
                         self._db.execute(statement)
                     self._db.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
                     version = SCHEMA_VERSION
@@ -218,6 +229,25 @@ class SqliteRepository:
     def _version(self) -> int:
         version: int = self._db.execute("PRAGMA user_version").fetchone()[0]
         return version
+
+    def completed_count(self) -> int:
+        rows = self._rows("SELECT COUNT(*) AS number FROM record WHERE status = ?", (RecordStatus.DONE,))
+        number: int = rows[0]["number"]
+        return number
+
+    @contextmanager
+    def exclusive(self) -> Iterator[None]:
+        with self._transaction():
+            self._db.execute("BEGIN IMMEDIATE")
+            yield
+
+    def set_released(self, now: datetime) -> None:
+        with self._transaction():
+            self._db.execute("INSERT OR REPLACE INTO directory_release VALUES (1, ?)", (now.isoformat(),))
+
+    def released_at(self) -> datetime | None:
+        rows = self._rows("SELECT released_at FROM directory_release")
+        return datetime.fromisoformat(rows[0]["released_at"]) if rows else None
 
     def shelves(self) -> Sequence[Shelf]:
         return [_shelf(row, row["id"]) for row in self._rows("SELECT * FROM shelf ORDER BY label")]
@@ -236,12 +266,10 @@ class SqliteRepository:
                 (label, photo_date.isoformat()),
             )
             shelf_id = self._db.execute("SELECT id FROM shelf WHERE label = ?", (label,)).fetchone()[0]
-            before = self._db.total_changes
-            self._db.executemany(
+            return self._db.executemany(
                 "INSERT OR IGNORE INTO photo (shelf_id, file, status) VALUES (?, ?, ?)",
                 [(shelf_id, file, PhotoStatus.PENDING) for file in files],
-            )
-            return self._db.total_changes - before
+            ).rowcount
 
     def spines(self, photo_id: int) -> Sequence[Spine]:
         rows = self._rows("SELECT * FROM spine WHERE photo_id = ? ORDER BY number", (photo_id,))

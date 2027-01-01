@@ -95,6 +95,10 @@ class Bench(FakeCatalogs):
     def photos(self) -> list[Photo]:
         return list(self.repo.photos())
 
+    @property
+    def newest(self) -> Photo:
+        return max(self.photos, key=lambda photo: photo.id)
+
     def statuses(self) -> list[PhotoStatus]:
         return [photo.status for photo in self.photos]
 
@@ -103,7 +107,7 @@ class Bench(FakeCatalogs):
     ) -> list[Record]:
         """An evaluated photo with one spine for each list of catalogue entries."""
         self.add(1, f"R{len(self.repo.shelves()) + 1:03}")
-        photo = max(self.photos, key=lambda photo: photo.id)
+        photo = self.newest
         self.repo.save_readings(photo.id, [reading] * len(entries))
         for spine, found in zip(self.repo.spines(photo.id), entries, strict=True):
             save_match(spine, SearchResult(found, complete), self.repo, self.services.rules, NOW)
@@ -144,6 +148,10 @@ def key(page: AppTest, start: str) -> str:
     """The full key of the button; it goes on with the record and the edition."""
     (found,) = [str(button.key) for button in page.button if str(button.key).startswith(f"{start}_")]
     return found
+
+
+def warnings(page: AppTest) -> str:
+    return " ".join(element.value for element in page.warning)
 
 
 def press(page: AppTest, label: str) -> None:

@@ -21,7 +21,7 @@ from buecherkatalog.anwendung.execute_run import Progress, execute_run
 from buecherkatalog.anwendung.import_photos import ConfirmationMissingError, import_photos
 from buecherkatalog.anwendung.run_report import report_run
 from buecherkatalog.kern.model import RunOutcome
-from buecherkatalog.kern.ports import RunActiveError, StorageError
+from buecherkatalog.kern.ports import RefusedError, RunActiveError, StorageError
 from buecherkatalog.ui.logs import configure_logging
 from buecherkatalog.ui.services import run_services
 from buecherkatalog.ui.texts import (
@@ -39,14 +39,17 @@ from buecherkatalog.ui.texts import (
 APP = Path(__file__).parent / "app.py"
 
 
-def read_in(settings: Settings, confirmed: bool) -> tuple[int, list[str]]:
+def read_in(settings: Settings, confirmed: bool, cancel_release: bool) -> tuple[int, list[str]]:
     with SqliteRepository(settings.database) as repo:
+        seen = repo.released_at() if cancel_release else None
         try:
             result = import_photos(
-                PhotoDirectory(settings.photo_dir), repo, confirmed=confirmed, today=date.today()
+                PhotoDirectory(settings.photo_dir), repo, confirmed=confirmed, today=date.today(), seen=seen
             )
         except ConfirmationMissingError as error:
             return 1, [str(error)]
+        except RefusedError as error:
+            return 1, [f"Nichts eingelesen: {error} Dafür gibt es --freigabe-aufheben."]
     return 0, [f"{result.added} neue Fotos eingelesen."] + [
         f"Nicht eingelesen, {name}: {reason}" for name, reason in result.problems.items()
     ]
@@ -122,6 +125,11 @@ def main(argv: Sequence[str] | None = None, env: Mapping[str, str] | None = None
         action="store_true",
         help="bestätigt, dass kein Foto Personen oder Unterlagen zeigt",
     )
+    read_in_parser.add_argument(
+        "--freigabe-aufheben",
+        action="store_true",
+        help="liest auch ein, wenn das Verzeichnis freigegeben ist; neue Fotos heben die Freigabe auf",
+    )
     commands.add_parser("lauf", help="wertet neue Fotos aus oder setzt den offenen Lauf fort")
     commands.add_parser("protokoll", help="zeigt das Protokoll des letzten Laufs")
     evaluate_parser = commands.add_parser(
@@ -148,7 +156,7 @@ def main(argv: Sequence[str] | None = None, env: Mapping[str, str] | None = None
 def execute(args: argparse.Namespace, settings: Settings) -> int:
     match args.command:
         case "einlesen":
-            code, lines = read_in(settings, args.ohne_personen)
+            code, lines = read_in(settings, args.ohne_personen, args.freigabe_aufheben)
         case "lauf":
             code, lines = run(settings)
         case "protokoll":

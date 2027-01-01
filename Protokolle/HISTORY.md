@@ -120,3 +120,9 @@
   Transaktion. Z11 und Z12 sind damit behoben, alle 40 Befunde der beiden Vorprüfungen sind erledigt.
 - Schema der Datenbank 4 (Tabelle `reservation`).
 - Nächster Schritt: BUCH-14.
+
+## 2027-01-01 — BUCH-14: Freigabe des Verzeichnisses
+- Nur die Eigentümerin gibt frei, und nur, wenn nichts mehr offen ist (GR10). Die Datenbank selbst hebt die Freigabe bei jeder
+  Änderung an Erfassungen und bei neuen Fotos auf; ohne vorherigen Hinweis wird keine solche Änderung angenommen.
+- Schema der Datenbank 5 (Tabelle `directory_release`, vier Trigger).
+- Nächster Schritt: BUCH-15.

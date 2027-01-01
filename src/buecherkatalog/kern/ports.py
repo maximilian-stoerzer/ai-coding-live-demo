@@ -88,6 +88,22 @@ class RecordChangedError(RefusedError):
 class Repository(Protocol):
     """Every method raises StorageError if the database cannot be used."""
 
+    def completed_count(self) -> int:
+        """The number of completed records."""
+        ...
+
+    def exclusive(self) -> AbstractContextManager[None]:
+        """Nobody else changes anything during the block. Everything in it is stored, or nothing."""
+        ...
+
+    def set_released(self, now: datetime) -> None:
+        """Release the directory. Every change of a record, and every new photo, cancels that."""
+        ...
+
+    def released_at(self) -> datetime | None:
+        """None while the directory is in progress."""
+        ...
+
     def shelves(self) -> Sequence[Shelf]: ...
 
     def photos(self) -> Sequence[Photo]: ...

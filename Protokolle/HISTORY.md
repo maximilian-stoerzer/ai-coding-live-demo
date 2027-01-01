@@ -101,3 +101,5 @@
 - Offen: „Dependency graph“ im Repository einschalten, bis dahin bleibt die Prüfung der Abhängigkeiten rot.
 - Offen: `gitleaks-action` liest nur die ersten 30 Commits eines Pull Requests (Protokoll des Laufs: 30 von 84). Grün belegt
   also nicht, dass die übrigen Commits frei von Geheimnissen sind.
+- Erledigt am selben Tag (A10): „Dependency graph“ ist eingeschaltet, ein eigener Schritt durchsucht alle Commits. Alle fünf
+  Prüfungen sind grün, kein Geheimnis gefunden. Der Pull Request bleibt ein Entwurf.

@@ -93,3 +93,11 @@
 - Danach BUCH-7 und die weiteren Stories nach Backlog; Z11 und Z12 mit BUCH-10.
 - Noch zu ergänzen: technische Dokumentation unter `05_Architektur/` (Modulübersicht, Zuordnung zum Glossar) und die Messung je Story.
   Das Zeitlog ist angehalten und wird erst am Ende der Phase nach `messung/zeitlog.csv` übernommen.
+
+## 2027-01-01 — CI-Korrekturen in Pull Request 1
+- Suche nach Geheimnissen läuft mit dem automatischen Token, nur mit Leserecht und ohne Kommentare im Pull Request.
+- Ausnahme im Gate `/simplify`-Marker, vom Autor freigegeben (A9): Die leere Platzhalterdatei `.gitkeep` zählt nicht als Code.
+  Anlass ist Commit `555c854`, die Historie bleibt unverändert.
+- Offen: „Dependency graph“ im Repository einschalten, bis dahin bleibt die Prüfung der Abhängigkeiten rot.
+- Offen: `gitleaks-action` liest nur die ersten 30 Commits eines Pull Requests (Protokoll des Laufs: 30 von 84). Grün belegt
+  also nicht, dass die übrigen Commits frei von Geheimnissen sind.

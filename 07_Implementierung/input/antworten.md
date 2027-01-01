@@ -15,3 +15,4 @@ Die Vormerkung „hier die nacherfassung ergänzen“ (`vormerkung.md`) ist mit 
 |---|---|---|---|---|
 | A7 | 23.12.2026, 20:43:29 | Push der lokalen Commits auf `phasenbeispiel` | „ich teste morgen, commite die heutige arbeit + push“ | entschieden: gepusht am 23.12.2026 |
 | A8 | vorgelegt 23.12.2026, 19:46 | ADR 0006, Schritt 4: auch bei mehr als zehn passenden Ausgaben automatisch übernehmen, wenn genau eine zum Verlag passt? Vorschlag der KI: nein, in die Nacherfassung | noch keine | `OFFEN` |
+| A9 | vorgelegt 24.12.2026, 17:00:34 | Rote Prüfungen in Pull Request 1: Token in `ci.yml` nur mit Leserecht übergeben, `.gitkeep` vom Vermerk `/simplify` ausnehmen, „Dependency graph“ im Repository einschalten | 01.01.2027, 14:54:54: „ja“ | entschieden; Token und `.gitkeep` umgesetzt (Commit `cf45727`), „Dependency graph“ noch aus |

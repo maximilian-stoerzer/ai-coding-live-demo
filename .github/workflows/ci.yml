@@ -56,6 +56,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_COMMENTS: "false" # commenting would need write access
+      # The action reads only the first 30 commits of a pull request; it leaves gitleaks on the PATH.
+      - name: gitleaks (all commits)
+        run: gitleaks detect --no-banner --redact --verbose
 
   sbom:
     name: SBOM (CycloneDX)

@@ -7,7 +7,7 @@ from decimal import Decimal
 from pathlib import Path
 
 import pytest
-from bench import NOW, Bench, edition, press
+from bench import NOW, OWNER, PASSWORDS, STAFF, Bench, edition, press
 from streamlit.testing.v1 import AppTest
 
 from buecherkatalog.adapter.settings import load_settings
@@ -16,9 +16,6 @@ from buecherkatalog.anwendung.raise_cost_limit import raise_cost_limit
 from buecherkatalog.kern.model import Role
 from buecherkatalog.kern.ports import RefusedError
 from buecherkatalog.ui import cli, login
-
-STAFF, OWNER = "regal-gemeinsam", "regal-eigentuemerin"
-ENV = {"BUCH_STAFF_PASSWORD": STAFF, "BUCH_OWNER_PASSWORD": OWNER}
 
 
 class Clock:
@@ -37,7 +34,7 @@ def app(
     page: Callable[[str], AppTest], clock: Clock, monkeypatch: pytest.MonkeyPatch
 ) -> Callable[[], AppTest]:
     """A browser window with the whole interface; passwords are set."""
-    for name, value in ENV.items():
+    for name, value in PASSWORDS.items():
         monkeypatch.setenv(name, value)
     monkeypatch.setattr(login, "_device", lambda: "10.0.0.7")
     return lambda: AppTest.from_file(str(cli.APP), default_timeout=20).run()
@@ -206,7 +203,7 @@ def test_ak8_missing_or_equal_passwords_are_named(
 def test_ak8_without_passwords_this_computer_works_without_login_and_owner_rights(
     bench: Bench, page: Callable[[str], AppTest], monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    for name in ENV:
+    for name in PASSWORDS:
         monkeypatch.delenv(name, raising=False)
     halted_at_the_limit(bench)
     window = AppTest.from_file(str(cli.APP), default_timeout=20).run()

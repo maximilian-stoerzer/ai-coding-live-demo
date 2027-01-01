@@ -1,4 +1,7 @@
-"""Login of the browser interface (BUCH-7); without passwords only this computer has access."""
+"""Login of the browser interface (BUCH-7); without passwords only this computer has access.
+
+Behind Caddy, the address of a device is the one Caddy reports (see ``serve`` in cli.py).
+"""
 
 import logging
 from datetime import datetime

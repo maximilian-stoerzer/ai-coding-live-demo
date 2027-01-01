@@ -7,7 +7,7 @@ from pathlib import Path
 
 import httpx2
 import pytest
-from bench import Bench
+from bench import Bench, start_interface
 from streamlit.testing.v1 import AppTest
 from support import message, spine_item
 
@@ -132,17 +132,10 @@ def test_command_line_shows_the_report(bench: Bench, capsys: pytest.CaptureFixtu
 
 
 def test_interface_is_served_to_this_computer_only(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    commands: list[list[str]] = []
-
-    def record(command: list[str], check: bool) -> object:
-        commands.append(command)
-        return type("Done", (), {"returncode": 0})
-
-    monkeypatch.setattr(cli.subprocess, "run", record)
-    assert cli.main(["start"], {"BUCH_DATA_DIR": str(tmp_path)}) == 0
-    assert "--server.address=127.0.0.1" in commands[0]
-    assert "--browser.gatherUsageStats=false" in commands[0]
-    assert "--server.showEmailPrompt=false" in commands[0]
+    command, _ = start_interface({"BUCH_DATA_DIR": str(tmp_path)}, monkeypatch)
+    assert "--server.address=127.0.0.1" in command
+    assert "--browser.gatherUsageStats=false" in command
+    assert "--server.showEmailPrompt=false" in command
 
 
 def test_page_reads_in_photos_only_after_confirmation(bench: Bench, lauf: AppTest) -> None:

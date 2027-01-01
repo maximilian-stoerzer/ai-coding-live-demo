@@ -135,3 +135,9 @@
 ## 2027-01-01 — Versuch am Android-Handy (ADR 0008)
 - HTTPS, Livebild, Live-Scan und Bedienung des Werkzeugs mit einem selbst ausgestellten Zertifikat gelungen (Angabe des Autors).
 - Offen: Zertifikat ohne Einrichtung am Handy (BUCH-7-AK3) und Let's Encrypt.
+
+## 2027-01-01 — BUCH-7, zweiter Teil: verschlüsselter Zugang
+- Zugang aus dem Netz nur über Caddy mit HTTPS und nur bei gültigem Zertifikat (AK4, AK9); unverschlüsselt gibt es nur die Umleitung.
+- Die Sperre nach falschen Kennwörtern gilt auch hinter Caddy je Gerät.
+- Das Zertifikat kommt als Datei von außen (Abweichung in ADR 0008). Neue Abhängigkeit nur für Tests: `trustme`.
+- Offen: Let's Encrypt einrichten und AK3 am Android-Handy abnehmen. Nächster Schritt: BUCH-21.

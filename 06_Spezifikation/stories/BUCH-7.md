@@ -95,6 +95,9 @@ Geteilt am 01.01.2027, 17:02 (Entscheidung des Autors): Der erste Teil umfasst A
 (Verschlüsselung und Zertifikat) folgen am Ende zusammen mit dem Versuch am Android-Gerät. Bis dahin ist das Werkzeug nur auf
 dem eigenen Rechner erreichbar; „auf einem zweiten Gerät“ in AK1 ist deshalb noch nicht erfüllt.
 
+Stand 01.01.2027, zweiter Teil: AK4 und AK9 sind umgesetzt und automatisiert geprüft, von AK3 die Kette des Zertifikats. Offen ist die
+Abnahme von AK3 am Android-Handy mit einem Zertifikat von Let's Encrypt (ADR 0008).
+
 ## INVEST und Definition of Ready
 - [x] Independent: baut auf BUCH-5, BUCH-6 auf, danach für sich lieferbar
 - [x] Negotiable: Bedienung und Umsetzung bleiben offen

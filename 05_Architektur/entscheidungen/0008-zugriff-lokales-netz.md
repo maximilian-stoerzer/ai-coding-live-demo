@@ -65,6 +65,15 @@ Abmelden im Werkzeug mit einer Kopie der Probedaten (Erfassung um 18:20:21 in de
   zugleich. Lesedauer und angezeigter Leser wurden nicht erfasst, Modell und Android-Version nicht genannt.
 - **Unverändert:** Für den Betrieb gilt Option 1. Das selbst ausgestellte Zertifikat war nur der Testweg.
 
+**Umsetzung des zweiten Teils von BUCH-7, 01.01.2027:** Beim Start prüft das Werkzeug Kennwörter, Name und Zertifikat (Aussteller, Name,
+Schlüssel, Ablauf). Nur wenn alles stimmt, startet es Caddy; sonst bleibt es auf dem eigenen Rechner und nennt den Grund.
+- **Abweichung von Nr. 2:** Caddy holt das Zertifikat nicht selbst. Ein eigenes Programm legt Zertifikat und Schlüssel als Dateien ab, das
+  Werkzeug liest sie nur. Grund: So genügt das unveränderte Caddy ohne Erweiterung für den DNS-Anbieter, und der DNS-Schlüssel gelangt nicht
+  in das Werkzeug. Ein erneuertes Zertifikat gilt erst nach einem Neustart des Werkzeugs.
+- **Sperre je Gerät gelöst:** Caddy meldet die Adresse des Geräts und verwirft dabei Angaben, die das Gerät selbst mitschickt. Das Werkzeug
+  glaubt diese Meldung nur vom eigenen Rechner. Geprüft am Laptop mit zwei Absenderadressen und einer gefälschten Angabe.
+- `OFFEN:` Ausstellung und Erneuerung mit Let's Encrypt einrichten, zuständig: Autor (Zugang zum DNS). Danach AK3 am Android-Handy abnehmen.
+
 ## Pro/Contra der Optionen
 ### Option 1
 - Gut: nichts am Handy einzurichten, Erneuerung selbsttätig · Schlecht: Domain, DNS-Schlüssel, einmalige Einrichtung durch den Entwickler

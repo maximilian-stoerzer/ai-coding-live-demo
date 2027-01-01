@@ -28,11 +28,30 @@ from buecherkatalog.kern.cost import Prices
 from buecherkatalog.kern.matching import MatchRules
 from buecherkatalog.kern.model import Photo, PhotoStatus, Record, Role
 from buecherkatalog.kern.recognition import Box, Reading
+from buecherkatalog.ui import cli
 
 ISBN = "9783831026371"
 NOW = datetime(2028, 12, 18, 9, 0, tzinfo=UTC)
 BOOK = BookInput("Der Garten", "Eva Beet", "9780000000071")
 READING = Reading("Digitale Fotografie", "Müller", "", 0.95, Box(0.1, 0.1, 0.3, 0.9))
+
+
+STAFF, OWNER = "regal-gemeinsam", "regal-eigentuemerin"
+PASSWORDS = {"BUCH_STAFF_PASSWORD": STAFF, "BUCH_OWNER_PASSWORD": OWNER}
+
+
+def start_interface(env: dict[str, str], monkeypatch: pytest.MonkeyPatch) -> tuple[list[str], dict[str, Any]]:
+    """The command that would serve the pages, and how it would be run."""
+    calls: list[tuple[list[str], dict[str, Any]]] = []
+
+    def record(command: list[str], **more: Any) -> object:
+        calls.append((command, more))
+        return type("Done", (), {"returncode": 0})
+
+    monkeypatch.setattr(cli.subprocess, "run", record)
+    assert cli.main(["start"], env) == 0
+    (call,) = calls
+    return call
 
 
 class Stop(BaseException):

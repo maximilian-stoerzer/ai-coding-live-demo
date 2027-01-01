@@ -1,8 +1,8 @@
 # Bücherregal-Katalog — Anleitung
 
 Das Werkzeug liest Buchrücken auf Regalfotos, sucht die Bücher in Katalogen und führt den Rest zur Erfassung durch Menschen.
-Stand: Stories Rang 1 bis 14, die Anmeldung (erster Teil von BUCH-7), die Reservierung (BUCH-10), die Freigabe (BUCH-14) und die Inventarliste (BUCH-15). Der Zugriff von anderen Geräten
-folgt; bis dahin ist die Oberfläche nur auf dem eigenen Rechner erreichbar.
+Stand: Stories Rang 1 bis 14, Anmeldung und verschlüsselter Zugang (BUCH-7), Reservierung (BUCH-10), Freigabe (BUCH-14) und Inventarliste
+(BUCH-15). Ohne Kennwörter und Zertifikat ist die Oberfläche nur auf dem eigenen Rechner erreichbar.
 
 ## Installieren
 
@@ -46,6 +46,30 @@ für ein Browserfenster: Wer die Seite neu lädt oder ein zweites Fenster öffne
 
 Fehlt eines der Kennwörter oder sind beide gleich, startet das Werkzeug ohne Anmeldung, nennt den Grund und gibt jedem die Rechte eines
 Mitarbeiters.
+
+## Zugriff vom Handy einrichten
+
+Andere Geräte im lokalen Netz erreichen das Werkzeug über `https://` und einen Namen. Nötig sind:
+
+- beide Kennwörter (siehe oben),
+- ein Name unter einer eigenen Domain, der auf die feste Adresse dieses Rechners im lokalen Netz zeigt,
+- ein Zertifikat für diesen Namen mit der Kette der Aussteller und der zugehörige Schlüssel als PEM-Dateien, zum Beispiel von Let's Encrypt,
+- [Caddy](https://caddyserver.com/download) ohne Erweiterungen und die Freigabe seiner Anschlüsse 80 und 443 in der Firewall, nur für das
+  private Netz.
+
+In `.env` stehen dazu:
+
+```
+BUCH_HOST=katalog.example.org
+BUCH_TLS_CERT=C:/…/katalog.example.org.crt
+BUCH_TLS_KEY=C:/…/katalog.example.org.key
+BUCH_CADDY=C:/…/caddy.exe
+```
+
+Der Start nennt die Adresse und das Ablaufdatum. Fehlt etwas oder ist das Zertifikat abgelaufen, bleibt das Werkzeug auf diesem Rechner und
+nennt den Grund; `buecherkatalog status` prüft dasselbe ohne Start. Das Zertifikat holt und erneuert ein anderes Programm. **Nach jeder
+Erneuerung das Werkzeug neu starten**, es liest die Dateien nur beim Start. Meldungen von Caddy stehen in `zugang.log` im
+Datenverzeichnis. Zertifikat und Schlüssel gehören nicht ins Repository.
 
 ## Mit Probedaten ausprobieren
 
@@ -119,6 +143,9 @@ Alle Einstellungen sind Umgebungsvariablen, am einfachsten in `.env`. Nur der Sc
 |---|---|---|
 | `ANTHROPIC_API_KEY` | Schlüssel des Erkennungsdienstes | – |
 | `BUCH_STAFF_PASSWORD`, `BUCH_OWNER_PASSWORD` | Kennwörter der Mitarbeiter und der Eigentümerin, verschieden | – |
+| `BUCH_HOST` | Name des Werkzeugs im lokalen Netz; leer: kein Zugriff aus dem Netz | leer |
+| `BUCH_TLS_CERT`, `BUCH_TLS_KEY` | Zertifikat mit Kette und Schlüssel (PEM) | – |
+| `BUCH_CADDY` | Programm für den verschlüsselten Zugang | `caddy` |
 | `BUCH_DATA_DIR` | Datenverzeichnis; je Inventur ein eigenes | `daten` |
 | `BUCH_COST_LIMIT_EUR` | Kostengrenze je Lauf | 100 |
 | `BUCH_MODEL` | Modell des Erkennungsdienstes | siehe `adapter/settings.py` |

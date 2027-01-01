@@ -116,3 +116,4 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2027-01-01 | 17:02 | M | 07 | Push von `2307f49` und Teilung von BUCH-7 freigegeben (Nachricht 17:02:41); Beginn erster Teil |
 | 2027-01-01 | 17:17 | M | 07 | BUCH-7, erster Teil, gepusht; Push für BUCH-10, 14 und 15 bei grünen Prüfungen freigegeben (Nachricht 17:17:24) |
 | 2027-01-01 | 18:21 | M | 07 | Versuch am Android-Handy nach ADR 0008 vom Autor durchgeführt, „hat alles geklappt“ (Nachricht 18:21:03); Testweg mit selbst ausgestelltem Zertifikat |
+| 2027-01-01 | 18:31 | M | 07 | Auftrag: ADR 0008 pushen und BUCH-7, zweiter Teil, umsetzen (Nachricht 18:31:25) |

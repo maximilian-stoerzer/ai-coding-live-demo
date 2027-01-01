@@ -7,10 +7,11 @@ import os
 import subprocess
 import sys
 from collections.abc import Mapping, Sequence
-from datetime import date
+from datetime import date, datetime
 from functools import partial
 from pathlib import Path
 
+from buecherkatalog.adapter.network_access import NoAccessError, check_access, encrypted_access
 from buecherkatalog.adapter.photo_files import PhotoDirectory
 from buecherkatalog.adapter.reference_file import COLUMNS, InvalidReferenceError, read_reference
 from buecherkatalog.adapter.run_lock import FileRunLock
@@ -25,10 +26,11 @@ from buecherkatalog.kern.ports import RefusedError, RunActiveError, StorageError
 from buecherkatalog.ui.logs import configure_logging
 from buecherkatalog.ui.services import run_services
 from buecherkatalog.ui.texts import (
-    access_notice,
+    closed_notice,
     euros,
     evaluation_lines,
     failure_lines,
+    open_notice,
     part_lines,
     progress_text,
     report_rows,
@@ -37,6 +39,7 @@ from buecherkatalog.ui.texts import (
 )
 
 APP = Path(__file__).parent / "app.py"
+PORT = 8501
 
 
 def read_in(settings: Settings, confirmed: bool, cancel_release: bool) -> tuple[int, list[str]]:
@@ -66,18 +69,39 @@ def report(settings: Settings) -> list[str]:
 
 
 def start(settings: Settings) -> int:
-    """Serve the pages to this computer only, until the encrypted access is set up (ADR 0008)."""
+    """Serve the pages to this computer, and through Caddy to the local network (ADR 0008)."""
+    print(startup_notice(settings), flush=True)
+    try:
+        with encrypted_access(settings, PORT, datetime.now().astimezone()) as until:
+            print(open_notice(settings, until), flush=True)
+            # Fixed, because Caddy forwards to it; otherwise Streamlit takes the next free port.
+            return serve({"server.port": str(PORT), "server.corsAllowedOrigins": f"https://{settings.host}"})
+    except NoAccessError as error:
+        print(closed_notice(settings, error), flush=True)
+    return serve({})
+
+
+def serve(more_options: Mapping[str, str]) -> int:
     options = {
         "server.address": "127.0.0.1",
         "browser.gatherUsageStats": "false",
         "server.showEmailPrompt": "false",
         "client.showErrorDetails": "none",
         "client.toolbarMode": "viewer",
+        **more_options,
     }
     command = [sys.executable, "-m", "streamlit", "run", str(APP)]
     command += [f"--{name}={value}" for name, value in options.items()]
-    print(startup_notice(settings), access_notice(settings), sep="\n", flush=True)
-    return subprocess.run(command, check=False).returncode
+    # The address of a device is taken from Caddy, and from nobody else: the login locks by address.
+    environment = {**os.environ, "FORWARDED_ALLOW_IPS": "127.0.0.1"}
+    return subprocess.run(command, env=environment, check=False).returncode
+
+
+def access_status(settings: Settings) -> str:
+    try:
+        return open_notice(settings, check_access(settings, datetime.now().astimezone()))
+    except NoAccessError as error:
+        return closed_notice(settings, error)
 
 
 def run(settings: Settings) -> tuple[int, list[str]]:
@@ -166,7 +190,7 @@ def execute(args: argparse.Namespace, settings: Settings) -> int:
         case "start":
             return start(settings)
         case _:
-            code, lines = 0, [startup_notice(settings), access_notice(settings)]
+            code, lines = 0, [startup_notice(settings), access_status(settings)]
     print(settings.redact("\n".join(lines)))
     return code
 

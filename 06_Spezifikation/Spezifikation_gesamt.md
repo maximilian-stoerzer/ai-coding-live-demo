@@ -1574,6 +1574,9 @@ Geteilt am 01.01.2027, 17:02 (Entscheidung des Autors): Der erste Teil umfasst A
 (Verschlüsselung und Zertifikat) folgen am Ende zusammen mit dem Versuch am Android-Gerät. Bis dahin ist das Werkzeug nur auf
 dem eigenen Rechner erreichbar; „auf einem zweiten Gerät“ in AK1 ist deshalb noch nicht erfüllt.
 
+Stand 01.01.2027, zweiter Teil: AK4 und AK9 sind umgesetzt und automatisiert geprüft, von AK3 die Kette des Zertifikats. Offen ist die
+Abnahme von AK3 am Android-Handy mit einem Zertifikat von Let's Encrypt (ADR 0008).
+
 ## INVEST und Definition of Ready
 - [x] Independent: baut auf BUCH-5, BUCH-6 auf, danach für sich lieferbar
 - [x] Negotiable: Bedienung und Umsetzung bleiben offen
@@ -2104,6 +2107,25 @@ verschlüsselte Zugang und BUCH-21 zu ändern.
 Verschlüsselung und Zertifikat folgen am Ende. Die Oberfläche bleibt bis dahin an den eigenen Rechner gebunden. `OFFEN:` Die
 Sperre zählt Fehlversuche je Netzadresse. Hinter einem vorgeschalteten Dienst (Nr. 2) sieht das Werkzeug nur dessen Adresse,
 ein einziges Gerät könnte also alle aussperren. Das ist mit dem zweiten Teil zu lösen.
+
+**Versuch am Android-Handy, 01.01.2027, 18:06 bis 18:21 (durchgeführt vom Autor):** Testweg ohne Domain und ohne Let's Encrypt. Caddy
+stellte ein Zertifikat einer eigenen Zertifizierungsstelle für die Adresse des Laptops aus, das Stammzertifikat wurde am Handy installiert.
+Der Autor meldet alle Schritte als gelungen: Aufruf über HTTPS, Livebild und Live-Scan auf einer Streamlit-Testseite, danach Anmelden, Nacherfassen und
+Abmelden im Werkzeug mit einer Kopie der Probedaten (Erfassung um 18:20:21 in der Datenbank).
+- **Belegt damit:** Livebild und Barcode-Leser laufen in einer Streamlit-Komponente auf diesem Handy. Alle gelesenen ISBN waren richtig (Angabe des Autors, 18:28:51; vorgesehen waren fünf Bücher). Gelesen hat der Leser von
+  Chrome (`BarcodeDetector`), denn die Testseite enthielt keinen anderen. Das Werkzeug ist hinter Caddy bedienbar.
+- **Nicht belegt:** Zertifikat ohne Einrichtung am Handy (BUCH-7-AK3), Ausstellung und Erneuerung durch Let's Encrypt, mehrere Geräte
+  zugleich. Lesedauer und angezeigter Leser wurden nicht erfasst, Modell und Android-Version nicht genannt.
+- **Unverändert:** Für den Betrieb gilt Option 1. Das selbst ausgestellte Zertifikat war nur der Testweg.
+
+**Umsetzung des zweiten Teils von BUCH-7, 01.01.2027:** Beim Start prüft das Werkzeug Kennwörter, Name und Zertifikat (Aussteller, Name,
+Schlüssel, Ablauf). Nur wenn alles stimmt, startet es Caddy; sonst bleibt es auf dem eigenen Rechner und nennt den Grund.
+- **Abweichung von Nr. 2:** Caddy holt das Zertifikat nicht selbst. Ein eigenes Programm legt Zertifikat und Schlüssel als Dateien ab, das
+  Werkzeug liest sie nur. Grund: So genügt das unveränderte Caddy ohne Erweiterung für den DNS-Anbieter, und der DNS-Schlüssel gelangt nicht
+  in das Werkzeug. Ein erneuertes Zertifikat gilt erst nach einem Neustart des Werkzeugs.
+- **Sperre je Gerät gelöst:** Caddy meldet die Adresse des Geräts und verwirft dabei Angaben, die das Gerät selbst mitschickt. Das Werkzeug
+  glaubt diese Meldung nur vom eigenen Rechner. Geprüft am Laptop mit zwei Absenderadressen und einer gefälschten Angabe.
+- `OFFEN:` Ausstellung und Erneuerung mit Let's Encrypt einrichten, zuständig: Autor (Zugang zum DNS). Danach AK3 am Android-Handy abnehmen.
 
 ## Pro/Contra der Optionen
 ### Option 1

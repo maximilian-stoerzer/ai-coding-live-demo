@@ -26,6 +26,8 @@ boolean-py==5.0
     # via license-expression
 certifi==2026.11.20
     # via requests
+cffi==2.1.1 ; platform_python_implementation != 'PyPy'
+    # via cryptography
 chardet==7.7.0
     # via cyclonedx-bom
 charset-normalizer==3.5.3
@@ -44,6 +46,8 @@ coverage==7.18.0
     # via
     #   mutmut
     #   pytest-cov
+cryptography==51.0.1
+    # via trustme
 cyclonedx-bom==9.0.2
     # via buecherkatalog (pyproject.toml)
 cyclonedx-python-lib==11.14.0
@@ -80,6 +84,7 @@ idna==3.21
     #   httpx2
     #   jsonschema
     #   requests
+    #   trustme
 import-linter==2.17
     # via buecherkatalog (pyproject.toml)
 iniconfig==2.3.1
@@ -177,6 +182,8 @@ py-serializable==2.2.0
     # via cyclonedx-python-lib
 pyarrow==26.0.1
     # via streamlit
+pycparser==3.13 ; implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'
+    # via cffi
 pydantic==2.14.4
     # via anthropic
 pydantic-core==2.50.5
@@ -251,6 +258,8 @@ streamlit==1.69.0
     # via buecherkatalog (pyproject.toml)
 textual==8.2.8
     # via mutmut
+trustme==1.2.1
+    # via buecherkatalog (pyproject.toml)
 truststore==0.10.5 ; sys_platform != 'emscripten'
     # via
     #   anthropic

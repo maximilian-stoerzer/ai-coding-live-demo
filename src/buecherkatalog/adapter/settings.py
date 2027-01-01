@@ -1,5 +1,6 @@
 """Configuration from environment variables (architecture section 8, ADR 0007)."""
 
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
@@ -37,6 +38,12 @@ class Settings:
     max_photo_bytes: int
     photo_threads: int
     catalog_threads: int
+    host: str
+    """The name under which the local network reaches the tool; empty for no access (ADR 0008)."""
+    tls_certificate: Path | None
+    """With the certificates of the issuers, as ACME programs write it."""
+    tls_key: Path | None
+    caddy: str
 
     @property
     def photo_dir(self) -> Path:
@@ -95,7 +102,23 @@ def load_settings(env: Mapping[str, str]) -> Settings:
         max_photo_bytes=int(_number(env, "BUCH_MAX_PHOTO_MB", "50") * 1_000_000),
         photo_threads=_count(env, "BUCH_PHOTO_THREADS", "4"),
         catalog_threads=_count(env, "BUCH_CATALOG_THREADS", "8"),
+        host=_host(env.get("BUCH_HOST", "")),
+        tls_certificate=_path(env, "BUCH_TLS_CERT"),
+        tls_key=_path(env, "BUCH_TLS_KEY"),
+        caddy=env.get("BUCH_CADDY", "").strip() or "caddy",
     )
+
+
+def _host(text: str) -> str:
+    host = text.strip().lower()
+    if host and not re.fullmatch(r"[a-z0-9-]+(\.[a-z0-9-]+)+", host):
+        raise SettingsError(f"BUCH_HOST: „{host}“ ist kein vollständiger Name wie katalog.example.org")
+    return host
+
+
+def _path(env: Mapping[str, str], name: str) -> Path | None:
+    text = env.get(name, "").strip()
+    return Path(text).absolute() if text else None
 
 
 def _header_text(text: str) -> str:

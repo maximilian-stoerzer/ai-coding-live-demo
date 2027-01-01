@@ -40,7 +40,7 @@ class RunServices:
     rules: MatchRules
     prices: Prices
     cost_limit: Decimal
-    """EUR for one run, all its continuations included."""
+    """EUR for one run, all its continuations included; the owner can raise it for a run."""
     photo_threads: int
     catalog_threads: int
     now: Callable[[], datetime]
@@ -83,6 +83,11 @@ def execute_run(
         repo.end_part(part_id, services.now(), outcome)
         failures = [photo for photo in repo.photos() if photo.status is PhotoStatus.PENDING and photo.reason]
         return RunResult(outcome, execution.progress(), failures, len(repo.unmatched_spines()))
+
+
+def present_cost_limit(repo: Repository, run_id: int, configured: Decimal) -> Decimal:
+    """The one that applies now."""
+    return max(configured, repo.cost_limit(run_id) or Decimal(0))
 
 
 class _Execution:
@@ -163,7 +168,9 @@ class _Execution:
             return self._halt
         if not self._services.recognizer.available:
             return RunOutcome.KEY_MISSING
-        if self._repo.cost(self._run_id) >= self._services.cost_limit:
+        if self._repo.cost(self._run_id) >= present_cost_limit(
+            self._repo, self._run_id, self._services.cost_limit
+        ):
             return RunOutcome.LIMIT_REACHED
         return None
 

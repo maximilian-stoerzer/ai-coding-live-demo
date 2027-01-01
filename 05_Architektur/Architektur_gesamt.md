@@ -702,6 +702,11 @@ Versuch am Gerät ist zurückgestellt und steht weiterhin vor BUCH-7. Wo diese A
 Folge: Bis er gelungen ist, bleibt das Werkzeug nur auf dem eigenen Rechner erreichbar. Scheitert er, sind der
 verschlüsselte Zugang und BUCH-21 zu ändern.
 
+**Teilung von BUCH-7, 01.01.2027 (Entscheidung des Autors):** Anmeldung, Rechte, Abmelden und Sperre sind umgesetzt,
+Verschlüsselung und Zertifikat folgen am Ende. Die Oberfläche bleibt bis dahin an den eigenen Rechner gebunden. `OFFEN:` Die
+Sperre zählt Fehlversuche je Netzadresse. Hinter einem vorgeschalteten Dienst (Nr. 2) sieht das Werkzeug nur dessen Adresse,
+ein einziges Gerät könnte also alle aussperren. Das ist mit dem zweiten Teil zu lösen.
+
 ### Pro/Contra der Optionen
 #### Option 1
 - Gut: nichts am Handy einzurichten, Erneuerung selbsttätig · Schlecht: Domain, DNS-Schlüssel, einmalige Einrichtung durch den Entwickler
@@ -776,7 +781,7 @@ Grenzen: **B1** Rechner ↔ Erkennungsdienst · **B2** Rechner ↔ Kataloge · *
 | 5 | B1, B2 | D | Dienst nicht erreichbar oder Anfragegrenze erreicht | mittel × mittel | Drossel, nächster Katalog, „Abgleich offen“, wiederaufnehmbarer Lauf (NFR-03, NFR-10) | offen bis Phase 07 |
 | 6 | Kosten | D | Fehler in der Schleife wertet Fotos mehrfach aus und überschreitet die Kostenobergrenze | niedrig × hoch | Rohantworten werden wiederverwendet; Kostenanzeige je Lauf; Obergrenze je Lauf als Konfiguration (**Vorschlag der KI**) | offen bis Phase 07 |
 | 7 | Datenverzeichnis | T, R | Datenbank wird beschädigt oder überschrieben; nicht nachvollziehbar, wer eine Erfassung geändert hat | niedrig × hoch | Sicherung des Verzeichnisses (Betriebshandbuch); Weg und Zeitpunkt je Erfassung gespeichert | offen bis Phase 11 |
-| 8 | B4, Oberfläche | S, E | Oberfläche ist im Netz des Antiquariats für Dritte erreichbar; jemand errät ein Kennwort oder nutzt eine offene Sitzung der Eigentümerin | mittel × mittel (Version 0.3: niedrig × mittel, nur lokaler Zugriff) | Kennwort für jeden Zugriff, eigenes der Eigentümerin; Sperre nach Fehlversuchen, Abmelden, Ende der Sitzung (BUCH-7); Gäste im Gästenetz; keine Freigabe ins Internet | offen bis Phase 07 |
+| 8 | B4, Oberfläche | S, E | Oberfläche ist im Netz des Antiquariats für Dritte erreichbar; jemand errät ein Kennwort oder nutzt eine offene Sitzung der Eigentümerin | mittel × mittel (Version 0.3: niedrig × mittel, nur lokaler Zugriff) | Kennwort für jeden Zugriff, eigenes der Eigentümerin; Sperre nach Fehlversuchen, Abmelden, Ende der Sitzung (BUCH-7); Gäste im Gästenetz; keine Freigabe ins Internet | teilweise umgesetzt (01.01.2027: Anmeldung, Sperre, Abmelden); der Zugang aus dem Netz bleibt bis zur Verschlüsselung zu |
 | 9 | Lieferkette | T | manipulierte Abhängigkeit oder Action | niedrig × hoch | Actions auf Commit-Hashes; Versionen der Entwicklungswerkzeuge in `requirements-dev.lock`, aus der `make setup` installiert; SBOM und Dependency-Review (Gate-Katalog) | Actions und Sperrdatei in dieser Phase |
 | 10 | Ausgabe CSV und Excel | T, E | Titel oder Autor aus Foto oder Katalog beginnt mit `=`, `+`, `-` oder `@` und wird beim Öffnen als Formel ausgeführt | niedrig × mittel | Zellen mit solchen Anfangszeichen beim Export als Text kennzeichnen; Test mit Grenzfall | offen bis Phase 07 |
 | 11 | B2, Antworten der Kataloge | T, D | manipulierte oder übergroße XML-Antwort (externe Entitäten, Entitäten-Expansion) trifft den Parser | niedrig × mittel | Parser ohne Auflösung externer Entitäten; Größen- und Zeitgrenze je Antwort; SAST prüft den Parser | offen bis Phase 07 |

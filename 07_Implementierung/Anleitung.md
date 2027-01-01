@@ -1,8 +1,8 @@
 # Bücherregal-Katalog — Anleitung
 
 Das Werkzeug liest Buchrücken auf Regalfotos, sucht die Bücher in Katalogen und führt den Rest zur Erfassung durch Menschen.
-Stand: Stories Rang 1 bis 14. Anmeldung und Zugriff vom Handy (BUCH-7), Freigabe und Ausgabedatei folgen; bis dahin ist die
-Oberfläche nur auf dem eigenen Rechner erreichbar.
+Stand: Stories Rang 1 bis 14 und die Anmeldung (erster Teil von BUCH-7). Freigabe, Ausgabedatei und der Zugriff von anderen Geräten
+folgen; bis dahin ist die Oberfläche nur auf dem eigenen Rechner erreichbar.
 
 ## Installieren
 
@@ -30,6 +30,22 @@ uv run --no-project --env-file .env .venv\Scripts\buecherkatalog.exe start
 ```
 
 Der Browser öffnet die Oberfläche. `Strg+C` im Terminal beendet sie.
+
+## Anmelden
+
+Das Werkzeug kennt zwei Kennwörter: ein gemeinsames für die Mitarbeiter und ein eigenes für die Eigentümerin. Beide stehen in `.env`:
+
+```
+BUCH_STAFF_PASSWORD=…
+BUCH_OWNER_PASSWORD=…
+```
+
+Nur die Eigentümerin kann die Kostengrenze eines angehaltenen Laufs erhöhen („Fotos und Lauf“). Nach fünf falschen Kennwörtern
+hintereinander ist die Anmeldung auf dem Gerät fünf Minuten gesperrt, nach 30 Minuten ohne Eingabe endet die Sitzung. Die Anmeldung gilt
+für ein Browserfenster: Wer die Seite neu lädt oder ein zweites Fenster öffnet, meldet sich erneut an.
+
+Fehlt eines der Kennwörter oder sind beide gleich, startet das Werkzeug ohne Anmeldung, nennt den Grund und gibt jedem die Rechte eines
+Mitarbeiters.
 
 ## Mit Probedaten ausprobieren
 
@@ -81,6 +97,7 @@ Alle Einstellungen sind Umgebungsvariablen, am einfachsten in `.env`. Nur der Sc
 | Variable | Bedeutung | Vorgabe |
 |---|---|---|
 | `ANTHROPIC_API_KEY` | Schlüssel des Erkennungsdienstes | – |
+| `BUCH_STAFF_PASSWORD`, `BUCH_OWNER_PASSWORD` | Kennwörter der Mitarbeiter und der Eigentümerin, verschieden | – |
 | `BUCH_DATA_DIR` | Datenverzeichnis; je Inventur ein eigenes | `daten` |
 | `BUCH_COST_LIMIT_EUR` | Kostengrenze je Lauf | 100 |
 | `BUCH_MODEL` | Modell des Erkennungsdienstes | siehe `adapter/settings.py` |

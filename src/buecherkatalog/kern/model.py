@@ -57,6 +57,13 @@ class Queue(StrEnum):
     RECORD = "Nacherfassung"
 
 
+class Role(StrEnum):
+    """Who is logged in; the staff share one password (Q1, Q7)."""
+
+    STAFF = "Mitarbeiter"
+    OWNER = "Eigentümerin"
+
+
 class RecordStatus(StrEnum):
     OPEN = "offen"
     DONE = "erledigt"

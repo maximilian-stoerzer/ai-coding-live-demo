@@ -25,6 +25,7 @@ from buecherkatalog.kern.ports import RunActiveError, StorageError
 from buecherkatalog.ui.logs import configure_logging
 from buecherkatalog.ui.services import run_services
 from buecherkatalog.ui.texts import (
+    access_notice,
     euros,
     evaluation_lines,
     failure_lines,
@@ -62,7 +63,7 @@ def report(settings: Settings) -> list[str]:
 
 
 def start(settings: Settings) -> int:
-    """Serve the pages to this computer only; access from the network comes with BUCH-7."""
+    """Serve the pages to this computer only, until the encrypted access is set up (ADR 0008)."""
     options = {
         "server.address": "127.0.0.1",
         "browser.gatherUsageStats": "false",
@@ -72,7 +73,7 @@ def start(settings: Settings) -> int:
     }
     command = [sys.executable, "-m", "streamlit", "run", str(APP)]
     command += [f"--{name}={value}" for name, value in options.items()]
-    print(startup_notice(settings), flush=True)
+    print(startup_notice(settings), access_notice(settings), sep="\n", flush=True)
     return subprocess.run(command, check=False).returncode
 
 
@@ -157,7 +158,7 @@ def execute(args: argparse.Namespace, settings: Settings) -> int:
         case "start":
             return start(settings)
         case _:
-            code, lines = 0, [startup_notice(settings)]
+            code, lines = 0, [startup_notice(settings), access_notice(settings)]
     print(settings.redact("\n".join(lines)))
     return code
 

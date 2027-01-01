@@ -1,5 +1,6 @@
 """Parts shared by the pages. Text from photos and catalogues is only shown with ``st.text`` (TM-13)."""
 
+import base64
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from contextlib import contextmanager
 from dataclasses import asdict
@@ -7,7 +8,7 @@ from dataclasses import asdict
 import streamlit as st
 from PIL import Image
 
-from buecherkatalog.adapter.images import numbered_image, spine_image
+from buecherkatalog.adapter.images import jpeg, numbered_image, spine_image
 from buecherkatalog.adapter.photo_files import PhotoDirectory
 from buecherkatalog.kern.book_input import BookInput, InvalidBookError
 from buecherkatalog.kern.model import NO_AUTHOR, NO_ISBN, Photo, Spine
@@ -57,9 +58,17 @@ def _changed_at(photo: Photo) -> int:
     return _photos().path(photo.file).stat().st_mtime_ns
 
 
+def _embedded(image: Image.Image) -> str:
+    """The picture as part of the page.
+
+    Streamlit would give it an address of its own, which also answers a device that is not logged in (BUCH-7).
+    """
+    return f"data:image/jpeg;base64,{base64.b64encode(jpeg(image)).decode()}"
+
+
 @st.cache_data(max_entries=100, show_spinner=False)
-def _spine_image(file: str, changed_at: int, box: Box) -> Image.Image:
-    return spine_image(_photos(), file, box, current_settings().max_photo_bytes)
+def _spine_image(file: str, changed_at: int, box: Box) -> str:
+    return _embedded(spine_image(_photos(), file, box, current_settings().max_photo_bytes))
 
 
 def show_spine(photo: Photo, spine: Spine) -> None:
@@ -74,8 +83,8 @@ def show_spine(photo: Photo, spine: Spine) -> None:
 
 
 @st.cache_data(max_entries=20, show_spinner=False)
-def _numbered_image(file: str, changed_at: int, boxes: Mapping[int, Box]) -> Image.Image:
-    return numbered_image(_photos(), file, boxes, current_settings().max_photo_bytes)
+def _numbered_image(file: str, changed_at: int, boxes: Mapping[int, Box]) -> str:
+    return _embedded(numbered_image(_photos(), file, boxes, current_settings().max_photo_bytes))
 
 
 def show_photo(photo: Photo, spines: Sequence[Spine]) -> None:

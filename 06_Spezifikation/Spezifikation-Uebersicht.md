@@ -201,6 +201,7 @@ Die Spalte „Stand“ nennt die Annahmen V1 bis V14 der Fassung 0.1, die der Au
 | 23.12.2026, 17:37 | Zielgeräte für den Zugang vom Handy sind nur Android-Handys, das iPhone entfällt. | BUCH-7-AK3, BUCH-21 (Hinweis), ADR 0008 | Autor |
 | 01.01.2027, 16:56 | Bei mehr als zehn gleichauf liegenden Ausgaben immer Nacherfassung, auch wenn genau eine zum Verlag passt. | BUCH-4, Tabelle 1, ADR 0006 | Autor |
 | 01.01.2027, 16:56 | Der Versuch mit HTTPS am Android-Gerät rückt ans Ende und ist keine Voraussetzung mehr für den Beginn von BUCH-7. | BUCH-7, ADR 0008 | Autor |
+| 01.01.2027, 17:02 | BUCH-7 wird in zwei Teilen umgesetzt: zuerst Anmeldung, Rechte, Abmelden und Sperre, am Ende Verschlüsselung und Zertifikat. Kein Kriterium entfällt. | BUCH-7, ADR 0008 | Autor |
 
 ## Umfang gegenüber der klassischen Schätzung
 

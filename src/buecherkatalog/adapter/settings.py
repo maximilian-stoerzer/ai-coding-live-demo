@@ -9,12 +9,14 @@ from pathlib import Path
 from buecherkatalog.adapter.redaction import Redactor
 from buecherkatalog.kern.cost import Prices
 from buecherkatalog.kern.matching import MatchRules, all_words
+from buecherkatalog.kern.model import Role
 
 API_KEY = "ANTHROPIC_API_KEY"
 DEFAULT_MODEL = "claude-sonnet-5-5"
 MAX_THREADS = 32
 # Every secret the tool may receive; all of them are masked, whether used yet or not.
-SECRET_NAMES = (API_KEY, "GOOGLE_BOOKS_API_KEY", "BUCH_STAFF_PASSWORD", "BUCH_OWNER_PASSWORD")
+PASSWORDS = {"BUCH_STAFF_PASSWORD": Role.STAFF, "BUCH_OWNER_PASSWORD": Role.OWNER}
+SECRET_NAMES = (API_KEY, "GOOGLE_BOOKS_API_KEY", *PASSWORDS)
 
 
 class SettingsError(Exception):
@@ -51,6 +53,21 @@ class Settings:
     @property
     def api_key(self) -> str | None:
         return self.secrets.get(API_KEY)
+
+    @property
+    def password_problem(self) -> str | None:
+        """Why nobody can log in, and so the tool must not be reached from the network."""
+        missing = [name for name in PASSWORDS if name not in self.secrets]
+        if missing:
+            return f"{' und '.join(missing)} nicht gesetzt"
+        if len({self.secrets[name] for name in PASSWORDS}) < len(PASSWORDS):
+            return f"{' und '.join(PASSWORDS)} sind gleich"
+        return None
+
+    @property
+    def passwords(self) -> Mapping[Role, str]:
+        """Empty unless they can be used."""
+        return {} if self.password_problem else {role: self.secrets[name] for name, role in PASSWORDS.items()}
 
     @property
     def redact(self) -> Redactor:

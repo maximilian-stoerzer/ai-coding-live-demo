@@ -91,6 +91,10 @@ Then  bleibt der Zugang aus dem Netz gesperrt, und die Meldung am Rechner nennt 
 ## Hinweise
 Geändert am 23.12.2026, 17:37 (Entscheidung des Autors): Zielgeräte sind nur Android-Handys; zuvor nannte AK3 auch das iPhone. AK3 ist mit einem Android-Gerät im Abnahmetest zu prüfen; automatisiert prüfbar ist die Gültigkeit der Zertifikatskette. Dauer der Sitzung und Sperre nach Fehlversuchen sind Annahmen (AN-10).
 
+Geteilt am 01.01.2027, 17:02 (Entscheidung des Autors): Der erste Teil umfasst AK1, AK2 und AK5 bis AK8. AK3, AK4 und AK9
+(Verschlüsselung und Zertifikat) folgen am Ende zusammen mit dem Versuch am Android-Gerät. Bis dahin ist das Werkzeug nur auf
+dem eigenen Rechner erreichbar; „auf einem zweiten Gerät“ in AK1 ist deshalb noch nicht erfüllt.
+
 ## INVEST und Definition of Ready
 - [x] Independent: baut auf BUCH-5, BUCH-6 auf, danach für sich lieferbar
 - [x] Negotiable: Bedienung und Umsetzung bleiben offen

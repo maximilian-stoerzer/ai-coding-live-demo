@@ -208,6 +208,7 @@ Die Spalte „Stand“ nennt die Annahmen V1 bis V14 der Fassung 0.1, die der Au
 | 23.12.2026, 17:37 | Zielgeräte für den Zugang vom Handy sind nur Android-Handys, das iPhone entfällt. | BUCH-7-AK3, BUCH-21 (Hinweis), ADR 0008 | Autor |
 | 01.01.2027, 16:56 | Bei mehr als zehn gleichauf liegenden Ausgaben immer Nacherfassung, auch wenn genau eine zum Verlag passt. | BUCH-4, Tabelle 1, ADR 0006 | Autor |
 | 01.01.2027, 16:56 | Der Versuch mit HTTPS am Android-Gerät rückt ans Ende und ist keine Voraussetzung mehr für den Beginn von BUCH-7. | BUCH-7, ADR 0008 | Autor |
+| 01.01.2027, 17:02 | BUCH-7 wird in zwei Teilen umgesetzt: zuerst Anmeldung, Rechte, Abmelden und Sperre, am Ende Verschlüsselung und Zertifikat. Kein Kriterium entfällt. | BUCH-7, ADR 0008 | Autor |
 
 ## Umfang gegenüber der klassischen Schätzung
 
@@ -1569,6 +1570,10 @@ Then  bleibt der Zugang aus dem Netz gesperrt, und die Meldung am Rechner nennt 
 ## Hinweise
 Geändert am 23.12.2026, 17:37 (Entscheidung des Autors): Zielgeräte sind nur Android-Handys; zuvor nannte AK3 auch das iPhone. AK3 ist mit einem Android-Gerät im Abnahmetest zu prüfen; automatisiert prüfbar ist die Gültigkeit der Zertifikatskette. Dauer der Sitzung und Sperre nach Fehlversuchen sind Annahmen (AN-10).
 
+Geteilt am 01.01.2027, 17:02 (Entscheidung des Autors): Der erste Teil umfasst AK1, AK2 und AK5 bis AK8. AK3, AK4 und AK9
+(Verschlüsselung und Zertifikat) folgen am Ende zusammen mit dem Versuch am Android-Gerät. Bis dahin ist das Werkzeug nur auf
+dem eigenen Rechner erreichbar; „auf einem zweiten Gerät“ in AK1 ist deshalb noch nicht erfüllt.
+
 ## INVEST und Definition of Ready
 - [x] Independent: baut auf BUCH-5, BUCH-6 auf, danach für sich lieferbar
 - [x] Negotiable: Bedienung und Umsetzung bleiben offen
@@ -2079,6 +2084,11 @@ Versuch am Gerät ist zurückgestellt und steht weiterhin vor BUCH-7. Wo diese A
 **Reihenfolge, 01.01.2027 (Entscheidung des Autors):** Der Versuch am Gerät rückt ans Ende und steht nicht mehr vor BUCH-7.
 Folge: Bis er gelungen ist, bleibt das Werkzeug nur auf dem eigenen Rechner erreichbar. Scheitert er, sind der
 verschlüsselte Zugang und BUCH-21 zu ändern.
+
+**Teilung von BUCH-7, 01.01.2027 (Entscheidung des Autors):** Anmeldung, Rechte, Abmelden und Sperre sind umgesetzt,
+Verschlüsselung und Zertifikat folgen am Ende. Die Oberfläche bleibt bis dahin an den eigenen Rechner gebunden. `OFFEN:` Die
+Sperre zählt Fehlversuche je Netzadresse. Hinter einem vorgeschalteten Dienst (Nr. 2) sieht das Werkzeug nur dessen Adresse,
+ein einziges Gerät könnte also alle aussperren. Das ist mit dem zweiten Teil zu lösen.
 
 ## Pro/Contra der Optionen
 ### Option 1

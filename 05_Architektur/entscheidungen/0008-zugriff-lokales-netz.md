@@ -50,6 +50,11 @@ Versuch am Gerät ist zurückgestellt und steht weiterhin vor BUCH-7. Wo diese A
 Folge: Bis er gelungen ist, bleibt das Werkzeug nur auf dem eigenen Rechner erreichbar. Scheitert er, sind der
 verschlüsselte Zugang und BUCH-21 zu ändern.
 
+**Teilung von BUCH-7, 01.01.2027 (Entscheidung des Autors):** Anmeldung, Rechte, Abmelden und Sperre sind umgesetzt,
+Verschlüsselung und Zertifikat folgen am Ende. Die Oberfläche bleibt bis dahin an den eigenen Rechner gebunden. `OFFEN:` Die
+Sperre zählt Fehlversuche je Netzadresse. Hinter einem vorgeschalteten Dienst (Nr. 2) sieht das Werkzeug nur dessen Adresse,
+ein einziges Gerät könnte also alle aussperren. Das ist mit dem zweiten Teil zu lösen.
+
 ## Pro/Contra der Optionen
 ### Option 1
 - Gut: nichts am Handy einzurichten, Erneuerung selbsttätig · Schlecht: Domain, DNS-Schlüssel, einmalige Einrichtung durch den Entwickler

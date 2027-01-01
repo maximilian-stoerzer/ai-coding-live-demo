@@ -68,11 +68,16 @@ def numbered_image(
     return image
 
 
-def scaled_jpeg(photos: PhotoDirectory, file: str, max_bytes: int) -> bytes:
-    """Newly encoded copy for the recognition service; carries nothing but pixels."""
-    image = upright_image(photos, file, max_bytes)
-    image.thumbnail((MAX_SIDE, MAX_SIDE))
+def jpeg(image: Image.Image) -> bytes:
+    """Newly encoded; carries nothing but pixels."""
     image.info.clear()
     buffer = io.BytesIO()
     image.save(buffer, format="JPEG", quality=88)
     return buffer.getvalue()
+
+
+def scaled_jpeg(photos: PhotoDirectory, file: str, max_bytes: int) -> bytes:
+    """Newly encoded copy for the recognition service."""
+    image = upright_image(photos, file, max_bytes)
+    image.thumbnail((MAX_SIDE, MAX_SIDE))
+    return jpeg(image)

@@ -214,6 +214,14 @@ class Repository(Protocol):
         """In EUR, with the prices at the time of each answer."""
         ...
 
+    def set_cost_limit(self, run_id: int, limit: Decimal) -> None:
+        """In EUR, for this run only."""
+        ...
+
+    def cost_limit(self, run_id: int) -> Decimal | None:
+        """None unless it was raised for this run."""
+        ...
+
     def runs(self) -> Sequence[int]:
         """Oldest first."""
         ...

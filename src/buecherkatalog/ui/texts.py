@@ -82,6 +82,13 @@ def startup_notice(settings: Settings) -> str:
     return f"Der Schlüssel {API_KEY} ist nicht gesetzt. Die Auswertung von Fotos ist gesperrt."
 
 
+def access_notice(settings: Settings) -> str:
+    if problem := settings.password_problem:
+        return f"Kein Zugriff aus dem Netz, nur auf diesem Rechner und ohne Anmeldung: {problem}."
+    # The encrypted access is still to come (ADR 0008).
+    return "Anmeldung mit Kennwort. Der Zugriff aus dem Netz ist noch nicht eingerichtet, nur dieser Rechner."
+
+
 def seconds_text(seconds: float | None) -> str:
     return "–" if seconds is None else f"{seconds:.1f}".replace(".", ",")
 

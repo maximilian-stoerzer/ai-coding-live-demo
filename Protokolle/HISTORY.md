@@ -108,3 +108,9 @@
 - Mehr als zehn gleichauf liegende Ausgaben gehen immer in die Nacherfassung (A8). Probedaten: 107 statt 110 von 249 Büchern
   kommen ohne Nacherfassung aus (43 statt 44 %).
 - Der HTTPS-Test am Android-Handy steht nicht mehr vor BUCH-7, sondern am Ende (A11).
+
+## 2027-01-01 — BUCH-7, erster Teil: Anmeldung
+- Umgesetzt: AK1, AK2, AK5 bis AK8 (A12). Offen bis zum Ende: AK3, AK4, AK9 und der Zugriff von einem zweiten Gerät.
+- Fotos haben keine eigene Adresse mehr, sie stecken in der Seite. Sonst wären sie ohne Anmeldung abrufbar.
+- Schema der Datenbank 3 (Kostengrenze je Lauf); ältere Datenverzeichnisse sind neu einzulesen.
+- Offen: Gerät hinter dem vorgeschalteten Dienst erkennen, sonst sperrt ein Gerät alle aus (ADR 0008).

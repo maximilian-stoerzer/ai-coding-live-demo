@@ -1,18 +1,23 @@
 """Read in photos, start the run, show its report (BUCH-1, BUCH-5, BUCH-16)."""
 
 from datetime import date
+from decimal import Decimal
 
 import streamlit as st
 
 from buecherkatalog.adapter.photo_files import PhotoDirectory
 from buecherkatalog.adapter.run_lock import FileRunLock
+from buecherkatalog.anwendung.execute_run import present_cost_limit
 from buecherkatalog.anwendung.import_photos import ConfirmationMissingError, import_photos
+from buecherkatalog.anwendung.raise_cost_limit import raise_cost_limit
 from buecherkatalog.anwendung.run_report import RunReport, report_run
-from buecherkatalog.kern.model import PhotoStatus
+from buecherkatalog.kern.model import PhotoStatus, Role
+from buecherkatalog.kern.ports import Repository
 from buecherkatalog.ui.background import BackgroundRun
-from buecherkatalog.ui.seiten.bausteine import storage_errors_shown
+from buecherkatalog.ui.login import current_role, note_input
+from buecherkatalog.ui.seiten.bausteine import save, show_message, storage_errors_shown
 from buecherkatalog.ui.session import current_settings, open_repository
-from buecherkatalog.ui.texts import failure_lines, part_lines, report_rows, startup_notice
+from buecherkatalog.ui.texts import euros, failure_lines, part_lines, report_rows, startup_notice
 
 settings = current_settings()
 
@@ -52,14 +57,33 @@ def show_report(report: RunReport) -> None:
             right.text(line)
 
 
+def cost_limit(repo: Repository, role: Role) -> None:
+    run_id = repo.open_run()
+    if run_id is None:
+        return
+    present = present_cost_limit(repo, run_id, settings.cost_limit)
+    st.write(f"Kosten des offenen Laufs: {euros(repo.cost(run_id))}, Kostengrenze: {euros(present)}")
+    with st.form("cost_limit", border=False):
+        limit = st.number_input("Neue Kostengrenze in EUR", value=float(present), step=10.0)
+        if st.form_submit_button("Kostengrenze erhöhen", on_click=note_input):
+            save(
+                lambda: raise_cost_limit(repo, run_id, Decimal(str(limit)), settings.cost_limit, role),
+                "Die Kostengrenze ist erhöht. Ein angehaltener Lauf geht mit dem nächsten Start weiter.",
+            )
+
+
 @st.fragment(run_every=2)
 def run_and_report() -> None:
+    role = current_role()
+    if role is None:
+        # This part refreshes itself without the login in front of the pages.
+        st.rerun()
     st.header("Lauf")
     if not settings.api_key:
         st.warning(startup_notice(settings))
     started: BackgroundRun | None = st.session_state.get("run")
     active = FileRunLock(settings.run_lock).active or bool(started and started.message is None)
-    if st.button("Lauf starten oder fortsetzen", type="primary", disabled=active):
+    if st.button("Lauf starten oder fortsetzen", type="primary", disabled=active, on_click=note_input):
         st.session_state["run"] = BackgroundRun(settings)
         st.rerun(scope="fragment")
     if active:
@@ -68,13 +92,15 @@ def run_and_report() -> None:
         st.info(started.message)
 
     with storage_errors_shown(), open_repository() as repo:
+        cost_limit(repo, role)
         runs = repo.runs()
         if runs:
             st.header("Laufprotokoll")
-            run_id = st.selectbox("Lauf", sorted(runs, reverse=True))
+            run_id = st.selectbox("Lauf", sorted(runs, reverse=True), on_change=note_input)
             show_report(report_run(repo, run_id))
 
 
 st.title("Fotos und Lauf")
+show_message()
 read_in()
 run_and_report()

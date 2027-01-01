@@ -113,3 +113,4 @@ prüfen); zählt nicht zum Aufwand des Vorhabens. **M** = gemessener Lauf einer 
 | 2027-01-01 | 16:37 | M | 07 | Freigabe der CI-Korrekturen (Nachricht 14:54:54), Laptop wieder erreichbar 16:33:31. Suche nach Geheimnissen und Vermerk `/simplify` grün, Prüfung der Abhängigkeiten rot („Dependency graph“ aus). Die Zeit vom 23.12., 20:43, bis 01.01., 14:54, steht nicht im Zeitlog, auch nicht die Nachrichten vom 24.12. |
 | 2027-01-01 | 16:44 | M | 07 | „Dependency graph“ vom Autor eingeschaltet, Suche nach Geheimnissen über alle Commits freigegeben (Nachricht 16:44:15). Alle fünf Prüfungen in Pull Request 1 grün |
 | 2027-01-01 | 16:56 | M | 07 | Entscheidungen des Autors (Nachricht 16:56:13): ADR 0006, mehr als zehn Ausgaben immer in die Nacherfassung; HTTPS-Test ans Ende |
+| 2027-01-01 | 17:02 | M | 07 | Push von `2307f49` und Teilung von BUCH-7 freigegeben (Nachricht 17:02:41); Beginn erster Teil |

@@ -35,7 +35,7 @@ from buecherkatalog.kern.recognition import Box, Reading, Usage
 log = logging.getLogger(__name__)
 
 UNREADABLE = "Der Datenbestand ist nicht lesbar oder nicht beschreibbar."
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 SCHEMA = """
 CREATE TABLE shelf (
     id INTEGER PRIMARY KEY,
@@ -52,7 +52,8 @@ CREATE TABLE photo (
     run_id INTEGER REFERENCES run(id)
 );
 CREATE TABLE run (
-    id INTEGER PRIMARY KEY
+    id INTEGER PRIMARY KEY,
+    cost_limit_eur TEXT
 );
 CREATE TABLE run_part (
     id INTEGER PRIMARY KEY,
@@ -493,6 +494,14 @@ class SqliteRepository:
     def cost(self, run_id: int) -> Decimal:
         rows = self._rows("SELECT cost_eur FROM usage WHERE run_id = ?", (run_id,))
         return sum((Decimal(row["cost_eur"]) for row in rows), Decimal(0))
+
+    def set_cost_limit(self, run_id: int, limit: Decimal) -> None:
+        with self._transaction():
+            self._db.execute("UPDATE run SET cost_limit_eur = ? WHERE id = ?", (str(limit), run_id))
+
+    def cost_limit(self, run_id: int) -> Decimal | None:
+        (row,) = self._rows("SELECT cost_limit_eur FROM run WHERE id = ?", (run_id,))
+        return Decimal(row["cost_limit_eur"]) if row["cost_limit_eur"] else None
 
     def runs(self) -> Sequence[int]:
         return [row["id"] for row in self._rows("SELECT id FROM run ORDER BY id")]
